@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#15181e">
+  <title>NextEmby 管理 · 观影足迹</title>
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./agent.css">
+</head>
+<body class="agent-page">
+  <a class="skip" id="skip" href="#agentMain">跳到内容</a>
+  <header class="header">
+    <div class="frame header-inner agent-header">
+      <a class="brand" href="./?return=nextemby"><span class="film-mark" aria-hidden="true"></span><span>观影足迹<small>NovaEmby</small></span></a>
+      <nav class="agent-breadcrumb" aria-label="档案导航">
+        <a href="./?return=nextemby">观看记录</a><span aria-hidden="true">/</span><span aria-current="page">NextEmby</span>
+      </nav>
+      <div class="utilities">
+        <button id="refresh" type="button">刷新</button>
+        <button id="theme" type="button">浅色</button>
+      </div>
+    </div>
+  </header>
+  <main class="frame agent-main" id="agentMain" tabindex="-1">
+    <div class="agent-masthead">
+      <h1>NextEmby 管理</h1>
+      <p id="agentConnection" class="agent-connection" role="status">正在读取配置</p>
+    </div>
+    <p id="setupNotice" class="agent-notice" hidden>请在 NovaEmby 的观影足迹插件配置中填写 NextEmby 服务地址、管理员用户名和密码。保存后刷新本页。</p>
+    <p id="agentResult" class="agent-notice" role="status" hidden></p>
+    <p id="agentError" class="agent-notice agent-error" role="alert" hidden></p>
+    <div class="agent-tabs" role="tablist" aria-label="NextEmby 管理模块">
+      <button id="monitorTab" type="button" role="tab" aria-selected="true" aria-controls="monitorPanel">监控</button>
+      <button id="usersTab" type="button" role="tab" aria-selected="false" aria-controls="usersPanel" tabindex="-1">用户</button>
+      <button id="storageTab" type="button" role="tab" aria-selected="false" aria-controls="storagePanel" tabindex="-1">存储</button>
+      <button id="systemTab" type="button" role="tab" aria-selected="false" aria-controls="systemPanel" tabindex="-1">系统</button>
+    </div>
+    <section id="monitorPanel" role="tabpanel" aria-labelledby="monitorTab" tabindex="0">
+      <section class="agent-section" id="sessionsSection" aria-labelledby="sessionsHeading">
+        <div class="agent-section-head">
+          <div><h2 id="sessionsHeading">活跃会话</h2><p id="sessionCount" class="muted"></p></div>
+          <div class="agent-session-tools"><time class="agent-updated" id="sessionsUpdated" hidden></time><button class="action" type="button" data-operation="session-kill">按会话 ID 踢出</button></div>
+        </div>
+        <p id="sessionsRead" class="agent-read-notice" role="status">等待连接</p>
+        <div id="agentSessions"></div>
+        <p id="sessionsNotice" class="agent-empty" role="status" hidden></p>
+      </section>
+      <section class="agent-section" id="metricsSection" aria-labelledby="metricsHeading">
+        <div class="agent-section-head"><h2 id="metricsHeading">服务器资源</h2><time class="agent-updated" id="metricsUpdated" hidden></time></div>
+        <p id="metricsRead" class="agent-read-notice" role="status">等待连接</p>
+        <dl id="agentMetrics" class="agent-metrics"></dl>
+        <p id="metricsNotice" class="agent-empty" role="status" hidden></p>
+      </section>
+    </section>
+    <section id="usersPanel" role="tabpanel" aria-labelledby="usersTab" tabindex="0" hidden>
+      <section class="agent-section" aria-labelledby="usersHeading">
+        <div class="agent-section-head">
+          <div><h2 id="usersHeading">用户清单</h2><time class="agent-updated" id="usersUpdated" hidden></time></div>
+          <button class="action primary" type="button" data-operation="users-create">新增用户</button>
+        </div>
+        <p id="usersRead" class="agent-read-notice" role="status">等待连接</p>
+        <div class="agent-list-controls">
+          <label class="agent-search"><span class="sr-only">搜索账号或备注</span><input id="agentUserSearch" type="search" maxlength="150" placeholder="搜索账号或备注"></label>
+          <p id="userSelection" class="muted" role="status"></p>
+        </div>
+        <p id="usersPartial" class="agent-read-notice" data-failed role="status" hidden></p>
+        <div class="agent-selection-bar" id="userSelectionBar" role="group" aria-label="已选账号操作" hidden>
+          <p id="userSelectionScope" role="status"></p>
+          <div class="agent-selection-actions">
+            <button class="agent-text" type="button" data-operation="user-expiry">批量改到期日</button>
+            <button class="agent-text agent-danger" type="button" data-operation="user-delete">批量删除用户</button>
+            <button class="agent-text" id="clearSelection" type="button">清除选择</button>
+          </div>
+        </div>
+        <p id="remarkSavedNotice" class="agent-remark-notice sr-only" role="status"></p>
+        <div id="agentUsers"></div>
+        <p id="usersNotice" class="agent-empty" role="status" hidden></p>
+      </section>
+      <section class="agent-section" aria-labelledby="userActionsHeading">
+        <div class="agent-section-head"><h2 id="userActionsHeading">用户操作</h2></div>
+        <div class="agent-action-list">
+          <button type="button" data-operation="user-approve"><span><strong>批量审批注册</strong><small>审批指定的注册申请</small></span><span aria-hidden="true">→</span></button>
+          <button type="button" data-operation="user-ban"><span><strong>封禁或解封</strong><small>修改指定账号的访问权限</small></span><span aria-hidden="true">→</span></button>
+        </div>
+        <p class="agent-settings-note">修改账号密码、115 Cookie 或缓存路径，请到 NextEmby 后台的对应账号里操作。</p>
+      </section>
+    </section>
+    <section id="storagePanel" role="tabpanel" aria-labelledby="storageTab" tabindex="0" hidden>
+      <section class="agent-section" aria-labelledby="cacheHeading">
+        <div class="agent-section-head"><div><h2 id="cacheHeading">缓存清单</h2><p id="cacheCount" class="muted"></p></div><time class="agent-updated" id="cacheUpdated" hidden></time></div>
+        <p id="cacheRead" class="agent-read-notice" role="status">等待连接</p>
+        <div id="agentCache"></div>
+        <p id="cacheNotice" class="agent-empty" role="status" hidden></p>
+      </section>
+      <section class="agent-section" aria-labelledby="driveToolsHeading">
+        <div class="agent-section-head"><h2 id="driveToolsHeading">网盘与秒传</h2></div>
+        <div class="agent-action-list">
+          <button type="button" data-operation="drive-check"><span><strong>检查管理员网盘</strong><small>读取当前挂载状态</small></span><span aria-hidden="true">→</span></button>
+          <button type="button" data-operation="master-cookie"><span><strong>更换主账号 Cookie</strong><small>更新主账号的 115 授权</small></span><span aria-hidden="true">→</span></button>
+          <button type="button" data-operation="user-group"><span><strong>用户组策略</strong><small>秒传超频与到期账号自动删除</small></span><span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+    </section>
+    <section id="systemPanel" role="tabpanel" aria-labelledby="systemTab" tabindex="0" hidden>
+      <section class="agent-section" aria-labelledby="systemHeading">
+        <div class="agent-section-head"><h2 id="systemHeading">访问与播放</h2></div>
+        <p class="agent-settings-note">当前状态请在 NextEmby 后台查看。这里可以选择目标状态并提交。</p>
+        <div class="agent-setting">
+          <div><h3 id="passwordProtection">密码防护</h3><p>连续输错密码 5 次时，锁定该 IP 15 分钟。</p><p id="ipLockResult" class="agent-setting-result" role="status" hidden></p></div>
+          <div class="agent-setting-actions" role="group" aria-labelledby="passwordProtection">
+            <button type="button" data-operation="system-settings" data-setting="enable_ip_lock" data-value="true">开启</button>
+            <button type="button" data-operation="system-settings" data-setting="enable_ip_lock" data-value="false">关闭</button>
+          </div>
+        </div>
+        <div class="agent-setting">
+          <div><h3 id="webMediaAccess">浏览器访问媒体库</h3><p>控制用户能否通过浏览器访问 NextEmby 媒体库。</p><p id="webAccessResult" class="agent-setting-result" role="status" hidden></p></div>
+          <div class="agent-setting-actions" role="group" aria-labelledby="webMediaAccess">
+            <button type="button" data-operation="system-settings" data-setting="disable_web_access" data-value="false">允许</button>
+            <button type="button" data-operation="system-settings" data-setting="disable_web_access" data-value="true">禁止</button>
+          </div>
+        </div>
+        <div class="agent-setting">
+          <div><h3>回源本地</h3><p>管理失败回源、访客回源和小文件回源。</p><p id="fallbackResult" class="agent-setting-result" role="status" hidden></p></div>
+          <button class="action" type="button" data-operation="system-settings" data-setting="fallback">配置回源</button>
+        </div>
+      </section>
+      <section class="agent-section" aria-labelledby="maintenanceHeading">
+        <div class="agent-section-head"><h2 id="maintenanceHeading">通知与维护</h2></div>
+        <div class="agent-action-list">
+          <button type="button" data-operation="notification-test"><span><strong>发送测试通知</strong><small>验证已配置的通知渠道</small></span><span aria-hidden="true">→</span></button>
+          <button type="button" data-operation="admin-password" class="agent-danger"><span><strong>重置管理员密码</strong><small>更新登录凭据后需同步插件配置</small></span><span aria-hidden="true">→</span></button>
+          <button type="button" data-operation="restart" class="agent-danger"><span><strong>重启代理服务</strong><small>服务可能短暂中断</small></span><span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+    </section>
+    <footer class="footer agent-footer" id="agentFooter" hidden><a href="./nextemby" target="_blank" rel="noopener">在新窗口打开</a></footer>
+  </main>
+  <dialog class="detail agent-dialog" id="userDetailDialog" aria-labelledby="userDetailTitle">
+    <div class="dialog-head agent-dialog-head"><h2 id="userDetailTitle" class="user-identity">用户档案</h2><button id="closeUserDetail" type="button" class="agent-text" aria-label="关闭用户档案" autofocus>关闭</button></div>
+    <div class="agent-dialog-body" id="userDetailBody"></div>
+  </dialog>
+  <dialog class="detail agent-dialog" id="operationDialog" aria-labelledby="operationTitle">
+    <form id="operationForm" autocomplete="off">
+      <div class="dialog-head agent-dialog-head"><h2 id="operationTitle"></h2><button id="closeOperation" type="button" class="agent-text" aria-label="关闭操作">关闭</button></div>
+      <div class="agent-dialog-body" id="operationBody">
+        <p id="operationHelp" class="agent-help" hidden></p>
+        <div id="operationFields" class="agent-form-fields"></div>
+        <section id="confirmOperation" class="agent-confirm" aria-labelledby="confirmHeading" hidden>
+          <h3 id="confirmHeading" tabindex="-1">核对并确认操作</h3>
+          <p id="confirmEffect"></p>
+          <dl id="confirmFields"></dl>
+        </section>
+        <p id="operationError" class="agent-notice agent-error" role="alert" hidden></p>
+      </div>
+      <div class="agent-dialog-actions">
+        <button id="operationBack" class="action" type="button">取消</button>
+        <button id="operationSubmit" class="action primary" type="submit">继续</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="./agent.js"></script>
+</body>
+</html>

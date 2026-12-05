@@ -1,0 +1,65 @@
+{
+  "id": "viewing-journal",
+  "name": "观影足迹",
+  "version": "0.2.23",
+  "protocol": 1,
+  "minServerVersion": "0.17.7",
+  "description": "查看 NovaEmby 播放时间线、实时会话和观看趋势，可连接 NextEmby 查看账号流量及管理服务。",
+  "author": "aicf",
+  "homepage": "https://github.com/484198xx/novaemby-reelfootprint",
+  "page": { "title": "观影足迹", "path": "/viewing-journal/", "icon": "history" },
+  "entry": {
+    "linux/amd64": "bin/viewing-journal-linux-amd64",
+    "linux/arm64": "bin/viewing-journal-linux-arm64"
+  },
+  "events": [
+    "playback.started", "playback.paused", "playback.progress", "playback.stopped"
+  ],
+  "config": [
+    {
+      "key": "nextEmbyURL",
+      "type": "string",
+      "label": "NextEmby 服务地址",
+      "description": "填写 NovaEmby 容器可访问的 NextEmby 根地址。通过公网连接时使用 HTTPS。",
+      "placeholder": "http://nextemby:8091"
+    },
+    {
+      "key": "nextEmbyAdminUsername",
+      "type": "string",
+      "label": "NextEmby 管理员用户名",
+      "description": "填写 NextEmby 网页后台的管理员账号，用于读取播放会话、用户流量汇总及使用管理功能。"
+    },
+    {
+      "key": "nextEmbyAdminPassword",
+      "type": "secret",
+      "label": "NextEmby 管理员密码",
+      "description": "与管理员用户名配对填写。由插件后端登录，已保存的密码不会显示。"
+    },
+    {
+      "key": "nextEmbyToken",
+      "type": "secret",
+      "label": "NextEmby Agent Key（旧版兼容）",
+      "description": "使用管理员账号时可以留空或清除。仅配置旧密钥时，继续使用智能体方式连接。"
+    }
+  ],
+  "routes": [
+    { "method": "GET", "path": "/viewing-journal", "auth": "admin" },
+    { "method": "GET", "path": "/viewing-journal/", "auth": "admin" },
+    { "method": "GET", "path": "/viewing-journal/app.js", "auth": "admin" },
+    { "method": "GET", "path": "/viewing-journal/identity.js", "auth": "admin" },
+    { "method": "GET", "path": "/viewing-journal/theme.js", "auth": "admin" },
+    { "method": "GET", "path": "/viewing-journal/styles.css", "auth": "admin" },
+    { "method": "GET", "path": "/viewing-journal/overview", "auth": "admin" },
+    { "method": "GET", "path": "/viewing-journal/active", "auth": "admin" },
+    { "method": "GET", "path": "/viewing-journal/records", "auth": "admin" },
+    { "method": "GET", "path": "/viewing-journal/records/{id}/traffic", "auth": "admin" },
+    { "method": "GET", "path": "/viewing-journal/media/{id}", "auth": "admin" },
+    { "method": "GET", "path": "/viewing-journal/art/{id}/{kind}", "auth": "admin" },
+    { "method": "GET", "path": "/viewing-journal/nextemby", "auth": "admin" },
+    { "method": "GET", "path": "/viewing-journal/agent-avatar/{id}", "auth": "admin" },
+    { "method": "GET", "path": "/viewing-journal/agent.js", "auth": "admin" },
+    { "method": "GET", "path": "/viewing-journal/agent.css", "auth": "admin" },
+    { "method": "GET", "path": "/viewing-journal/agent-api/{operation}", "auth": "admin" },
+    { "method": "POST", "path": "/viewing-journal/agent-api/{operation}", "auth": "admin" }
+  ]
+}
