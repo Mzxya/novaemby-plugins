@@ -1,12 +1,19 @@
 {
   "id": "screeningroom",
   "name": "幕间 · Screening Room",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "protocol": 2,
-  "description": "固定左侧导航、宽幅焦点、横向续播和宽屏剧集详情的深色电影主题。",
+  "description": "支持亮色和暗色，采用固定左侧导航、宽幅焦点、横向续播和宽屏剧集详情。",
   "author": "NovaEmby",
   "minServerVersion": "0.17.57",
+  "allowThemeSwitch": true,
   "colorScheme": "dark",
+  "light": {
+    "background": "#F4F1EC", "elevated": "#EDE8E0", "surface": "#FFFCF8",
+    "mutedSurface": "#E7DFD4", "raisedSurface": "#DFD4C7", "text": "#221D19",
+    "secondary": "#51483F", "muted": "#66594D", "line": "#CBBFB0",
+    "accent": "#80521F", "onAccent": "#FFF9F0", "glow": "#D6C3A5"
+  },
   "dark": {
     "background": "#151719", "elevated": "#1C2023", "surface": "#24282B",
     "mutedSurface": "#2A3034", "raisedSurface": "#383F43", "text": "#F5F0EA",
