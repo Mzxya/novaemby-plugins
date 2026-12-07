@@ -15,9 +15,11 @@ description: 为 NovaEmby 开发、检查或发布功能插件与网页皮肤。
 
 插件或外部集成需要通过 HTTP 查条目、统计或通知入库时，读取[插件开发教程第 5.1 节](../docs/插件开发教程.md#51-调用宿主的-emby-接口)核对宿主 Emby 行为。按目标版本验证返回字段、分页和鉴权。面向用户的媒体库入口使用 `Views`，服务端 API Key 放在 `secret` 配置中。功能插件继续使用协议 1。
 
+按用户隐藏库时，先区分 `MyMediaExcludes`、首页栏目排除和库访问权限，再按教程选库 `Id` 或 `Guid`。需要探测失败明细时，查阅[管理员接口](../docs/插件开发教程.md#52-探测失败明细novaemby-01775-起)并注明目标宿主版本。
+
 ## 网页皮肤
 
 1. 按目标宿主版本选示例。协议 2 从 [Nightline · 冬夜放映](../skins/nightline/skin.json) 或 [Atelier · 映室](../skins/atelier/skin.json) 开始。旧版协议 1 用 [Atelier 1.0.0 清单](https://github.com/Mzxya/novaemby-plugins/blob/skin-atelier-v1.0.0/skins/atelier/skin.json)。用[皮肤开发教程](../docs/皮肤开发教程.md)核对字段、包格式和最低宿主版本。
-2. 参考[幕间](../skins/screeningroom/skin.json)时，按教程区分公开清单能力与宿主按内置 ID 渲染的布局。新 ID 的最终效果用目标宿主实测。
+2. 参考[幕间](../skins/screeningroom/skin.json)时，按教程区分公开的双配色声明，以及宿主按幕间内置 ID 提供的布局和账号主题色。新 ID 的最终效果用目标宿主实测。
 3. 运行 `go run ./tools/mkrepo check -skin skins/<id>` 和 `go run ./tools/mkrepo build -skin skins/<id>`。检查 ZIP 根目录的 `skin.json`，协议 2 可包含 `theme.css` 和清单声明的 `assets/` 文件。在已激活的测试实例上传皮肤，验证桌面与手机的首页和详情、全站默认、个人选择和卸载回退。皮肤支持明暗切换或动效时，另验两套配色和系统的减少动态效果设置。
 4. 发布时提升 `skin.json` 里的版本号。检查仓库清单的 `skins` 条目、ZIP 下载和校验值，再从皮肤商店安装或更新。
