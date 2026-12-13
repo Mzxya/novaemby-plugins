@@ -296,7 +296,7 @@ func cmdBuild(args []string) error {
 	manifestName := "manifest.json"
 	if *skin != "" {
 		manifestName = "skin.json"
-		if m.Protocol == 2 {
+		if m.Protocol >= 2 {
 			if err := copyDir(*skin, work); err != nil {
 				return err
 			}
@@ -323,7 +323,13 @@ func cmdBuild(args []string) error {
 	if err != nil {
 		return err
 	}
-	if *skin != "" && ((m.Protocol == 1 && size > 256<<10) || size > maxSkinBundle) {
+	maxSize := int64(maxSkinBundle)
+	if m.Protocol == 1 {
+		maxSize = 256 << 10
+	} else if m.Protocol >= 3 {
+		maxSize = maxSkinV3Bundle
+	}
+	if *skin != "" && size > maxSize {
 		_ = os.Remove(zipPath)
 		return errors.New("皮肤 ZIP 超出协议允许的大小")
 	}

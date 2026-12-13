@@ -1,0 +1,188 @@
+{
+  "id": "gundam-cockpit",
+  "name": "精神框架 · Psycho-Frame Ver.Ka",
+  "version": "1.0.0",
+  "protocol": 3,
+  "description": "原创 Ver.Ka 轨道视觉与超椭圆流体装甲双模主题：融合连续曲率超椭圆圆角、精神框架流光接缝、动态陀螺轨道环与实时波形遥测，支持暗色「深空精神框架」与亮色「白瓷装甲」一键切换（协议 3 纯皮肤商店包）。",
+  "author": "NovaEmby",
+  "minServerVersion": "0.17.89",
+  "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
+  "colorScheme": "dark",
+  "light": {
+    "background": "#F4F7FB",
+    "elevated": "#EAF0F7",
+    "surface": "#FFFFFF",
+    "mutedSurface": "#EEF3F9",
+    "raisedSurface": "#E1E9F4",
+    "text": "#0F172A",
+    "secondary": "#334155",
+    "muted": "#64748B",
+    "line": "#D8E2EE",
+    "accent": "#0284C7",
+    "onAccent": "#FFFFFF",
+    "glow": "#F43F5E"
+  },
+  "dark": {
+    "background": "#080C14",
+    "elevated": "#0E1523",
+    "surface": "#131C2D",
+    "mutedSurface": "#1A263C",
+    "raisedSurface": "#233350",
+    "text": "#ECF2FA",
+    "secondary": "#9BB0CB",
+    "muted": "#677D9E",
+    "line": "#22334F",
+    "accent": "#2DD4BF",
+    "onAccent": "#04161A",
+    "glow": "#FB7185"
+  },
+  "layout": {
+    "navigation": "sidebar",
+    "home": "spotlight",
+    "libraries": "shelves",
+    "detail": "cinema",
+    "typography": "system",
+    "width": 1680,
+    "rhythm": 4,
+    "radius": 20
+  },
+  "design": {
+    "homeOrder": ["libraries", "resume", "nextUp", "latest", "stats"],
+    "navigation": ["home", "libraries", "search", "favorites"],
+    "carousel": 5,
+    "focusSource": "mixed",
+    "heroLayout": "overlay",
+    "heroAlign": "left",
+    "heroHeight": 510,
+    "heroStyle": "tactical",
+    "heroLogoPriority": true,
+    "heroOverview": true,
+    "heroAdaptiveTone": false,
+    "heroMobilePoster": true,
+    "detailStyle": "tactical",
+    "adminSectionLabel": "轨道控制中枢",
+    "motion": "fade",
+    "resumeMeta": true,
+    "libraryTitle": false,
+    "cardsPerRow": { "resume": 5, "latest": 7, "libraries": 5 },
+    "cardRatios": { "resume": "wide", "latest": "poster", "libraries": "wide" },
+    "assets": {
+      "preview": "mecha-hero-dark.jpg",
+      "heroFallback": "mecha-hero-dark.jpg",
+      "mechaHeroDark": "mecha-hero-dark.jpg",
+      "mechaHeroLight": "mecha-hero-light.jpg",
+      "pilotPortrait": "mecha-pilot.jpg",
+      "sidebarEmblem": "mecha-emblem.jpg",
+      "radarDial": "radar-dial.svg",
+      "flankLeft": "flank-hud-left.svg",
+      "flankRight": "flank-hud-right.svg",
+      "emptyRecon": "empty-recon.svg",
+      "vfinMark": "vfin-mark.svg",
+      "vfinCrest": "vfin-crest.svg",
+      "cockpitHud": "cockpit-hud-frame.svg",
+      "sectionIcon": "vfin-crest.svg"
+    },
+    "slots": {
+      "bootSplash": {
+        "enabled": true,
+        "durationMs": 1300,
+        "brandCode": "PSYCHO-FRAME // VER.KA",
+        "bootLines": [
+          "PSYCHO-FIELD RESONANCE ... 99.4%",
+          "ORBITAL GYRO TELEMETRY ... LOCKED",
+          "MEDIA HANGAR DECK ... READY"
+        ],
+        "beamReveal": true,
+        "emblemAsset": "vfinCrest"
+      },
+      "authLayout": {
+        "style": "split",
+        "topHeading": "PSYCHO-FRAME // VER.KA",
+        "topCoords": "LAGRANGE-1 · ORBITAL HANGAR",
+        "portraitAsset": "mechaHeroDark",
+        "portraitLightAsset": "mechaHeroLight",
+        "emblemAsset": "vfinCrest",
+        "overlayAsset": "cockpitHud",
+        "portraitTitle": "MOBILE SUIT MEDIA CORE",
+        "portraitUnit": "RX-78 Ver.Ka",
+        "portraitBadge": "NT-D ACTIVE",
+        "portraitCode": "FRAME-78 // PSYCHO-SYNC 99.4%",
+        "formTitle": "PILOT NEURAL LINK",
+        "formSubtitle": "接入精神框架神经链路 · 唤醒轨道媒体驾驶舱",
+        "radarAsset": "radarDial",
+        "radarTitle": "GYRO TELEMETRY",
+        "telemetryItems": [
+          "FRAME:AWAKENED",
+          "SYNC:99.4%",
+          "DRIVE:ORBITAL"
+        ],
+        "footerDockText": "RX-78 PSYCHO-FRAME // VER.KA SUPER-ELLIPSE",
+        "showThemeToggle": true
+      },
+      "hudTop": {
+        "enabled": true,
+        "leftLabel": "RX-78 // PSYCHO-FRAME",
+        "centerText": "LAGRANGE-1 ORBITAL MEDIA COCKPIT · NT-D RESONANCE NOMINAL",
+        "rightLabel": "SYNC 99.4%"
+      },
+      "sidebarHeader": {
+        "enabled": true,
+        "emblemAsset": "sidebarEmblem",
+        "title": "RX-78",
+        "subtitle": "精神框架中枢",
+        "statusBadge": "VER.KA",
+        "showThemeToggle": true
+      },
+      "sidebarFooter": {
+        "enabled": true,
+        "label": "PSYCHO-FIELD",
+        "value": "99.4%",
+        "progress": 96,
+        "code": "FRAME // NT-D ACTIVE"
+      },
+      "homeDeck": {
+        "enabled": true,
+        "replaceSpotlight": true,
+        "darkAsset": "mechaHeroDark",
+        "lightAsset": "mechaHeroLight",
+        "emblemAsset": "vfinCrest",
+        "radarAsset": "radarDial",
+        "overlayAsset": "cockpitHud",
+        "kicker": "PSYCHO-FRAME // COCKPIT TELEMETRY",
+        "title": "机动战士媒体驾驶舱",
+        "subtitle": "实时共振监测 CPU 算力、核心内存、并发串流与轨道媒体机库状态。",
+        "unitCode": "RX-78 Ver.Ka · LAGRANGE-1",
+        "statusBadge": "NT-D ACTIVE",
+        "badges": ["PSYCHO-SYNC", "NT-D READY", "DIRECT STREAM", "VER.KA HUD"],
+        "showTelemetry": true
+      },
+      "dashboardHero": {
+        "enabled": true,
+        "darkAsset": "mechaHeroDark",
+        "lightAsset": "mechaHeroLight",
+        "kicker": "PSYCHO-FRAME // ORBITAL TELEMETRY",
+        "title": "轨道机库控制中枢",
+        "subtitle": "实时共振监测媒体核心负载、直链并发串流与终端舰队在线状态。",
+        "badges": ["PSYCHO-SYNC", "DIRECT STREAM", "VER.KA HUD", "DUAL ARMOR"],
+        "compactOnMobile": true
+      },
+      "statsDeck": {
+        "style": "tactical",
+        "headerCode": "ARCHIVE TELEMETRY // MEDIA HANGAR",
+        "tags": ["RESONANCE:99.4%", "NT-D:ONLINE"]
+      },
+      "emptyState": {
+        "asset": "emptyRecon",
+        "title": "RX-78 SENSOR STANDBY",
+        "caption": "当前航道暂未侦测到目标媒体条目。"
+      },
+      "viewportFlanks": {
+        "enabled": true,
+        "leftAsset": "flankLeft",
+        "rightAsset": "flankRight",
+        "opacity": 0.68
+      }
+    }
+  }
+}

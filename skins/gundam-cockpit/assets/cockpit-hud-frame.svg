@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <linearGradient id="hud-cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.72"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0.7"/>
+    </linearGradient>
+  </defs>
+  <!-- 顶部曲率航向刻度弧（无文字，避免与悬浮胶囊碰撞） -->
+  <g stroke="#2DD4BF" stroke-opacity="0.46" stroke-width="1.2">
+    <path d="M200 22 Q320 10 440 22"/>
+    <line x1="230" y1="18" x2="230" y2="25"/>
+    <line x1="275" y1="15" x2="275" y2="22"/>
+    <line x1="320" y1="11" x2="320" y2="24" stroke="#FB7185" stroke-width="1.6"/>
+    <line x1="365" y1="15" x2="365" y2="22"/>
+    <line x1="410" y1="18" x2="410" y2="25"/>
+  </g>
+  <!-- 四角超椭圆曲率锁定准星 -->
+  <g stroke="url(#hud-cyan)" stroke-width="1.8" stroke-linecap="round">
+    <path d="M22 62 L22 36 Q22 22 36 22 L66 22"/>
+    <path d="M618 62 L618 36 Q618 22 604 22 L574 22"/>
+    <path d="M22 418 L22 444 Q22 458 36 458 L66 458"/>
+    <path d="M618 418 L618 444 Q618 458 604 458 L574 458"/>
+  </g>
+  <!-- 左右驾驶舱俯仰姿态刻度弧 -->
+  <g stroke="#38BDF8" stroke-opacity="0.44" stroke-width="1.2">
+    <path d="M40 144 Q28 240 40 336"/>
+    <line x1="28" y1="172" x2="46" y2="172"/>
+    <line x1="26" y1="206" x2="48" y2="206"/>
+    <line x1="22" y1="240" x2="54" y2="240" stroke="#2DD4BF" stroke-width="1.6"/>
+    <line x1="26" y1="274" x2="48" y2="274"/>
+    <line x1="28" y1="308" x2="46" y2="308"/>
+
+    <path d="M600 144 Q612 240 600 336"/>
+    <line x1="594" y1="172" x2="612" y2="172"/>
+    <line x1="592" y1="206" x2="614" y2="206"/>
+    <line x1="586" y1="240" x2="618" y2="240" stroke="#FB7185" stroke-width="1.6"/>
+    <line x1="592" y1="274" x2="614" y2="274"/>
+    <line x1="594" y1="308" x2="612" y2="308"/>
+  </g>
+  <!-- 中央轻量光学同心环 -->
+  <g stroke="#2DD4BF" stroke-opacity="0.32" stroke-width="1.2">
+    <circle cx="320" cy="240" r="98" stroke-dasharray="18 14"/>
+    <path d="M202 240 L216 240 M424 240 L438 240"/>
+  </g>
+</svg>

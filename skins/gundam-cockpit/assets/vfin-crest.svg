@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="vf-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+    <linearGradient id="vf-eye" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <!-- 外轨道细环 -->
+  <circle cx="60" cy="60" r="52" stroke="url(#vf-grad)" stroke-opacity="0.34" stroke-width="1.4" stroke-dasharray="12 6"/>
+  <circle cx="60" cy="60" r="44" stroke="#2DD4BF" stroke-opacity="0.22" stroke-width="1"/>
+  <!-- 标志性高达双 V-Fin 天线（主翼 + 副翼） -->
+  <path d="M60 54 L14 26 L22 38 L56 62 L60 66 L64 62 L98 38 L106 26 L60 54 Z" fill="url(#vf-grad)" fill-opacity="0.92"/>
+  <path d="M60 44 L26 20 L31 28 L58 50 L60 52 L62 50 L89 28 L94 20 L60 44 Z" fill="#E2F8F5" fill-opacity="0.72"/>
+  <!-- 头部主监视器（额头传感器菱形） -->
+  <polygon points="60,26 67,44 60,54 53,44" fill="#FB7185"/>
+  <polygon points="60,31 64,43 60,49 56,43" fill="#FFF1F2" fill-opacity="0.88"/>
+  <!-- 头部面甲轮廓 -->
+  <path d="M35 62 L44 86 L60 94 L76 86 L85 62 L74 68 L60 72 L46 68 Z" stroke="url(#vf-grad)" stroke-width="2" fill="#0F172A" fill-opacity="0.35"/>
+  <!-- 双眼传感器（发光青色） -->
+  <polygon points="41,66 56,70 54,75 43,72" fill="url(#vf-eye)"/>
+  <polygon points="79,66 64,70 66,75 77,72" fill="url(#vf-eye)"/>
+  <!-- 下巴红块 -->
+  <polygon points="56,84 64,84 62,92 58,92" fill="#FB7185"/>
+</svg>

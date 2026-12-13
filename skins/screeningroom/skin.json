@@ -1,12 +1,13 @@
 {
   "id": "screeningroom",
   "name": "幕间 · Screening Room",
-  "version": "1.2.0",
-  "protocol": 2,
-  "description": "支持亮色和暗色，采用固定左侧导航、宽幅焦点、横向续播和宽屏剧集详情。",
+  "version": "2.0.0",
+  "protocol": 3,
+  "description": "支持亮色和暗色及个人主题色覆盖，采用固定左侧导航、全宽自适应焦点、横向续播和宽屏剧集详情（协议 3 完全独立打包）。",
   "author": "NovaEmby",
-  "minServerVersion": "0.17.57",
+  "minServerVersion": "0.17.89",
   "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
   "colorScheme": "dark",
   "light": {
     "background": "#FFFFFF",
@@ -47,18 +48,25 @@
     "radius": 16
   },
   "design": {
-    "homeOrder": ["resume", "latest", "nextUp", "libraries", "stats"],
+    "homeOrder": ["libraries", "resume", "latest", "nextUp", "stats"],
     "navigation": ["home", "libraries", "search", "favorites"],
     "carousel": 5,
     "focusSource": "recent",
     "heroLayout": "overlay",
     "heroAlign": "left",
     "heroHeight": 590,
+    "heroStyle": "editorial",
+    "heroLogoPriority": true,
+    "heroOverview": true,
+    "heroAdaptiveTone": true,
+    "heroMobilePoster": true,
+    "detailStyle": "editorial",
+    "adminSectionLabel": "NovaEmby 管理",
     "motion": "fade",
     "resumeMeta": true,
-    "libraryTitle": true,
+    "libraryTitle": false,
     "cardsPerRow": { "resume": 6, "latest": 8, "libraries": 5 },
-    "cardRatios": { "resume": "wide", "latest": "poster", "libraries": "cinema" },
+    "cardRatios": { "resume": "wide", "latest": "poster", "libraries": "wide" },
     "assets": { "heroFallback": "harbor.webp", "preview": "preview.webp" }
   }
 }

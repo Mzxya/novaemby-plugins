@@ -18,6 +18,7 @@ import (
 const (
 	maxSkinManifest = 64 << 10
 	maxSkinBundle   = 8 << 20
+	maxSkinV3Bundle = 16 << 20
 	maxSkinCover    = 32 << 10
 )
 
@@ -48,7 +49,7 @@ func readSkinManifest(b []byte) (*manifest, error) {
 	var m manifest
 	if len(b) > maxSkinManifest || json.Unmarshal(b, &m) != nil ||
 		!idRe.MatchString(m.ID) || m.ID == "builtin" || m.Name == "" || !semverRe.MatchString(m.Version) ||
-		!semverRe.MatchString(m.MinServerVersion) || !slices.Contains([]int{1, 2}, m.Protocol) || len(m.Entry) != 0 {
+		!semverRe.MatchString(m.MinServerVersion) || !slices.Contains([]int{1, 2, 3}, m.Protocol) || len(m.Entry) != 0 {
 		return nil, errors.New("skin.json 需要合法的 id、name、version、minServerVersion 和受支持的协议")
 	}
 	return &m, nil
@@ -78,15 +79,21 @@ func skinNames(body []byte) (map[string]bool, string, error) {
 	return files, "", nil
 }
 
-func skinFileLimit(name string) uint64 {
+func skinFileLimit(protocol int, name string) uint64 {
 	switch name {
 	case "skin.json":
 		return maxSkinManifest
 	case "theme.css":
+		if protocol >= 3 {
+			return 128 << 10
+		}
 		return 16 << 10
 	default:
 		switch {
 		case strings.HasSuffix(name, ".svg"):
+			if protocol >= 3 {
+				return 512 << 10
+			}
 			return 128 << 10
 		case strings.HasSuffix(name, ".woff2"):
 			return 512 << 10
@@ -109,7 +116,7 @@ func checkSkinFiles(protocol int, body []byte, files map[string]uint64) (string,
 	}
 	var total uint64
 	for name, size := range files {
-		if (!expected[name] && name != "theme.css") || size == 0 || size > skinFileLimit(name) {
+		if (!expected[name] && name != "theme.css") || size == 0 || size > skinFileLimit(protocol, name) {
 			return "", fmt.Errorf("皮肤文件未声明或大小不合规：%s", name)
 		}
 		total += size
@@ -119,8 +126,14 @@ func checkSkinFiles(protocol int, body []byte, files map[string]uint64) (string,
 			return "", fmt.Errorf("缺少皮肤文件：%s", name)
 		}
 	}
-	if total > maxSkinBundle || len(files) > 24 {
-		return "", errors.New("皮肤包超过 8 MiB 或 24 个文件")
+	maxTotal := uint64(maxSkinBundle)
+	maxFiles := 24
+	if protocol >= 3 {
+		maxTotal = maxSkinV3Bundle
+		maxFiles = 64
+	}
+	if total > maxTotal || len(files) > maxFiles {
+		return "", fmt.Errorf("皮肤包超过 %d MiB 或 %d 个文件", maxTotal>>20, maxFiles)
 	}
 	return cover, nil
 }
@@ -137,7 +150,7 @@ func checkSkinSource(dir string, protocol int, body []byte) error {
 		}
 		name := filepath.ToSlash(rel)
 		if d.IsDir() {
-			if name != "." && (protocol != 2 || name != "assets") {
+			if name != "." && (protocol < 2 || name != "assets") {
 				return fmt.Errorf("皮肤目录不支持 %s", name)
 			}
 			return nil

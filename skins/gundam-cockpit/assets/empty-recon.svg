@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" fill="none">
+  <defs>
+    <linearGradient id="emp-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+  </defs>
+  <!-- 超椭圆传感框 -->
+  <rect x="46" y="14" width="128" height="106" rx="34" stroke="url(#emp-g)" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <circle cx="110" cy="67" r="42" stroke="#2DD4BF" stroke-opacity="0.32" stroke-width="1.2"/>
+  <circle cx="110" cy="67" r="32" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- 高达头部传感剪影（双翼 V-Fin + 额头主眼 + 双眼发光） -->
+  <path d="M110 62 L74 40 L80 50 L107 68 L110 70 L113 68 L140 50 L146 40 Z" fill="url(#emp-g)"/>
+  <polygon points="110,41 115,55 110,62 105,55" fill="#FB7185"/>
+  <path d="M90 67 L97 86 L110 92 L123 86 L130 67 L120 72 L110 74 L100 72 Z" stroke="url(#emp-g)" stroke-width="1.6" fill="#0F172A" fill-opacity="0.35"/>
+  <polygon points="95,70 107,73 105,77 97,75" fill="#2DD4BF"/>
+  <polygon points="125,70 113,73 115,77 123,75" fill="#2DD4BF"/>
+  <polygon points="107,85 113,85 111.5,91 108.5,91" fill="#FB7185"/>
+  <text x="110" y="142" fill="#2DD4BF" fill-opacity="0.82" font-family="ui-monospace, Menlo, monospace" font-size="9.5" text-anchor="middle" letter-spacing="2.4">RX-78 SENSOR // STANDBY</text>
+</svg>

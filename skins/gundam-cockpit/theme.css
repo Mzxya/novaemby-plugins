@@ -1,0 +1,755 @@
+/* 精神框架 · Psycho-Frame Ver.Ka（原创协议 3 超椭圆动态机甲皮肤） */
+/* 核心特征：连续曲率超椭圆圆角（NSurface 完整保留）× 玻璃态陶瓷装甲 × 动态精神框架流光与轨道陀螺动效 */
+
+/* ---------- 1. 全局深空精神框架光场与极微轨道点阵 ---------- */
+.shell {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 68% 42% at 86% -4%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 62%),
+    radial-gradient(ellipse 46% 36% at 10% 102%, color-mix(in srgb, var(--glow) 13%, transparent), transparent 60%),
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: auto, auto, 30px 30px;
+}
+
+:root[data-theme='light'] .shell {
+  background-image:
+    radial-gradient(ellipse 72% 44% at 88% -4%, rgba(2, 132, 199, 0.11), transparent 60%),
+    radial-gradient(ellipse 44% 34% at 8% 102%, rgba(244, 63, 94, 0.07), transparent 58%),
+    radial-gradient(circle at 50% 50%, rgba(148, 163, 184, 0.24) 1px, transparent 1px);
+  background-size: auto, auto, 30px 30px;
+}
+
+.shell--admin > .main {
+  background: transparent !important;
+}
+
+/* ---------- 2. 原创全景超椭圆分屏登录舞台 ---------- */
+.skin-split-auth {
+  background-image:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--border) 52%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.skin-split-auth__stage {
+  border-radius: 32px;
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--border));
+  box-shadow:
+    0 32px 88px rgba(0, 0, 0, 0.48),
+    0 0 42px color-mix(in srgb, var(--accent) 16%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  animation: gc-stage-glow 5.2s ease-in-out infinite alternate;
+}
+
+:root[data-theme='light'] .skin-split-auth__stage {
+  border-color: rgba(2, 132, 199, 0.2);
+  box-shadow:
+    0 28px 72px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.skin-split-auth__art {
+  object-position: 94% 14%;
+}
+
+:root[data-theme='light'] .skin-split-auth__art {
+  object-position: 74% 16%;
+}
+
+:root[data-theme='light'] .skin-split-auth__art-veil {
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.22) 0%, transparent 32%, rgba(15, 23, 42, 0.14) 58%, rgba(15, 23, 42, 0.72) 100%);
+}
+
+:root[data-theme='light'] .skin-split-auth__pill,
+:root[data-theme='light'] .skin-split-auth__mode-pill {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+:root[data-theme='light'] .skin-split-auth__mode-pill:hover {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: var(--accent);
+}
+
+/* 右侧神经链路控制舱：彻底融入高达 Ver.Ka 驾驶舱视觉语言（深空 / 白瓷双模） */
+.skin-split-auth__console {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface);
+  background-image:
+    radial-gradient(ellipse 92% 54% at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 64%),
+    radial-gradient(ellipse 76% 48% at 0% 100%, color-mix(in srgb, var(--glow) 13%, transparent), transparent 62%),
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: auto, auto, 22px 22px;
+  border-left: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+}
+
+:root[data-theme='light'] .skin-split-auth__console {
+  background-color: #f4f8fd;
+  background-image:
+    radial-gradient(ellipse 90% 54% at 96% 2%, rgba(2, 132, 199, 0.14), transparent 62%),
+    radial-gradient(ellipse 72% 48% at 4% 100%, rgba(244, 63, 94, 0.09), transparent 60%),
+    radial-gradient(circle at 50% 50%, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: auto, auto, 22px 22px;
+  border-left-color: rgba(2, 132, 199, 0.18);
+}
+
+.skin-split-auth__console-body {
+  padding: 10px 0 12px;
+  gap: 10px;
+}
+
+.skin-split-auth__console .auth-card {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 22px 18px;
+  --n-border-color: color-mix(in srgb, var(--accent) 34%, var(--border));
+  background:
+    radial-gradient(ellipse 88% 48% at 50% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%),
+    linear-gradient(165deg, rgba(19, 30, 50, 0.90) 0%, rgba(11, 18, 33, 0.94) 100%);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.36),
+    0 0 28px color-mix(in srgb, var(--accent) 12%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+:root[data-theme='light'] .skin-split-auth__console .auth-card {
+  --n-border-color: rgba(2, 132, 199, 0.24);
+  background:
+    radial-gradient(ellipse 90% 46% at 50% 0%, rgba(2, 132, 199, 0.09), transparent 72%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(238, 246, 254, 0.90) 100%);
+  box-shadow:
+    0 16px 38px rgba(2, 132, 199, 0.09),
+    0 2px 10px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+.skin-split-auth__console .auth-card::before {
+  content: '';
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  top: 0;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--accent), #38bdf8, var(--glow), transparent);
+  background-size: 220% 100%;
+  animation: gc-seam-flow 3.4s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 上方已有高达 V-Fin 徽章与 PILOT NEURAL LINK 引导，隐藏卡片内重复标题让控制舱更利落 */
+.skin-split-auth__console .auth-card__title {
+  display: none;
+}
+
+/* 精密仪器风表单标签（青 / 绯红垂直精神框架发光胶囊前导） */
+.skin-split-auth__console .auth-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+}
+
+.skin-split-auth__console .auth-label::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 65%, transparent);
+  flex: none;
+}
+
+.skin-split-auth__console .auth-label:nth-of-type(2)::before {
+  background: var(--glow);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--glow) 65%, transparent);
+}
+
+/* 嵌入式玻璃态驾驶舱输入框 */
+.skin-split-auth__console .n-input {
+  height: 44px;
+  background: rgba(7, 12, 22, 0.72);
+  --n-border-color: color-mix(in srgb, var(--accent) 26%, var(--border));
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.32);
+  transition: box-shadow 180ms ease, background 180ms ease;
+}
+
+:root[data-theme='light'] .skin-split-auth__console .n-input {
+  background: linear-gradient(180deg, #ebf2fa 0%, #f5f9fe 100%);
+  --n-border-color: rgba(2, 132, 199, 0.22);
+  box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.045);
+}
+
+.skin-split-auth__console .n-input:focus-within {
+  --n-border-color: var(--accent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent),
+    0 0 18px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+:root[data-theme='light'] .skin-split-auth__console .n-input:focus-within {
+  background: #ffffff;
+}
+
+.skin-split-auth__console .n-input__reveal:hover {
+  color: var(--accent);
+}
+
+/* 精神框架主点火按钮 + 轻盈居中副操作胶囊 */
+.skin-split-auth__console .auth-form .n-btn--primary {
+  position: relative;
+  overflow: hidden;
+  margin-top: 14px;
+  height: 46px;
+  background: linear-gradient(135deg, #2dd4bf 0%, #06b6d4 55%, #38bdf8 100%);
+  color: var(--accent-contrast);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  box-shadow:
+    0 10px 26px color-mix(in srgb, var(--accent) 36%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  transition: transform 160ms ease, box-shadow 180ms ease;
+}
+
+:root[data-theme='light'] .skin-split-auth__console .auth-form .n-btn--primary {
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #14b8a6 100%);
+  box-shadow:
+    0 10px 26px rgba(2, 132, 199, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.skin-split-auth__console .auth-form .n-btn--primary:hover {
+  transform: translateY(-1.5px);
+  box-shadow:
+    0 14px 32px color-mix(in srgb, var(--accent) 44%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.skin-split-auth__console .auth-form .n-btn--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.44) 50%, transparent 78%);
+  transform: translateX(-120%);
+  animation: gc-btn-sheen 3.2s ease-in-out infinite;
+}
+
+.skin-split-auth__console .auth-form .n-btn--secondary {
+  margin-top: 6px;
+  width: auto;
+  height: 34px;
+  padding: 0 18px;
+  align-self: center;
+  background: transparent;
+  --n-border-color: transparent;
+  color: var(--text-3);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.skin-split-auth__console .auth-form .n-btn--secondary:hover {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  --n-border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.skin-split-auth__console-foot {
+  gap: 8px;
+}
+
+.skin-split-auth__console-foot span:last-child {
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+/* ---------- 3. 悬浮超椭圆胶囊 HUD 顶栏 & 流体玻璃侧栏 ---------- */
+.skin-hud-bar {
+  margin: 12px clamp(14px, 3vw, 40px) 0;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--bg) 42%, transparent);
+}
+
+:root[data-theme='light'] .skin-hud-bar {
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+.skin-hud-bar__toggle {
+  border-radius: 999px;
+  transition: transform 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.skin-hud-bar__toggle:hover {
+  transform: rotate(18deg);
+}
+
+.side {
+  background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-right: 1px solid color-mix(in srgb, var(--accent) 18%, var(--border));
+}
+
+.skin-side-head {
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 12%, var(--surface)), var(--surface));
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--bg) 35%, transparent);
+}
+
+:root[data-theme='light'] .skin-side-head {
+  background: linear-gradient(145deg, rgba(2, 132, 199, 0.08), #ffffff);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.skin-side-head__art {
+  border-radius: 13px;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.skin-side-head__badge {
+  border-radius: 999px;
+  padding: 1px 7px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.skin-side-head__mode {
+  border-radius: 999px;
+  transition: transform 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.skin-side-head__mode:hover {
+  transform: scale(1.06);
+}
+
+.skin-side-foot {
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+}
+
+.skin-side-foot__bar {
+  border-radius: 999px;
+  height: 5px;
+}
+
+.skin-side-foot__bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #38bdf8, var(--glow), var(--accent));
+  background-size: 220% 100%;
+  animation: gc-seam-flow 4s linear infinite;
+}
+
+.side__group-label {
+  background: transparent;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0.14em;
+  color: color-mix(in srgb, var(--accent) 68%, var(--text-3));
+}
+
+.side__item {
+  transition: transform 150ms ease, background 180ms ease, color 180ms ease;
+}
+
+.side__item:hover {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  transform: translateX(2px);
+}
+
+.side__item.is-active {
+  background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 20%, var(--surface)), color-mix(in srgb, var(--accent) 6%, var(--surface)));
+  color: var(--text);
+  --n-border-color: color-mix(in srgb, var(--accent) 44%, transparent);
+}
+
+:root[data-theme='dark'] .side__item.is-active {
+  background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 24%, var(--surface)), color-mix(in srgb, var(--surface) 72%, transparent));
+  --n-border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+}
+
+/* ---------- 4. 控制台超椭圆机甲主视觉横幅 + 原创精神框架光晕统计卡 ---------- */
+.skin-dash-hero {
+  min-height: 248px;
+  border-radius: 26px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+  box-shadow:
+    0 18px 46px color-mix(in srgb, var(--bg) 52%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  margin-bottom: var(--sp-2);
+}
+
+.skin-dash-hero::after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 0;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--accent), #38bdf8, var(--glow), transparent);
+  background-size: 220% 100%;
+  animation: gc-seam-flow 5.5s linear infinite;
+}
+
+.skin-dash-hero__art img {
+  object-position: right 14%;
+  animation: gc-hero-breathe 20s ease-in-out infinite alternate;
+}
+
+.skin-dash-hero__badge {
+  border-radius: 999px;
+  padding: 4px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--border));
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-elev));
+}
+
+.skin-dash-hero__badge:nth-child(2n) {
+  border-color: color-mix(in srgb, var(--glow) 42%, var(--border));
+  background: color-mix(in srgb, var(--glow) 11%, var(--bg-elev));
+}
+
+:root[data-theme='light'] .skin-dash-hero {
+  box-shadow:
+    0 14px 34px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+@media (min-width: 1120px) {
+  .adm-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 完整保留 NSurface 超椭圆圆角，采用原创「角部精神框架光晕 + 发光微胶囊指示器」 */
+.adm-stats .adm-stat {
+  position: relative;
+  overflow: hidden;
+  --pf-card-accent: var(--accent);
+  background:
+    radial-gradient(ellipse 85% 75% at 96% 6%, color-mix(in srgb, var(--pf-card-accent) 18%, transparent), transparent 64%),
+    color-mix(in srgb, var(--surface) 92%, transparent);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+}
+
+.adm-stats .adm-stat::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.09) 50%, transparent 72%);
+  transform: translateX(-130%);
+  transition: transform 520ms ease;
+  pointer-events: none;
+}
+
+.adm-stats .adm-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--pf-card-accent) 18%, transparent);
+}
+
+.adm-stats .adm-stat:hover::after {
+  transform: translateX(130%);
+}
+
+.adm-stats > :nth-child(1) { --pf-card-accent: #2dd4bf; }
+.adm-stats > :nth-child(2) { --pf-card-accent: #fb7185; }
+.adm-stats > :nth-child(3) { --pf-card-accent: #f59e0b; }
+.adm-stats > :nth-child(4) { --pf-card-accent: #38bdf8; }
+.adm-stats > :nth-child(5) .adm-stat { --pf-card-accent: #a78bfa; }
+.adm-stats > :nth-child(6) { --pf-card-accent: #34d399; }
+
+.adm-stat__label {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0.06em;
+  font-size: 11.5px;
+}
+
+.adm-stat__label::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--pf-card-accent, var(--accent));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--pf-card-accent, var(--accent)) 65%, transparent);
+  margin-right: 2px;
+  flex: none;
+}
+
+.adm-stat__value {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: -0.02em;
+}
+
+.adm-bar {
+  border-radius: 999px;
+}
+
+.adm-bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #38bdf8, var(--glow));
+  background-size: 200% 100%;
+  animation: gc-seam-flow 4.5s linear infinite;
+}
+
+/* ---------- 5. 首页超椭圆焦点轮播、流光接缝与卡片悬浮共振 ---------- */
+.home-spotlight[data-hero-style='tactical'] {
+  position: relative;
+  box-shadow: 0 22px 54px color-mix(in srgb, var(--bg) 56%, transparent);
+}
+
+.home-spotlight[data-hero-style='tactical']::after {
+  content: '';
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--accent), #38bdf8, var(--glow), transparent);
+  background-size: 220% 100%;
+  animation: gc-seam-flow 5.5s linear infinite;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.home-spotlight[data-hero-style='tactical'] .home-spotlight__art > img {
+  animation: gc-hero-breathe 22s ease-in-out infinite alternate;
+}
+
+.home-spotlight[data-hero-style='tactical'] .home-spotlight__shade {
+  background:
+    linear-gradient(90deg, rgba(8, 12, 20, 0.90) 0%, rgba(8, 12, 20, 0.52) 52%, rgba(8, 12, 20, 0.12) 100%),
+    linear-gradient(0deg, rgba(8, 12, 20, 0.86) 0%, transparent 64%);
+}
+
+.home-spotlight[data-hero-style='tactical'] .home-spotlight__synopsis {
+  max-width: 50ch;
+  margin: 10px 0 0;
+  color: #cbd5e1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.home-spotlight[data-hero-style='tactical'] .home-spotlight__logo {
+  display: block;
+  max-width: min(360px, 76vw);
+  max-height: 112px;
+  object-fit: contain;
+  object-position: left;
+}
+
+.home-spotlight[data-hero-style='tactical'] .home-spotlight__logo--pending {
+  display: none;
+}
+
+.home-spotlight[data-hero-style='tactical'] .home-spotlight__open {
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 72%, #0284c7));
+  color: var(--accent-contrast);
+  letter-spacing: 0.05em;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 34%, transparent);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.home-spotlight[data-hero-style='tactical'] .home-spotlight__open:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 44%, transparent);
+}
+
+.home-spotlight[data-hero-style='tactical'] .home-spotlight__switch {
+  background: rgba(8, 12, 20, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* 媒体架标题：高达 V-Fin 徽章 + 发光微胶囊前导 */
+.n-shelf__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.01em;
+}
+
+.n-shelf__title img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 52%, transparent));
+  animation: gc-vfin-pulse 3.6s ease-in-out infinite;
+}
+
+.n-shelf__title::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 1.05em;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent), var(--glow));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 65%, transparent);
+  flex: none;
+}
+
+/* 海报与媒体库超椭圆卡片悬浮动态共振 */
+.n-card-item {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
+}
+
+.n-card-item:hover {
+  transform: translateY(-5px);
+  filter: drop-shadow(0 12px 24px color-mix(in srgb, var(--accent) 24%, transparent));
+}
+
+.n-card-item:hover .n-card-item__img {
+  --n-border-color: color-mix(in srgb, var(--accent) 82%, transparent);
+}
+
+/* 首页驾驶舱遥测主控台增强动效与光影 */
+.skin-home-deck {
+  animation: gc-stage-glow 5.8s ease-in-out infinite alternate;
+}
+
+.skin-home-deck__act--primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.skin-home-deck__act--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 24%, rgba(255, 255, 255, 0.36) 50%, transparent 76%);
+  transform: translateX(-120%);
+  animation: gc-btn-sheen 3.4s ease-in-out infinite;
+}
+
+/* ---------- 6. 底部超椭圆遥测甲板 & 零重力浮动空状态 ---------- */
+.hstats-wrap[data-stats-style='tactical'] {
+  width: 100%;
+  padding: 20px 24px;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border));
+  background:
+    radial-gradient(ellipse 70% 100% at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 72%),
+    color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.hstats-deck__tags i {
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.hstats-wrap[data-stats-style='tactical'] .hstats__tile {
+  width: 136px;
+  height: 76px;
+  background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.hstats-wrap[data-stats-style='tactical'] .hstats__btn:hover .hstats__tile {
+  transform: translateY(-3px);
+}
+
+.hstats-wrap[data-stats-style='tactical'] .hstats__tile strong {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 22px;
+}
+
+.skin-empty {
+  border-radius: 26px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 42%, var(--border));
+  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 11%, transparent), color-mix(in srgb, var(--surface) 72%, transparent));
+}
+
+.skin-empty__art {
+  animation: gc-empty-float 5.4s ease-in-out infinite alternate;
+}
+
+/* ---------- 7. 动态关键帧 ---------- */
+@keyframes gc-seam-flow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 220% 50%; }
+}
+
+@keyframes gc-hero-breathe {
+  from { transform: scale(1); }
+  to { transform: scale(1.045); }
+}
+
+@keyframes gc-btn-sheen {
+  0%, 65% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
+}
+
+@keyframes gc-empty-float {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-8px); }
+}
+
+@keyframes gc-stage-glow {
+  from {
+    box-shadow:
+      0 24px 66px color-mix(in srgb, var(--bg) 52%, transparent),
+      0 0 24px color-mix(in srgb, var(--accent) 12%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+  to {
+    box-shadow:
+      0 28px 74px color-mix(in srgb, var(--bg) 58%, transparent),
+      0 0 44px color-mix(in srgb, var(--accent) 24%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+}
+
+@keyframes gc-vfin-pulse {
+  0%, 100% { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 40%, transparent)); }
+  50% { filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 75%, transparent)); }
+}
+
+@media (max-width: 900px) {
+  .skin-hud-bar {
+    margin: 8px 12px 0;
+  }
+  .hstats-wrap[data-stats-style='tactical'] .hstats__tile {
+    width: 102px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skin-split-auth__stage,
+  .skin-split-auth__console .auth-card::before,
+  .skin-split-auth__console .auth-form .n-btn--primary::after,
+  .skin-side-foot__bar > i,
+  .skin-home-deck,
+  .skin-home-deck__act--primary::after,
+  .skin-dash-hero::after,
+  .skin-dash-hero__art img,
+  .adm-bar > i,
+  .n-shelf__title img,
+  .home-spotlight[data-hero-style='tactical']::after,
+  .home-spotlight[data-hero-style='tactical'] .home-spotlight__art > img,
+  .skin-empty__art {
+    animation: none;
+  }
+}
