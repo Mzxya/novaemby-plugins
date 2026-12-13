@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="pinBg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="vGold" x1="8" y1="10" x2="56" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="helmet" x1="32" y1="18" x2="32" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="visor" x1="20" y1="34" x2="44" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <!-- Enamel pin circular base with gold rim -->
+  <circle cx="32" cy="34" r="26" fill="url(#pinBg)" stroke="#FBBF24" stroke-width="2.5"/>
+  <circle cx="32" cy="34" r="22.5" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="4 3"/>
+  <!-- Cute chibi white helmet -->
+  <path d="M16 33 C16 22 22 18 32 18 C42 18 48 22 48 33 L46 44 C45 48 40 51 32 51 C24 51 19 48 18 44 Z" fill="url(#helmet)" stroke="#0F172A" stroke-width="2"/>
+  <!-- Cheek armor vents -->
+  <rect x="13" y="31" width="5" height="9" rx="2.5" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="46" y="31" width="5" height="9" rx="2.5" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.6"/>
+  <!-- Cobalt visor recess + cute glowing twin chibi eyes -->
+  <path d="M19 32 L45 32 L43 39 L34 39 L32 37 L30 39 L21 39 Z" fill="#0F172A"/>
+  <rect x="21.5" y="33.5" width="8.5" height="4" rx="2" fill="url(#visor)"/>
+  <rect x="34" y="33.5" width="8.5" height="4" rx="2" fill="url(#visor)"/>
+  <circle cx="24" cy="34.8" r="1" fill="#FFFFFF"/>
+  <circle cx="36.5" cy="34.8" r="1" fill="#FFFFFF"/>
+  <!-- Mouth plate + red chin guard -->
+  <path d="M26 42 L38 42 L36 47 L28 47 Z" fill="#CBD5E1"/>
+  <line x1="28.5" y1="44.2" x2="35.5" y2="44.2" stroke="#475569" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M29 47 L35 47 L34 51 L30 51 Z" fill="#E11D48" stroke="#0F172A" stroke-width="1.2"/>
+  <!-- Head crest sensor -->
+  <rect x="28.5" y="13.5" width="7" height="7" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+  <rect x="30.2" y="15.2" width="3.6" height="3.2" rx="1" fill="#38BDF8"/>
+  <!-- Heroic chunky golden V-Fin antenna -->
+  <path d="M32 28 L7 12 L10 21 L32 31 L54 21 L57 12 Z" fill="url(#vGold)" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Crimson forehead jewel -->
+  <polygon points="32,22 36.5,27 32,32 27.5,27" fill="#E11D48" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="32,24.2 34.2,26.8 32,28.5 29.8,26.8" fill="#FDA4AF"/>
+</svg>

@@ -1,0 +1,188 @@
+{
+  "id": "vfin-atelier",
+  "name": "V-Fin 机甲工坊 · Tri-Color Pop",
+  "version": "1.0.0",
+  "protocol": 3,
+  "description": "原创「Q 版潮玩机甲徽章 × 写实半身机甲立绘」混搭双模主题：以经典白蓝红金 V 字天线机甲为核心视觉，保留连续曲率超椭圆圆角，支持「白甲涂装台（亮色）」与「午夜潮玩展柜（暗色）」一键切换，涵盖全景分屏登录舱、首页实时遥测主控台、Q 版珐琅书架徽章与宽屏三色涂装侧翼（协议 3 纯皮肤商店包）。",
+  "author": "NovaEmby",
+  "minServerVersion": "0.17.89",
+  "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
+  "colorScheme": "light",
+  "light": {
+    "background": "#F5F7FC",
+    "elevated": "#EBF0FA",
+    "surface": "#FFFFFF",
+    "mutedSurface": "#EEF2FB",
+    "raisedSurface": "#E2E9F7",
+    "text": "#0F172A",
+    "secondary": "#334155",
+    "muted": "#64748B",
+    "line": "#D7E0F0",
+    "accent": "#2563EB",
+    "onAccent": "#FFFFFF",
+    "glow": "#E11D48"
+  },
+  "dark": {
+    "background": "#0A0E19",
+    "elevated": "#11182B",
+    "surface": "#162038",
+    "mutedSurface": "#1E2B49",
+    "raisedSurface": "#27375C",
+    "text": "#F1F5FD",
+    "secondary": "#A8B9D6",
+    "muted": "#6E82A8",
+    "line": "#253659",
+    "accent": "#3B82F6",
+    "onAccent": "#FFFFFF",
+    "glow": "#FB7185"
+  },
+  "layout": {
+    "navigation": "sidebar",
+    "home": "spotlight",
+    "libraries": "shelves",
+    "detail": "cinema",
+    "typography": "system",
+    "width": 1680,
+    "rhythm": 4,
+    "radius": 20
+  },
+  "design": {
+    "homeOrder": ["libraries", "resume", "nextUp", "latest", "stats"],
+    "navigation": ["home", "libraries", "search", "favorites"],
+    "carousel": 5,
+    "focusSource": "mixed",
+    "heroLayout": "overlay",
+    "heroAlign": "left",
+    "heroHeight": 510,
+    "heroStyle": "tactical",
+    "heroLogoPriority": true,
+    "heroOverview": true,
+    "heroAdaptiveTone": false,
+    "heroMobilePoster": true,
+    "detailStyle": "tactical",
+    "adminSectionLabel": "机甲涂装中枢",
+    "motion": "fade",
+    "resumeMeta": true,
+    "libraryTitle": false,
+    "cardsPerRow": { "resume": 5, "latest": 7, "libraries": 5 },
+    "cardRatios": { "resume": "wide", "latest": "poster", "libraries": "wide" },
+    "assets": {
+      "preview": "mecha-bust-light.jpg",
+      "heroFallback": "mecha-bust-dark.jpg",
+      "mechaBustDark": "mecha-bust-dark.jpg",
+      "mechaBustLight": "mecha-bust-light.jpg",
+      "mechaCutoutDark": "mecha-bust-cutout-dark.png",
+      "mechaCutoutLight": "mecha-bust-cutout-light.png",
+      "chibiBadge": "chibi-badge-emblem.jpg",
+      "chibiToy": "chibi-empty-toy.jpg",
+      "chibiPin": "chibi-vfin-pin.svg",
+      "radarDial": "radar-dial.svg",
+      "atelierHud": "atelier-hud-frame.svg",
+      "flankLeft": "flank-left.svg",
+      "flankRight": "flank-right.svg",
+      "sectionIcon": "chibi-vfin-pin.svg"
+    },
+    "slots": {
+      "bootSplash": {
+        "enabled": true,
+        "durationMs": 1250,
+        "brandCode": "V-FIN ATELIER // TRI-COLOR POP",
+        "bootLines": [
+          "CHIBI BADGE ENAMEL SEAL ... VERIFIED",
+          "TRI-COLOR ARMOR COAT ... LOCKED",
+          "COLLECTOR MEDIA SHOWCASE ... READY"
+        ],
+        "beamReveal": true,
+        "emblemAsset": "chibiBadge"
+      },
+      "authLayout": {
+        "style": "split",
+        "topHeading": "V-FIN ATELIER // TRI-COLOR",
+        "topCoords": "STUDIO-01 · WHITE / BLUE / RED / GOLD",
+        "portraitAsset": "mechaBustDark",
+        "portraitLightAsset": "mechaBustLight",
+        "emblemAsset": "chibiBadge",
+        "overlayAsset": "atelierHud",
+        "portraitTitle": "ORIGINAL TRI-COLOR MECHA",
+        "portraitUnit": "VF-01 Atelier",
+        "portraitBadge": "TRI-COLOR LIVE",
+        "portraitCode": "CHIBI BADGE × REALISTIC MECHA BUST",
+        "formTitle": "COLLECTOR DECK LINK",
+        "formSubtitle": "接入白蓝红金机甲工坊 · 唤醒潮玩媒体收藏柜",
+        "radarAsset": "radarDial",
+        "radarTitle": "V-FIN GYRO",
+        "telemetryItems": [
+          "COAT:TRI-COLOR",
+          "BADGE:CHIBI-POP",
+          "CREST:V-FIN GOLD"
+        ],
+        "footerDockText": "VF-01 ATELIER // CHIBI BADGE × MECHA BUST",
+        "showThemeToggle": true
+      },
+      "hudTop": {
+        "enabled": true,
+        "leftLabel": "VF-01 // TRI-COLOR",
+        "centerText": "V-FIN MECHA ATELIER · CHIBI BADGE × REALISTIC BUST EDITION",
+        "rightLabel": "POP-ED.01"
+      },
+      "sidebarHeader": {
+        "enabled": true,
+        "emblemAsset": "chibiBadge",
+        "title": "VF-01",
+        "subtitle": "潮玩机甲工坊",
+        "statusBadge": "V-FIN",
+        "showThemeToggle": true
+      },
+      "sidebarFooter": {
+        "enabled": true,
+        "label": "TRI-COLOR CORE",
+        "value": "100%",
+        "progress": 98,
+        "code": "VF-01 // V-FIN COLLECTOR"
+      },
+      "homeDeck": {
+        "enabled": true,
+        "replaceSpotlight": true,
+        "darkAsset": "mechaCutoutDark",
+        "lightAsset": "mechaCutoutLight",
+        "emblemAsset": "chibiBadge",
+        "radarAsset": "radarDial",
+        "overlayAsset": "atelierHud",
+        "kicker": "V-FIN ATELIER // CHIBI × BUST DECK",
+        "title": "白蓝红金机甲工坊",
+        "subtitle": "Q 版潮玩徽章与写实半身机甲立绘混搭驾驶舱 · 实时监测 CPU、内存、并发串流与媒体藏品。",
+        "unitCode": "VF-01 · TRI-COLOR EDITION",
+        "statusBadge": "V-FIN GOLD",
+        "badges": ["CHIBI BADGE", "MECHA BUST", "TRI-COLOR", "V-FIN GOLD"],
+        "showTelemetry": true
+      },
+      "dashboardHero": {
+        "enabled": true,
+        "darkAsset": "mechaBustDark",
+        "lightAsset": "mechaBustLight",
+        "kicker": "V-FIN ATELIER // SHOWCASE TELEMETRY",
+        "title": "潮玩机甲中枢展台",
+        "subtitle": "实时监测媒体核心负载、直链并发串流与终端舰队在线状态。",
+        "badges": ["WHITE ARMOR", "COBALT CORE", "CRIMSON TRIM", "V-FIN GOLD"],
+        "compactOnMobile": true
+      },
+      "statsDeck": {
+        "style": "tactical",
+        "headerCode": "COLLECTOR ARCHIVE // TRI-COLOR HANGAR",
+        "tags": ["BADGE:CHIBI-POP", "CREST:V-FIN GOLD"]
+      },
+      "emptyState": {
+        "asset": "chibiToy",
+        "title": "VF-01 CHIBI SCOUT STANDBY",
+        "caption": "Q 版潮玩小机甲正在扫描全息魔方，当前航道暂未发现目标媒体藏品。"
+      },
+      "viewportFlanks": {
+        "enabled": true,
+        "leftAsset": "flankLeft",
+        "rightAsset": "flankRight",
+        "opacity": 0.72
+      }
+    }
+  }
+}

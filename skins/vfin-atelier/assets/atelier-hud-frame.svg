@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <!-- Top-left & bottom-right collector box-art corner brackets -->
+  <path d="M22 52 L22 22 L52 22" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+  <path d="M748 22 L778 22 L778 52" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+  <path d="M22 448 L22 478 L52 478" stroke="#F43F5E" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+  <path d="M748 478 L778 478 L778 448" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+  <!-- Tri-color micro paint bar on right edge -->
+  <rect x="762" y="160" width="4" height="36" rx="2" fill="#FFFFFF" opacity="0.65"/>
+  <rect x="762" y="204" width="4" height="36" rx="2" fill="#3B82F6" opacity="0.82"/>
+  <rect x="762" y="248" width="4" height="36" rx="2" fill="#F43F5E" opacity="0.82"/>
+  <rect x="762" y="292" width="4" height="36" rx="2" fill="#FBBF24" opacity="0.9"/>
+  <!-- Subtle horizontal horizon ticks -->
+  <line x1="28" y1="250" x2="54" y2="250" stroke="#38BDF8" stroke-width="1.2" opacity="0.55"/>
+  <line x1="34" y1="234" x2="46" y2="234" stroke="#FBBF24" stroke-width="1" opacity="0.5"/>
+  <line x1="34" y1="266" x2="46" y2="266" stroke="#F43F5E" stroke-width="1" opacity="0.5"/>
+  <!-- Tiny gold V-chevron mark -->
+  <path d="M694 38 L704 46 L714 38" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+  <circle cx="704" cy="40" r="2.2" fill="#F43F5E" opacity="0.8"/>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 760" fill="none">
+  <defs>
+    <linearGradient id="frRail" x1="70" y1="40" x2="70" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#F59E0B" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#3B82F6" stop-opacity="0.8"/>
+      <stop offset="82%" stop-color="#F43F5E" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Vertical tricolor rail -->
+  <line x1="70" y1="40" x2="70" y2="720" stroke="url(#frRail)" stroke-width="1.6"/>
+  <!-- Top edition tag -->
+  <g transform="translate(14, 52)">
+    <rect x="0" y="0" width="66" height="22" rx="11" fill="rgba(245,158,11,0.12)" stroke="#F59E0B" stroke-width="1.1"/>
+    <text x="33" y="14.5" text-anchor="middle" fill="#F59E0B" font-family="ui-monospace,Menlo,monospace" font-size="8.2" font-weight="700" letter-spacing="0.08em">POP-ED.01</text>
+  </g>
+  <!-- Vernier ticks -->
+  <g stroke="#F59E0B" stroke-width="1.2" opacity="0.65">
+    <line x1="54" y1="130" x2="70" y2="130"/>
+    <line x1="62" y1="150" x2="70" y2="150"/>
+    <line x1="62" y1="170" x2="70" y2="170"/>
+    <line x1="54" y1="190" x2="70" y2="190"/>
+  </g>
+  <!-- Dual energy wave lines -->
+  <g transform="translate(24, 290)">
+    <path d="M2 16 Q12 4 22 16 T42 16" stroke="#3B82F6" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M2 28 Q12 16 22 28 T42 28" stroke="#F59E0B" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M2 40 Q12 28 22 40 T42 40" stroke="#F43F5E" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <!-- Collector diamond reticle -->
+  <g transform="translate(26, 444)">
+    <polygon points="18,2 34,18 18,34 2,18" stroke="#3B82F6" stroke-width="1.2" fill="rgba(59,130,246,0.08)"/>
+    <polygon points="18,9 27,18 18,27 9,18" stroke="#F59E0B" stroke-width="1.2"/>
+    <circle cx="18" cy="18" r="3" fill="#F43F5E"/>
+  </g>
+  <!-- Lower ticks & studio tag -->
+  <g stroke="#3B82F6" stroke-width="1.2" opacity="0.65">
+    <line x1="54" y1="540" x2="70" y2="540"/>
+    <line x1="62" y1="560" x2="70" y2="560"/>
+    <line x1="54" y1="580" x2="70" y2="580"/>
+  </g>
+  <g transform="translate(14, 650)">
+    <rect x="0" y="0" width="66" height="20" rx="10" fill="rgba(59,130,246,0.12)" stroke="#3B82F6" stroke-width="1.1"/>
+    <text x="33" y="13" text-anchor="middle" fill="#3B82F6" font-family="ui-monospace,Menlo,monospace" font-size="8" font-weight="700" letter-spacing="0.1em">V-FIN POP</text>
+  </g>
+</svg>

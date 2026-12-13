@@ -1,0 +1,997 @@
+/* V-Fin 机甲工坊 · Tri-Color Pop（原创协议 3：Q 版潮玩徽章 × 写实半身机甲立绘混搭皮肤） */
+/* 视觉基因：白甲涂装 × 钴蓝主胸 × 绯红点缀 × V-Fin 金属金 × 连续曲率超椭圆圆角（NSurface 完整保留） */
+
+/* ---------- 1. 全局白蓝红金光场与涂装台精微点阵 ---------- */
+.shell {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 68% 44% at 88% -6%, rgba(37, 99, 235, 0.12), transparent 60%),
+    radial-gradient(ellipse 46% 36% at 8% 102%, rgba(225, 29, 72, 0.08), transparent 58%),
+    radial-gradient(ellipse 38% 30% at 52% -8%, rgba(245, 158, 11, 0.09), transparent 64%),
+    radial-gradient(circle at 50% 50%, rgba(148, 163, 184, 0.26) 1px, transparent 1px);
+  background-size: auto, auto, auto, 28px 28px;
+}
+
+:root[data-theme='dark'] .shell {
+  background-image:
+    radial-gradient(ellipse 68% 44% at 86% -4%, rgba(59, 130, 246, 0.22), transparent 62%),
+    radial-gradient(ellipse 48% 38% at 10% 104%, rgba(244, 63, 94, 0.16), transparent 60%),
+    radial-gradient(ellipse 36% 28% at 52% -6%, rgba(251, 191, 36, 0.12), transparent 62%),
+    radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.22) 1px, transparent 1px);
+  background-size: auto, auto, auto, 28px 28px;
+}
+
+.shell--admin > .main {
+  background: transparent !important;
+}
+
+/* ---------- 2. 启动自检 Q 版潮玩徽章光环 ---------- */
+.skin-boot__emblem {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fbbf24;
+  box-shadow:
+    0 0 0 4px rgba(59, 130, 246, 0.26),
+    0 10px 28px rgba(37, 99, 235, 0.36);
+}
+
+.skin-boot__bar > i {
+  background: linear-gradient(90deg, #2563eb, #38bdf8, #fbbf24, #e11d48);
+}
+
+/* ---------- 3. 全景分屏登录舞台：写实半身机甲立绘 × 右侧 Q 版潮玩徽章 ---------- */
+.skin-split-auth {
+  background-image:
+    radial-gradient(ellipse 62% 46% at 12% 8%, rgba(37, 99, 235, 0.11), transparent 62%),
+    radial-gradient(ellipse 52% 42% at 92% 94%, rgba(225, 29, 72, 0.09), transparent 60%),
+    radial-gradient(circle at 50% 50%, rgba(148, 163, 184, 0.24) 1px, transparent 1px);
+  background-size: auto, auto, 26px 26px;
+}
+
+:root[data-theme='dark'] .skin-split-auth {
+  background-image:
+    radial-gradient(ellipse 66% 48% at 14% 10%, rgba(59, 130, 246, 0.2), transparent 62%),
+    radial-gradient(ellipse 52% 42% at 90% 94%, rgba(244, 63, 94, 0.16), transparent 60%),
+    radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.2) 1px, transparent 1px);
+  background-size: auto, auto, 26px 26px;
+}
+
+.skin-split-auth__stage {
+  border-radius: 32px;
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  box-shadow:
+    0 28px 72px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(245, 158, 11, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  animation: vf-stage-glow 5.4s ease-in-out infinite alternate;
+}
+
+:root[data-theme='dark'] .skin-split-auth__stage {
+  border-color: rgba(59, 130, 246, 0.36);
+  box-shadow:
+    0 32px 88px rgba(0, 0, 0, 0.54),
+    0 0 42px rgba(59, 130, 246, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* 精准裁切写实半身机甲立绘：白蓝红金胸甲与金色 V-Fin 完整居中展示 */
+.skin-split-auth__art {
+  object-position: 82% 10%;
+}
+
+:root[data-theme='light'] .skin-split-auth__art {
+  object-position: 80% 10%;
+}
+
+:root[data-theme='light'] .skin-split-auth__art-veil {
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.14) 0%, transparent 28%, rgba(15, 23, 42, 0.12) 56%, rgba(15, 23, 42, 0.78) 100%);
+}
+
+:root[data-theme='dark'] .skin-split-auth__art-veil {
+  background:
+    linear-gradient(180deg, rgba(10, 14, 25, 0.24) 0%, transparent 32%, rgba(10, 14, 25, 0.22) 58%, rgba(10, 14, 25, 0.86) 100%);
+}
+
+.skin-split-auth__pill--live i {
+  background: #fbbf24;
+  box-shadow: 0 0 10px #fbbf24;
+}
+
+:root[data-theme='light'] .skin-split-auth__pill,
+:root[data-theme='light'] .skin-split-auth__mode-pill {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(37, 99, 235, 0.18);
+  color: #0f172a;
+}
+
+:root[data-theme='light'] .skin-split-auth__mode-pill:hover {
+  background: #ffffff;
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+/* 右侧潮玩收藏控制舱：Q 版立体潮玩徽章 + 白蓝红金三色光带 */
+.skin-split-auth__console {
+  position: relative;
+  overflow: hidden;
+  background-color: #f6f8fe;
+  background-image:
+    radial-gradient(ellipse 92% 52% at 96% 0%, rgba(37, 99, 235, 0.12), transparent 62%),
+    radial-gradient(ellipse 74% 46% at 4% 100%, rgba(225, 29, 72, 0.08), transparent 60%),
+    radial-gradient(ellipse 50% 34% at 50% 8%, rgba(245, 158, 11, 0.12), transparent 62%),
+    radial-gradient(circle at 50% 50%, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: auto, auto, auto, 22px 22px;
+  border-left: 1px solid rgba(37, 99, 235, 0.16);
+}
+
+:root[data-theme='dark'] .skin-split-auth__console {
+  background-color: #101729;
+  background-image:
+    radial-gradient(ellipse 92% 52% at 96% 0%, rgba(59, 130, 246, 0.18), transparent 64%),
+    radial-gradient(ellipse 74% 46% at 4% 100%, rgba(244, 63, 94, 0.14), transparent 62%),
+    radial-gradient(ellipse 52% 36% at 50% 8%, rgba(251, 191, 36, 0.12), transparent 64%),
+    radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.22) 1px, transparent 1px);
+  background-size: auto, auto, auto, 22px 22px;
+  border-left-color: rgba(59, 130, 246, 0.28);
+}
+
+.skin-split-auth__console-body {
+  padding: 8px 0 12px;
+  gap: 10px;
+}
+
+/* 右侧顶部核心亮点：Q 版潮玩 3D 机甲徽章（带 V-Fin 金属金双环与微弹浮动） */
+.skin-split-auth__crest {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid #f59e0b;
+  background: #1e3a8a;
+  box-shadow:
+    0 12px 28px rgba(37, 99, 235, 0.26),
+    0 0 0 4px rgba(245, 158, 11, 0.15);
+  animation: vf-badge-bob 4.2s ease-in-out infinite;
+}
+
+.skin-split-auth__crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.skin-split-auth__console .auth-card {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 22px 18px;
+  --n-border-color: rgba(37, 99, 235, 0.22);
+  background:
+    radial-gradient(ellipse 88% 44% at 50% 0%, rgba(37, 99, 235, 0.08), transparent 72%),
+    linear-gradient(168deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 245, 255, 0.92) 100%);
+  box-shadow:
+    0 16px 38px rgba(37, 99, 235, 0.09),
+    0 2px 10px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+:root[data-theme='dark'] .skin-split-auth__console .auth-card {
+  --n-border-color: rgba(59, 130, 246, 0.34);
+  background:
+    radial-gradient(ellipse 88% 48% at 50% 0%, rgba(59, 130, 246, 0.14), transparent 70%),
+    linear-gradient(165deg, rgba(22, 32, 56, 0.92) 0%, rgba(13, 20, 38, 0.95) 100%);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.42),
+    0 0 28px rgba(59, 130, 246, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* 白蓝红金 V-Fin 流动接缝 */
+.skin-split-auth__console .auth-card::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #2563eb, #38bdf8, #fbbf24, #e11d48, transparent);
+  background-size: 220% 100%;
+  animation: vf-tricolor-flow 3.6s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 上方已有 Q 版潮玩徽章与 COLLECTOR DECK LINK 引导，隐藏卡片内重复标题 */
+.skin-split-auth__console .auth-card__title {
+  display: none;
+}
+
+.skin-split-auth__console .auth-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+}
+
+.skin-split-auth__console .auth-label::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 12px;
+  border-radius: 999px;
+  background: #2563eb;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.55);
+  flex: none;
+}
+
+.skin-split-auth__console .auth-label:nth-of-type(2)::before {
+  background: #e11d48;
+  box-shadow: 0 0 8px rgba(225, 29, 72, 0.55);
+}
+
+.skin-split-auth__console .n-input {
+  height: 44px;
+  background: linear-gradient(180deg, #edf2fc 0%, #f6f9ff 100%);
+  --n-border-color: rgba(37, 99, 235, 0.22);
+  box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.045);
+  transition: box-shadow 180ms ease, background 180ms ease;
+}
+
+:root[data-theme='dark'] .skin-split-auth__console .n-input {
+  background: rgba(8, 13, 25, 0.76);
+  --n-border-color: rgba(59, 130, 246, 0.28);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.36);
+}
+
+.skin-split-auth__console .n-input:focus-within {
+  --n-border-color: #2563eb;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.16),
+    0 0 18px rgba(245, 158, 11, 0.14);
+}
+
+:root[data-theme='dark'] .skin-split-auth__console .n-input:focus-within {
+  --n-border-color: #fbbf24;
+  background: rgba(14, 21, 40, 0.92);
+  box-shadow:
+    0 0 0 3px rgba(251, 191, 36, 0.18),
+    0 0 20px rgba(59, 130, 246, 0.24);
+}
+
+.skin-split-auth__console .auth-form .n-btn--primary {
+  position: relative;
+  overflow: hidden;
+  margin-top: 14px;
+  height: 46px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #0284c7 100%);
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  box-shadow:
+    0 10px 26px rgba(37, 99, 235, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  transition: transform 160ms ease, box-shadow 180ms ease;
+}
+
+.skin-split-auth__console .auth-form .n-btn--primary:hover {
+  transform: translateY(-1.5px);
+  box-shadow:
+    0 14px 32px rgba(37, 99, 235, 0.42),
+    0 0 18px rgba(245, 158, 11, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.skin-split-auth__console .auth-form .n-btn--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(253, 224, 71, 0.38) 50%, transparent 78%);
+  transform: translateX(-120%);
+  animation: vf-btn-sheen 3.2s ease-in-out infinite;
+}
+
+.skin-split-auth__console .auth-form .n-btn--secondary {
+  margin-top: 6px;
+  width: auto;
+  height: 34px;
+  padding: 0 18px;
+  align-self: center;
+  background: transparent;
+  --n-border-color: transparent;
+  color: var(--text-3);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.skin-split-auth__console .auth-form .n-btn--secondary:hover {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  --n-border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* ---------- 4. 悬浮三色 HUD 顶栏 & 侧栏 Q 版潮玩徽章卡片 ---------- */
+.skin-hud-bar {
+  margin: 12px clamp(14px, 3vw, 40px) 0;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow:
+    0 6px 20px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+:root[data-theme='dark'] .skin-hud-bar {
+  border-color: rgba(59, 130, 246, 0.3);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42);
+}
+
+.skin-hud-bar__dot {
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+.skin-hud-bar__toggle {
+  border-radius: 999px;
+  transition: transform 180ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.skin-hud-bar__toggle:hover {
+  transform: rotate(18deg);
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.side {
+  background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-right: 1px solid color-mix(in srgb, var(--accent) 18%, var(--border));
+}
+
+.skin-side-head {
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 18px;
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  background: linear-gradient(145deg, rgba(37, 99, 235, 0.07), #ffffff 68%, rgba(245, 158, 11, 0.08));
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme='dark'] .skin-side-head {
+  border-color: rgba(59, 130, 246, 0.34);
+  background: linear-gradient(145deg, rgba(59, 130, 246, 0.16), var(--surface) 66%, rgba(251, 191, 36, 0.1));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* 侧栏 Q 版潮玩 3D 机甲徽章（金属金描边 + 弹跳微动效） */
+.skin-side-head__art {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 2px solid #f59e0b;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.skin-side-head:hover .skin-side-head__art {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.skin-side-head__badge {
+  border-radius: 999px;
+  padding: 1px 7px;
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.42);
+  color: #b45309;
+}
+
+:root[data-theme='dark'] .skin-side-head__badge {
+  background: rgba(251, 191, 36, 0.18);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde047;
+}
+
+.skin-side-head__mode {
+  border-radius: 999px;
+  transition: transform 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.skin-side-head__mode:hover {
+  transform: scale(1.08);
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.skin-side-foot {
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+}
+
+.skin-side-foot__bar {
+  border-radius: 999px;
+  height: 5px;
+}
+
+.skin-side-foot__bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #38bdf8, #fbbf24, #e11d48, #2563eb);
+  background-size: 220% 100%;
+  animation: vf-tricolor-flow 4s linear infinite;
+}
+
+.side__group-label {
+  background: transparent;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0.14em;
+  color: color-mix(in srgb, var(--accent) 72%, var(--text-3));
+}
+
+.side__item {
+  transition: transform 150ms ease, background 180ms ease, color 180ms ease;
+}
+
+.side__item:hover {
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  transform: translateX(2px);
+}
+
+/* 完整闭合 NSurface 超椭圆描边（零圆角裁切） */
+.side__item.is-active {
+  background: linear-gradient(100deg, rgba(37, 99, 235, 0.13), rgba(245, 158, 11, 0.05) 70%, var(--surface));
+  color: var(--text);
+  --n-border-color: rgba(37, 99, 235, 0.42);
+}
+
+:root[data-theme='dark'] .side__item.is-active {
+  background: linear-gradient(100deg, rgba(59, 130, 246, 0.24), rgba(251, 191, 36, 0.08) 72%, color-mix(in srgb, var(--surface) 76%, transparent));
+  --n-border-color: rgba(59, 130, 246, 0.52);
+}
+
+/* ---------- 5. 首页混搭主控台：Q 版潮玩徽章 × 写实半身机甲立绘 + 四联遥测 ---------- */
+.skin-home-deck {
+  border-color: rgba(37, 99, 235, 0.22);
+  box-shadow:
+    0 20px 54px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  animation: vf-stage-glow 5.8s ease-in-out infinite alternate;
+}
+
+:root[data-theme='dark'] .skin-home-deck {
+  border-color: rgba(59, 130, 246, 0.34);
+  box-shadow:
+    0 24px 62px rgba(0, 0, 0, 0.48),
+    0 0 36px rgba(59, 130, 246, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.skin-home-deck::after {
+  background: linear-gradient(90deg, transparent, #2563eb, #38bdf8, #fbbf24, #e11d48, transparent);
+  background-size: 220% 100%;
+  animation: vf-tricolor-flow 4.6s linear infinite;
+}
+
+/* 主控台左上 Q 版潮玩立体徽章 */
+.skin-home-deck__crest {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #f59e0b;
+  background: #1e3a8a;
+  box-shadow:
+    0 6px 18px rgba(37, 99, 235, 0.24),
+    0 0 0 3px rgba(245, 158, 11, 0.15);
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.skin-home-deck__crest:hover {
+  transform: scale(1.08) rotate(-5deg);
+}
+
+.skin-home-deck__crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 主控台右侧：无背景框、悬浮透底写实半身机甲立绘 + 后置旋转三色陀螺光环 */
+.skin-home-deck .skin-home-deck__visual {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+  box-shadow: none;
+}
+
+.skin-home-deck .skin-home-deck__veil,
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__veil {
+  z-index: 0;
+  inset: -12px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 52% 48%, rgba(37, 99, 235, 0.16) 0%, rgba(245, 158, 11, 0.12) 36%, rgba(225, 29, 72, 0.06) 56%, transparent 72%);
+}
+
+:root[data-theme='dark'] .skin-home-deck .skin-home-deck__veil {
+  background:
+    radial-gradient(circle at 52% 48%, rgba(59, 130, 246, 0.28) 0%, rgba(251, 191, 36, 0.14) 36%, rgba(244, 63, 94, 0.10) 56%, transparent 72%);
+}
+
+.skin-home-deck .skin-home-deck__hud,
+.skin-home-deck .skin-home-deck__scan {
+  display: none;
+}
+
+.skin-home-deck .skin-home-deck__radar {
+  z-index: 1;
+  inset: 0;
+  margin: auto;
+  width: 320px;
+  height: 320px;
+  opacity: 0.68;
+}
+
+:root[data-theme='dark'] .skin-home-deck .skin-home-deck__radar {
+  opacity: 0.78;
+}
+
+.skin-home-deck .skin-home-deck__art,
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__art {
+  z-index: 2;
+  inset: -14px -8px -28px -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 42px);
+  object-fit: contain;
+  object-position: center bottom;
+  filter:
+    drop-shadow(0 18px 26px rgba(15, 23, 42, 0.18))
+    drop-shadow(0 0 18px rgba(37, 99, 235, 0.14));
+  animation: vf-mecha-float 5.6s ease-in-out infinite alternate;
+}
+
+:root[data-theme='dark'] .skin-home-deck .skin-home-deck__art {
+  filter:
+    drop-shadow(0 20px 30px rgba(0, 0, 0, 0.52))
+    drop-shadow(0 0 26px rgba(59, 130, 246, 0.28));
+}
+
+.skin-home-deck .skin-home-deck__sparks {
+  z-index: 3;
+}
+
+.skin-home-deck .skin-home-deck__visual-foot {
+  z-index: 4;
+  left: 6px;
+  right: 6px;
+  bottom: 0;
+}
+
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__lock,
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__ver {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(37, 99, 235, 0.22);
+  color: #0f172a;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme='dark'] .skin-home-deck .skin-home-deck__lock,
+:root[data-theme='dark'] .skin-home-deck .skin-home-deck__ver {
+  background: rgba(10, 14, 25, 0.72);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.skin-home-deck__status {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+}
+
+:root[data-theme='dark'] .skin-home-deck__status {
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.14);
+  color: #fde047;
+}
+
+.skin-home-deck__status i {
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+.skin-home-deck__act--primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1d4ed8, #2563eb 60%, #0284c7);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
+}
+
+.skin-home-deck__act--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 24%, rgba(253, 224, 71, 0.4) 50%, transparent 76%);
+  transform: translateX(-120%);
+  animation: vf-btn-sheen 3.4s ease-in-out infinite;
+}
+
+.skin-home-deck__tag:nth-child(4n + 1) {
+  border-color: rgba(37, 99, 235, 0.34);
+  color: #2563eb;
+}
+.skin-home-deck__tag:nth-child(4n + 2) {
+  border-color: rgba(225, 29, 72, 0.34);
+  color: #e11d48;
+}
+.skin-home-deck__tag:nth-child(4n + 3) {
+  border-color: rgba(245, 158, 11, 0.44);
+  color: #b45309;
+}
+:root[data-theme='dark'] .skin-home-deck__tag:nth-child(4n + 1) { color: #60a5fa; }
+:root[data-theme='dark'] .skin-home-deck__tag:nth-child(4n + 2) { color: #fda4af; }
+:root[data-theme='dark'] .skin-home-deck__tag:nth-child(4n + 3) { color: #fde047; }
+
+/* 控制台横幅 & 统计卡 */
+.skin-dash-hero {
+  min-height: 248px;
+  border-radius: 26px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+  margin-bottom: var(--sp-2);
+}
+
+:root[data-theme='dark'] .skin-dash-hero {
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+}
+
+.skin-dash-hero::after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #2563eb, #fbbf24, #e11d48, transparent);
+  background-size: 220% 100%;
+  animation: vf-tricolor-flow 5s linear infinite;
+}
+
+.skin-dash-hero__art img {
+  object-position: 82% 14%;
+  animation: vf-hero-breathe 20s ease-in-out infinite alternate;
+}
+
+.skin-dash-hero__badge {
+  border-radius: 999px;
+  padding: 4px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--border));
+  background: color-mix(in srgb, var(--accent) 11%, var(--bg-elev));
+}
+
+.skin-dash-hero__badge:nth-child(3n + 2) {
+  border-color: rgba(225, 29, 72, 0.4);
+  background: rgba(225, 29, 72, 0.1);
+}
+
+.skin-dash-hero__badge:nth-child(3n) {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.12);
+}
+
+@media (min-width: 1120px) {
+  .adm-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.adm-stats .adm-stat {
+  position: relative;
+  overflow: hidden;
+  --vf-card-accent: var(--accent);
+  background:
+    radial-gradient(ellipse 84% 72% at 96% 6%, color-mix(in srgb, var(--vf-card-accent) 15%, transparent), transparent 64%),
+    color-mix(in srgb, var(--surface) 94%, transparent);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+}
+
+.adm-stats .adm-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--vf-card-accent) 18%, transparent);
+}
+
+.adm-stats > :nth-child(1) { --vf-card-accent: #2563eb; }
+.adm-stats > :nth-child(2) { --vf-card-accent: #e11d48; }
+.adm-stats > :nth-child(3) { --vf-card-accent: #f59e0b; }
+.adm-stats > :nth-child(4) { --vf-card-accent: #0ea5e9; }
+.adm-stats > :nth-child(5) .adm-stat { --vf-card-accent: #6366f1; }
+.adm-stats > :nth-child(6) { --vf-card-accent: #10b981; }
+
+.adm-stat__label {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0.06em;
+  font-size: 11.5px;
+}
+
+.adm-stat__label::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--vf-card-accent, var(--accent));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--vf-card-accent, var(--accent)) 55%, transparent);
+  margin-right: 2px;
+  flex: none;
+}
+
+.adm-bar,
+.adm-bar > i {
+  border-radius: 999px;
+}
+
+.adm-bar > i {
+  background: linear-gradient(90deg, #2563eb, #fbbf24, #e11d48);
+  background-size: 200% 100%;
+  animation: vf-tricolor-flow 4.5s linear infinite;
+}
+
+/* ---------- 6. 媒体架 Q 版珐琅徽章标题 & 海报超椭圆卡片悬浮 ---------- */
+.n-shelf__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.01em;
+}
+
+.n-shelf__title img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 3px 6px rgba(37, 99, 235, 0.28));
+  animation: vf-pin-wiggle 5.2s ease-in-out infinite;
+}
+
+.n-shelf__title::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 1.05em;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2563eb 0%, #fbbf24 52%, #e11d48 100%);
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.36);
+  flex: none;
+}
+
+.n-card-item {
+  transition: transform 220ms cubic-bezier(0.34, 1.4, 0.64, 1), filter 220ms ease;
+}
+
+.n-card-item:hover {
+  transform: translateY(-5px);
+  filter: drop-shadow(0 12px 24px rgba(37, 99, 235, 0.22));
+}
+
+.n-card-item:hover .n-card-item__img {
+  --n-border-color: #f59e0b;
+}
+
+/* ---------- 7. 媒体库无框通透工具栏 & 多选操作舱（桌面/移动全适配） ---------- */
+.lib__bar {
+  width: fit-content;
+  max-width: 100%;
+  align-self: flex-start;
+  top: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.lib__select-bar {
+  top: calc(var(--control-h) + 20px);
+  background: rgba(255, 255, 255, 0.88);
+  --n-border-color: rgba(37, 99, 235, 0.26);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+
+:root[data-theme='dark'] .lib__select-bar {
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  --n-border-color: rgba(59, 130, 246, 0.38);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+}
+
+/* ---------- 8. 底部藏品甲板 & Q 版潮玩全身手办空状态 ---------- */
+.hstats-wrap[data-stats-style='tactical'] {
+  width: 100%;
+  padding: 20px 24px;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+  background:
+    radial-gradient(ellipse 70% 100% at 50% 0%, rgba(37, 99, 235, 0.08), transparent 72%),
+    color-mix(in srgb, var(--surface) 84%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.hstats-deck__tags i {
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.hstats-wrap[data-stats-style='tactical'] .hstats__tile {
+  width: 136px;
+  height: 76px;
+  background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.hstats-wrap[data-stats-style='tactical'] .hstats__btn:hover .hstats__tile {
+  transform: translateY(-3px);
+}
+
+.hstats-wrap[data-stats-style='tactical'] .hstats__tile strong {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 22px;
+}
+
+.skin-empty {
+  border-radius: 28px;
+  border: 1.5px dashed rgba(37, 99, 235, 0.34);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(37, 99, 235, 0.1), transparent 62%),
+    radial-gradient(circle at 72% 78%, rgba(245, 158, 11, 0.08), transparent 56%),
+    color-mix(in srgb, var(--surface) 78%, transparent);
+}
+
+/* Q 版潮玩全身手办亚克力展框 */
+.skin-empty__art {
+  width: 144px;
+  height: 144px;
+  border-radius: 30px;
+  object-fit: cover;
+  opacity: 1;
+  border: 2.5px solid #f59e0b;
+  box-shadow:
+    0 18px 40px rgba(37, 99, 235, 0.24),
+    0 0 0 6px rgba(245, 158, 11, 0.12);
+  animation: vf-toy-float 4.8s ease-in-out infinite alternate;
+}
+
+/* ---------- 9. 动态关键帧 ---------- */
+@keyframes vf-tricolor-flow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 220% 50%; }
+}
+
+@keyframes vf-hero-breathe {
+  from { transform: scale(1); }
+  to { transform: scale(1.045); }
+}
+
+@keyframes vf-btn-sheen {
+  0%, 65% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
+}
+
+@keyframes vf-badge-bob {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(-2deg); }
+}
+
+@keyframes vf-pin-wiggle {
+  0%, 84%, 100% { transform: rotate(0deg) scale(1); }
+  88% { transform: rotate(-9deg) scale(1.08); }
+  94% { transform: rotate(7deg) scale(1.05); }
+}
+
+@keyframes vf-toy-float {
+  from { transform: translateY(0px) rotate(-1.5deg); }
+  to { transform: translateY(-10px) rotate(1.5deg); }
+}
+
+@keyframes vf-mecha-float {
+  from { transform: translateY(2px) scale(1); }
+  to { transform: translateY(-6px) scale(1.02); }
+}
+
+@keyframes vf-stage-glow {
+  from {
+    box-shadow:
+      0 22px 60px rgba(15, 23, 42, 0.1),
+      0 0 22px rgba(37, 99, 235, 0.1);
+  }
+  to {
+    box-shadow:
+      0 28px 72px rgba(15, 23, 42, 0.14),
+      0 0 38px rgba(245, 158, 11, 0.16);
+  }
+}
+
+@media (max-width: 900px) {
+  .skin-hud-bar {
+    margin: 8px 12px 0;
+  }
+  .lib__count {
+    display: inline;
+  }
+  .lib__count-m {
+    display: none;
+  }
+  .lib__bar {
+    width: 100%;
+    align-self: stretch;
+    flex-wrap: wrap;
+    top: calc(var(--safe-top) + 6px);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+  }
+  .lib__sort {
+    flex: 1 1 124px;
+    min-width: 118px;
+    max-width: 180px;
+  }
+  .lib__bar .n-btn:not(.n-btn--icon) {
+    padding: 0 11px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .lib__select-bar {
+    top: calc(var(--safe-top) + var(--control-h) + 16px);
+  }
+  .skin-home-deck__radar {
+    width: 220px;
+    height: 220px;
+  }
+  .hstats-wrap[data-stats-style='tactical'] .hstats__tile {
+    width: 102px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skin-split-auth__stage,
+  .skin-split-auth__crest,
+  .skin-split-auth__console .auth-card::before,
+  .skin-split-auth__console .auth-form .n-btn--primary::after,
+  .skin-side-foot__bar > i,
+  .skin-home-deck,
+  .skin-home-deck::after,
+  .skin-home-deck .skin-home-deck__art,
+  .skin-home-deck__act--primary::after,
+  .skin-dash-hero::after,
+  .skin-dash-hero__art img,
+  .adm-bar > i,
+  .n-shelf__title img,
+  .skin-empty__art {
+    animation: none;
+  }
+}

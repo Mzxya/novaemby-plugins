@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="gBlue" x1="20" y1="20" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="50%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="108" stroke="url(#gBlue)" stroke-width="1.5" stroke-dasharray="14 8 4 8" opacity="0.72"/>
+  <circle cx="120" cy="120" r="90" stroke="#3B82F6" stroke-width="1" stroke-dasharray="2 6" opacity="0.5"/>
+  <circle cx="120" cy="120" r="66" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="26 16" opacity="0.75"/>
+  <circle cx="120" cy="120" r="34" stroke="#F43F5E" stroke-width="1" opacity="0.6"/>
+  <!-- Cardinal ticks -->
+  <line x1="120" y1="6" x2="120" y2="24" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+  <line x1="120" y1="216" x2="120" y2="234" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+  <line x1="6" y1="120" x2="24" y2="120" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/>
+  <line x1="216" y1="120" x2="234" y2="120" stroke="#F43F5E" stroke-width="2" stroke-linecap="round"/>
+  <!-- Gold V-chevron pointers -->
+  <path d="M111 46 L120 35 L129 46" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <path d="M111 194 L120 205 L129 194" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <!-- Orbit collector blips -->
+  <circle cx="186" cy="68" r="3.5" fill="#FBBF24"/>
+  <circle cx="62" cy="176" r="3" fill="#F43F5E"/>
+  <circle cx="56" cy="78" r="2.5" fill="#38BDF8"/>
+</svg>

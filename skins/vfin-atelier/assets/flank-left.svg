@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 760" fill="none">
+  <defs>
+    <linearGradient id="flRail" x1="18" y1="40" x2="18" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#3B82F6" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#FBBF24" stop-opacity="0.85"/>
+      <stop offset="82%" stop-color="#F43F5E" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Vertical tricolor rail -->
+  <line x1="18" y1="40" x2="18" y2="720" stroke="url(#flRail)" stroke-width="1.6"/>
+  <!-- Top Chibi V-Fin mini badge -->
+  <g transform="translate(8, 52)">
+    <rect x="0" y="0" width="54" height="22" rx="11" fill="rgba(37,99,235,0.12)" stroke="#3B82F6" stroke-width="1.1"/>
+    <path d="M12 10 L17 14 L22 10" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="17" cy="11" r="1.4" fill="#E11D48"/>
+    <text x="27" y="14.5" fill="#3B82F6" font-family="ui-monospace,Menlo,monospace" font-size="8.5" font-weight="700" letter-spacing="0.08em">VF-01</text>
+  </g>
+  <!-- Vernier scale ticks -->
+  <g stroke="#3B82F6" stroke-width="1.2" opacity="0.65">
+    <line x1="18" y1="130" x2="34" y2="130"/>
+    <line x1="18" y1="150" x2="26" y2="150"/>
+    <line x1="18" y1="170" x2="26" y2="170"/>
+    <line x1="18" y1="190" x2="34" y2="190"/>
+    <line x1="18" y1="210" x2="26" y2="210"/>
+  </g>
+  <!-- Tri-color designer toy paint swatches -->
+  <g transform="translate(26, 260)">
+    <rect x="0" y="0" width="6" height="28" rx="3" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.9"/>
+    <rect x="0" y="34" width="6" height="28" rx="3" fill="#2563EB"/>
+    <rect x="0" y="68" width="6" height="28" rx="3" fill="#E11D48"/>
+    <rect x="0" y="102" width="6" height="28" rx="3" fill="#F59E0B"/>
+  </g>
+  <!-- Cute Chibi V-Fin vector crest -->
+  <g transform="translate(30, 442)">
+    <circle cx="16" cy="16" r="15" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.8"/>
+    <path d="M5 12 L16 20 L27 12" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="16,12 19,16 16,20 13,16" fill="#E11D48"/>
+    <circle cx="11" cy="21" r="1.8" fill="#38BDF8"/>
+    <circle cx="21" cy="21" r="1.8" fill="#38BDF8"/>
+  </g>
+  <!-- Lower ticks & collector tag -->
+  <g stroke="#F43F5E" stroke-width="1.2" opacity="0.65">
+    <line x1="18" y1="540" x2="34" y2="540"/>
+    <line x1="18" y1="560" x2="26" y2="560"/>
+    <line x1="18" y1="580" x2="34" y2="580"/>
+  </g>
+  <g transform="translate(8, 650)">
+    <rect x="0" y="0" width="66" height="20" rx="10" fill="rgba(225,29,72,0.10)" stroke="#F43F5E" stroke-width="1.1"/>
+    <text x="33" y="13" text-anchor="middle" fill="#F43F5E" font-family="ui-monospace,Menlo,monospace" font-size="8" font-weight="700" letter-spacing="0.1em">TRI-COLOR</text>
+  </g>
+</svg>
