@@ -107,6 +107,15 @@
       "author": "NovaEmby",
       "versions": [
         {
+          "version": "1.0.1",
+          "protocol": 3,
+          "minServerVersion": "0.17.89",
+          "url": "https://github.com/Mzxya/novaemby-plugins/releases/download/skin-gundam-cockpit-v1.0.1/gundam-cockpit-1.0.1.zip",
+          "sha256": "29ac37836a93cdd2c122df182dc67d3fbd57d0ca35f95d569d4c1aa195f5afeb",
+          "size": 548307,
+          "releasedAt": 1797155042
+        },
+        {
           "version": "1.0.0",
           "protocol": 3,
           "minServerVersion": "0.17.89",
