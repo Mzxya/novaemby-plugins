@@ -643,6 +643,45 @@
   animation: gc-btn-sheen 3.4s ease-in-out infinite;
 }
 
+/* ---------- 5.5 媒体库悬浮超椭圆工具栏 & 多选操作舱 ---------- */
+.lib__bar {
+  width: fit-content;
+  max-width: 100%;
+  align-self: flex-start;
+  top: 8px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+  background: color-mix(in srgb, var(--bg-elev) 78%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    0 8px 24px color-mix(in srgb, var(--bg) 38%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme='light'] .lib__bar {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(2, 132, 199, 0.20);
+  box-shadow:
+    0 6px 20px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.lib__select-bar {
+  top: calc(var(--control-h) + 34px);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  --n-border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--bg) 32%, transparent);
+}
+
+:root[data-theme='light'] .lib__select-bar {
+  background: rgba(255, 255, 255, 0.86);
+  --n-border-color: rgba(2, 132, 199, 0.24);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+
 /* ---------- 6. 底部超椭圆遥测甲板 & 零重力浮动空状态 ---------- */
 .hstats-wrap[data-stats-style='tactical'] {
   width: 100%;
@@ -730,6 +769,24 @@
 @media (max-width: 900px) {
   .skin-hud-bar {
     margin: 8px 12px 0;
+  }
+  .lib__bar {
+    width: auto;
+    align-self: stretch;
+    top: var(--safe-top);
+    margin: 0 calc(var(--sp-4) * -1 - var(--safe-right)) 0 calc(var(--sp-4) * -1 - var(--safe-left));
+    padding: var(--sp-2) calc(var(--sp-4) + var(--safe-right)) var(--sp-2) calc(var(--sp-4) + var(--safe-left));
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+    box-shadow: none;
+  }
+  :root[data-theme='light'] .lib__bar {
+    box-shadow: none;
+  }
+  .lib__select-bar {
+    top: calc(var(--safe-top) + var(--control-h) + var(--sp-3));
   }
   .hstats-wrap[data-stats-style='tactical'] .hstats__tile {
     width: 102px;
