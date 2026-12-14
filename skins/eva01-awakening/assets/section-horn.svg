@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>EVA-01 Section Crest</title>
+  <defs>
+    <linearGradient id="secP" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9333EA"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
+    </linearGradient>
+    <linearGradient id="secG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B9FF66"/>
+      <stop offset="100%" stop-color="#39FF14"/>
+    </linearGradient>
+  </defs>
+  <polygon points="27.26,22.50 16.00,29.00 4.74,22.50 4.74,9.50 16.00,3.00 27.26,9.50" fill="url(#secP)" stroke="url(#secG)" stroke-width="1.8"/>
+  <polygon points="16,4 20,16 16,26 12,16" fill="url(#secG)"/>
+  <polygon points="8,14 14,17 13,20 8,17" fill="#FF7A00"/>
+  <polygon points="24,14 18,17 19,20 24,17" fill="#FF7A00"/>
+</svg>

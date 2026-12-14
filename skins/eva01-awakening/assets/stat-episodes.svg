@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <title>Episodes Entry Plug</title>
+  <g transform="translate(20 20) rotate(-32)">
+    <rect x="-14" y="-6" width="22" height="12" rx="4" fill="#2E1065" stroke="#FF7A00" stroke-width="2"/>
+    <path d="M8 -6 L16 0 L8 6 Z" fill="#FF7A00"/>
+    <rect x="-7" y="-2.5" width="9" height="5" rx="2" fill="#39FF14"/>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <title>A.T. Field Harmonic Radar</title>
+  <defs>
+    <radialGradient id="atCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF7A00" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#8B5CF6" stop-opacity="0.14"/>
+      <stop offset="78%" stop-color="#39FF14" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#07060C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="atStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFAA2C"/>
+      <stop offset="50%" stop-color="#FF6B00"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="syncStroke" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#39FF14"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <circle cx="160" cy="160" r="154" fill="url(#atCore)"/>
+  <circle cx="160" cy="160" r="152" fill="none" stroke="#8B5CF6" stroke-width="1" stroke-dasharray="6 8" stroke-opacity="0.5"/>
+  <polygon points="294.89,215.87 215.87,294.89 104.13,294.89 25.11,215.87 25.11,104.13 104.13,25.11 215.87,25.11 294.89,104.13" fill="none" stroke="url(#atStroke)" stroke-width="2.4" stroke-opacity="0.9"/>
+  <polygon points="284.00,160.00 247.68,247.68 160.00,284.00 72.32,247.68 36.00,160.00 72.32,72.32 160.00,36.00 247.68,72.32" fill="none" stroke="#FF7A00" stroke-width="1.5" stroke-dasharray="14 6" stroke-opacity="0.65"/>
+  <polygon points="250.54,197.50 197.50,250.54 122.50,250.54 69.46,197.50 69.46,122.50 122.50,69.46 197.50,69.46 250.54,122.50" fill="none" stroke="url(#syncStroke)" stroke-width="1.8" stroke-opacity="0.82"/>
+  <polygon points="228.00,160.00 208.08,208.08 160.00,228.00 111.92,208.08 92.00,160.00 111.92,111.92 160.00,92.00 208.08,111.92" fill="none" stroke="#FF9B26" stroke-width="1.4" stroke-opacity="0.72"/>
+  <polygon points="195.11,174.54 174.54,195.11 145.46,195.11 124.89,174.54 124.89,145.46 145.46,124.89 174.54,124.89 195.11,145.46" fill="#FF7A00" fill-opacity="0.14" stroke="#39FF14" stroke-width="1.6"/>
+  <line x1="160" y1="12" x2="160" y2="308" stroke="#39FF14" stroke-width="0.9" stroke-dasharray="4 8" stroke-opacity="0.45"/>
+  <line x1="12" y1="160" x2="308" y2="160" stroke="#FF7A00" stroke-width="0.9" stroke-dasharray="4 8" stroke-opacity="0.45"/>
+  <line x1="56" y1="56" x2="264" y2="264" stroke="#A855F7" stroke-width="0.8" stroke-opacity="0.32"/>
+  <line x1="264" y1="56" x2="56" y2="264" stroke="#A855F7" stroke-width="0.8" stroke-opacity="0.32"/>
+  <line x1="292.0" y1="160.0" x2="308.0" y2="160.0" stroke="#FF7A00" stroke-width="2.2" stroke-opacity="0.82"/><line x1="293.3" y1="195.7" x2="303.0" y2="198.3" stroke="#39FF14" stroke-width="1.1" stroke-opacity="0.82"/><line x1="279.5" y1="229.0" x2="288.2" y2="234.0" stroke="#39FF14" stroke-width="1.1" stroke-opacity="0.82"/><line x1="253.3" y1="253.3" x2="264.7" y2="264.7" stroke="#FF7A00" stroke-width="2.2" stroke-opacity="0.82"/><line x1="229.0" y1="279.5" x2="234.0" y2="288.2" stroke="#39FF14" stroke-width="1.1" stroke-opacity="0.82"/><line x1="195.7" y1="293.3" x2="198.3" y2="303.0" stroke="#39FF14" stroke-width="1.1" stroke-opacity="0.82"/><line x1="160.0" y1="292.0" x2="160.0" y2="308.0" stroke="#FF7A00" stroke-width="2.2" stroke-opacity="0.82"/><line x1="124.3" y1="293.3" x2="121.7" y2="303.0" stroke="#39FF14" stroke-width="1.1" stroke-opacity="0.82"/><line x1="91.0" y1="279.5" x2="86.0" y2="288.2" stroke="#39FF14" stroke-width="1.1" stroke-opacity="0.82"/><line x1="66.7" y1="253.3" x2="55.3" y2="264.7" stroke="#FF7A00" stroke-width="2.2" stroke-opacity="0.82"/><line x1="40.5" y1="229.0" x2="31.8" y2="234.0" stroke="#39FF14" stroke-width="1.1" stroke-opacity="0.82"/><line x1="26.7" y1="195.7" x2="17.0" y2="198.3" stroke="#39FF14" stroke-width="1.1" stroke-opacity="0.82"/><line x1="28.0" y1="160.0" x2="12.0" y2="160.0" stroke="#FF7A00" stroke-width="2.2" stroke-opacity="0.82"/><line x1="26.7" y1="124.3" x2="17.0" y2="121.7" stroke="#39FF14" stroke-width="1.1" stroke-opacity="0.82"/><line x1="40.5" y1="91.0" x2="31.8" y2="86.0" stroke="#39FF14" stroke-width="1.1" stroke-opacity="0.82"/><line x1="66.7" y1="66.7" x2="55.3" y2="55.3" stroke="#FF7A00" stroke-width="2.2" stroke-opacity="0.82"/><line x1="91.0" y1="40.5" x2="86.0" y2="31.8" stroke="#39FF14" stroke-width="1.1" stroke-opacity="0.82"/><line x1="124.3" y1="26.7" x2="121.7" y2="17.0" stroke="#39FF14" stroke-width="1.1" stroke-opacity="0.82"/><line x1="160.0" y1="28.0" x2="160.0" y2="12.0" stroke="#FF7A00" stroke-width="2.2" stroke-opacity="0.82"/><line x1="195.7" y1="26.7" x2="198.3" y2="17.0" stroke="#39FF14" stroke-width="1.1" stroke-opacity="0.82"/><line x1="229.0" y1="40.5" x2="234.0" y2="31.8" stroke="#39FF14" stroke-width="1.1" stroke-opacity="0.82"/><line x1="253.3" y1="66.7" x2="264.7" y2="55.3" stroke="#FF7A00" stroke-width="2.2" stroke-opacity="0.82"/><line x1="279.5" y1="91.0" x2="288.2" y2="86.0" stroke="#39FF14" stroke-width="1.1" stroke-opacity="0.82"/><line x1="293.3" y1="124.3" x2="303.0" y2="121.7" stroke="#39FF14" stroke-width="1.1" stroke-opacity="0.82"/>
+  <circle cx="250.5" cy="197.5" r="3.4" fill="#39FF14" fill-opacity="0.9"/><circle cx="250.5" cy="197.5" r="6.5" fill="none" stroke="#FF7A00" stroke-width="1" stroke-opacity="0.6"/><circle cx="197.5" cy="250.5" r="3.4" fill="#39FF14" fill-opacity="0.9"/><circle cx="197.5" cy="250.5" r="6.5" fill="none" stroke="#FF7A00" stroke-width="1" stroke-opacity="0.6"/><circle cx="122.5" cy="250.5" r="3.4" fill="#39FF14" fill-opacity="0.9"/><circle cx="122.5" cy="250.5" r="6.5" fill="none" stroke="#FF7A00" stroke-width="1" stroke-opacity="0.6"/><circle cx="69.5" cy="197.5" r="3.4" fill="#39FF14" fill-opacity="0.9"/><circle cx="69.5" cy="197.5" r="6.5" fill="none" stroke="#FF7A00" stroke-width="1" stroke-opacity="0.6"/><circle cx="69.5" cy="122.5" r="3.4" fill="#39FF14" fill-opacity="0.9"/><circle cx="69.5" cy="122.5" r="6.5" fill="none" stroke="#FF7A00" stroke-width="1" stroke-opacity="0.6"/><circle cx="122.5" cy="69.5" r="3.4" fill="#39FF14" fill-opacity="0.9"/><circle cx="122.5" cy="69.5" r="6.5" fill="none" stroke="#FF7A00" stroke-width="1" stroke-opacity="0.6"/><circle cx="197.5" cy="69.5" r="3.4" fill="#39FF14" fill-opacity="0.9"/><circle cx="197.5" cy="69.5" r="6.5" fill="none" stroke="#FF7A00" stroke-width="1" stroke-opacity="0.6"/><circle cx="250.5" cy="122.5" r="3.4" fill="#39FF14" fill-opacity="0.9"/><circle cx="250.5" cy="122.5" r="6.5" fill="none" stroke="#FF7A00" stroke-width="1" stroke-opacity="0.6"/>
+  <circle cx="160" cy="160" r="12" fill="#0B0816" stroke="#39FF14" stroke-width="2"/>
+  <circle cx="160" cy="160" r="4.5" fill="#FF7A00"/>
+</svg>

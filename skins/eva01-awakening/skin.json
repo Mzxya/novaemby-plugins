@@ -1,0 +1,205 @@
+{
+  "id": "eva01-awakening",
+  "name": "EVA-01 · 初号机觉醒",
+  "version": "1.0.0",
+  "protocol": 3,
+  "author": "NERV Visual Lab",
+  "description": "原创 EVA 初号机协议 3 主题：紫绿暴走夜战与中央教条白瓷发射台双模切换，配备插入栓启动揭幕、三栏驾驶舱登录、MAGI 遥测主控、A.T. 力场粒子焦点与全站战术交互控件。",
+  "minServerVersion": "0.17.90",
+  "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
+  "colorScheme": "dark",
+  "dark": {
+    "background": "#07060C",
+    "elevated": "#0E0B18",
+    "surface": "#141023",
+    "mutedSurface": "#1C1631",
+    "raisedSurface": "#271F43",
+    "text": "#F3F0FF",
+    "secondary": "#B5ACD2",
+    "muted": "#7A709A",
+    "line": "#2C224A",
+    "accent": "#4ADE43",
+    "onAccent": "#051404",
+    "glow": "#FF7A00"
+  },
+  "light": {
+    "background": "#F5F3FA",
+    "elevated": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "mutedSurface": "#ECE8F6",
+    "raisedSurface": "#DFD8F0",
+    "text": "#151026",
+    "secondary": "#4B4168",
+    "muted": "#786D96",
+    "line": "#D4CBEB",
+    "accent": "#6D28D9",
+    "onAccent": "#FFFFFF",
+    "glow": "#EA580C"
+  },
+  "layout": {
+    "navigation": "sidebar",
+    "home": "spotlight",
+    "libraries": "shelves",
+    "detail": "cinema",
+    "typography": "system",
+    "width": 1440,
+    "rhythm": 4,
+    "radius": 16
+  },
+  "design": {
+    "homeOrder": ["libraries", "resume", "nextUp", "latest", "stats"],
+    "carousel": 5,
+    "focusSource": "mixed",
+    "heroLayout": "overlay",
+    "heroAlign": "left",
+    "heroPosition": "center",
+    "heroHeight": 360,
+    "heroStyle": "tactical",
+    "heroLogoPriority": true,
+    "heroOverview": true,
+    "heroAdaptiveTone": true,
+    "heroMobilePoster": true,
+    "detailStyle": "tactical",
+    "adminSectionLabel": "NERV · MAGI 指令中枢",
+    "motion": "snow",
+    "search": true,
+    "resumeMeta": true,
+    "libraryTitle": false,
+    "cardsPerRow": {
+      "libraries": 4,
+      "resume": 4,
+      "latest": 6
+    },
+    "cardRatios": {
+      "libraries": "wide",
+      "resume": "wide",
+      "latest": "poster"
+    },
+    "assets": {
+      "preview": "preview.webp",
+      "heroFallback": "eva01-spotlight-fallback.jpg",
+      "heroDecoration": "hero-reticle.svg",
+      "snowflake": "at-field-mote.svg",
+      "sectionIcon": "section-horn.svg",
+      "libraryBadge": "nerv-hex-badge.svg",
+      "moviesIcon": "stat-movies.svg",
+      "seriesIcon": "stat-series.svg",
+      "episodesIcon": "stat-episodes.svg",
+      "footerDecoration": "footer-caution-seal.svg",
+      "crest": "eva01-crest.svg",
+      "radar": "at-field-radar.svg",
+      "berserkDark": "eva01-berserk-dark.jpg",
+      "hangarLight": "eva01-hangar-light.jpg",
+      "loginCutoutDark": "eva01-login-dark.png",
+      "loginCutoutLight": "eva01-login-light.png",
+      "homeCutoutDark": "eva01-home-dark.png",
+      "homeCutoutLight": "eva01-home-light.png",
+      "emptyPlug": "eva-empty-plug.svg",
+      "flankLeft": "flank-left.svg",
+      "flankRight": "flank-right.svg",
+      "hexGrid": "hex-grid-bg.svg"
+    },
+    "slots": {
+      "bootSplash": {
+        "enabled": true,
+        "durationMs": 1800,
+        "brandCode": "EVA-01 // ENTRY PLUG LAUNCH",
+        "bootLines": [
+          "MAGI-01 MELCHIOR · A10 NERVE LINK LOCKED",
+          "LCL PRESSURIZATION NOMINAL · SYNC 400.0%",
+          "UMBILICAL DETACHED · INTERNAL BATTERY 05:00",
+          "EVA-01 TEST TYPE · SURFACE CATAPULT GO"
+        ],
+        "beamReveal": true,
+        "emblemAsset": "crest"
+      },
+      "authLayout": {
+        "style": "cockpit",
+        "topHeading": "NERV · CENTRAL DOGMA // ENTRY PLUG 01",
+        "topCoords": "GEOFRONT 35.23°N 139.02°E",
+        "portraitAsset": "loginCutoutDark",
+        "portraitLightAsset": "loginCutoutLight",
+        "emblemAsset": "crest",
+        "portraitTitle": "EVANGELION UNIT-01",
+        "portraitUnit": "EVA-01 TEST TYPE",
+        "portraitBadge": "SYNC 400%",
+        "portraitCode": "NERV-JP // THIRD CHILDREN CLEARANCE",
+        "formTitle": "MAGI AUTHENTICATION TERMINAL",
+        "formSubtitle": "请输入 NERV 驾驶员凭据以接入中央教条媒体矩阵",
+        "radarAsset": "radar",
+        "radarTitle": "A.T. FIELD PHASE RADAR",
+        "telemetryItems": [
+          "MAGI-01: MELCHIOR · ONLINE",
+          "MAGI-02: BALTHASAR · ONLINE",
+          "MAGI-03: CASPER · ONLINE",
+          "LCL FLOW: 99.8% NOMINAL"
+        ],
+        "footerDockText": "PROJECT E // EVANGELION UNIT-01 AWAKENING TERMINAL",
+        "showThemeToggle": true
+      },
+      "hudTop": {
+        "enabled": true,
+        "leftLabel": "EVA-01 · TEST TYPE",
+        "centerText": "MAGI-01 MELCHIOR · MAGI-02 BALTHASAR · MAGI-03 CASPER // GEOFRONT",
+        "rightLabel": "SYNC 400.0% · PATTERN BLUE"
+      },
+      "sidebarHeader": {
+        "enabled": true,
+        "emblemAsset": "crest",
+        "title": "EVA-01",
+        "subtitle": "初号机 · 暴走觉醒终端",
+        "statusBadge": "AWAKE",
+        "showThemeToggle": true
+      },
+      "sidebarFooter": {
+        "enabled": true,
+        "label": "INTERNAL BATTERY",
+        "value": "04:58",
+        "progress": 96,
+        "code": "UMBILICAL · SYNC 400.0%"
+      },
+      "homeDeck": {
+        "enabled": true,
+        "replaceSpotlight": false,
+        "darkAsset": "homeCutoutDark",
+        "lightAsset": "homeCutoutLight",
+        "emblemAsset": "crest",
+        "radarAsset": "radar",
+        "kicker": "NERV · PROJECT E // CENTRAL DOGMA",
+        "title": "初号机 · 暴走觉醒",
+        "subtitle": "MAGI 三体同步演算中 · 全扇区高清媒体矩阵与 A.T. 力场遥测链路已锁定",
+        "unitCode": "EVA-01",
+        "statusBadge": "SYNCHRO LIVE",
+        "badges": ["TEST TYPE", "A.T. FIELD", "MAGI-03", "LCL NOMINAL"],
+        "showTelemetry": true
+      },
+      "dashboardHero": {
+        "enabled": true,
+        "darkAsset": "berserkDark",
+        "lightAsset": "hangarLight",
+        "kicker": "MAGI SUPERCOMPUTER // COMMAND BRIDGE",
+        "title": "NERV 中央教条控制台",
+        "subtitle": "实时监测初号机神经同步、系统内存共振、媒体机库状态与当前在线串流会话",
+        "badges": ["MELCHIOR-1", "BALTHASAR-2", "CASPER-3", "EVA-01 READY"],
+        "compactOnMobile": true
+      },
+      "statsDeck": {
+        "style": "tactical",
+        "headerCode": "MAGI-ARCHIVE // CENTRAL DOGMA INVENTORY",
+        "tags": ["EVA-01", "SYNC 400%", "LCL-OK", "TYPE-01"]
+      },
+      "emptyState": {
+        "asset": "emptyPlug",
+        "title": "MAGI // NO TARGET SIGNAL",
+        "caption": "当前扇区未检测到目标条目 · 请切换媒体库或检索新信号"
+      },
+      "viewportFlanks": {
+        "enabled": true,
+        "leftAsset": "flankLeft",
+        "rightAsset": "flankRight",
+        "opacity": 0.52
+      }
+    }
+  }
+}
