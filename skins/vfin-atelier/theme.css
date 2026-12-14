@@ -991,7 +991,244 @@
   .skin-dash-hero__art img,
   .adm-bar > i,
   .n-shelf__title img,
-  .skin-empty__art {
+  .skin-empty__art,
+  .n-continuing-badge::before {
     animation: none;
   }
+}
+
+/* ---------- 12. 全局白蓝红金按钮、连载中徽章与彩色媒体信息 / 评分（V-Fin 机甲工坊双模） ---------- */
+:root {
+  /* 白甲涂装台（亮色默认）全局按钮系统 */
+  --btn-font-weight: 640;
+  --btn-letter-spacing: 0.02em;
+
+  --btn-primary-bg: linear-gradient(135deg, #1d4ed8 0%, #2563eb 56%, #0284c7 100%);
+  --btn-primary-color: #ffffff;
+  --btn-primary-border: rgba(251, 191, 36, 0.52);
+  --btn-primary-shadow: 0 6px 18px rgba(37, 99, 235, 0.26);
+  --btn-primary-hover-opacity: 0.96;
+  --btn-primary-hover-border: rgba(251, 191, 36, 0.86);
+  --btn-primary-hover-shadow: 0 10px 24px rgba(37, 99, 235, 0.34);
+
+  --btn-secondary-bg: linear-gradient(180deg, #ffffff 0%, #f3f6fd 100%);
+  --btn-secondary-color: #0f172a;
+  --btn-secondary-border: rgba(37, 99, 235, 0.24);
+  --btn-secondary-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --btn-secondary-hover-bg: linear-gradient(180deg, #ffffff 0%, #eaf1ff 100%);
+  --btn-secondary-hover-color: #1d4ed8;
+  --btn-secondary-hover-border: rgba(37, 99, 235, 0.58);
+  --btn-secondary-hover-shadow: 0 6px 16px rgba(37, 99, 235, 0.14);
+
+  --btn-ghost-color: #334155;
+  --btn-ghost-border: transparent;
+  --btn-ghost-hover-bg: rgba(37, 99, 235, 0.09);
+  --btn-ghost-hover-color: #2563eb;
+  --btn-ghost-hover-border: rgba(37, 99, 235, 0.24);
+
+  --btn-danger-bg: rgba(225, 29, 72, 0.10);
+  --btn-danger-color: #e11d48;
+  --btn-danger-border: rgba(225, 29, 72, 0.34);
+  --btn-danger-hover-bg: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+  --btn-danger-hover-color: #ffffff;
+  --btn-danger-hover-border: rgba(254, 205, 211, 0.65);
+
+  --btn-focus-border: #2563eb;
+
+  --seg-bg: #e7eefb;
+  --seg-border: rgba(37, 99, 235, 0.18);
+  --seg-item-color: #475569;
+  --seg-item-hover-color: #0f172a;
+  --seg-active-bg: #ffffff;
+  --seg-active-color: #1d4ed8;
+  --seg-active-border: rgba(37, 99, 235, 0.38);
+
+  /* 连载中徽章（V-Fin 金属金珐琅微章） */
+  --continuing-bg: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  --continuing-color: #92400e;
+  --continuing-border: #f59e0b;
+  --continuing-font-size: 11px;
+  --continuing-font-weight: 700;
+  --continuing-letter-spacing: 0.04em;
+  --continuing-padding: 3px 8px 3px 7px;
+  --continuing-gap: 5px;
+
+  /* Tri-Color Pop 彩色珐琅媒体信息与评分（亮色白甲涂装台） */
+  --media-badge-radius: 7px;
+  --media-badge-padding: 3px 9px;
+  --media-badge-font-size: 11px;
+  --media-badge-font-weight: 700;
+  --media-badge-letter-spacing: 0.03em;
+
+  --media-badge-res-bg: #dbeafe;
+  --media-badge-res-color: #1d4ed8;
+  --media-badge-res-border: #3b82f6;
+
+  --media-badge-hdr-bg: #fef3c7;
+  --media-badge-hdr-color: #b45309;
+  --media-badge-hdr-border: #f59e0b;
+
+  --media-badge-dv-bg: #f3e8ff;
+  --media-badge-dv-color: #7e22ce;
+  --media-badge-dv-border: #a855f7;
+
+  --media-badge-codec-bg: #d1fae5;
+  --media-badge-codec-color: #047857;
+  --media-badge-codec-border: #10b981;
+
+  --media-badge-audio-bg: #ffe4e6;
+  --media-badge-audio-color: #be123c;
+  --media-badge-audio-border: #fb7185;
+
+  --media-badge-container-bg: #f1f5f9;
+  --media-badge-container-color: #334155;
+  --media-badge-container-border: #cbd5e1;
+
+  --media-badge-versions-bg: #e0f2fe;
+  --media-badge-versions-color: #0369a1;
+  --media-badge-versions-border: #38bdf8;
+
+  /* 海报卡片浮层徽章（在深/浅海报画面上保持三色高对比） */
+  --media-badge-poster-res-bg: rgba(23, 56, 138, 0.88);
+  --media-badge-poster-res-color: #dbeafe;
+  --media-badge-poster-res-border: rgba(96, 165, 250, 0.72);
+
+  --media-badge-poster-hdr-bg: rgba(120, 53, 15, 0.88);
+  --media-badge-poster-hdr-color: #fef3c7;
+  --media-badge-poster-hdr-border: rgba(251, 191, 36, 0.76);
+
+  --media-badge-poster-dv-bg: rgba(88, 28, 135, 0.88);
+  --media-badge-poster-dv-color: #f3e8ff;
+  --media-badge-poster-dv-border: rgba(192, 132, 252, 0.74);
+
+  --media-badge-poster-codec-bg: rgba(6, 78, 59, 0.88);
+  --media-badge-poster-codec-color: #d1fae5;
+  --media-badge-poster-codec-border: rgba(52, 211, 153, 0.66);
+
+  --media-badge-rating-bg: rgba(15, 23, 42, 0.86);
+  --media-badge-rating-color: #fef3c7;
+  --media-badge-rating-border: rgba(251, 191, 36, 0.72);
+  --media-badge-rating-star: #fbbf24;
+  --media-badge-rating-shadow: 0 4px 14px rgba(15, 23, 42, 0.36);
+}
+
+:root[data-theme='dark'] {
+  --btn-primary-bg: linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #0ea5e9 100%);
+  --btn-primary-color: #ffffff;
+  --btn-primary-border: rgba(251, 191, 36, 0.50);
+  --btn-primary-shadow: 0 6px 20px rgba(59, 130, 246, 0.34);
+  --btn-primary-hover-border: rgba(253, 224, 71, 0.84);
+  --btn-primary-hover-shadow: 0 10px 26px rgba(59, 130, 246, 0.44);
+
+  --btn-secondary-bg: linear-gradient(180deg, rgba(28, 41, 70, 0.94) 0%, rgba(17, 25, 45, 0.96) 100%);
+  --btn-secondary-color: #f1f5fd;
+  --btn-secondary-border: rgba(59, 130, 246, 0.34);
+  --btn-secondary-shadow: 0 4px 14px rgba(2, 6, 23, 0.38);
+  --btn-secondary-hover-bg: linear-gradient(180deg, rgba(37, 54, 92, 0.96) 0%, rgba(22, 34, 62, 0.98) 100%);
+  --btn-secondary-hover-color: #ffffff;
+  --btn-secondary-hover-border: rgba(251, 191, 36, 0.62);
+  --btn-secondary-hover-shadow: 0 6px 20px rgba(59, 130, 246, 0.24);
+
+  --btn-ghost-color: #cbd5e1;
+  --btn-ghost-hover-bg: rgba(59, 130, 246, 0.16);
+  --btn-ghost-hover-color: #93c5fd;
+  --btn-ghost-hover-border: rgba(59, 130, 246, 0.36);
+
+  --btn-danger-bg: rgba(244, 63, 94, 0.18);
+  --btn-danger-color: #fda4af;
+  --btn-danger-border: rgba(251, 113, 133, 0.44);
+
+  --btn-focus-border: #fbbf24;
+
+  --seg-bg: rgba(17, 24, 43, 0.94);
+  --seg-border: rgba(59, 130, 246, 0.24);
+  --seg-item-color: #a8b9d6;
+  --seg-item-hover-color: #f1f5fd;
+  --seg-active-bg: linear-gradient(135deg, rgba(37, 99, 235, 0.32), rgba(59, 130, 246, 0.24));
+  --seg-active-color: #dbeafe;
+  --seg-active-border: rgba(251, 191, 36, 0.48);
+
+  --continuing-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(234, 88, 12, 0.20));
+  --continuing-color: #fde68a;
+  --continuing-border: rgba(251, 191, 36, 0.62);
+
+  --media-badge-res-bg: rgba(37, 99, 235, 0.26);
+  --media-badge-res-color: #93c5fd;
+  --media-badge-res-border: rgba(96, 165, 250, 0.52);
+
+  --media-badge-hdr-bg: rgba(245, 158, 11, 0.22);
+  --media-badge-hdr-color: #fde68a;
+  --media-badge-hdr-border: rgba(251, 191, 36, 0.54);
+
+  --media-badge-dv-bg: rgba(168, 85, 247, 0.24);
+  --media-badge-dv-color: #e9d5ff;
+  --media-badge-dv-border: rgba(192, 132, 252, 0.54);
+
+  --media-badge-codec-bg: rgba(16, 185, 129, 0.20);
+  --media-badge-codec-color: #6ee7b7;
+  --media-badge-codec-border: rgba(52, 211, 153, 0.46);
+
+  --media-badge-audio-bg: rgba(244, 63, 94, 0.22);
+  --media-badge-audio-color: #fda4af;
+  --media-badge-audio-border: rgba(251, 113, 133, 0.48);
+
+  --media-badge-container-bg: rgba(148, 163, 184, 0.18);
+  --media-badge-container-color: #cbd5e1;
+  --media-badge-container-border: rgba(148, 163, 184, 0.36);
+
+  --media-badge-versions-bg: rgba(14, 165, 233, 0.22);
+  --media-badge-versions-color: #7dd3fc;
+  --media-badge-versions-border: rgba(56, 189, 248, 0.48);
+}
+
+.n-continuing-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e11d48;
+  box-shadow: 0 0 6px rgba(225, 29, 72, 0.55);
+  animation: vf-live-dot 2s ease-in-out infinite;
+}
+
+:root[data-theme='dark'] .n-continuing-badge::before {
+  background: #fbbf24;
+  box-shadow: 0 0 8px #fbbf24;
+}
+
+.item--media-badges .item__rating {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+:root[data-theme='dark'] .item--media-badges .item__rating {
+  background: rgba(245, 158, 11, 0.20);
+  border-color: rgba(251, 191, 36, 0.56);
+  color: #fde68a;
+}
+
+.item:has(.item__backdrop) .item-back {
+  margin: 10px 0 0 12px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  --n-border-color: rgba(37, 99, 235, 0.36);
+}
+
+:root[data-theme='dark'] .item:has(.item__backdrop) .item-back {
+  background: rgba(14, 21, 39, 0.80);
+  color: #f1f5fd;
+  --n-border-color: rgba(59, 130, 246, 0.44);
+}
+
+@keyframes vf-live-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.48; transform: scale(0.84); }
 }

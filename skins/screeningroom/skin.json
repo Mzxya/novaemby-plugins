@@ -1,7 +1,7 @@
 {
   "id": "screeningroom",
   "name": "幕间 · Screening Room",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "protocol": 3,
   "description": "支持亮色和暗色及个人主题色覆盖，采用固定左侧导航、全宽自适应焦点、横向续播和宽屏剧集详情（协议 3 完全独立打包）。",
   "author": "NovaEmby",

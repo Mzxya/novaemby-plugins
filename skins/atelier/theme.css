@@ -1,0 +1,149 @@
+/* Atelier · 映室（协议 3：暖铜胶片影馆风格媒体信息、评分、按钮与连载徽章） */
+
+:root {
+  /* 暖铜 / 焦糖金 / 陶红 / 橄榄绿胶片感彩色媒体信息 */
+  --media-badge-radius: 7px;
+  --media-badge-padding: 3px 9px;
+  --media-badge-font-weight: 660;
+  --media-badge-letter-spacing: 0.03em;
+
+  --media-badge-res-bg: rgba(228, 171, 121, 0.20);
+  --media-badge-res-color: #f3c89d;
+  --media-badge-res-border: rgba(228, 171, 121, 0.48);
+
+  --media-badge-hdr-bg: rgba(234, 88, 12, 0.22);
+  --media-badge-hdr-color: #fdba74;
+  --media-badge-hdr-border: rgba(251, 146, 60, 0.46);
+
+  --media-badge-dv-bg: rgba(190, 24, 93, 0.24);
+  --media-badge-dv-color: #f9a8d4;
+  --media-badge-dv-border: rgba(244, 114, 182, 0.48);
+
+  --media-badge-codec-bg: rgba(16, 185, 129, 0.18);
+  --media-badge-codec-color: #86efac;
+  --media-badge-codec-border: rgba(74, 222, 128, 0.36);
+
+  --media-badge-audio-bg: rgba(56, 189, 248, 0.16);
+  --media-badge-audio-color: #7dd3fc;
+  --media-badge-audio-border: rgba(56, 189, 248, 0.36);
+
+  --media-badge-container-bg: rgba(180, 158, 134, 0.16);
+  --media-badge-container-color: #dfd0be;
+  --media-badge-container-border: rgba(180, 158, 134, 0.34);
+
+  --media-badge-versions-bg: rgba(217, 119, 6, 0.22);
+  --media-badge-versions-color: #fde68a;
+  --media-badge-versions-border: rgba(245, 158, 11, 0.46);
+
+  --media-badge-poster-res-bg: rgba(33, 24, 17, 0.84);
+  --media-badge-poster-res-color: #f5cfa6;
+  --media-badge-poster-res-border: rgba(228, 171, 121, 0.58);
+
+  --media-badge-poster-hdr-bg: rgba(45, 22, 12, 0.84);
+  --media-badge-poster-hdr-color: #fed7aa;
+  --media-badge-poster-hdr-border: rgba(251, 146, 60, 0.56);
+
+  --media-badge-poster-dv-bg: rgba(54, 16, 36, 0.86);
+  --media-badge-poster-dv-color: #fbcfe8;
+  --media-badge-poster-dv-border: rgba(244, 114, 182, 0.56);
+
+  --media-badge-poster-codec-bg: rgba(17, 34, 26, 0.84);
+  --media-badge-poster-codec-color: #bbf7d0;
+  --media-badge-poster-codec-border: rgba(74, 222, 128, 0.44);
+
+  --media-badge-rating-bg: rgba(31, 24, 19, 0.84);
+  --media-badge-rating-color: #f8e8d4;
+  --media-badge-rating-border: rgba(228, 171, 121, 0.50);
+  --media-badge-rating-star: #f2b76b;
+  --media-badge-rating-shadow: 0 4px 12px rgba(0, 0, 0, 0.34);
+
+  /* 暖色胶片馆按钮与连载徽章 */
+  --btn-primary-bg: linear-gradient(135deg, #e7b385 0%, #c88955 100%);
+  --btn-primary-color: #21150c;
+  --btn-primary-border: rgba(255, 232, 206, 0.45);
+  --btn-primary-shadow: 0 6px 18px rgba(189, 129, 84, 0.24);
+  --btn-primary-hover-opacity: 0.94;
+
+  --btn-secondary-bg: rgba(38, 33, 28, 0.92);
+  --btn-secondary-color: #f5eee3;
+  --btn-secondary-border: rgba(228, 171, 121, 0.28);
+  --btn-secondary-hover-bg: rgba(54, 45, 37, 0.96);
+  --btn-secondary-hover-border: rgba(228, 171, 121, 0.56);
+
+  --btn-ghost-hover-bg: rgba(228, 171, 121, 0.14);
+  --btn-danger-bg: rgba(225, 29, 72, 0.16);
+  --btn-danger-border: rgba(251, 113, 133, 0.36);
+
+  --seg-bg: rgba(44, 38, 31, 0.92);
+  --seg-border: rgba(228, 171, 121, 0.2);
+  --seg-active-bg: rgba(228, 171, 121, 0.22);
+  --seg-active-color: #f7dfc6;
+  --seg-active-border: rgba(228, 171, 121, 0.44);
+
+  --continuing-bg: rgba(228, 171, 121, 0.18);
+  --continuing-color: #f5caa0;
+  --continuing-border: rgba(228, 171, 121, 0.48);
+  --continuing-padding: 3px 8px;
+  --continuing-letter-spacing: 0.03em;
+}
+
+:root[data-theme='light'] {
+  --media-badge-res-bg: #f6e7d8;
+  --media-badge-res-color: #75482f;
+  --media-badge-res-border: #cfa07a;
+
+  --media-badge-hdr-bg: #ffedd5;
+  --media-badge-hdr-color: #9a3412;
+  --media-badge-hdr-border: #fb923c;
+
+  --media-badge-dv-bg: #fce7f3;
+  --media-badge-dv-color: #9d174d;
+  --media-badge-dv-border: #f472b6;
+
+  --media-badge-codec-bg: #dcfce7;
+  --media-badge-codec-color: #166534;
+  --media-badge-codec-border: #4ade80;
+
+  --media-badge-audio-bg: #e0f2fe;
+  --media-badge-audio-color: #075985;
+  --media-badge-audio-border: #38bdf8;
+
+  --media-badge-container-bg: #ece5d9;
+  --media-badge-container-color: #5c5147;
+  --media-badge-container-border: #cdc2b1;
+
+  --media-badge-versions-bg: #fef3c7;
+  --media-badge-versions-color: #92400e;
+  --media-badge-versions-border: #f59e0b;
+
+  --btn-primary-bg: linear-gradient(135deg, #865438 0%, #683e27 100%);
+  --btn-primary-color: #ffffff;
+  --btn-primary-border: rgba(117, 72, 47, 0.3);
+  --btn-secondary-bg: #f8f5ee;
+  --btn-secondary-color: #231d19;
+  --btn-secondary-border: #cdc2b1;
+  --btn-secondary-hover-bg: #efe9dc;
+  --btn-secondary-hover-border: #af7648;
+
+  --continuing-bg: rgba(117, 72, 47, 0.12);
+  --continuing-color: #75482f;
+  --continuing-border: rgba(117, 72, 47, 0.36);
+}
+
+.item--media-badges .item__rating {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(228, 171, 121, 0.18);
+  border: 1px solid rgba(228, 171, 121, 0.44);
+  color: #f3c89d;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+:root[data-theme='light'] .item--media-badges .item__rating {
+  background: #f6e7d8;
+  border-color: #cfa07a;
+  color: #75482f;
+}

@@ -811,7 +811,244 @@
   .n-shelf__title img,
   .home-spotlight[data-hero-style='tactical']::after,
   .home-spotlight[data-hero-style='tactical'] .home-spotlight__art > img,
-  .skin-empty__art {
+  .skin-empty__art,
+  .n-continuing-badge::before {
     animation: none;
   }
+}
+
+/* ---------- 12. 全局按钮、连载中徽章与彩色媒体信息 / 评分（精神框架 Ver.Ka 双模） ---------- */
+:root {
+  /* 全局按钮系统（所有主/次/幽灵/危险按钮、详情背景切换、下拉与分段控件） */
+  --btn-font-weight: 620;
+  --btn-letter-spacing: 0.03em;
+
+  --btn-primary-bg: linear-gradient(135deg, #2dd4bf 0%, #06b6d4 56%, #38bdf8 100%);
+  --btn-primary-color: #04161a;
+  --btn-primary-border: rgba(153, 246, 228, 0.56);
+  --btn-primary-shadow: 0 6px 20px rgba(45, 212, 191, 0.28);
+  --btn-primary-hover-opacity: 0.96;
+  --btn-primary-hover-border: rgba(204, 251, 241, 0.84);
+  --btn-primary-hover-shadow: 0 10px 26px rgba(56, 189, 248, 0.38);
+
+  --btn-secondary-bg: linear-gradient(180deg, rgba(25, 38, 62, 0.92) 0%, rgba(15, 24, 41, 0.96) 100%);
+  --btn-secondary-color: #ecf2fa;
+  --btn-secondary-border: rgba(45, 212, 191, 0.32);
+  --btn-secondary-shadow: 0 4px 14px rgba(2, 6, 23, 0.34);
+  --btn-secondary-hover-bg: linear-gradient(180deg, rgba(31, 49, 78, 0.96) 0%, rgba(19, 32, 54, 0.98) 100%);
+  --btn-secondary-hover-color: #ffffff;
+  --btn-secondary-hover-border: rgba(56, 189, 248, 0.68);
+  --btn-secondary-hover-shadow: 0 6px 20px rgba(45, 212, 191, 0.22);
+
+  --btn-ghost-color: #cbd5e1;
+  --btn-ghost-border: transparent;
+  --btn-ghost-hover-bg: rgba(45, 212, 191, 0.14);
+  --btn-ghost-hover-color: #5eead4;
+  --btn-ghost-hover-border: rgba(45, 212, 191, 0.34);
+
+  --btn-danger-bg: rgba(244, 63, 94, 0.18);
+  --btn-danger-color: #fda4af;
+  --btn-danger-border: rgba(251, 113, 133, 0.44);
+  --btn-danger-hover-bg: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  --btn-danger-hover-color: #ffffff;
+  --btn-danger-hover-border: rgba(254, 205, 211, 0.65);
+
+  --btn-focus-border: #38bdf8;
+
+  --seg-bg: rgba(14, 21, 35, 0.92);
+  --seg-border: rgba(45, 212, 191, 0.24);
+  --seg-item-color: #9bb0cb;
+  --seg-item-hover-color: #ecf2fa;
+  --seg-active-bg: linear-gradient(135deg, rgba(45, 212, 191, 0.24), rgba(56, 189, 248, 0.22));
+  --seg-active-color: #99f6e4;
+  --seg-active-border: rgba(45, 212, 191, 0.54);
+
+  /* 连载中徽章（精神框架实时脉冲遥测胶囊） */
+  --continuing-bg: linear-gradient(135deg, rgba(20, 184, 166, 0.24), rgba(14, 165, 233, 0.20));
+  --continuing-color: #5eead4;
+  --continuing-border: rgba(45, 212, 191, 0.58);
+  --continuing-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --continuing-font-size: 10.5px;
+  --continuing-font-weight: 700;
+  --continuing-letter-spacing: 0.06em;
+  --continuing-padding: 3px 8px 3px 7px;
+  --continuing-gap: 5px;
+
+  /* 精神框架深空彩色媒体信息与评分 */
+  --media-badge-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --media-badge-radius: 6px;
+  --media-badge-padding: 3px 8px;
+  --media-badge-font-size: 11px;
+  --media-badge-font-weight: 700;
+  --media-badge-letter-spacing: 0.04em;
+
+  --media-badge-res-bg: rgba(45, 212, 191, 0.18);
+  --media-badge-res-color: #5eead4;
+  --media-badge-res-border: rgba(45, 212, 191, 0.52);
+
+  --media-badge-hdr-bg: rgba(251, 191, 36, 0.18);
+  --media-badge-hdr-color: #fde68a;
+  --media-badge-hdr-border: rgba(251, 191, 36, 0.50);
+
+  --media-badge-dv-bg: rgba(168, 85, 247, 0.22);
+  --media-badge-dv-color: #e9d5ff;
+  --media-badge-dv-border: rgba(192, 132, 252, 0.54);
+
+  --media-badge-codec-bg: rgba(16, 185, 129, 0.18);
+  --media-badge-codec-color: #6ee7b7;
+  --media-badge-codec-border: rgba(52, 211, 153, 0.44);
+
+  --media-badge-audio-bg: rgba(56, 189, 248, 0.18);
+  --media-badge-audio-color: #7dd3fc;
+  --media-badge-audio-border: rgba(56, 189, 248, 0.46);
+
+  --media-badge-container-bg: rgba(148, 163, 184, 0.15);
+  --media-badge-container-color: #cbd5e1;
+  --media-badge-container-border: rgba(148, 163, 184, 0.34);
+
+  --media-badge-versions-bg: rgba(251, 113, 133, 0.20);
+  --media-badge-versions-color: #fecdd3;
+  --media-badge-versions-border: rgba(251, 113, 133, 0.48);
+
+  --media-badge-poster-res-bg: rgba(7, 25, 34, 0.84);
+  --media-badge-poster-res-color: #5eead4;
+  --media-badge-poster-res-border: rgba(45, 212, 191, 0.62);
+
+  --media-badge-poster-hdr-bg: rgba(34, 24, 9, 0.84);
+  --media-badge-poster-hdr-color: #fde68a;
+  --media-badge-poster-hdr-border: rgba(251, 191, 36, 0.58);
+
+  --media-badge-poster-dv-bg: rgba(33, 15, 52, 0.86);
+  --media-badge-poster-dv-color: #f3e8ff;
+  --media-badge-poster-dv-border: rgba(192, 132, 252, 0.62);
+
+  --media-badge-poster-codec-bg: rgba(8, 30, 26, 0.84);
+  --media-badge-poster-codec-color: #6ee7b7;
+  --media-badge-poster-codec-border: rgba(52, 211, 153, 0.52);
+
+  --media-badge-rating-bg: rgba(8, 13, 24, 0.84);
+  --media-badge-rating-color: #ecf2fa;
+  --media-badge-rating-border: rgba(45, 212, 191, 0.50);
+  --media-badge-rating-star: #fbbf24;
+  --media-badge-rating-shadow: 0 4px 14px rgba(2, 6, 23, 0.45);
+}
+
+:root[data-theme='light'] {
+  --btn-primary-bg: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #14b8a6 100%);
+  --btn-primary-color: #ffffff;
+  --btn-primary-border: rgba(186, 230, 253, 0.65);
+  --btn-primary-shadow: 0 6px 18px rgba(2, 132, 199, 0.24);
+  --btn-primary-hover-shadow: 0 10px 24px rgba(2, 132, 199, 0.34);
+
+  --btn-secondary-bg: linear-gradient(180deg, #ffffff 0%, #f1f6fc 100%);
+  --btn-secondary-color: #0f172a;
+  --btn-secondary-border: rgba(2, 132, 199, 0.24);
+  --btn-secondary-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --btn-secondary-hover-bg: linear-gradient(180deg, #ffffff 0%, #e6f2fc 100%);
+  --btn-secondary-hover-color: #0369a1;
+  --btn-secondary-hover-border: rgba(2, 132, 199, 0.58);
+  --btn-secondary-hover-shadow: 0 6px 16px rgba(2, 132, 199, 0.14);
+
+  --btn-ghost-color: #334155;
+  --btn-ghost-hover-bg: rgba(2, 132, 199, 0.09);
+  --btn-ghost-hover-color: #0284c7;
+  --btn-ghost-hover-border: rgba(2, 132, 199, 0.24);
+
+  --btn-danger-bg: rgba(244, 63, 94, 0.10);
+  --btn-danger-color: #e11d48;
+  --btn-danger-border: rgba(244, 63, 94, 0.34);
+
+  --btn-focus-border: #0284c7;
+
+  --seg-bg: #e7eff8;
+  --seg-border: rgba(2, 132, 199, 0.18);
+  --seg-item-color: #475569;
+  --seg-item-hover-color: #0f172a;
+  --seg-active-bg: #ffffff;
+  --seg-active-color: #0369a1;
+  --seg-active-border: rgba(2, 132, 199, 0.36);
+
+  --continuing-bg: linear-gradient(135deg, rgba(2, 132, 199, 0.12), rgba(20, 184, 166, 0.12));
+  --continuing-color: #0369a1;
+  --continuing-border: rgba(2, 132, 199, 0.42);
+
+  --media-badge-res-bg: #e0f2fe;
+  --media-badge-res-color: #0369a1;
+  --media-badge-res-border: #38bdf8;
+
+  --media-badge-hdr-bg: #fef3c7;
+  --media-badge-hdr-color: #b45309;
+  --media-badge-hdr-border: #f59e0b;
+
+  --media-badge-dv-bg: #f3e8ff;
+  --media-badge-dv-color: #7e22ce;
+  --media-badge-dv-border: #c084fc;
+
+  --media-badge-codec-bg: #d1fae5;
+  --media-badge-codec-color: #047857;
+  --media-badge-codec-border: #34d399;
+
+  --media-badge-audio-bg: #dbeafe;
+  --media-badge-audio-color: #1d4ed8;
+  --media-badge-audio-border: #60a5fa;
+
+  --media-badge-container-bg: #f1f5f9;
+  --media-badge-container-color: #334155;
+  --media-badge-container-border: #cbd5e1;
+
+  --media-badge-versions-bg: #ffe4e6;
+  --media-badge-versions-color: #be123c;
+  --media-badge-versions-border: #fb7185;
+}
+
+.n-continuing-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2dd4bf;
+  box-shadow: 0 0 8px #2dd4bf;
+  animation: gc-live-dot 2s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .n-continuing-badge::before {
+  background: #0284c7;
+  box-shadow: 0 0 6px rgba(2, 132, 199, 0.55);
+}
+
+.item--media-badges .item__rating {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.48);
+  color: #fde68a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+:root[data-theme='light'] .item--media-badges .item__rating {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #b45309;
+}
+
+.item:has(.item__backdrop) .item-back {
+  margin: 10px 0 0 12px;
+  background: rgba(11, 18, 33, 0.78);
+  color: #ecf2fa;
+  --n-border-color: rgba(45, 212, 191, 0.44);
+}
+
+:root[data-theme='light'] .item:has(.item__backdrop) .item-back {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  --n-border-color: rgba(2, 132, 199, 0.36);
+}
+
+@keyframes gc-live-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
 }

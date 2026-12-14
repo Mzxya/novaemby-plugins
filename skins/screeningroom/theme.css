@@ -339,3 +339,133 @@
     padding-inline: 0;
   }
 }
+
+/* ---------- 胶片放映厅彩色媒体信息、评分、按钮与连载中样式 ---------- */
+:root {
+  /* 暗色胶片金 / 暖琥珀 / 放映厅高级感彩色规格徽章 */
+  --media-badge-radius: 7px;
+  --media-badge-padding: 3px 9px;
+  --media-badge-font-weight: 660;
+  --media-badge-letter-spacing: 0.03em;
+
+  --media-badge-res-bg: rgba(227, 185, 129, 0.18);
+  --media-badge-res-color: #f4d3a1;
+  --media-badge-res-border: rgba(227, 185, 129, 0.44);
+
+  --media-badge-hdr-bg: rgba(245, 158, 11, 0.18);
+  --media-badge-hdr-color: #fcd34d;
+  --media-badge-hdr-border: rgba(245, 158, 11, 0.42);
+
+  --media-badge-dv-bg: rgba(168, 85, 247, 0.22);
+  --media-badge-dv-color: #e9d5ff;
+  --media-badge-dv-border: rgba(192, 132, 252, 0.48);
+
+  --media-badge-codec-bg: rgba(16, 185, 129, 0.16);
+  --media-badge-codec-color: #6ee7b7;
+  --media-badge-codec-border: rgba(52, 211, 153, 0.36);
+
+  --media-badge-audio-bg: rgba(56, 189, 248, 0.16);
+  --media-badge-audio-color: #93c5fd;
+  --media-badge-audio-border: rgba(96, 165, 250, 0.38);
+
+  --media-badge-container-bg: rgba(148, 163, 184, 0.15);
+  --media-badge-container-color: #d6cfc5;
+  --media-badge-container-border: rgba(148, 163, 184, 0.32);
+
+  --media-badge-versions-bg: rgba(244, 114, 182, 0.18);
+  --media-badge-versions-color: #fbcfe8;
+  --media-badge-versions-border: rgba(244, 114, 182, 0.4);
+
+  --media-badge-poster-res-bg: rgba(28, 24, 19, 0.8);
+  --media-badge-poster-res-color: #f6d59e;
+  --media-badge-poster-res-border: rgba(227, 185, 129, 0.56);
+
+  --media-badge-poster-hdr-bg: rgba(34, 24, 12, 0.82);
+  --media-badge-poster-hdr-color: #fde68a;
+  --media-badge-poster-hdr-border: rgba(245, 158, 11, 0.55);
+
+  --media-badge-poster-dv-bg: rgba(44, 20, 62, 0.84);
+  --media-badge-poster-dv-color: #f3e8ff;
+  --media-badge-poster-dv-border: rgba(192, 132, 252, 0.58);
+
+  --media-badge-poster-codec-bg: rgba(12, 34, 28, 0.82);
+  --media-badge-poster-codec-color: #a7f3d0;
+  --media-badge-poster-codec-border: rgba(52, 211, 153, 0.48);
+
+  --media-badge-rating-bg: rgba(22, 24, 27, 0.82);
+  --media-badge-rating-color: #f8e3be;
+  --media-badge-rating-border: rgba(227, 185, 129, 0.48);
+  --media-badge-rating-star: #f5b951;
+  --media-badge-rating-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+
+  /* 放映厅丝绒感按钮与连载徽章 */
+  --btn-secondary-bg: color-mix(in srgb, var(--surface) 88%, var(--bg));
+  --btn-secondary-border: color-mix(in srgb, var(--accent) 26%, var(--border));
+  --btn-secondary-hover-bg: color-mix(in srgb, var(--accent) 12%, var(--surface-2));
+  --btn-secondary-hover-border: color-mix(in srgb, var(--accent) 52%, var(--border));
+  --btn-primary-border: color-mix(in srgb, var(--accent) 70%, #fff);
+
+  --continuing-bg: color-mix(in srgb, var(--accent) 20%, rgba(28, 31, 35, 0.92));
+  --continuing-color: color-mix(in srgb, var(--accent) 82%, #fff);
+  --continuing-border: color-mix(in srgb, var(--accent) 52%, transparent);
+  --continuing-padding: 3px 8px;
+  --continuing-letter-spacing: 0.03em;
+}
+
+:root[data-theme='light'] {
+  --media-badge-res-bg: #fef3c7;
+  --media-badge-res-color: #92400e;
+  --media-badge-res-border: #f59e0b;
+
+  --media-badge-hdr-bg: #ffedd5;
+  --media-badge-hdr-color: #9a3412;
+  --media-badge-hdr-border: #fb923c;
+
+  --media-badge-dv-bg: #f3e8ff;
+  --media-badge-dv-color: #6b21a8;
+  --media-badge-dv-border: #c084fc;
+
+  --media-badge-codec-bg: #d1fae5;
+  --media-badge-codec-color: #065f46;
+  --media-badge-codec-border: #34d399;
+
+  --media-badge-audio-bg: #dbeafe;
+  --media-badge-audio-color: #1e40af;
+  --media-badge-audio-border: #60a5fa;
+
+  --media-badge-container-bg: #f1f5f9;
+  --media-badge-container-color: #334155;
+  --media-badge-container-border: #cbd5e1;
+
+  --media-badge-versions-bg: #fce7f3;
+  --media-badge-versions-color: #9d174d;
+  --media-badge-versions-border: #f472b6;
+
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-border: rgba(20, 21, 24, 0.14);
+  --btn-secondary-hover-bg: #f5f6f8;
+  --btn-secondary-hover-border: color-mix(in srgb, var(--accent) 42%, rgba(20, 21, 24, 0.18));
+  --btn-secondary-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+
+  --continuing-bg: color-mix(in srgb, var(--accent) 12%, #ffffff);
+  --continuing-color: color-mix(in srgb, var(--accent) 82%, #141518);
+  --continuing-border: color-mix(in srgb, var(--accent) 36%, transparent);
+}
+
+.item--media-badges .item__rating {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(245, 185, 81, 0.16);
+  border: 1px solid rgba(245, 185, 81, 0.42);
+  color: #f6c96b;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+:root[data-theme='light'] .item--media-badges .item__rating {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #b45309;
+}

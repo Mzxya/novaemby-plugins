@@ -1,19 +1,217 @@
-.hero {
+/* Nightline · 冬夜放映（协议 3：独立顶栏渐隐 + 冬夜焦点/进度条 + 冰蓝莓红彩色媒体信息、按钮与连载徽章） */
+
+.home-spotlight {
   background-color: #101923;
-  background-image: linear-gradient(90deg, #08111DEB, transparent);
 }
 
-.hero-title {
-  color: #FFF8ED;
+.home-spotlight__shade {
+  background-image: linear-gradient(90deg, #08111deb, transparent);
+}
+
+.home-spotlight__title {
+  color: #fff8ed;
   font-weight: 800;
-  letter-spacing: -.02em;
+  letter-spacing: -0.02em;
 }
 
-.section-title {
+.n-shelf__title {
   font-weight: 700;
-  letter-spacing: -.02em;
+  letter-spacing: -0.02em;
 }
 
-.progress {
-  background-color: #EE8B9B;
+.n-card-item__progress > span {
+  background-color: #ee8b9b;
+}
+
+@media (min-width: 901px) {
+  .shell[data-skin-nav='topbar'] .skin-topbar {
+    border-bottom: 0;
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+  }
+
+  .skin-topbar__link {
+    font-size: var(--fs-md);
+    padding-inline: 8px;
+    border-bottom: 2px solid transparent;
+    box-shadow: none;
+  }
+
+  .skin-topbar__link:hover,
+  .skin-topbar__link.is-active {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .skin-topbar__link.is-active {
+    border-bottom-color: var(--accent);
+    font-size: calc(var(--fs-md) + 1px);
+    font-weight: 700;
+  }
+
+  .skin-topbar__menu {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 84px;
+  }
+}
+
+.shell:not(.shell--admin) .skin-topbar::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 34px;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 84%, transparent), transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(#000, transparent);
+  mask-image: linear-gradient(#000, transparent);
+  pointer-events: none;
+}
+
+/* ---------- 冬夜极光彩色媒体信息、评分、按钮与连载徽章 ---------- */
+:root {
+  --media-badge-radius: 7px;
+  --media-badge-padding: 3px 9px;
+  --media-badge-font-weight: 660;
+  --media-badge-letter-spacing: 0.03em;
+
+  --media-badge-res-bg: rgba(56, 189, 248, 0.18);
+  --media-badge-res-color: #7dd3fc;
+  --media-badge-res-border: rgba(125, 211, 252, 0.44);
+
+  --media-badge-hdr-bg: rgba(251, 191, 36, 0.18);
+  --media-badge-hdr-color: #fde68a;
+  --media-badge-hdr-border: rgba(252, 211, 77, 0.44);
+
+  --media-badge-dv-bg: rgba(168, 85, 247, 0.22);
+  --media-badge-dv-color: #e9d5ff;
+  --media-badge-dv-border: rgba(216, 180, 254, 0.48);
+
+  --media-badge-codec-bg: rgba(45, 212, 191, 0.17);
+  --media-badge-codec-color: #5eead4;
+  --media-badge-codec-border: rgba(94, 234, 212, 0.38);
+
+  --media-badge-audio-bg: rgba(242, 148, 164, 0.20);
+  --media-badge-audio-color: #fbcfe8;
+  --media-badge-audio-border: rgba(242, 148, 164, 0.46);
+
+  --media-badge-container-bg: rgba(148, 163, 184, 0.16);
+  --media-badge-container-color: #cbd5e1;
+  --media-badge-container-border: rgba(148, 163, 184, 0.34);
+
+  --media-badge-versions-bg: rgba(129, 140, 248, 0.20);
+  --media-badge-versions-color: #c7d2fe;
+  --media-badge-versions-border: rgba(165, 180, 252, 0.44);
+
+  --media-badge-poster-res-bg: rgba(14, 27, 42, 0.84);
+  --media-badge-poster-res-color: #93c5fd;
+  --media-badge-poster-res-border: rgba(125, 211, 252, 0.56);
+
+  --media-badge-poster-hdr-bg: rgba(34, 27, 14, 0.84);
+  --media-badge-poster-hdr-color: #fde68a;
+  --media-badge-poster-hdr-border: rgba(251, 191, 36, 0.56);
+
+  --media-badge-poster-dv-bg: rgba(36, 18, 56, 0.86);
+  --media-badge-poster-dv-color: #f3e8ff;
+  --media-badge-poster-dv-border: rgba(192, 132, 252, 0.58);
+
+  --media-badge-poster-codec-bg: rgba(12, 34, 38, 0.84);
+  --media-badge-poster-codec-color: #99f6e4;
+  --media-badge-poster-codec-border: rgba(94, 234, 212, 0.46);
+
+  --media-badge-rating-bg: rgba(16, 25, 35, 0.84);
+  --media-badge-rating-color: #f7f3ec;
+  --media-badge-rating-border: rgba(242, 148, 164, 0.46);
+  --media-badge-rating-star: #fbbf24;
+  --media-badge-rating-shadow: 0 4px 12px rgba(5, 10, 18, 0.4);
+
+  /* 冬夜磨砂按钮与莓红连载徽章 */
+  --btn-primary-bg: linear-gradient(135deg, #f4a3b1 0%, #e0788d 100%);
+  --btn-primary-color: #38101d;
+  --btn-primary-border: rgba(255, 224, 230, 0.44);
+  --btn-primary-shadow: 0 6px 18px rgba(242, 148, 164, 0.24);
+  --btn-primary-hover-opacity: 0.94;
+
+  --btn-secondary-bg: rgba(28, 41, 56, 0.88);
+  --btn-secondary-color: #f7f3ec;
+  --btn-secondary-border: rgba(180, 200, 227, 0.24);
+  --btn-secondary-hover-bg: rgba(39, 57, 77, 0.94);
+  --btn-secondary-hover-border: rgba(242, 148, 164, 0.54);
+
+  --btn-ghost-hover-bg: rgba(180, 200, 227, 0.14);
+  --btn-danger-bg: rgba(244, 63, 94, 0.16);
+  --btn-danger-border: rgba(251, 113, 133, 0.36);
+
+  --seg-bg: rgba(23, 35, 50, 0.9);
+  --seg-border: rgba(180, 200, 227, 0.2);
+  --seg-active-bg: rgba(242, 148, 164, 0.22);
+  --seg-active-color: #ffe4e9;
+  --seg-active-border: rgba(242, 148, 164, 0.46);
+
+  --continuing-bg: rgba(242, 148, 164, 0.18);
+  --continuing-color: #ffd6de;
+  --continuing-border: rgba(242, 148, 164, 0.52);
+  --continuing-padding: 3px 8px;
+  --continuing-letter-spacing: 0.03em;
+}
+
+:root[data-theme='light'] {
+  --media-badge-res-bg: #e0f2fe;
+  --media-badge-res-color: #0369a1;
+  --media-badge-res-border: #38bdf8;
+
+  --media-badge-hdr-bg: #fef3c7;
+  --media-badge-hdr-color: #b45309;
+  --media-badge-hdr-border: #f59e0b;
+
+  --media-badge-dv-bg: #f3e8ff;
+  --media-badge-dv-color: #7e22ce;
+  --media-badge-dv-border: #c084fc;
+
+  --media-badge-codec-bg: #ccfbf1;
+  --media-badge-codec-color: #0f766e;
+  --media-badge-codec-border: #2dd4bf;
+
+  --media-badge-audio-bg: #fce7f3;
+  --media-badge-audio-color: #a13751;
+  --media-badge-audio-border: #f472b6;
+
+  --media-badge-container-bg: #e6ebf3;
+  --media-badge-container-color: #384960;
+  --media-badge-container-border: #cbd4e1;
+
+  --media-badge-versions-bg: #e0e7ff;
+  --media-badge-versions-color: #3730a3;
+  --media-badge-versions-border: #818cf8;
+
+  --btn-primary-bg: linear-gradient(135deg, #b2415d 0%, #8f2d45 100%);
+  --btn-primary-color: #ffffff;
+  --btn-primary-border: rgba(161, 55, 81, 0.28);
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-color: #142238;
+  --btn-secondary-border: #cbd4e1;
+  --btn-secondary-hover-bg: #f1f5fb;
+  --btn-secondary-hover-border: #a13751;
+
+  --continuing-bg: rgba(161, 55, 81, 0.12);
+  --continuing-color: #a13751;
+  --continuing-border: rgba(161, 55, 81, 0.38);
+}
+
+.item--media-badges .item__rating {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  color: #fde68a;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+:root[data-theme='light'] .item--media-badges .item__rating {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #b45309;
 }
