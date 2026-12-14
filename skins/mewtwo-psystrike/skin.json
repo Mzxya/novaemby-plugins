@@ -1,0 +1,88 @@
+{
+  "id": "mewtwo-psystrike",
+  "name": "超梦 · 精神击破",
+  "version": "1.0.0",
+  "protocol": 3,
+  "minServerVersion": "0.17.90",
+  "author": "NovaEmby",
+  "description": "宝可梦 No.150 超梦。大师球解封，念力环与棱晶在新岛实验室上空交汇。紫黑「日蚀」与冰蓝「极光」双主题，配备图鉴式首页、分屏登录、全站控件和媒体规格徽章。支持减少动态效果。",
+  "colorScheme": "dark",
+  "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
+  "dark": {
+    "background": "#0B0919", "elevated": "#131027", "surface": "#1B1634",
+    "mutedSurface": "#251D42", "raisedSurface": "#352857", "text": "#F7F5FF",
+    "secondary": "#D3C9EA", "muted": "#A89EC7", "line": "#393053",
+    "accent": "#C4A4FF", "onAccent": "#211037", "glow": "#FD7BCB"
+  },
+  "light": {
+    "background": "#F4F3FF", "elevated": "#FAFAFF", "surface": "#FFFFFF",
+    "mutedSurface": "#EDE9FC", "raisedSurface": "#E3DCFA", "text": "#241843",
+    "secondary": "#4E456D", "muted": "#6B6089", "line": "#D7D0EE",
+    "accent": "#6D35CC", "onAccent": "#FFFFFF", "glow": "#B62A84"
+  },
+  "layout": {
+    "navigation": "sidebar", "home": "spotlight", "libraries": "shelves", "detail": "cinema",
+    "typography": "rounded", "width": 1560, "rhythm": 4, "radius": 18
+  },
+  "design": {
+    "homeOrder": ["libraries", "resume", "nextUp", "latest", "stats"],
+    "navigation": ["home", "libraries", "search", "favorites"],
+    "detailStyle": "tactical", "adminSectionLabel": "新岛研究所",
+    "motion": "fade", "resumeMeta": true, "libraryTitle": false,
+    "cardsPerRow": { "resume": 4, "latest": 7, "libraries": 5 },
+    "cardRatios": { "resume": "wide", "latest": "poster", "libraries": "wide" },
+    "assets": {
+      "preview": "preview.webp", "eclipse": "mewtwo-eclipse.jpg", "aurora": "mewtwo-aurora.jpg",
+      "masterBall": "master.svg", "mind": "mind.svg", "ring": "orbit.svg", "helix": "helix.svg",
+      "shards": "fragments.svg", "sleep": "sleep.svg",
+      "sectionIcon": "mind.svg", "libraryBadge": "master.svg",
+      "moviesIcon": "movies.svg", "seriesIcon": "series.svg", "episodesIcon": "episodes.svg",
+      "footerDecoration": "signal.svg"
+    },
+    "slots": {
+      "bootSplash": {
+        "enabled": true, "durationMs": 1580, "beamReveal": true, "emblemAsset": "masterBall",
+        "brandCode": "MEWTWO   /   0150",
+        "bootLines": ["解析基因序列", "同步精神波动", "大师球已解封"]
+      },
+      "authLayout": {
+        "style": "split", "topHeading": "NEW ISLAND", "topCoords": "KANTO   /   150",
+        "portraitAsset": "eclipse", "portraitLightAsset": "aurora", "emblemAsset": "masterBall",
+        "overlayAsset": "shards", "radarAsset": "ring", "portraitBadge": "PSYCHIC",
+        "portraitTitle": "NO. 0150    /    基因宝可梦", "portraitUnit": "MEWTWO",
+        "portraitCode": "精神击破    /    PSYSTRIKE", "formTitle": "新岛研究所",
+        "telemetryItems": ["属性:超能力", "身高:2.0 m", "体重:122 kg"],
+        "footerDockText": "NOVAEMBY   ×   MEWTWO", "showThemeToggle": true
+      },
+      "hudTop": {
+        "enabled": true, "leftLabel": "NEW ISLAND", "centerText": "M E W T W O     /     遗传基因研究所", "rightLabel": "KANTO"
+      },
+      "sidebarHeader": {
+        "enabled": true, "emblemAsset": "masterBall", "title": "超梦", "subtitle": "MEWTWO", "statusBadge": "150", "showThemeToggle": true
+      },
+      "sidebarFooter": {
+        "enabled": true, "label": "精神力", "value": "150 / 150", "progress": 100, "code": "PSYSTRIKE    ◆    MAX"
+      },
+      "homeDeck": {
+        "enabled": true, "replaceSpotlight": true, "darkAsset": "eclipse", "lightAsset": "aurora",
+        "radarAsset": "ring", "overlayAsset": "shards", "kicker": "超梦   /   NO. 0150   MEWTWO",
+        "title": "精神击破", "unitCode": "超能力", "statusBadge": "念力场", "showTelemetry": true
+      },
+      "dashboardHero": {
+        "enabled": true, "darkAsset": "eclipse", "lightAsset": "aurora",
+        "kicker": "NEW ISLAND   /   LAB 150", "title": "新岛研究所",
+        "badges": ["MEWTWO", "基因宝可梦", "超能力"], "compactOnMobile": true
+      },
+      "statsDeck": {
+        "style": "tactical", "headerCode": "新岛图鉴", "tags": ["NO. 0150", "PSYCHIC"]
+      },
+      "emptyState": {
+        "asset": "sleep", "title": "念力感知范围内暂无信号", "caption": "这里暂时没有可显示的内容。"
+      },
+      "viewportFlanks": {
+        "enabled": true, "leftAsset": "helix", "rightAsset": "helix", "opacity": 0.48
+      }
+    }
+  }
+}
