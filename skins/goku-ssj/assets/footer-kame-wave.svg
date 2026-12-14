@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 68">
+  <defs>
+    <linearGradient id="fk-beam" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#38D9FF" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#38D9FF" stop-opacity="0.75"/>
+      <stop offset="44%" stop-color="#FFD426" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="56%" stop-color="#FFD426" stop-opacity="0.95"/>
+      <stop offset="78%" stop-color="#FF6B1A" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FF6B1A" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="fk-orb" cx="38%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="42%" stop-color="#FFD426"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </radialGradient>
+    <radialGradient id="fk-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#38D9FF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38D9FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="20" y="32" width="600" height="4" rx="2" fill="url(#fk-beam)"/>
+  <path d="M 80 34 Q 160 12 240 34 T 400 34 T 560 34" fill="none" stroke="#38D9FF" stroke-opacity="0.45" stroke-width="1.4"/>
+  <path d="M 80 34 Q 160 56 240 34 T 400 34 T 560 34" fill="none" stroke="#FFD426" stroke-opacity="0.48" stroke-width="1.4"/>
+  <circle cx="320" cy="34" r="28" fill="url(#fk-core)"/>
+  <g stroke="#FFF3B0" stroke-width="1.1">
+    <circle cx="152" cy="34" r="8.5" fill="url(#fk-orb)"/>
+    <circle cx="206" cy="34" r="9.5" fill="url(#fk-orb)"/>
+    <circle cx="262" cy="34" r="10.5" fill="url(#fk-orb)"/>
+    <circle cx="320" cy="34" r="14" fill="url(#fk-orb)" stroke-width="1.6"/>
+    <circle cx="378" cy="34" r="10.5" fill="url(#fk-orb)"/>
+    <circle cx="434" cy="34" r="9.5" fill="url(#fk-orb)"/>
+    <circle cx="488" cy="34" r="8.5" fill="url(#fk-orb)"/>
+  </g>
+  <g fill="#DC1C13">
+    <circle cx="152" cy="34" r="1.8"/>
+    <circle cx="203" cy="34" r="1.5"/>
+    <circle cx="209" cy="34" r="1.5"/>
+    <circle cx="262" cy="30.5" r="1.5"/>
+    <circle cx="259" cy="36.5" r="1.5"/>
+    <circle cx="265" cy="36.5" r="1.5"/>
+    <circle cx="316.5" cy="30.5" r="2"/>
+    <circle cx="323.5" cy="30.5" r="2"/>
+    <circle cx="316.5" cy="37.5" r="2"/>
+    <circle cx="323.5" cy="37.5" r="2"/>
+    <circle cx="378" cy="34" r="1.4"/>
+    <circle cx="374.5" cy="30.5" r="1.3"/>
+    <circle cx="381.5" cy="30.5" r="1.3"/>
+    <circle cx="374.5" cy="37.5" r="1.3"/>
+    <circle cx="381.5" cy="37.5" r="1.3"/>
+    <circle cx="431" cy="31" r="1.3"/>
+    <circle cx="437" cy="31" r="1.3"/>
+    <circle cx="431" cy="37" r="1.3"/>
+    <circle cx="437" cy="37" r="1.3"/>
+    <circle cx="434" cy="34" r="1.3"/>
+    <circle cx="488" cy="34" r="1.2"/>
+    <circle cx="484.5" cy="31" r="1.1"/>
+    <circle cx="491.5" cy="31" r="1.1"/>
+    <circle cx="484.5" cy="37" r="1.1"/>
+    <circle cx="491.5" cy="37" r="1.1"/>
+    <circle cx="488" cy="29.5" r="1.1"/>
+    <circle cx="488" cy="38.5" r="1.1"/>
+  </g>
+</svg>

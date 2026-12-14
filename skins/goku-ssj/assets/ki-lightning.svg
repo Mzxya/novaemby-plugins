@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="kl-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="kl-gold" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF6B1A" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#FFD426"/>
+      <stop offset="100%" stop-color="#FFFCE0"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="84,124 136,158 118,186 184,228 164,254 216,288" stroke="#0EA5E9" stroke-opacity="0.42" stroke-width="6.5"/>
+    <polyline points="84,124 136,158 118,186 184,228 164,254 216,288" stroke="url(#kl-cyan)" stroke-width="2.4"/>
+    <polyline points="516,112 462,160 486,184 422,232 444,254 388,296" stroke="#0EA5E9" stroke-opacity="0.4" stroke-width="6"/>
+    <polyline points="516,112 462,160 486,184 422,232 444,254 388,296" stroke="url(#kl-cyan)" stroke-width="2.2"/>
+    <polyline points="104,486 154,432 138,408 198,368 182,344 228,314" stroke="#FFD426" stroke-opacity="0.38" stroke-width="6"/>
+    <polyline points="104,486 154,432 138,408 198,368 182,344 228,314" stroke="url(#kl-gold)" stroke-width="2.2"/>
+    <polyline points="498,478 446,428 468,402 410,362 426,336 376,306" stroke="#0EA5E9" stroke-opacity="0.38" stroke-width="5.5"/>
+    <polyline points="498,478 446,428 468,402 410,362 426,336 376,306" stroke="url(#kl-cyan)" stroke-width="2.1"/>
+    <polyline points="266,48 292,108 274,126 308,182" stroke="#FFD426" stroke-opacity="0.42" stroke-width="5"/>
+    <polyline points="266,48 292,108 274,126 308,182" stroke="#FFFCE0" stroke-width="2"/>
+    <polyline points="354,548 326,488 344,466 312,414" stroke="#38D9FF" stroke-opacity="0.42" stroke-width="5"/>
+    <polyline points="354,548 326,488 344,466 312,414" stroke="#FFFFFF" stroke-width="1.8"/>
+  </g>
+  <g fill="#FFFCE0" fill-opacity="0.88">
+    <polygon points="158,92 162,104 174,108 162,112 158,124 154,112 142,108 154,104"/>
+    <polygon points="452,482 455,492 465,495 455,498 452,508 449,498 439,495 449,492"/>
+    <polygon points="484,264 487,272 495,275 487,278 484,286 481,278 473,275 481,272" fill="#67E8F9"/>
+    <polygon points="116,324 119,332 127,335 119,338 116,346 113,338 105,335 113,332" fill="#FFD426"/>
+  </g>
+</svg>

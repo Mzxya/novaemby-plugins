@@ -1,0 +1,2303 @@
+/* ============================================================================
+ * 超级赛亚人 · Son Goku SSJ（协议 3 全槽位旗舰动效皮肤）
+ * 视觉基因：超赛炽金 #FFD426 × 龟仙烈焰橙 #FF6B1A × 龟派气功苍青 #38D9FF × 神龙翡翠 #34D399
+ * 双模觉醒：暗色「那美克星觉醒 · Namek Awakening SSJ」 / 亮色「龟仙流烈阳 · Kame House Solar」
+ * ============================================================================ */
+
+/* ---------- 1. 核心能量变量与全站 0.17.90 控件 Token ---------- */
+:root {
+  --ssj-gold: #ffd426;
+  --ssj-gold-hi: #fff3a1;
+  --ssj-flame: #ff6b1a;
+  --ssj-kame: #38d9ff;
+  --ssj-shenron: #34d399;
+  --ssj-kaioken: #ff3b5c;
+  --ssj-god: #c084fc;
+  --ssj-edge: color-mix(in srgb, var(--accent) 26%, var(--border));
+  --ssj-focus: color-mix(in srgb, var(--accent) 62%, var(--border));
+  --ssj-mist: color-mix(in srgb, var(--accent) 11%, transparent);
+  --ssj-halo: color-mix(in srgb, var(--accent) 30%, transparent);
+  --ssj-beam: linear-gradient(90deg, var(--ssj-flame), var(--accent) 35%, var(--ssj-gold-hi) 52%, var(--ssj-kame) 78%, var(--accent));
+  --ssj-charge: linear-gradient(135deg, #fff08a 0%, var(--accent) 44%, var(--ssj-flame) 100%);
+  --ssj-glass: color-mix(in srgb, var(--surface) 84%, transparent);
+  --ssj-wash: radial-gradient(ellipse 85% 65% at 0% 0%, var(--ssj-mist), transparent 72%), var(--surface);
+  --ssj-shadow: 0 22px 62px rgba(4, 3, 12, 0.56);
+
+  /* 全站按钮 4 变体（暗色：那美克星觉醒） */
+  --btn-font: var(--font);
+  --btn-font-weight: 700;
+  --btn-letter-spacing: 0.03em;
+  --btn-focus-border: var(--ssj-kame);
+
+  --btn-primary-bg: var(--ssj-charge);
+  --btn-primary-color: var(--accent-contrast);
+  --btn-primary-border: rgba(255, 248, 196, 0.72);
+  --btn-primary-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 36%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --btn-primary-hover-opacity: 1;
+  --btn-primary-hover-bg: linear-gradient(135deg, #fff7b8 0%, var(--accent) 42%, #ff7b24 100%);
+  --btn-primary-hover-border: #ffffff;
+  --btn-primary-hover-shadow: 0 12px 32px color-mix(in srgb, var(--accent) 52%, transparent), 0 0 20px rgba(56, 217, 255, 0.28);
+
+  --btn-secondary-bg: linear-gradient(180deg, rgba(34, 27, 53, 0.94) 0%, rgba(20, 15, 34, 0.96) 100%);
+  --btn-secondary-color: var(--text);
+  --btn-secondary-border: var(--ssj-edge);
+  --btn-secondary-shadow: 0 4px 14px rgba(4, 3, 12, 0.44);
+  --btn-secondary-hover-bg: linear-gradient(180deg, rgba(46, 36, 72, 0.96) 0%, rgba(28, 21, 46, 0.98) 100%);
+  --btn-secondary-hover-color: var(--ssj-gold-hi);
+  --btn-secondary-hover-border: var(--accent);
+  --btn-secondary-hover-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 26%, transparent);
+
+  --btn-ghost-bg: transparent;
+  --btn-ghost-color: var(--text-2);
+  --btn-ghost-border: transparent;
+  --btn-ghost-hover-bg: var(--ssj-mist);
+  --btn-ghost-hover-color: var(--accent);
+  --btn-ghost-hover-border: var(--ssj-edge);
+
+  --btn-danger-bg: rgba(255, 59, 92, 0.18);
+  --btn-danger-color: #fda4af;
+  --btn-danger-border: rgba(255, 59, 92, 0.5);
+  --btn-danger-hover-bg: linear-gradient(135deg, #ff3b5c 0%, #dc2626 100%);
+  --btn-danger-hover-color: #ffffff;
+  --btn-danger-hover-border: rgba(254, 205, 211, 0.8);
+
+  /* 分段与下拉 */
+  --seg-bg: rgba(17, 14, 29, 0.94);
+  --seg-border: var(--ssj-edge);
+  --seg-item-color: var(--text-2);
+  --seg-item-hover-color: var(--text);
+  --seg-active-bg: linear-gradient(135deg, color-mix(in srgb, var(--accent) 28%, transparent), rgba(255, 107, 26, 0.24));
+  --seg-active-color: var(--ssj-gold-hi);
+  --seg-active-border: var(--ssj-focus);
+  --seg-active-shadow: 0 2px 12px color-mix(in srgb, var(--accent) 24%, transparent);
+
+  --select-bg: linear-gradient(180deg, rgba(34, 27, 53, 0.94) 0%, rgba(20, 15, 34, 0.96) 100%);
+  --select-border: var(--ssj-edge);
+  --select-hover-border: var(--ssj-focus);
+  --select-focus-border: var(--accent);
+  --select-shadow: inset 0 1px 0 rgba(255, 248, 196, 0.08);
+
+  /* 连载中徽章（超赛金焰 × 脉动四星红光核） */
+  --continuing-bg: linear-gradient(135deg, rgba(255, 212, 38, 0.22), rgba(255, 107, 26, 0.2));
+  --continuing-color: #fff3a1;
+  --continuing-border: rgba(255, 212, 38, 0.68);
+  --continuing-font: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  --continuing-font-size: 10.5px;
+  --continuing-font-weight: 750;
+  --continuing-letter-spacing: 0.06em;
+  --continuing-padding: 3px 8px 3px 7px;
+  --continuing-gap: 5px;
+  --continuing-shadow: 0 0 14px rgba(255, 212, 38, 0.24);
+
+  /* 龙珠能量系彩色媒体规格徽章 & 龙珠金星评分（暗色） */
+  --media-badge-font: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  --media-badge-radius: 7px;
+  --media-badge-padding: 3px 9px;
+  --media-badge-font-size: 11px;
+  --media-badge-font-weight: 750;
+  --media-badge-letter-spacing: 0.04em;
+  --media-badge-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  /* 4K / 分辨率 -> 超赛炽金 */
+  --media-badge-res-bg: rgba(255, 212, 38, 0.22);
+  --media-badge-res-color: #fff3a1;
+  --media-badge-res-border: rgba(255, 212, 38, 0.62);
+
+  /* HDR -> 龟仙道服烈焰橙 */
+  --media-badge-hdr-bg: rgba(255, 107, 26, 0.24);
+  --media-badge-hdr-color: #ffd7b5;
+  --media-badge-hdr-border: rgba(255, 107, 26, 0.6);
+
+  /* Dolby Vision -> 自在极意紫金 */
+  --media-badge-dv-bg: rgba(192, 132, 252, 0.24);
+  --media-badge-dv-color: #f3e8ff;
+  --media-badge-dv-border: rgba(192, 132, 252, 0.58);
+
+  /* HEVC / AV1 -> 神龙翡翠绿 */
+  --media-badge-codec-bg: rgba(52, 211, 153, 0.2);
+  --media-badge-codec-color: #a7f3d0;
+  --media-badge-codec-border: rgba(52, 211, 153, 0.52);
+
+  /* Atmos / 音频 -> 龟派气功苍青 */
+  --media-badge-audio-bg: rgba(56, 217, 255, 0.2);
+  --media-badge-audio-color: #cffafe;
+  --media-badge-audio-border: rgba(56, 217, 255, 0.54);
+
+  /* MKV / 容器 -> 胶囊公司钛银 */
+  --media-badge-container-bg: rgba(168, 162, 186, 0.18);
+  --media-badge-container-color: #ece9f6;
+  --media-badge-container-border: rgba(168, 162, 186, 0.38);
+
+  /* 多版本 -> 界王拳赤红 */
+  --media-badge-versions-bg: rgba(255, 59, 92, 0.24);
+  --media-badge-versions-color: #fecdd3;
+  --media-badge-versions-border: rgba(255, 59, 92, 0.56);
+
+  /* 海报卡片浮层徽章 */
+  --media-badge-poster-padding: 2px 6px;
+  --media-badge-poster-radius: 5px;
+  --media-badge-poster-font-size: 10px;
+  --media-badge-poster-font-weight: 750;
+  --media-badge-poster-res-bg: rgba(32, 22, 4, 0.9);
+  --media-badge-poster-res-color: #fff3a1;
+  --media-badge-poster-res-border: rgba(255, 212, 38, 0.8);
+  --media-badge-poster-hdr-bg: rgba(46, 18, 4, 0.9);
+  --media-badge-poster-hdr-color: #fed7aa;
+  --media-badge-poster-hdr-border: rgba(255, 107, 26, 0.78);
+  --media-badge-poster-dv-bg: rgba(38, 14, 58, 0.9);
+  --media-badge-poster-dv-color: #f3e8ff;
+  --media-badge-poster-dv-border: rgba(192, 132, 252, 0.78);
+  --media-badge-poster-codec-bg: rgba(6, 36, 28, 0.9);
+  --media-badge-poster-codec-color: #a7f3d0;
+  --media-badge-poster-codec-border: rgba(52, 211, 153, 0.7);
+
+  /* 评分：四星龙珠金星章 */
+  --media-badge-rating-bg: rgba(14, 10, 26, 0.9);
+  --media-badge-rating-color: #fff5b8;
+  --media-badge-rating-border: rgba(255, 212, 38, 0.78);
+  --media-badge-rating-star: #ffd426;
+  --media-badge-rating-shadow: 0 4px 16px rgba(0, 0, 0, 0.52), 0 0 12px rgba(255, 212, 38, 0.28);
+}
+
+:root[data-theme='light'] {
+  --ssj-gold: #d97706;
+  --ssj-gold-hi: #b45309;
+  --ssj-flame: #ea580c;
+  --ssj-kame: #0284c7;
+  --ssj-shenron: #059669;
+  --ssj-kaioken: #dc2626;
+  --ssj-god: #7e22ce;
+  --ssj-charge: linear-gradient(135deg, #f59e0b 0%, var(--accent) 56%, #dc2626 100%);
+  --ssj-beam: linear-gradient(90deg, #ea580c, #f59e0b 36%, #fde047 52%, #0284c7 80%, #ea580c);
+  --ssj-glass: rgba(255, 253, 245, 0.9);
+  --ssj-shadow: 0 18px 46px rgba(146, 64, 14, 0.12);
+
+  --btn-primary-bg: var(--ssj-charge);
+  --btn-primary-color: #ffffff;
+  --btn-primary-border: rgba(180, 83, 9, 0.36);
+  --btn-primary-shadow: 0 6px 20px rgba(234, 88, 12, 0.3);
+  --btn-primary-hover-bg: linear-gradient(135deg, #facc15 0%, #ea580c 60%, #c2410c 100%);
+  --btn-primary-hover-border: rgba(154, 52, 18, 0.7);
+  --btn-primary-hover-shadow: 0 10px 26px rgba(234, 88, 12, 0.42);
+
+  --btn-secondary-bg: linear-gradient(180deg, #ffffff 0%, #fff8e6 100%);
+  --btn-secondary-color: #1e1409;
+  --btn-secondary-border: rgba(217, 119, 6, 0.3);
+  --btn-secondary-shadow: 0 2px 8px rgba(146, 64, 14, 0.08);
+  --btn-secondary-hover-bg: linear-gradient(180deg, #ffffff 0%, #fef0c7 100%);
+  --btn-secondary-hover-color: #c2410c;
+  --btn-secondary-hover-border: rgba(234, 88, 12, 0.62);
+  --btn-secondary-hover-shadow: 0 6px 16px rgba(234, 88, 12, 0.16);
+
+  --btn-ghost-color: #543e22;
+  --btn-ghost-hover-bg: rgba(234, 88, 12, 0.1);
+  --btn-ghost-hover-color: #c2410c;
+  --btn-ghost-hover-border: rgba(234, 88, 12, 0.28);
+
+  --btn-danger-bg: rgba(220, 38, 38, 0.1);
+  --btn-danger-color: #dc2626;
+  --btn-danger-border: rgba(220, 38, 38, 0.36);
+
+  --btn-focus-border: #0284c7;
+
+  --seg-bg: #fef0c7;
+  --seg-border: rgba(217, 119, 6, 0.24);
+  --seg-item-color: #6b4e28;
+  --seg-item-hover-color: #1e1409;
+  --seg-active-bg: #ffffff;
+  --seg-active-color: #c2410c;
+  --seg-active-border: rgba(234, 88, 12, 0.48);
+  --seg-active-shadow: 0 2px 8px rgba(146, 64, 14, 0.1);
+
+  --select-bg: linear-gradient(180deg, #ffffff 0%, #fff8e6 100%);
+  --select-border: rgba(217, 119, 6, 0.3);
+  --select-hover-border: rgba(234, 88, 12, 0.62);
+  --select-focus-border: #ea580c;
+
+  --continuing-bg: linear-gradient(135deg, #fef08a 0%, #fed7aa 100%);
+  --continuing-color: #9a3412;
+  --continuing-border: #ea580c;
+  --continuing-shadow: 0 2px 10px rgba(234, 88, 12, 0.22);
+
+  --media-badge-res-bg: #fef9c3;
+  --media-badge-res-color: #92400e;
+  --media-badge-res-border: #eab308;
+  --media-badge-hdr-bg: #ffedd5;
+  --media-badge-hdr-color: #c2410c;
+  --media-badge-hdr-border: #fb923c;
+  --media-badge-dv-bg: #f3e8ff;
+  --media-badge-dv-color: #7e22ce;
+  --media-badge-dv-border: #c084fc;
+  --media-badge-codec-bg: #d1fae5;
+  --media-badge-codec-color: #047857;
+  --media-badge-codec-border: #34d399;
+  --media-badge-audio-bg: #e0f2fe;
+  --media-badge-audio-color: #0369a1;
+  --media-badge-audio-border: #38bdf8;
+  --media-badge-container-bg: #f1f5f9;
+  --media-badge-container-color: #334155;
+  --media-badge-container-border: #cbd5e1;
+  --media-badge-versions-bg: #ffe4e6;
+  --media-badge-versions-color: #be123c;
+  --media-badge-versions-border: #fb7185;
+}
+
+/* ---------- 2. 全局超赛能量场背景与文字选区 ---------- */
+::selection {
+  background: color-mix(in srgb, var(--accent) 36%, transparent);
+  color: var(--text);
+}
+
+.shell {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 68% 44% at 84% -6%, rgba(255, 212, 38, 0.16), transparent 62%),
+    radial-gradient(ellipse 46% 36% at 8% 102%, rgba(255, 107, 26, 0.14), transparent 60%),
+    radial-gradient(ellipse 44% 32% at 52% -8%, rgba(56, 217, 255, 0.13), transparent 64%),
+    radial-gradient(circle at 50% 50%, rgba(255, 212, 38, 0.15) 1px, transparent 1px);
+  background-size: auto, auto, auto, 30px 30px;
+}
+
+:root[data-theme='light'] .shell {
+  background-image:
+    radial-gradient(ellipse 70% 46% at 86% -6%, rgba(250, 204, 21, 0.25), transparent 60%),
+    radial-gradient(ellipse 48% 36% at 6% 102%, rgba(234, 88, 12, 0.11), transparent 58%),
+    radial-gradient(ellipse 46% 32% at 48% -8%, rgba(2, 132, 199, 0.12), transparent 62%),
+    radial-gradient(circle at 50% 50%, rgba(217, 119, 6, 0.17) 1px, transparent 1px);
+  background-size: auto, auto, auto, 28px 28px;
+}
+
+.shell--admin > .main {
+  background: transparent !important;
+}
+
+/* ---------- 3. 开场仪式：超赛四星球蓄能爆气 × 龟派气功破界揭幕 ---------- */
+.skin-boot {
+  background: transparent;
+}
+
+.skin-boot__curtain {
+  background:
+    radial-gradient(ellipse 84% 64% at 50% 48%, rgba(255, 212, 38, 0.36) 0%, rgba(255, 107, 26, 0.18) 26%, rgba(16, 11, 32, 0.96) 56%, #06050c 88%),
+    #06050c;
+  background-size: 200% 100%;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 460ms ease;
+}
+
+.skin-boot__curtain--left {
+  background-position: left center;
+}
+
+.skin-boot__curtain--right {
+  background-position: right center;
+}
+
+.skin-boot__curtain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: skin-asset("ki-lightning.svg") center / min(740px, 90vw) auto no-repeat;
+  opacity: 0.46;
+  animation: ssj-lightning-flash 1.1s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.skin-boot__beam-line {
+  width: 6px;
+  z-index: 4;
+  background: linear-gradient(180deg, transparent 2%, #38d9ff 18%, #ffd426 38%, #ffffff 50%, #ffd426 62%, #ff6b1a 82%, transparent 98%);
+  box-shadow:
+    0 0 18px #ffffff,
+    0 0 44px #ffd426,
+    0 0 96px #ff6b1a,
+    0 0 150px #38d9ff;
+}
+
+.skin-boot--parting .skin-boot__beam-line {
+  transform: translateX(-50%) scaleY(1) scaleX(4.2);
+}
+
+.skin-boot__core {
+  color: #fffbeb;
+  gap: 16px;
+}
+
+.skin-boot--parting .skin-boot__core {
+  opacity: 0;
+  transform: scale(1.42);
+}
+
+.skin-boot__reticle {
+  position: relative;
+  width: min(216px, 52vw);
+  height: min(216px, 52vw);
+  display: grid;
+  place-items: center;
+}
+
+/* 爆气双层扩散冲击波（金色气浪 + 苍青龟派气功波） */
+.skin-boot__reticle::before,
+.skin-boot__reticle::after {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  border: 2px solid #ffd426;
+  box-shadow: 0 0 34px #ffd426, inset 0 0 28px rgba(255, 107, 26, 0.65);
+  animation: ssj-shockwave 1.3s ease-out infinite;
+}
+
+.skin-boot__reticle::after {
+  border-color: #38d9ff;
+  box-shadow: 0 0 30px #38d9ff, inset 0 0 24px rgba(56, 217, 255, 0.55);
+  animation-delay: 0.62s;
+}
+
+.skin-boot__ring--outer {
+  inset: -4px;
+  border: none;
+  background: skin-asset("radar-dragon.svg") center / contain no-repeat;
+  opacity: 0.82;
+  animation: ssj-orbit 9s linear infinite;
+}
+
+.skin-boot__ring--inner {
+  inset: 16px;
+  border-width: 2.5px;
+  border-style: solid;
+  border-color: #ffd426 transparent #38d9ff transparent;
+  box-shadow: 0 0 18px rgba(255, 212, 38, 0.45);
+  animation: ssj-orbit 3.2s linear infinite reverse;
+}
+
+.skin-boot__emblem {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 22px rgba(255, 212, 38, 0.85)) drop-shadow(0 0 42px rgba(255, 107, 26, 0.55));
+  animation: ssj-core-charge 1.4s ease-in-out infinite;
+}
+
+.skin-boot__code {
+  padding: 6px 20px;
+  border-radius: 999px;
+  background: rgba(12, 9, 24, 0.86);
+  border: 1px solid rgba(255, 212, 38, 0.68);
+  color: #fff3a1;
+  font-size: clamp(13px, 2.2vw, 17px);
+  letter-spacing: 0.22em;
+  box-shadow: 0 0 26px rgba(255, 212, 38, 0.32);
+  text-shadow: 0 0 14px rgba(255, 212, 38, 0.6);
+}
+
+.skin-boot__bar {
+  width: min(310px, 76vw);
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 212, 38, 0.16);
+  border: 1px solid rgba(255, 212, 38, 0.34);
+}
+
+.skin-boot__bar > i {
+  border-radius: 999px;
+  background: var(--ssj-beam);
+  background-size: 220% 100%;
+  box-shadow: 0 0 16px #ffd426;
+  animation: ssj-ki-flow 1.2s linear infinite;
+}
+
+.skin-boot__lines span {
+  color: rgba(221, 210, 184, 0.52);
+  font-weight: 600;
+}
+
+.skin-boot__lines span.is-done {
+  color: #fff3a1;
+  text-shadow: 0 0 10px rgba(255, 212, 38, 0.48);
+}
+
+/* ---------- 4. 全景超椭圆分屏登录舞台（赛亚人探测器 × 胶囊公司终端） ---------- */
+.skin-split-auth {
+  background-image:
+    radial-gradient(ellipse 64% 48% at 14% 8%, rgba(255, 212, 38, 0.18), transparent 62%),
+    radial-gradient(ellipse 52% 44% at 92% 94%, rgba(255, 107, 26, 0.16), transparent 60%),
+    radial-gradient(ellipse 46% 36% at 50% 96%, rgba(56, 217, 255, 0.12), transparent 62%),
+    radial-gradient(circle at 50% 50%, rgba(255, 212, 38, 0.14) 1px, transparent 1px);
+  background-size: auto, auto, auto, 26px 26px;
+}
+
+:root[data-theme='light'] .skin-split-auth {
+  background-image:
+    radial-gradient(ellipse 68% 48% at 14% 8%, rgba(250, 204, 21, 0.25), transparent 62%),
+    radial-gradient(ellipse 52% 44% at 92% 94%, rgba(234, 88, 12, 0.13), transparent 60%),
+    radial-gradient(ellipse 48% 34% at 52% 6%, rgba(2, 132, 199, 0.13), transparent 62%),
+    radial-gradient(circle at 50% 50%, rgba(217, 119, 6, 0.16) 1px, transparent 1px);
+  background-size: auto, auto, auto, 26px 26px;
+}
+
+.skin-split-auth__stage {
+  max-width: 1180px;
+  border-radius: 32px;
+  border: 1.5px solid var(--ssj-focus);
+  box-shadow:
+    0 34px 92px rgba(0, 0, 0, 0.62),
+    0 0 50px rgba(255, 212, 38, 0.2),
+    inset 0 1px 0 rgba(255, 248, 196, 0.18);
+  animation: ssj-stage-aura 5s ease-in-out infinite alternate;
+}
+
+:root[data-theme='light'] .skin-split-auth__stage {
+  border-color: rgba(234, 88, 12, 0.34);
+  box-shadow:
+    0 28px 72px rgba(146, 64, 14, 0.14),
+    0 0 0 1px rgba(250, 204, 21, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  animation: ssj-stage-aura-light 5.2s ease-in-out infinite alternate;
+}
+
+.skin-split-auth__art {
+  object-position: 76% 18%;
+  animation: ssj-hero-breathe 18s ease-in-out infinite alternate;
+}
+
+:root[data-theme='light'] .skin-split-auth__art {
+  object-position: 74% 20%;
+}
+
+.skin-split-auth__art-veil {
+  background:
+    linear-gradient(180deg, rgba(8, 7, 15, 0.38) 0%, transparent 28%, rgba(8, 7, 15, 0.22) 56%, rgba(8, 7, 15, 0.9) 100%),
+    linear-gradient(90deg, rgba(8, 7, 15, 0.42) 0%, transparent 48%);
+}
+
+:root[data-theme='light'] .skin-split-auth__art-veil {
+  background:
+    linear-gradient(180deg, rgba(30, 20, 9, 0.12) 0%, transparent 28%, rgba(30, 20, 9, 0.18) 58%, rgba(24, 14, 6, 0.8) 100%);
+}
+
+.skin-split-auth__gyro {
+  top: -18px;
+  right: -18px;
+  width: 230px;
+  height: 230px;
+  opacity: 0.72;
+  filter: drop-shadow(0 0 14px rgba(52, 211, 153, 0.45));
+}
+
+.skin-split-auth__hud {
+  object-fit: fill;
+  opacity: 0.82;
+}
+
+.skin-split-auth__scan {
+  inset: 0;
+  background: linear-gradient(110deg, transparent 32%, rgba(255, 212, 38, 0.14) 45%, rgba(255, 252, 224, 0.45) 50%, rgba(56, 217, 255, 0.24) 55%, transparent 68%);
+  animation: ssj-ki-sweep 7.6s ease-in-out infinite;
+}
+
+/* 棱形超赛气焰与苍青电弧上升粒子 */
+.skin-split-auth__sparks i,
+.skin-home-deck__sparks i,
+.skin-dash-hero__sparks i {
+  width: 6px;
+  height: 14px;
+  border-radius: 0;
+  clip-path: polygon(50% 0%, 100% 55%, 50% 100%, 0% 55%);
+  background: linear-gradient(180deg, #ffffff, #ffd426 52%, #ff6b1a);
+  box-shadow: 0 0 12px #ffd426;
+}
+
+.skin-split-auth__sparks i:nth-child(3n + 2),
+.skin-home-deck__sparks i:nth-child(3n + 2),
+.skin-dash-hero__sparks i:nth-child(3n + 2) {
+  background: linear-gradient(180deg, #ffffff, #67e8f9 55%, #0284c7);
+  box-shadow: 0 0 12px #38d9ff;
+}
+
+.skin-split-auth__sparks i:nth-child(3n),
+.skin-home-deck__sparks i:nth-child(3n),
+.skin-dash-hero__sparks i:nth-child(3n) {
+  background: linear-gradient(180deg, #fff3a1, #ff6b1a 62%, #dc2626);
+  box-shadow: 0 0 12px #ff6b1a;
+}
+
+.skin-split-auth__pill,
+.skin-split-auth__mode-pill,
+.skin-split-auth__chip {
+  background: rgba(14, 10, 26, 0.68);
+  border-color: rgba(255, 212, 38, 0.36);
+  color: #fffbeb;
+}
+
+.skin-split-auth__pill--live i {
+  background: #ffd426;
+  box-shadow: 0 0 10px #ffd426, 0 0 16px #ff6b1a;
+}
+
+:root[data-theme='light'] .skin-split-auth__pill,
+:root[data-theme='light'] .skin-split-auth__mode-pill {
+  background: rgba(255, 251, 240, 0.88);
+  border-color: rgba(234, 88, 12, 0.34);
+  color: #1e1409;
+}
+
+:root[data-theme='light'] .skin-split-auth__pill--live i {
+  background: #ea580c;
+  box-shadow: 0 0 10px rgba(234, 88, 12, 0.72);
+}
+
+:root[data-theme='light'] .skin-split-auth__mode-pill:hover {
+  background: #ffffff;
+  border-color: #ea580c;
+  color: #c2410c;
+}
+
+.skin-split-auth__kicker {
+  color: #ffd426;
+  text-shadow: 0 1px 10px rgba(8, 7, 15, 0.85);
+}
+
+.skin-split-auth__unit {
+  font-size: clamp(32px, 3.8vw, 54px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-shadow: 0 3px 16px rgba(8, 7, 15, 0.82), 0 0 26px rgba(255, 212, 38, 0.55);
+}
+
+.skin-split-auth__serial {
+  color: #fff3a1;
+  text-shadow: 0 1px 8px rgba(8, 7, 15, 0.9);
+}
+
+.skin-split-auth__chip small {
+  color: #fcd34d;
+}
+
+.skin-split-auth__wave {
+  background: rgba(14, 10, 26, 0.68);
+  border-color: rgba(255, 212, 38, 0.34);
+}
+
+.skin-split-auth__wave i {
+  background: #ffd426;
+}
+
+.skin-split-auth__wave i:nth-child(3n) {
+  background: #ff6b1a;
+}
+
+.skin-split-auth__wave i:nth-child(5n) {
+  background: #38d9ff;
+}
+
+/* 右侧胶囊公司登录控制舱 */
+.skin-split-auth__console {
+  position: relative;
+  overflow: hidden;
+  background-color: #120e20;
+  background-image:
+    radial-gradient(ellipse 92% 54% at 96% 0%, rgba(255, 212, 38, 0.16), transparent 64%),
+    radial-gradient(ellipse 76% 48% at 4% 100%, rgba(255, 107, 26, 0.14), transparent 62%),
+    radial-gradient(ellipse 56% 36% at 50% 10%, rgba(56, 217, 255, 0.1), transparent 64%),
+    radial-gradient(circle at 50% 50%, rgba(255, 212, 38, 0.14) 1px, transparent 1px);
+  background-size: auto, auto, auto, 22px 22px;
+  border-left: 1px solid var(--ssj-edge);
+}
+
+:root[data-theme='light'] .skin-split-auth__console {
+  background-color: #fffaf0;
+  background-image:
+    radial-gradient(ellipse 92% 54% at 96% 0%, rgba(250, 204, 21, 0.24), transparent 62%),
+    radial-gradient(ellipse 74% 46% at 4% 100%, rgba(234, 88, 12, 0.12), transparent 60%),
+    radial-gradient(ellipse 52% 34% at 50% 8%, rgba(2, 132, 199, 0.1), transparent 62%),
+    radial-gradient(circle at 50% 50%, rgba(217, 119, 6, 0.16) 1px, transparent 1px);
+  background-size: auto, auto, auto, 22px 22px;
+  border-left-color: rgba(217, 119, 6, 0.24);
+}
+
+.skin-split-auth__console-body {
+  padding: 8px 0 12px;
+  gap: 10px;
+}
+
+/* 无框悬浮四星龙珠登录徽章 */
+.skin-split-auth__crest {
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  animation: ssj-ball-float 4s ease-in-out infinite;
+}
+
+.skin-split-auth__crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 18px rgba(255, 168, 0, 0.5));
+}
+
+.skin-split-auth__form-title {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+}
+
+.skin-split-auth__console .auth-card {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 22px 18px;
+  --n-border-color: var(--ssj-edge);
+  background:
+    radial-gradient(ellipse 88% 48% at 50% 0%, var(--ssj-mist), transparent 70%),
+    linear-gradient(166deg, rgba(26, 20, 42, 0.94) 0%, rgba(13, 10, 24, 0.97) 100%);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.46),
+    0 0 32px rgba(255, 212, 38, 0.14),
+    inset 0 1px 0 rgba(255, 248, 196, 0.14);
+}
+
+:root[data-theme='light'] .skin-split-auth__console .auth-card {
+  --n-border-color: rgba(217, 119, 6, 0.3);
+  background:
+    radial-gradient(ellipse 88% 46% at 50% 0%, rgba(250, 204, 21, 0.16), transparent 72%),
+    linear-gradient(168deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 249, 232, 0.94) 100%);
+  box-shadow:
+    0 16px 38px rgba(180, 83, 9, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+.skin-split-auth__console .auth-card::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--ssj-beam);
+  background-size: 220% 100%;
+  animation: ssj-ki-flow 3s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.skin-split-auth__console .auth-card__title {
+  display: none;
+}
+
+.skin-split-auth__console .auth-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+}
+
+.skin-split-auth__console .auth-label::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  flex: none;
+}
+
+.skin-split-auth__console .auth-label:nth-of-type(2)::before {
+  background: var(--ssj-kame);
+  box-shadow: 0 0 8px var(--ssj-kame);
+}
+
+.skin-split-auth__console .auth-form .n-btn--primary {
+  margin-top: 14px;
+  height: 46px;
+  letter-spacing: 0.14em;
+}
+
+.skin-split-auth__console .auth-form .n-btn--secondary {
+  margin-top: 6px;
+  width: auto;
+  height: 34px;
+  padding: 0 18px;
+  align-self: center;
+  background: transparent;
+  --n-border-color: transparent;
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+
+.skin-split-auth__seam,
+.skin-side-foot__bar > i,
+.skin-home-deck__seam {
+  background: var(--ssj-beam);
+  background-size: 220% 100%;
+  animation: ssj-ki-flow 3.2s linear infinite;
+}
+
+/* ---------- 5. 悬浮战斗力探测器 HUD 顶栏 & 侧栏四星球主控舱 ---------- */
+.skin-hud-bar {
+  margin: 12px clamp(14px, 3vw, 40px) 0;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--ssj-edge);
+  background: var(--ssj-glass);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow:
+    0 8px 26px rgba(4, 3, 12, 0.36),
+    inset 0 1px 0 rgba(255, 248, 196, 0.12);
+}
+
+:root[data-theme='light'] .skin-hud-bar {
+  box-shadow:
+    0 6px 20px rgba(146, 64, 14, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.skin-hud-bar__pulse {
+  background: var(--ssj-flame);
+  box-shadow: 0 0 10px var(--ssj-flame), 0 0 18px var(--accent);
+}
+
+.skin-hud-bar__wave i {
+  background: var(--accent);
+}
+
+.skin-hud-bar__wave i:nth-child(3) {
+  background: var(--ssj-flame);
+}
+
+.skin-hud-bar__wave i:nth-child(4) {
+  background: var(--ssj-kame);
+}
+
+.skin-hud-bar__clock {
+  color: var(--ssj-kame);
+  font-weight: 700;
+}
+
+.skin-hud-bar__toggle,
+.skin-side-head__mode {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--accent);
+  border-color: var(--ssj-edge);
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 160ms ease, color 160ms ease;
+}
+
+.skin-hud-bar__toggle:hover,
+.skin-side-head__mode:hover {
+  transform: rotate(24deg) scale(1.1);
+  border-color: var(--accent);
+  color: var(--ssj-kame);
+}
+
+.side {
+  background:
+    radial-gradient(ellipse 100% 300px at 8% 0%, var(--ssj-mist), transparent 70%),
+    color-mix(in srgb, var(--bg-elev) 92%, transparent);
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  border-right: 1px solid var(--ssj-edge);
+}
+
+.skin-side-head {
+  gap: 10px;
+  padding: 10px 11px;
+  border-radius: 18px;
+  border: 1px solid var(--ssj-focus);
+  background:
+    linear-gradient(142deg, var(--ssj-mist), var(--surface) 64%, rgba(255, 107, 26, 0.1));
+  box-shadow: 0 6px 22px rgba(4, 3, 12, 0.34);
+}
+
+:root[data-theme='light'] .skin-side-head {
+  box-shadow: 0 6px 18px rgba(146, 64, 14, 0.09);
+}
+
+.skin-side-head__art {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.skin-side-head__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 10px rgba(255, 168, 0, 0.45));
+}
+
+.skin-side-head:hover .skin-side-head__art {
+  transform: scale(1.14) rotate(32deg);
+}
+
+.skin-side-head__title {
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.skin-side-head__badge {
+  border-radius: 999px;
+  padding: 1px 7px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border-color: var(--ssj-focus);
+  color: var(--accent);
+}
+
+.skin-side-foot {
+  border-radius: 16px;
+  border: 1px solid var(--ssj-edge);
+  background: var(--ssj-wash);
+}
+
+.skin-side-foot__val {
+  color: var(--accent);
+}
+
+.skin-side-foot__bar {
+  height: 5px;
+  border-radius: 999px;
+}
+
+.skin-side-foot__bar > i {
+  border-radius: 999px;
+}
+
+.side__group-label {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0.14em;
+  color: color-mix(in srgb, var(--accent) 76%, var(--text-3));
+}
+
+.side__item {
+  transition: transform 160ms ease, background 180ms ease, color 180ms ease;
+}
+
+.side__item:hover {
+  background: var(--ssj-mist);
+  --n-border-color: var(--ssj-edge);
+  transform: translateX(3px);
+}
+
+/* 超椭圆完整闭合超赛金描边 + 尾部发光四芒星 */
+.side .side__item.is-active {
+  background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 24%, transparent), rgba(255, 107, 26, 0.08) 72%, color-mix(in srgb, var(--surface) 72%, transparent));
+  color: var(--text);
+  --n-border-color: var(--ssj-focus);
+}
+
+.side__item.is-active::after {
+  content: '';
+  margin-left: auto;
+  width: 9px;
+  height: 9px;
+  clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%);
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  flex: none;
+}
+
+.side__user {
+  border-color: var(--ssj-edge);
+}
+
+.side__me .n-avatar {
+  outline: 2px solid var(--ssj-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- 6. 首页超赛战力主控台：无框悬浮孙悟空 × 旋转龙珠雷达 × 气焰电弧 ---------- */
+.skin-home-deck {
+  container-type: inline-size;
+  border-radius: 28px;
+  border: 1.5px solid var(--ssj-focus);
+  background:
+    radial-gradient(ellipse 64% 90% at 80% 50%, rgba(255, 212, 38, 0.14), transparent 68%),
+    radial-gradient(ellipse 46% 70% at 12% 100%, rgba(255, 107, 26, 0.12), transparent 64%),
+    color-mix(in srgb, var(--surface) 92%, var(--bg));
+  box-shadow:
+    var(--ssj-shadow),
+    0 0 46px rgba(255, 212, 38, 0.16),
+    inset 0 1px 0 rgba(255, 248, 196, 0.16);
+  animation: ssj-stage-aura 5.6s ease-in-out infinite alternate;
+  margin-bottom: var(--sp-2);
+}
+
+:root[data-theme='light'] .skin-home-deck {
+  background:
+    radial-gradient(ellipse 62% 90% at 80% 50%, rgba(250, 204, 21, 0.24), transparent 66%),
+    radial-gradient(ellipse 46% 64% at 10% 100%, rgba(234, 88, 12, 0.1), transparent 62%),
+    rgba(255, 253, 245, 0.95);
+  border-color: rgba(234, 88, 12, 0.34);
+  box-shadow:
+    0 20px 52px rgba(146, 64, 14, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  animation: ssj-stage-aura-light 5.8s ease-in-out infinite alternate;
+}
+
+.skin-home-deck__seam {
+  height: 3.5px;
+}
+
+.skin-home-deck__crest {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  animation: none;
+  transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.skin-home-deck__crest:hover {
+  transform: scale(1.14) rotate(30deg);
+}
+
+.skin-home-deck__crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(255, 168, 0, 0.45));
+}
+
+.skin-home-deck__kicker {
+  color: var(--ssj-kame);
+  letter-spacing: 0.18em;
+}
+
+.skin-home-deck__title {
+  font-size: clamp(22px, 2.6vw, 31px);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  transform: skewX(-5deg);
+  text-shadow: 0 2px 14px color-mix(in srgb, var(--accent) 34%, transparent);
+}
+
+.skin-home-deck__unit {
+  border-color: var(--ssj-focus);
+  background: var(--ssj-mist);
+  color: var(--accent);
+  font-weight: 750;
+}
+
+.skin-home-deck__live-pill {
+  border-color: var(--ssj-focus);
+  background: var(--ssj-mist);
+  color: var(--accent);
+}
+
+.skin-home-deck__live-pill i {
+  background: var(--ssj-flame);
+  box-shadow: 0 0 10px var(--ssj-flame);
+}
+
+.skin-home-deck__eq i {
+  background: var(--accent);
+}
+
+.skin-home-deck__eq i:nth-child(3),
+.skin-home-deck__eq i:nth-child(6) {
+  background: var(--ssj-kame);
+}
+
+.skin-home-deck__eq i:nth-child(4) {
+  background: var(--ssj-flame);
+}
+
+.skin-home-deck__clock {
+  color: var(--ssj-kame);
+}
+
+/* 四联龙珠战力仪表（超赛金 / 龟仙焰橙 / 龟派苍青 / 神龙翡翠） */
+.skin-home-deck .skin-pod--cpu { --pod-accent: #ffd426; }
+.skin-home-deck .skin-pod--mem { --pod-accent: #ff6b1a; }
+.skin-home-deck .skin-pod--stream { --pod-accent: #38d9ff; }
+.skin-home-deck .skin-pod--disk { --pod-accent: #34d399; }
+
+:root[data-theme='light'] .skin-home-deck .skin-pod--cpu { --pod-accent: #d97706; }
+:root[data-theme='light'] .skin-home-deck .skin-pod--mem { --pod-accent: #ea580c; }
+:root[data-theme='light'] .skin-home-deck .skin-pod--stream { --pod-accent: #0284c7; }
+:root[data-theme='light'] .skin-home-deck .skin-pod--disk { --pod-accent: #059669; }
+
+.skin-home-deck .skin-pod {
+  border-color: color-mix(in srgb, var(--pod-accent) 30%, var(--border));
+  background:
+    radial-gradient(ellipse 80% 90% at 96% 8%, color-mix(in srgb, var(--pod-accent) 18%, transparent), transparent 64%),
+    color-mix(in srgb, var(--bg-elev) 84%, transparent);
+}
+
+:root[data-theme='light'] .skin-home-deck .skin-pod {
+  background:
+    radial-gradient(ellipse 80% 90% at 96% 8%, color-mix(in srgb, var(--pod-accent) 16%, transparent), transparent 64%),
+    rgba(255, 253, 245, 0.94);
+}
+
+.skin-pod__gauge::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px dashed color-mix(in srgb, var(--pod-accent) 55%, transparent);
+  transition: transform 820ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+.skin-pod:hover .skin-pod__gauge::before {
+  transform: rotate(150deg) scale(1.1);
+}
+
+.skin-pod__bar > i {
+  background: linear-gradient(90deg, var(--pod-accent), var(--accent), var(--ssj-kame));
+}
+
+.skin-home-deck__act--primary {
+  position: relative;
+  overflow: hidden;
+  background: var(--ssj-charge);
+  color: var(--accent-contrast);
+  font-weight: 800;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 36%, transparent);
+}
+
+.skin-home-deck__act--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.68) 50%, transparent 78%);
+  transform: translateX(-125%);
+  animation: ssj-sheen 3.2s ease-in-out infinite;
+}
+
+.skin-home-deck__badge:nth-child(4n + 1) {
+  border-color: rgba(255, 212, 38, 0.54);
+  background: rgba(255, 212, 38, 0.14);
+  color: #fff3a1;
+}
+
+.skin-home-deck__badge:nth-child(4n + 2) {
+  border-color: rgba(56, 217, 255, 0.52);
+  background: rgba(56, 217, 255, 0.13);
+  color: #a5f3fc;
+}
+
+.skin-home-deck__badge:nth-child(4n + 3) {
+  border-color: rgba(255, 107, 26, 0.52);
+  background: rgba(255, 107, 26, 0.14);
+  color: #fed7aa;
+}
+
+.skin-home-deck__badge:nth-child(4n) {
+  border-color: rgba(52, 211, 153, 0.5);
+  background: rgba(52, 211, 153, 0.13);
+  color: #a7f3d0;
+}
+
+:root[data-theme='light'] .skin-home-deck__badge:nth-child(4n + 1) { color: #92400e; background: #fef3c7; }
+:root[data-theme='light'] .skin-home-deck__badge:nth-child(4n + 2) { color: #0369a1; background: #e0f2fe; }
+:root[data-theme='light'] .skin-home-deck__badge:nth-child(4n + 3) { color: #c2410c; background: #ffedd5; }
+:root[data-theme='light'] .skin-home-deck__badge:nth-child(4n) { color: #047857; background: #d1fae5; }
+
+/* 主控台右侧：无背景框透明悬浮超赛悟空 + 爆气光环 + 裂变电弧 + 旋转龙珠雷达 */
+.skin-home-deck .skin-home-deck__visual {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+  box-shadow: none;
+  min-height: 330px;
+}
+
+/* 爆气气场核心光晕 */
+.skin-home-deck .skin-home-deck__veil {
+  z-index: 0;
+  inset: -18px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255, 224, 71, 0.36) 0%, rgba(255, 107, 26, 0.18) 36%, rgba(56, 217, 255, 0.14) 58%, transparent 74%);
+  animation: ssj-aura-pulse 3.4s ease-in-out infinite alternate;
+}
+
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__veil {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(250, 204, 21, 0.34) 0%, rgba(234, 88, 12, 0.16) 38%, rgba(2, 132, 199, 0.12) 58%, transparent 74%);
+}
+
+/* 超赛扩散气浪环（悬停任意仪表卡时加速爆发！） */
+.skin-home-deck__visual::before {
+  content: '';
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 212, 38, 0.65);
+  box-shadow: 0 0 24px rgba(255, 212, 38, 0.45), inset 0 0 20px rgba(56, 217, 255, 0.35);
+  pointer-events: none;
+  z-index: 1;
+  animation: ssj-ki-ripple 3.8s ease-out infinite;
+}
+
+/* 超赛 2 级裂变电弧叠加层 */
+.skin-home-deck__visual::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  background: skin-asset("ki-lightning.svg") center / contain no-repeat;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.72;
+  animation: ssj-lightning-flash 2.6s ease-in-out infinite;
+}
+
+.skin-home-deck:has(.skin-pod:hover) .skin-home-deck__visual::before {
+  animation-duration: 1.45s;
+}
+
+.skin-home-deck:has(.skin-pod:hover) .skin-home-deck__radar {
+  filter: drop-shadow(0 0 22px rgba(255, 212, 38, 0.72));
+}
+
+.skin-home-deck .skin-home-deck__hud,
+.skin-home-deck .skin-home-deck__scan {
+  display: none;
+}
+
+.skin-home-deck .skin-home-deck__radar {
+  z-index: 1;
+  inset: 0;
+  margin: auto;
+  width: 318px;
+  height: 318px;
+  opacity: 0.82;
+  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.38));
+  animation: ssj-orbit 22s linear infinite;
+}
+
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__radar {
+  opacity: 0.72;
+}
+
+.skin-home-deck .skin-home-deck__art {
+  z-index: 2;
+  inset: -20px -10px -16px -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 36px);
+  object-fit: contain;
+  object-position: center center;
+  filter:
+    drop-shadow(0 20px 30px rgba(0, 0, 0, 0.56))
+    drop-shadow(0 0 28px rgba(255, 212, 38, 0.5))
+    drop-shadow(0 0 14px rgba(56, 217, 255, 0.34));
+  animation: ssj-goku-float 4.2s ease-in-out infinite alternate;
+}
+
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__art {
+  filter:
+    drop-shadow(0 18px 26px rgba(146, 64, 14, 0.24))
+    drop-shadow(0 0 24px rgba(250, 204, 21, 0.42))
+    drop-shadow(0 0 12px rgba(2, 132, 199, 0.28));
+}
+
+.skin-home-deck .skin-home-deck__sparks {
+  z-index: 4;
+}
+
+.skin-home-deck .skin-home-deck__visual-foot {
+  z-index: 5;
+  left: 6px;
+  right: 6px;
+  bottom: 0;
+}
+
+.skin-home-deck .skin-home-deck__lock,
+.skin-home-deck .skin-home-deck__ver {
+  background: rgba(14, 10, 26, 0.74);
+  border-color: rgba(255, 212, 38, 0.38);
+  color: #fffbeb;
+}
+
+.skin-home-deck .skin-home-deck__lock i {
+  background: #ffd426;
+  box-shadow: 0 0 10px #ffd426, 0 0 16px #38d9ff;
+}
+
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__lock,
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__ver {
+  background: rgba(255, 251, 240, 0.92);
+  border-color: rgba(234, 88, 12, 0.34);
+  color: #1e1409;
+  box-shadow: 0 4px 14px rgba(146, 64, 14, 0.08);
+}
+
+/* ---------- 7. 控制台胶囊公司主视觉横幅 & 六色龙珠能量统计卡 ---------- */
+.skin-dash-hero {
+  min-height: 248px;
+  border-radius: 26px;
+  border: 1.5px solid var(--ssj-edge);
+  box-shadow:
+    var(--ssj-shadow),
+    inset 0 1px 0 rgba(255, 248, 196, 0.14);
+  margin-bottom: var(--sp-2);
+}
+
+.skin-dash-hero::after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 0;
+  height: 3.5px;
+  border-radius: 999px;
+  background: var(--ssj-beam);
+  background-size: 220% 100%;
+  animation: ssj-ki-flow 4s linear infinite;
+}
+
+.skin-dash-hero__art img {
+  object-position: 78% 22%;
+  animation: ssj-hero-breathe 20s ease-in-out infinite alternate;
+}
+
+.skin-dash-hero__kicker {
+  color: var(--ssj-kame);
+}
+
+.skin-dash-hero__title {
+  font-weight: 850;
+  letter-spacing: 0.02em;
+}
+
+.skin-dash-hero__badge {
+  border-radius: 999px;
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 212, 38, 0.48);
+  background: rgba(255, 212, 38, 0.14);
+}
+
+.skin-dash-hero__badge:nth-child(3n + 2) {
+  border-color: rgba(56, 217, 255, 0.48);
+  background: rgba(56, 217, 255, 0.13);
+}
+
+.skin-dash-hero__badge:nth-child(3n) {
+  border-color: rgba(255, 107, 26, 0.48);
+  background: rgba(255, 107, 26, 0.14);
+}
+
+@media (min-width: 1120px) {
+  .adm-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.adm-stats .adm-stat {
+  position: relative;
+  overflow: hidden;
+  --ssj-card-accent: var(--accent);
+  --n-border-color: color-mix(in srgb, var(--ssj-card-accent) 30%, var(--border));
+  background:
+    radial-gradient(ellipse 84% 72% at 96% 6%, color-mix(in srgb, var(--ssj-card-accent) 18%, transparent), transparent 64%),
+    color-mix(in srgb, var(--surface) 94%, transparent);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+}
+
+.adm-stats .adm-stat::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 26%, rgba(255, 243, 161, 0.16) 50%, transparent 74%);
+  transform: translateX(-130%);
+  transition: transform 520ms ease;
+  pointer-events: none;
+}
+
+.adm-stats .adm-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--ssj-card-accent) 24%, transparent);
+}
+
+.adm-stats .adm-stat:hover::after {
+  transform: translateX(130%);
+}
+
+.adm-stats > :nth-child(1) { --ssj-card-accent: #ffd426; }
+.adm-stats > :nth-child(2) { --ssj-card-accent: #ff6b1a; }
+.adm-stats > :nth-child(3) { --ssj-card-accent: #38d9ff; }
+.adm-stats > :nth-child(4) { --ssj-card-accent: #34d399; }
+.adm-stats > :nth-child(5),
+.adm-stats > :nth-child(5) .adm-stat { --ssj-card-accent: #c084fc; }
+.adm-stats > :nth-child(6) { --ssj-card-accent: #ff3b5c; }
+
+.adm-stat__label {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0.06em;
+  font-size: 11.5px;
+}
+
+.adm-stat__label::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--ssj-card-accent, var(--accent));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ssj-card-accent, var(--accent)) 68%, transparent);
+  margin-right: 4px;
+  flex: none;
+}
+
+.adm-stat__label svg,
+.adm-row__icon {
+  color: var(--accent);
+}
+
+.adm-bar,
+.adm-bar > i {
+  border-radius: 999px;
+}
+
+.adm-bar:not(.adm-bar--danger):not(.adm-bar--warn):not(.adm-bar--moving):not(.adm-bar--queued) > i {
+  background: var(--ssj-beam);
+  background-size: 220% 100%;
+  animation: ssj-ki-flow 3.8s linear infinite;
+}
+
+.adm-choice.is-on,
+.adm-savebar.is-dirty {
+  --n-border-color: var(--ssj-focus);
+  background: var(--ssj-wash);
+}
+
+.adm-row:hover {
+  background: var(--ssj-mist);
+}
+
+/* ---------- 8. 媒体架、超赛闪耀海报卡、四星球角标、龟派气功进度条 & 详情页 ---------- */
+.n-shelf__title,
+.page__title,
+.n-card__title,
+.search__title,
+.eps__title {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.n-shelf__title {
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.n-shelf__title img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 0 8px rgba(255, 212, 38, 0.55));
+  animation: ssj-emblem-pulse 4.6s ease-in-out infinite;
+}
+
+.n-shelf__title:not(:has(img))::before,
+.page__title::before,
+.search__title::before,
+.eps__title::before {
+  content: '';
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.18em;
+  margin-right: 8px;
+  background: skin-asset("section-kame.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 6px rgba(255, 212, 38, 0.45));
+}
+
+.n-shelf__head::after {
+  content: '';
+  height: 1.5px;
+  flex: 1;
+  order: 1;
+  margin-inline: 10px;
+  background: linear-gradient(90deg, var(--ssj-focus), rgba(255, 107, 26, 0.25) 45%, transparent);
+}
+
+.n-shelf__head > button,
+.n-shelf__all {
+  order: 2;
+}
+
+.n-shelf__all {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.n-shelf__nav {
+  background: var(--ssj-glass);
+  color: var(--accent);
+  border: 1px solid var(--ssj-focus);
+  box-shadow: 0 6px 20px rgba(4, 3, 12, 0.35);
+}
+
+.n-card-item {
+  transition: transform 220ms cubic-bezier(0.34, 1.45, 0.64, 1), filter 220ms ease;
+}
+
+.n-card-item__img {
+  background: var(--ssj-wash);
+  isolation: isolate;
+}
+
+/* 卡片悬停超赛金光流扫 */
+.n-card-item__img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 26%, rgba(255, 212, 38, 0.16) 42%, rgba(255, 255, 255, 0.56) 50%, rgba(56, 217, 255, 0.24) 56%, transparent 72%);
+  transform: translateX(-120%);
+  transition: transform 620ms ease-out;
+}
+
+.n-card-item:is(:hover, :focus-visible) .n-card-item__img::after {
+  transform: translateX(120%);
+}
+
+@media (hover: hover) {
+  .n-card-item:hover {
+    transform: translateY(-5px);
+    filter: drop-shadow(0 14px 26px color-mix(in srgb, var(--accent) 30%, transparent));
+  }
+  .n-card-item:hover .n-card-item__img {
+    --n-border-color: var(--accent);
+  }
+  .n-card-item:hover .n-card-item__title,
+  .n-person:hover .n-person__name {
+    color: var(--accent);
+  }
+  .n-card-item:hover .n-card-item__progress > span {
+    background-size: 220% 100%;
+    animation: ssj-ki-flow 2.4s linear infinite;
+  }
+}
+
+/* 媒体库封面四星龙珠角标 */
+.n-card-item__img > .n-card-item__cover-badge {
+  inset: 8px 8px auto auto;
+  width: 26px;
+  height: 26px;
+  opacity: 0.94;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.52));
+  transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.n-card-item:hover .n-card-item__cover-badge {
+  transform: rotate(36deg) scale(1.18);
+}
+
+.n-card-item__ph {
+  color: var(--accent);
+  background: radial-gradient(circle, var(--ssj-halo), transparent 72%), var(--surface-2);
+}
+
+/* 龟派气功 × 超赛炽金播放进度条 */
+.n-card-item__progress {
+  border-radius: 999px;
+  background: rgba(8, 7, 15, 0.72);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.56);
+}
+
+.n-card-item__progress > span {
+  border-radius: 999px;
+  background: var(--ssj-beam);
+  box-shadow: 0 0 10px rgba(255, 212, 38, 0.85);
+}
+
+.n-card-item__count,
+.n-card-item__badge {
+  background: var(--ssj-charge);
+  color: var(--accent-contrast);
+  box-shadow: 0 3px 12px color-mix(in srgb, var(--accent) 46%, transparent);
+}
+
+.n-card-item__resume-type {
+  border-radius: 6px;
+  padding: 1px 6px;
+  color: var(--accent);
+  background: var(--ssj-mist);
+  font-weight: 650;
+}
+
+/* 连载中徽章：脉动四星红金能量核 */
+.n-continuing-badge::before {
+  content: '';
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #ff4526;
+  box-shadow: 0 0 8px #ff4526, 0 0 12px #ffd426;
+  animation: ssj-beacon 1.7s ease-in-out infinite;
+}
+
+/* 4K 专属超赛金焰渐变微光 */
+.n-media-badge[data-badge-value='4k'] {
+  background: linear-gradient(115deg, rgba(255, 212, 38, 0.34), rgba(255, 107, 26, 0.32));
+  border-color: rgba(255, 212, 38, 0.78);
+  color: #fff8c4;
+}
+
+:root[data-theme='light'] .n-media-badge[data-badge-value='4k'] {
+  background: linear-gradient(115deg, #fef08a, #fed7aa);
+  border-color: #ea580c;
+  color: #9a3412;
+}
+
+/* 详情页龙珠星章评分与电影感氛围 */
+.item--media-badges .item__rating {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, rgba(255, 212, 38, 0.24), rgba(255, 107, 26, 0.2));
+  border: 1px solid rgba(255, 212, 38, 0.66);
+  color: #fff3a1;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.2;
+  box-shadow: 0 0 14px rgba(255, 212, 38, 0.2);
+}
+
+:root[data-theme='light'] .item--media-badges .item__rating {
+  background: linear-gradient(135deg, #fef9c3 0%, #fde68a 100%);
+  border-color: #eab308;
+  color: #854d0e;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.18);
+}
+
+.item__poster {
+  --n-border-color: var(--ssj-focus);
+  box-shadow:
+    0 22px 52px rgba(4, 3, 12, 0.5),
+    0 0 28px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.shell[data-skin-detail='cinema'] .item__backdrop img {
+  mask-image: linear-gradient(black 14%, rgba(0, 0, 0, 0.56) 44%, transparent 94%);
+  -webkit-mask-image: linear-gradient(black 14%, rgba(0, 0, 0, 0.56) 44%, transparent 94%);
+  opacity: 0.86;
+}
+
+.item__tagline {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.item__link,
+.item__series {
+  color: var(--accent);
+}
+
+.item:has(.item__backdrop) .item-back {
+  margin: 10px 0 0 12px;
+  background: rgba(17, 14, 29, 0.84);
+  color: #fffbeb;
+  --n-border-color: var(--ssj-focus);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+:root[data-theme='light'] .item:has(.item__backdrop) .item-back {
+  background: rgba(255, 251, 240, 0.92);
+  color: #1e1409;
+  --n-border-color: rgba(234, 88, 12, 0.44);
+}
+
+.n-person__img {
+  outline: 2px solid var(--ssj-edge);
+  outline-offset: -2px;
+  transition: outline-color 180ms ease, transform 200ms ease;
+}
+
+.n-person:hover .n-person__img {
+  outline-color: var(--accent);
+  transform: scale(1.04);
+}
+
+/* 媒体库无框通透工具栏与多选操作舱 */
+.lib__bar {
+  width: fit-content;
+  max-width: 100%;
+  align-self: flex-start;
+  top: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.lib__select-bar {
+  top: calc(var(--control-h) + 20px);
+  background: var(--ssj-glass);
+  --n-border-color: var(--ssj-focus);
+  box-shadow: 0 10px 28px rgba(4, 3, 12, 0.38);
+}
+
+.lib__check.is-checked {
+  background: var(--ssj-charge);
+  color: var(--accent-contrast);
+}
+
+.lib__selectable.is-selected .n-card-item__img {
+  outline-color: var(--accent);
+}
+
+.libs-list__row:hover,
+.search__function:hover,
+.search__chip:hover {
+  background: var(--ssj-mist);
+}
+
+.libs-list__sub,
+.lib__count {
+  color: var(--accent);
+}
+
+/* ---------- 9. 底部一/四/七星球藏品甲板、七星龟派气功页脚、筋斗云空状态 & 宽屏侧翼 ---------- */
+.hstats-wrap[data-stats-style='tactical'] {
+  width: 100%;
+  padding: 20px 24px;
+  border-radius: 24px;
+  border: 1px solid var(--ssj-edge);
+  background:
+    radial-gradient(ellipse 72% 100% at 50% 0%, var(--ssj-mist), transparent 72%),
+    var(--ssj-glass);
+  backdrop-filter: blur(12px);
+}
+
+.hstats-deck__head {
+  border-bottom: 1px solid var(--ssj-edge);
+  padding-bottom: 10px;
+}
+
+.hstats-deck__tags i {
+  border-radius: 999px;
+  padding: 2px 10px;
+  border-color: var(--ssj-edge);
+  color: var(--ssj-kame);
+}
+
+.hstats-wrap[data-stats-style='tactical'] .hstats__tile {
+  width: 146px;
+  height: 84px;
+  gap: 3px;
+  background: var(--ssj-wash);
+  --n-border-color: var(--ssj-edge);
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), background 180ms ease;
+}
+
+.hstats-wrap[data-stats-style='tactical'] .hstats__tile img {
+  width: 24px;
+  height: 24px;
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hstats-wrap[data-stats-style='tactical'] .hstats__btn:hover .hstats__tile {
+  transform: translateY(-4px);
+  --n-border-color: var(--accent);
+}
+
+.hstats-wrap[data-stats-style='tactical'] .hstats__btn:hover .hstats__tile img {
+  transform: rotate(36deg) scale(1.2);
+}
+
+.hstats-wrap[data-stats-style='tactical'] .hstats__tile strong {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 22px;
+}
+
+.hstats__btn:nth-child(2) .hstats__tile strong {
+  color: var(--ssj-flame);
+}
+
+.hstats__btn:nth-child(3) .hstats__tile strong {
+  color: var(--ssj-kame);
+}
+
+.skin-footer {
+  margin-top: var(--sp-6);
+  opacity: 0.92;
+}
+
+.skin-footer img {
+  height: 46px;
+  filter: drop-shadow(0 0 12px rgba(255, 212, 38, 0.42));
+}
+
+/* 空状态：筋斗云孙悟空 + 扩散龙珠雷达波纹 */
+.skin-empty {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1.5px dashed var(--ssj-focus);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 212, 38, 0.16), transparent 62%),
+    radial-gradient(circle at 74% 80%, rgba(56, 217, 255, 0.1), transparent 56%),
+    var(--ssj-glass);
+  box-shadow: var(--ssj-shadow);
+}
+
+.skin-empty::before {
+  content: '';
+  position: absolute;
+  width: 174px;
+  height: 174px;
+  top: calc(clamp(32px, 6vw, 64px) - 8px);
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 212, 38, 0.65);
+  box-shadow: 0 0 22px rgba(255, 212, 38, 0.36);
+  pointer-events: none;
+  animation: ssj-ki-ripple 3.8s ease-out infinite;
+}
+
+.skin-empty__art {
+  position: relative;
+  z-index: 1;
+  width: 158px;
+  height: 158px;
+  border-radius: 34px;
+  object-fit: cover;
+  opacity: 1;
+  border: 2.5px solid var(--accent);
+  box-shadow:
+    0 18px 42px color-mix(in srgb, var(--accent) 32%, transparent),
+    0 0 0 6px rgba(56, 217, 255, 0.15);
+  animation: ssj-nimbus-float 4.4s ease-in-out infinite alternate;
+}
+
+.skin-empty__title {
+  font-size: 15px;
+  letter-spacing: 0.1em;
+}
+
+/* 宽屏左右赛亚人战力探测护翼 */
+.skin-flanks__rail {
+  width: clamp(22px, 2.2vw, 40px);
+}
+
+.skin-flanks__rail--left {
+  left: calc(var(--sidebar-w) + 2px);
+}
+
+.skin-flanks__rail--right {
+  right: 2px;
+}
+
+.skin-flanks__pulse {
+  width: 28px;
+  height: 2.5px;
+  background: #ffd426;
+  box-shadow: 0 0 12px #ffd426, 0 0 24px #ff6b1a;
+}
+
+.skin-flanks__rail--right .skin-flanks__pulse {
+  background: #38d9ff;
+  box-shadow: 0 0 12px #38d9ff, 0 0 24px #0284c7;
+}
+
+.skin-flanks__pulse--alt {
+  background: #ff6b1a;
+  box-shadow: 0 0 12px #ff6b1a;
+}
+
+:root[data-theme='light'] .skin-flanks__wing {
+  filter: drop-shadow(0 0 1px rgba(180, 83, 9, 0.4)) contrast(1.1);
+}
+
+/* ---------- 10. 全局四星球 360° 旋转开关、弹窗、输入框、卡片、加载圈与按钮流光 ---------- */
+.n-card,
+.n-dialog__panel,
+.search__box,
+.n-input,
+.search__chip {
+  background: var(--ssj-wash);
+  --n-border-color: var(--ssj-edge);
+}
+
+.n-input:focus-within,
+.search__box:focus-within {
+  --n-border-color: var(--accent);
+  background: var(--bg-elev);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.search__icon,
+.n-input__reveal,
+.search__link {
+  color: var(--accent);
+}
+
+.n-badge--accent {
+  color: var(--accent);
+  background: var(--ssj-mist);
+}
+
+.n-spinner {
+  color: var(--accent);
+  filter: drop-shadow(0 0 6px var(--ssj-halo));
+}
+
+.n-dialog {
+  background: rgba(8, 7, 15, 0.66);
+  backdrop-filter: blur(8px);
+}
+
+.n-dialog__panel {
+  position: relative;
+  border: 1px solid var(--ssj-focus);
+  box-shadow:
+    0 24px 66px rgba(0, 0, 0, 0.54),
+    0 0 36px rgba(255, 212, 38, 0.16);
+}
+
+.n-dialog__panel::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--ssj-beam);
+  background-size: 220% 100%;
+  animation: ssj-ki-flow 3.4s linear infinite;
+}
+
+.n-dialog__head,
+.n-dialog__foot {
+  border-color: var(--ssj-edge);
+}
+
+.n-dialog__close {
+  color: var(--accent);
+  transition: transform 220ms ease;
+}
+
+.n-dialog__close:hover {
+  transform: rotate(90deg);
+}
+
+/* 开关滑块：四星龙珠（未开启石封暗淡，开启后 360° 旋耀爆金光！） */
+.n-switch.is-on {
+  background: var(--ssj-charge);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 48%, transparent);
+}
+
+.n-switch .n-switch__knob,
+.n-switch.is-on .n-switch__knob {
+  background: skin-asset("dragonball-4star.svg") center / cover no-repeat;
+  filter: grayscale(0.75) brightness(0.86);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 260ms ease, box-shadow 260ms ease;
+}
+
+.n-switch.is-on .n-switch__knob {
+  transform: translateX(calc(var(--sw-w) - var(--sw-h))) rotate(360deg);
+  filter: none;
+  box-shadow: 0 0 12px #ffd426, 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* 全局主按钮超赛龟派气功扫光 */
+.n-btn--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 24%, rgba(255, 255, 255, 0.62) 50%, transparent 76%);
+  transform: translateX(-115%);
+  transition: transform 520ms ease;
+}
+
+.n-btn--primary:hover:not(:disabled)::after {
+  transform: translateX(115%);
+}
+
+.n-card-item:focus-visible,
+.skin-home-deck__act:focus-visible,
+.tabbar__item:focus-visible,
+.skin-side-head__mode:focus-visible,
+.skin-hud-bar__toggle:focus-visible {
+  outline: 2px solid var(--ssj-kame);
+  outline-offset: 2px;
+}
+
+/* ---------- 11. 响应式容器查询与移动端全场景适配 ---------- */
+@container (max-width: 1030px) {
+  .skin-home-deck__inner {
+    grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.9fr);
+    gap: 14px;
+    padding: 18px;
+  }
+  .skin-home-deck .skin-home-deck__radar {
+    width: 248px;
+    height: 248px;
+  }
+  .skin-pod__gauge,
+  .skin-pod__ring {
+    width: 44px;
+    height: 44px;
+  }
+  .skin-pod__val {
+    font-size: 17px;
+  }
+}
+
+@container (max-width: 755px) {
+  .skin-home-deck__inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+  .skin-home-deck .skin-home-deck__visual {
+    grid-row: 1;
+    min-height: 264px;
+    padding-bottom: 24px;
+  }
+  .skin-home-deck .skin-home-deck__radar {
+    width: 224px;
+    height: 224px;
+  }
+  .skin-home-deck .skin-home-deck__art {
+    inset: -14px 0 22px 0;
+    width: 100%;
+    height: calc(100% - 8px);
+  }
+  .skin-home-deck .skin-home-deck__visual-foot {
+    bottom: -4px;
+  }
+  .skin-home-deck__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .skin-home-deck__actions {
+    width: 100%;
+  }
+  .skin-home-deck__act {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 6px;
+  }
+}
+
+@container (max-width: 480px) {
+  .skin-home-deck .skin-pod {
+    padding: 10px 9px;
+    gap: 8px;
+    border-radius: 14px;
+  }
+  .skin-pod__gauge,
+  .skin-pod__ring {
+    width: 34px;
+    height: 34px;
+  }
+  .skin-pod__icon {
+    width: 14px;
+    height: 14px;
+  }
+  .skin-pod__val {
+    font-size: 15px;
+    white-space: normal;
+  }
+  .skin-pod__label {
+    font-size: 8.5px;
+    letter-spacing: 0.04em;
+  }
+  .skin-home-deck__eq {
+    display: none;
+  }
+}
+
+@container (max-width: 340px) {
+  .skin-home-deck__status-group,
+  .skin-pod__gauge {
+    display: none;
+  }
+}
+
+@media (max-width: 920px) {
+  .skin-split-auth {
+    padding: calc(12px + var(--safe-top)) 12px calc(12px + var(--safe-bottom));
+  }
+  .skin-split-auth__visual {
+    min-height: 215px;
+    padding: 14px 16px;
+  }
+  .skin-split-auth__unit {
+    font-size: 30px;
+  }
+  .skin-split-auth__serial,
+  .skin-split-auth__pill:not(.skin-split-auth__pill--live) {
+    display: none;
+  }
+  .skin-split-auth__gyro {
+    width: 140px;
+    height: 140px;
+  }
+  .skin-split-auth__console {
+    padding: 16px 20px;
+  }
+  .skin-split-auth__crest {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (max-width: 900px) {
+  .tabbar {
+    border-top: 1px solid var(--ssj-edge);
+    background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+    box-shadow: 0 -8px 24px rgba(4, 3, 12, 0.24);
+  }
+  .tabbar__item.is-active {
+    color: var(--accent);
+    background: radial-gradient(ellipse at 50% 100%, var(--ssj-halo), transparent 72%);
+  }
+  .tabbar__item.is-active svg {
+    filter: drop-shadow(0 0 6px var(--ssj-halo));
+  }
+  .skin-hud-bar {
+    margin: 8px 12px 0;
+  }
+  .lib__count {
+    display: inline;
+  }
+  .lib__count-m {
+    display: none;
+  }
+  .lib__bar {
+    width: 100%;
+    align-self: stretch;
+    flex-wrap: wrap;
+    top: calc(var(--safe-top) + 6px);
+  }
+  .lib__sort {
+    flex: 1 1 124px;
+    min-width: 118px;
+    max-width: 180px;
+  }
+  .lib__bar .n-btn:not(.n-btn--icon) {
+    padding: 0 11px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .lib__select-bar {
+    top: calc(var(--safe-top) + var(--control-h) + 16px);
+  }
+  .hstats-wrap[data-stats-style='tactical'] .hstats__tile {
+    width: 102px;
+  }
+}
+
+@media (max-width: 700px) {
+  .skin-home-deck,
+  .skin-dash-hero,
+  .skin-empty {
+    border-radius: 20px;
+  }
+  .n-shelf__title img {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* ---------- 12. 顶级超级赛亚人关键帧动效引擎 ---------- */
+@keyframes ssj-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ssj-ki-flow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 220% 50%; }
+}
+
+@keyframes ssj-sheen {
+  0%, 60% { transform: translateX(-125%); }
+  100% { transform: translateX(130%); }
+}
+
+@keyframes ssj-ki-sweep {
+  0%, 16% { transform: translateX(-125%) skewX(-16deg); opacity: 0; }
+  30% { opacity: 0.78; }
+  54%, 100% { transform: translateX(130%) skewX(-16deg); opacity: 0; }
+}
+
+@keyframes ssj-hero-breathe {
+  from { transform: scale(1); }
+  to { transform: scale(1.045); }
+}
+
+@keyframes ssj-core-charge {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 20px rgba(255, 212, 38, 0.75)) drop-shadow(0 0 38px rgba(255, 107, 26, 0.45));
+  }
+  25% {
+    transform: scale(1.06) rotate(-5deg);
+    filter: drop-shadow(0 0 32px rgba(255, 243, 161, 0.96)) drop-shadow(0 0 54px rgba(56, 217, 255, 0.65));
+  }
+  50% {
+    transform: scale(1.09) rotate(4deg);
+    filter: drop-shadow(0 0 38px rgba(255, 212, 38, 1)) drop-shadow(0 0 64px rgba(255, 107, 26, 0.72));
+  }
+  75% {
+    transform: scale(1.04) rotate(-2deg);
+  }
+}
+
+@keyframes ssj-shockwave {
+  0% { transform: scale(0.55); opacity: 0; }
+  22% { opacity: 0.92; }
+  100% { transform: scale(2.45); opacity: 0; }
+}
+
+@keyframes ssj-ki-ripple {
+  0% { transform: scale(0.58); opacity: 0; }
+  28% { opacity: 0.78; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+@keyframes ssj-lightning-flash {
+  0%, 100% { opacity: 0.24; transform: scale(0.98) rotate(0deg); }
+  14% { opacity: 0.94; transform: scale(1.03) rotate(1.5deg); }
+  20% { opacity: 0.32; transform: scale(1) rotate(-1deg); }
+  58% { opacity: 0.28; transform: scale(0.99) rotate(0deg); }
+  64% { opacity: 0.9; transform: scale(1.04) rotate(-1.5deg); }
+  70% { opacity: 0.36; }
+}
+
+@keyframes ssj-aura-pulse {
+  from { opacity: 0.74; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes ssj-goku-float {
+  from { transform: translateY(4px) scale(1); }
+  to { transform: translateY(-9px) scale(1.032); }
+}
+
+@keyframes ssj-ball-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(8deg); }
+}
+
+@keyframes ssj-emblem-pulse {
+  0%, 74%, 100% { transform: rotate(0deg) scale(1); }
+  84% { transform: rotate(18deg) scale(1.12); }
+  92% { transform: rotate(-10deg) scale(1.06); }
+}
+
+@keyframes ssj-nimbus-float {
+  from { transform: translateY(0px) rotate(-1.5deg); }
+  to { transform: translateY(-10px) rotate(1.5deg); }
+}
+
+@keyframes ssj-beacon {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.76); }
+}
+
+@keyframes ssj-stage-aura {
+  from {
+    box-shadow:
+      0 26px 72px rgba(4, 3, 12, 0.56),
+      0 0 26px rgba(255, 212, 38, 0.14),
+      inset 0 1px 0 rgba(255, 248, 196, 0.14);
+  }
+  to {
+    box-shadow:
+      0 32px 84px rgba(4, 3, 12, 0.64),
+      0 0 52px rgba(255, 212, 38, 0.3),
+      inset 0 1px 0 rgba(255, 248, 196, 0.24);
+  }
+}
+
+@keyframes ssj-stage-aura-light {
+  from {
+    box-shadow:
+      0 20px 52px rgba(146, 64, 14, 0.1),
+      0 0 22px rgba(250, 204, 21, 0.16);
+  }
+  to {
+    box-shadow:
+      0 26px 66px rgba(146, 64, 14, 0.15),
+      0 0 42px rgba(234, 88, 12, 0.24);
+  }
+}
+
+/* ---------- 13. 完整尊重系统减少动态效果偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .skin-boot *,
+  .skin-boot__curtain::before,
+  .skin-boot__reticle::before,
+  .skin-boot__reticle::after,
+  .skin-split-auth *,
+  .skin-split-auth__stage,
+  .skin-split-auth__console .auth-card::before,
+  .skin-home-deck,
+  .skin-home-deck *,
+  .skin-home-deck__visual::before,
+  .skin-home-deck__visual::after,
+  .skin-home-deck__act--primary::after,
+  .skin-dash-hero *,
+  .skin-dash-hero::after,
+  .skin-hud-bar *,
+  .skin-side-head *,
+  .skin-side-foot *,
+  .skin-flanks *,
+  .skin-empty::before,
+  .skin-empty__art,
+  .adm-bar > i,
+  .n-shelf__title img,
+  .n-dialog__panel::before,
+  .n-continuing-badge::before,
+  .n-card-item *,
+  .n-card-item__img::after,
+  .n-btn--primary::after,
+  .n-switch__knob {
+    animation: none !important;
+    transition: none !important;
+  }
+  .skin-split-auth__scan,
+  .skin-dash-hero__scan,
+  .n-btn--primary::after,
+  .n-card-item__img::after,
+  .skin-pod::after {
+    display: none;
+  }
+  .n-card-item:hover,
+  .skin-pod:hover,
+  .skin-pod:hover .skin-pod__gauge::before,
+  .skin-side-head:hover .skin-side-head__art,
+  .skin-home-deck__crest:hover {
+    transform: none;
+  }
+}
