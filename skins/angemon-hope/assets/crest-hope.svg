@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="haloGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.98"/>
+      <stop offset="48%" stop-color="#FDE68A" stop-opacity="0.52"/>
+      <stop offset="78%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1D6FE8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ringGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7CC"/>
+      <stop offset="35%" stop-color="#F5B727"/>
+      <stop offset="70%" stop-color="#D98A0B"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="azureDisc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E40AF"/>
+      <stop offset="50%" stop-color="#1D6FE8"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="hopeGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="45%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="hopeAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <radialGradient id="hopeOrb" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </radialGradient>
+  </defs>
+  <circle cx="64" cy="64" r="62" fill="url(#haloGlow)"/>
+  <circle cx="64" cy="64" r="56" fill="url(#azureDisc)" stroke="url(#ringGold)" stroke-width="5.5"/>
+  <circle cx="64" cy="64" r="50.5" fill="none" stroke="#FFFBEB" stroke-opacity="0.65" stroke-width="1.2"/>
+  <circle cx="64" cy="64" r="46" fill="none" stroke="#FDE68A" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <path d="M64 44.8 L61.04 49.91 L64 21.76 L66.96 49.91 Z" fill="url(#hopeGold)" stroke="#FFFDF5" stroke-opacity="0.72" stroke-width="0.86"/>
+  <path d="M76.9 51.1 L71.85 53.09 L87.08 40.92 L74.91 56.15 Z" fill="url(#hopeGold)" stroke="#FFFDF5" stroke-opacity="0.72" stroke-width="0.86"/>
+  <path d="M83.2 64 L78.16 61.36 L102.4 64 L78.16 66.64 Z" fill="url(#hopeGold)" stroke="#FFFDF5" stroke-opacity="0.72" stroke-width="0.86"/>
+  <path d="M76.9 76.9 L74.91 71.85 L87.08 87.08 L71.85 74.91 Z" fill="url(#hopeGold)" stroke="#FFFDF5" stroke-opacity="0.72" stroke-width="0.86"/>
+  <path d="M64 83.2 L66.64 78.16 L64 102.4 L61.36 78.16 Z" fill="url(#hopeGold)" stroke="#FFFDF5" stroke-opacity="0.72" stroke-width="0.86"/>
+  <path d="M51.1 76.9 L56.15 74.91 L40.92 87.08 L53.09 71.85 Z" fill="url(#hopeGold)" stroke="#FFFDF5" stroke-opacity="0.72" stroke-width="0.86"/>
+  <path d="M44.8 64 L49.84 66.64 L25.6 64 L49.84 61.36 Z" fill="url(#hopeGold)" stroke="#FFFDF5" stroke-opacity="0.72" stroke-width="0.86"/>
+  <path d="M51.1 51.1 L53.09 56.15 L40.92 40.92 L56.15 53.09 Z" fill="url(#hopeGold)" stroke="#FFFDF5" stroke-opacity="0.72" stroke-width="0.86"/>
+  <path d="M68.35 49.77 L73.18 41.83 L70.99 50.86 Z" fill="url(#hopeAmber)" opacity="0.9"/>
+  <path d="M77.14 57.01 L86.17 54.82 L78.23 59.65 Z" fill="url(#hopeAmber)" opacity="0.9"/>
+  <path d="M78.23 68.35 L86.17 73.18 L77.14 70.99 Z" fill="url(#hopeAmber)" opacity="0.9"/>
+  <path d="M70.99 77.14 L73.18 86.17 L68.35 78.23 Z" fill="url(#hopeAmber)" opacity="0.9"/>
+  <path d="M59.65 78.23 L54.82 86.17 L57.01 77.14 Z" fill="url(#hopeAmber)" opacity="0.9"/>
+  <path d="M50.86 70.99 L41.83 73.18 L49.77 68.35 Z" fill="url(#hopeAmber)" opacity="0.9"/>
+  <path d="M49.77 59.65 L41.83 54.82 L50.86 57.01 Z" fill="url(#hopeAmber)" opacity="0.9"/>
+  <path d="M57.01 50.86 L54.82 41.83 L59.65 49.77 Z" fill="url(#hopeAmber)" opacity="0.9"/>
+  <circle cx="64" cy="64" r="13.92" fill="url(#hopeOrb)" stroke="#FFF9E6" stroke-width="1.54"/>
+  <circle cx="64" cy="64" r="8.83" fill="none" stroke="#1D6FE8" stroke-opacity="0.48" stroke-width="1.15"/>
+  <circle cx="64" cy="64" r="5.95" fill="#FFFDF5" opacity="0.95"/>
+  <circle cx="61.89" cy="61.89" r="2.11" fill="#FFFFFF" opacity="0.95"/>
+  <path d="M36 22 A48 48 0 0 1 92 22" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

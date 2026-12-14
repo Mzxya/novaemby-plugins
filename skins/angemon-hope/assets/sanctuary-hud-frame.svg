@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="archGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F5B727" stop-opacity="0.65"/>
+      <stop offset="25%" stop-color="#38BDF8" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#FFFBEB" stop-opacity="0.75"/>
+      <stop offset="75%" stop-color="#38BDF8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#F5B727" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="cornerWing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#F5B727" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <!-- Delicate Cathedral Pointed Arch Tracery across Top -->
+  <path d="M24 130 L24 34 Q24 18 40 18 L520 18 Q575 18 600 4 Q625 18 680 18 L1160 18 Q1176 18 1176 34 L1176 130" fill="none" stroke="url(#archGold)" stroke-width="1.6"/>
+  <path d="M40 96 L40 38 Q40 28 50 28 L526 28 Q576 28 600 14 Q624 28 674 28 L1150 28 Q1160 28 1160 38 L1160 96" fill="none" stroke="#F5B727" stroke-opacity="0.34" stroke-width="1" stroke-dasharray="10 6"/>
+  <!-- Crown Hope Diamond at Top Apex -->
+  <path d="M600 4 L608 14 L600 24 L592 14 Z" fill="#FDE68A" stroke="#F5B727" stroke-width="1"/>
+  <!-- Corner Sacred Brackets -->
+  <path d="M24 350 L24 446 Q24 462 40 462 L140 462" fill="none" stroke="#F5B727" stroke-opacity="0.48" stroke-width="1.5"/>
+  <path d="M1176 350 L1176 446 Q1176 462 1160 462 L1060 462" fill="none" stroke="#F5B727" stroke-opacity="0.48" stroke-width="1.5"/>
+  <!-- Subtle Wing Accent Strokes in Upper Corners -->
+  <path d="M44 46 C76 36 112 36 146 48 C108 50 76 54 44 64 Z" fill="url(#cornerWing)"/>
+  <path d="M1156 46 C1124 36 1088 36 1054 48 C1092 50 1124 54 1156 64 Z" fill="url(#cornerWing)"/>
+  <!-- Sacred Side Calibration Ticks -->
+  <g stroke="#FDE68A" stroke-opacity="0.42" stroke-width="1.2">
+    <line x1="18" y1="180" x2="32" y2="180"/><line x1="18" y1="210" x2="26" y2="210"/>
+    <line x1="18" y1="240" x2="36" y2="240"/><line x1="18" y1="270" x2="26" y2="270"/>
+    <line x1="18" y1="300" x2="32" y2="300"/>
+    <line x1="1182" y1="180" x2="1168" y2="180"/><line x1="1182" y1="210" x2="1174" y2="210"/>
+    <line x1="1182" y1="240" x2="1164" y2="240"/><line x1="1182" y1="270" x2="1174" y2="270"/>
+    <line x1="1182" y1="300" x2="1168" y2="300"/>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 84" width="220" height="84">
+  <defs>
+    <linearGradient id="tbWing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#DBEAFE" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#F5B727" stop-opacity="0.52"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M206 26 C160.5 -12.33 103.07 -29.06 68.04 -29.74 C98 -8.57 152.32 23.8 206 26 Z" fill="url(#tbWing)" fill-opacity="0.98" stroke="#F5B727" stroke-opacity="0.72" stroke-width="1.55"/>
+  <line x1="206" y1="26" x2="98.39" y2="-17.48" stroke="#E8B84B" stroke-opacity="0.45" stroke-width="1.32" stroke-linecap="round"/>
+  <path d="M206 26 C146.46 -2.68 79.51 -8.58 41.14 -3.07 C79.3 11.92 146.91 33.34 206 26 Z" fill="url(#tbWing)" fill-opacity="0.96" stroke="#F5B727" stroke-opacity="0.72" stroke-width="1.55"/>
+  <line x1="206" y1="26" x2="77.41" y2="3.33" stroke="#E8B84B" stroke-opacity="0.45" stroke-width="1.32" stroke-linecap="round"/>
+  <path d="M206 26 C145.38 11.4 82.36 19.03 48 31.52 C86.18 37.78 152.85 44.18 206 26 Z" fill="url(#tbWing)" fill-opacity="0.94" stroke="#F5B727" stroke-opacity="0.72" stroke-width="1.55"/>
+  <line x1="206" y1="26" x2="82.76" y2="30.3" stroke="#E8B84B" stroke-opacity="0.45" stroke-width="1.32" stroke-linecap="round"/>
+  <path d="M206 26 C149.67 24.05 95.54 42.74 67.64 60.5 C102.55 59.06 162.62 52.43 206 26 Z" fill="url(#tbWing)" fill-opacity="0.9" stroke="#F5B727" stroke-opacity="0.72" stroke-width="1.55"/>
+  <line x1="206" y1="26" x2="98.08" y2="52.91" stroke="#E8B84B" stroke-opacity="0.45" stroke-width="1.32" stroke-linecap="round"/>
+  <path d="M206 26 C157.48 34 114.9 59.85 94.55 80.36 C124.1 73.07 174.14 56.84 206 26 Z" fill="url(#tbWing)" fill-opacity="0.86" stroke="#F5B727" stroke-opacity="0.72" stroke-width="1.55"/>
+  <line x1="206" y1="26" x2="119.07" y2="68.4" stroke="#E8B84B" stroke-opacity="0.28" stroke-width="1.32" stroke-linecap="round"/>
+  <path d="M206 26 C166.65 40.69 135.96 69.88 122.94 90.89 C146.42 79.85 185.37 57.8 206 26 Z" fill="url(#tbWing)" fill-opacity="0.8" stroke="#F5B727" stroke-opacity="0.72" stroke-width="1.55"/>
+  <line x1="206" y1="26" x2="141.22" y2="76.61" stroke="#E8B84B" stroke-opacity="0.28" stroke-width="1.32" stroke-linecap="round"/>
+  <path d="M206 26 C176.87 43.08 158.17 71.09 152.2 90.12 C169.06 78.04 196.19 54.92 206 26 Z" fill="url(#tbWing)" fill-opacity="0.74" stroke="#F5B727" stroke-opacity="0.72" stroke-width="1.55"/>
+  <line x1="206" y1="26" x2="164.03" y2="76.01" stroke="#E8B84B" stroke-opacity="0.28" stroke-width="1.32" stroke-linecap="round"/>
+  <path d="M206 26 C177.18 5.23 142.35 1.41 121.78 5 C140.61 15.57 174.47 30.48 206 26 Z" fill="#FFFFFF" fill-opacity="0.88" stroke="#F5C85B" stroke-opacity="0.58" stroke-width="1.16"/>
+  <path d="M206 26 C169.48 13.45 131.04 17.94 109.9 26 C132.96 31.43 173.33 37.41 206 26 Z" fill="#FFFFFF" fill-opacity="0.88" stroke="#F5C85B" stroke-opacity="0.58" stroke-width="1.16"/>
+  <path d="M206 26 C172.34 22.49 140.86 34.6 124.79 46.25 C145.48 46.23 180.93 43.07 206 26 Z" fill="#FFFFFF" fill-opacity="0.88" stroke="#F5C85B" stroke-opacity="0.58" stroke-width="1.16"/>
+  <path d="M206 26 C178.28 29.08 155.93 45.14 145.78 58.02 C162.32 54.26 189.92 45.15 206 26 Z" fill="#FFFFFF" fill-opacity="0.88" stroke="#F5C85B" stroke-opacity="0.58" stroke-width="1.16"/>
+  <circle cx="206" cy="26" r="6.51" fill="#F5B727" stroke="#FFFDF5" stroke-width="1.55"/>
+  </g>
+</svg>

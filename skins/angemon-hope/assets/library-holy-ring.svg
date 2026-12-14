@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72">
+  <defs>
+    <linearGradient id="lbGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="45%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <radialGradient id="lbCore" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#1D6FE8"/>
+      <stop offset="100%" stop-color="#0F2557"/>
+    </radialGradient>
+  </defs>
+  <circle cx="36" cy="36" r="24" fill="url(#lbCore)" fill-opacity="0.92" stroke="url(#lbGold)" stroke-width="3.6"/>
+  <circle cx="36" cy="36" r="19" fill="none" stroke="#FFFBEB" stroke-opacity="0.58" stroke-width="0.9" stroke-dasharray="4 3"/>
+  <!-- Small paired upper wings -->
+  <path d="M18 28 C10 20 5 14 4 8 C12 11 19 16 24 22 Z" fill="#FFFFFF" stroke="#F5B727" stroke-width="1"/>
+  <path d="M54 28 C62 20 67 14 68 8 C60 11 53 16 48 22 Z" fill="#FFFFFF" stroke="#F5B727" stroke-width="1"/>
+  <path d="M36 22 L38.1 30.92 L45.9 26.1 L41.08 33.9 L50 36 L41.08 38.1 L45.9 45.9 L38.1 41.08 L36 50 L33.9 41.08 L26.1 45.9 L30.92 38.1 L22 36 L30.92 33.9 L26.1 26.1 L33.9 30.92 Z" fill="url(#lbGold)"/>
+  <circle cx="36" cy="36" r="4" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,2860 @@
+/* ============================================================================
+ * 天使兽 · 希望圣域 Angemon: Sanctuary of Hope（协议 3 全新结构旗舰动效皮肤）
+ * 视觉基因：圣翼纯白 #FFFFFF × 天使圣蓝 #1A6AE8 × 天堂之拳圣金 #F5B727 × 苍穹星蓝 #38BDF8
+ * 双模流转：默认亮色「光明圣域 · Sanctuary of Hope」 / 暗色「苍穹星裁 · Celestial Vigil」
+ * ============================================================================ */
+
+/* ---------- 1. 核心圣光变量与全站 0.17.90 控件 Token（亮色优先：光明圣域） ---------- */
+:root {
+  --ang-azure: #1a6ae8;
+  --ang-sky: #0284c7;
+  --ang-cyan: #38bdf8;
+  --ang-gold: #d98a0b;
+  --ang-gold-hi: #f5b727;
+  --ang-gold-pale: #fff7d6;
+  --ang-emerald: #0d9488;
+  --ang-violet: #7c3aed;
+  --ang-rose: #e11d48;
+  --ang-edge: rgba(26, 106, 232, 0.18);
+  --ang-gold-edge: rgba(217, 138, 11, 0.36);
+  --ang-focus: rgba(26, 106, 232, 0.52);
+  --ang-mist: rgba(26, 106, 232, 0.08);
+  --ang-gold-mist: rgba(245, 183, 39, 0.14);
+  --ang-glass: rgba(255, 255, 255, 0.84);
+  --ang-glass-strong: rgba(255, 255, 255, 0.94);
+  --ang-beam: linear-gradient(90deg, rgba(56, 189, 248, 0.1), #1a6ae8 28%, #f5b727 52%, #fffbeb 62%, #1a6ae8 82%, rgba(56, 189, 248, 0.1));
+  --ang-charge: linear-gradient(135deg, #1a6ae8 0%, #2563eb 48%, #d98a0b 100%);
+  --ang-gold-grad: linear-gradient(135deg, #fde047 0%, #f5b727 48%, #d97706 100%);
+  --ang-shadow: 0 20px 54px rgba(16, 36, 78, 0.10), 0 4px 16px rgba(217, 138, 11, 0.06);
+  --ang-shadow-sm: 0 8px 24px rgba(16, 36, 78, 0.08);
+
+  /* 全站按钮 4 变体（光明圣域 · 亮色） */
+  --btn-font: var(--font);
+  --btn-font-weight: 680;
+  --btn-letter-spacing: 0.025em;
+  --btn-focus-border: var(--ang-gold-hi);
+  --btn-backdrop: blur(12px);
+
+  --btn-primary-bg: linear-gradient(135deg, #1d6fe8 0%, #2b82f6 56%, #d9910b 100%);
+  --btn-primary-color: #ffffff;
+  --btn-primary-border: rgba(255, 247, 214, 0.72);
+  --btn-primary-shadow: 0 8px 22px rgba(26, 106, 232, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --btn-primary-hover-opacity: 1;
+  --btn-primary-hover-bg: linear-gradient(135deg, #155bd0 0%, #1d6fe8 44%, #f5b727 100%);
+  --btn-primary-hover-border: #fff7d6;
+  --btn-primary-hover-shadow: 0 12px 30px rgba(26, 106, 232, 0.36), 0 0 18px rgba(245, 183, 39, 0.34);
+
+  --btn-secondary-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 245, 255, 0.94) 100%);
+  --btn-secondary-color: #101d38;
+  --btn-secondary-border: rgba(26, 106, 232, 0.22);
+  --btn-secondary-shadow: 0 4px 14px rgba(16, 36, 78, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --btn-secondary-hover-bg: linear-gradient(180deg, #ffffff 0%, #e8f1ff 100%);
+  --btn-secondary-hover-color: #1453c6;
+  --btn-secondary-hover-border: rgba(217, 138, 11, 0.58);
+  --btn-secondary-hover-shadow: 0 8px 20px rgba(26, 106, 232, 0.14), 0 0 12px rgba(245, 183, 39, 0.16);
+
+  --btn-ghost-bg: transparent;
+  --btn-ghost-color: #364b73;
+  --btn-ghost-border: transparent;
+  --btn-ghost-hover-bg: rgba(26, 106, 232, 0.09);
+  --btn-ghost-hover-color: #1a6ae8;
+  --btn-ghost-hover-border: rgba(26, 106, 232, 0.2);
+
+  --btn-danger-bg: rgba(225, 29, 72, 0.1);
+  --btn-danger-color: #be123c;
+  --btn-danger-border: rgba(225, 29, 72, 0.36);
+  --btn-danger-hover-bg: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+  --btn-danger-hover-color: #ffffff;
+  --btn-danger-hover-border: rgba(255, 228, 230, 0.8);
+
+  /* 分段与下拉（光明圣域 · 亮色） */
+  --seg-bg: rgba(232, 241, 254, 0.9);
+  --seg-border: rgba(26, 106, 232, 0.18);
+  --seg-item-color: #425a85;
+  --seg-item-hover-color: #101d38;
+  --seg-active-bg: linear-gradient(135deg, #ffffff 0%, #fffaf0 100%);
+  --seg-active-color: #1453c6;
+  --seg-active-border: rgba(217, 138, 11, 0.56);
+  --seg-active-shadow: 0 4px 12px rgba(26, 106, 232, 0.12), 0 0 10px rgba(245, 183, 39, 0.18);
+
+  --select-bg: linear-gradient(180deg, #ffffff 0%, #f1f6ff 100%);
+  --select-border: rgba(26, 106, 232, 0.22);
+  --select-hover-border: rgba(217, 138, 11, 0.56);
+  --select-focus-border: #1a6ae8;
+  --select-shadow: 0 3px 10px rgba(16, 36, 78, 0.06);
+
+  /* 连载中徽章（希望金星圣印 · 亮色） */
+  --continuing-bg: linear-gradient(135deg, rgba(254, 243, 199, 0.96), rgba(219, 234, 254, 0.94));
+  --continuing-color: #92400e;
+  --continuing-border: rgba(217, 138, 11, 0.62);
+  --continuing-font: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  --continuing-font-size: 10.5px;
+  --continuing-font-weight: 760;
+  --continuing-letter-spacing: 0.06em;
+  --continuing-padding: 3px 8px 3px 7px;
+  --continuing-gap: 5px;
+  --continuing-shadow: 0 2px 10px rgba(217, 138, 11, 0.2);
+
+  /* 天使圣光彩色媒体规格徽章 & 希望金星评分（亮色） */
+  --media-badge-font: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  --media-badge-radius: 7px;
+  --media-badge-padding: 3px 9px;
+  --media-badge-font-size: 11px;
+  --media-badge-font-weight: 740;
+  --media-badge-letter-spacing: 0.04em;
+  --media-badge-shadow: 0 2px 8px rgba(16, 36, 78, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+
+  /* 4K / 分辨率 -> 天堂之拳圣金 */
+  --media-badge-res-bg: rgba(254, 243, 199, 0.95);
+  --media-badge-res-color: #92400e;
+  --media-badge-res-border: rgba(217, 138, 11, 0.58);
+
+  /* HDR -> 破晓暖琥珀 */
+  --media-badge-hdr-bg: rgba(255, 237, 213, 0.95);
+  --media-badge-hdr-color: #9a3412;
+  --media-badge-hdr-border: rgba(234, 88, 12, 0.5);
+
+  /* Dolby Vision -> 神圣天使紫金 */
+  --media-badge-dv-bg: rgba(243, 232, 255, 0.95);
+  --media-badge-dv-color: #6b21a8;
+  --media-badge-dv-border: rgba(147, 51, 234, 0.48);
+
+  /* HEVC / AV1 -> 希望翡翠绿 */
+  --media-badge-codec-bg: rgba(204, 251, 241, 0.95);
+  --media-badge-codec-color: #115e59;
+  --media-badge-codec-border: rgba(13, 148, 136, 0.48);
+
+  /* Atmos / 音频 -> 圣蓝丝带天青 */
+  --media-badge-audio-bg: rgba(219, 234, 254, 0.96);
+  --media-badge-audio-color: #1e40af;
+  --media-badge-audio-border: rgba(26, 106, 232, 0.48);
+
+  /* MKV / 容器 -> 圣盔月银 */
+  --media-badge-container-bg: rgba(241, 245, 249, 0.95);
+  --media-badge-container-color: #334155;
+  --media-badge-container-border: rgba(100, 116, 139, 0.38);
+
+  /* 多版本 -> 神圣天女绯红 */
+  --media-badge-versions-bg: rgba(255, 228, 230, 0.95);
+  --media-badge-versions-color: #9f1239;
+  --media-badge-versions-border: rgba(225, 29, 72, 0.46);
+
+  /* 海报卡片角标浮层（高对比磨砂琉璃胶囊） */
+  --media-badge-poster-padding: 2px 6px;
+  --media-badge-poster-radius: 5px;
+  --media-badge-poster-font-size: 10px;
+  --media-badge-poster-font-weight: 760;
+  --media-badge-poster-backdrop: blur(10px);
+  --media-badge-poster-res-bg: rgba(28, 20, 4, 0.86);
+  --media-badge-poster-res-color: #fef08a;
+  --media-badge-poster-res-border: rgba(245, 183, 39, 0.82);
+  --media-badge-poster-hdr-bg: rgba(48, 22, 6, 0.86);
+  --media-badge-poster-hdr-color: #fed7aa;
+  --media-badge-poster-hdr-border: rgba(251, 146, 60, 0.78);
+  --media-badge-poster-dv-bg: rgba(34, 14, 58, 0.88);
+  --media-badge-poster-dv-color: #e9d5ff;
+  --media-badge-poster-dv-border: rgba(192, 132, 252, 0.8);
+  --media-badge-poster-codec-bg: rgba(8, 38, 34, 0.86);
+  --media-badge-poster-codec-color: #99f6e4;
+  --media-badge-poster-codec-border: rgba(45, 212, 191, 0.76);
+
+  /* 评分：希望之星金章 */
+  --media-badge-rating-bg: rgba(11, 24, 54, 0.88);
+  --media-badge-rating-color: #fffbeb;
+  --media-badge-rating-border: rgba(245, 183, 39, 0.85);
+  --media-badge-rating-star: #facc15;
+  --media-badge-rating-shadow: 0 4px 14px rgba(8, 16, 36, 0.44), 0 0 12px rgba(245, 183, 39, 0.34);
+  --detail-rating-color: #b45309;
+}
+
+/* 暗色模式覆盖：苍穹星裁 · Celestial Vigil */
+:root[data-theme='dark'] {
+  --ang-azure: #38bdf8;
+  --ang-sky: #60a5fa;
+  --ang-gold: #f5b727;
+  --ang-gold-hi: #fde047;
+  --ang-edge: rgba(245, 183, 39, 0.24);
+  --ang-gold-edge: rgba(245, 183, 39, 0.44);
+  --ang-focus: rgba(245, 183, 39, 0.65);
+  --ang-mist: rgba(56, 189, 248, 0.12);
+  --ang-gold-mist: rgba(245, 183, 39, 0.14);
+  --ang-glass: rgba(15, 28, 56, 0.82);
+  --ang-glass-strong: rgba(16, 30, 60, 0.94);
+  --ang-beam: linear-gradient(90deg, rgba(56, 189, 248, 0.12), #38bdf8 26%, #f5b727 50%, #fffbeb 60%, #38bdf8 82%, rgba(56, 189, 248, 0.12));
+  --ang-charge: linear-gradient(135deg, #fef08a 0%, #f5b727 48%, #d97706 100%);
+  --ang-shadow: 0 24px 64px rgba(2, 6, 18, 0.62), 0 0 28px rgba(56, 189, 248, 0.08);
+  --ang-shadow-sm: 0 10px 28px rgba(2, 6, 18, 0.46);
+
+  --btn-focus-border: #38bdf8;
+  --btn-primary-bg: linear-gradient(135deg, #fef08a 0%, #f5b727 46%, #d9820b 100%);
+  --btn-primary-color: #1a1000;
+  --btn-primary-border: rgba(255, 251, 235, 0.78);
+  --btn-primary-shadow: 0 8px 26px rgba(245, 183, 39, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  --btn-primary-hover-bg: linear-gradient(135deg, #fffbeb 0%, #facc15 44%, #f59e0b 100%);
+  --btn-primary-hover-border: #ffffff;
+  --btn-primary-hover-shadow: 0 12px 34px rgba(245, 183, 39, 0.5), 0 0 22px rgba(56, 189, 248, 0.34);
+
+  --btn-secondary-bg: linear-gradient(180deg, rgba(24, 41, 79, 0.94) 0%, rgba(14, 25, 52, 0.96) 100%);
+  --btn-secondary-color: #f4f8ff;
+  --btn-secondary-border: rgba(56, 189, 248, 0.28);
+  --btn-secondary-shadow: 0 4px 16px rgba(2, 6, 18, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --btn-secondary-hover-bg: linear-gradient(180deg, rgba(33, 54, 102, 0.96) 0%, rgba(19, 34, 68, 0.98) 100%);
+  --btn-secondary-hover-color: #fef08a;
+  --btn-secondary-hover-border: rgba(245, 183, 39, 0.68);
+  --btn-secondary-hover-shadow: 0 8px 22px rgba(245, 183, 39, 0.22);
+
+  --btn-ghost-color: #c4d5f2;
+  --btn-ghost-hover-bg: rgba(56, 189, 248, 0.14);
+  --btn-ghost-hover-color: #fde047;
+  --btn-ghost-hover-border: rgba(245, 183, 39, 0.3);
+
+  --btn-danger-bg: rgba(244, 63, 94, 0.2);
+  --btn-danger-color: #fda4af;
+  --btn-danger-border: rgba(244, 63, 94, 0.52);
+
+  --seg-bg: rgba(12, 22, 46, 0.92);
+  --seg-border: rgba(56, 189, 248, 0.24);
+  --seg-item-color: #a9c0e6;
+  --seg-item-hover-color: #ffffff;
+  --seg-active-bg: linear-gradient(135deg, rgba(245, 183, 39, 0.28), rgba(56, 189, 248, 0.22));
+  --seg-active-color: #fffbeb;
+  --seg-active-border: rgba(245, 183, 39, 0.68);
+  --seg-active-shadow: 0 2px 14px rgba(245, 183, 39, 0.24);
+
+  --select-bg: linear-gradient(180deg, rgba(24, 41, 79, 0.94) 0%, rgba(14, 25, 52, 0.96) 100%);
+  --select-border: rgba(56, 189, 248, 0.28);
+  --select-hover-border: rgba(245, 183, 39, 0.64);
+  --select-focus-border: #f5b727;
+  --select-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  --continuing-bg: linear-gradient(135deg, rgba(245, 183, 39, 0.24), rgba(56, 189, 248, 0.22));
+  --continuing-color: #fef3c7;
+  --continuing-border: rgba(245, 183, 39, 0.72);
+  --continuing-shadow: 0 0 16px rgba(245, 183, 39, 0.28);
+
+  --media-badge-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --media-badge-res-bg: rgba(245, 183, 39, 0.22);
+  --media-badge-res-color: #fef08a;
+  --media-badge-res-border: rgba(245, 183, 39, 0.64);
+
+  --media-badge-hdr-bg: rgba(251, 146, 60, 0.22);
+  --media-badge-hdr-color: #ffedd5;
+  --media-badge-hdr-border: rgba(251, 146, 60, 0.58);
+
+  --media-badge-dv-bg: rgba(192, 132, 252, 0.24);
+  --media-badge-dv-color: #f3e8ff;
+  --media-badge-dv-border: rgba(192, 132, 252, 0.58);
+
+  --media-badge-codec-bg: rgba(45, 212, 191, 0.2);
+  --media-badge-codec-color: #ccfbf1;
+  --media-badge-codec-border: rgba(45, 212, 191, 0.54);
+
+  --media-badge-audio-bg: rgba(56, 189, 248, 0.22);
+  --media-badge-audio-color: #e0f2fe;
+  --media-badge-audio-border: rgba(56, 189, 248, 0.58);
+
+  --media-badge-container-bg: rgba(148, 163, 184, 0.2);
+  --media-badge-container-color: #f1f5f9;
+  --media-badge-container-border: rgba(148, 163, 184, 0.42);
+
+  --media-badge-versions-bg: rgba(251, 113, 133, 0.22);
+  --media-badge-versions-color: #ffe4e6;
+  --media-badge-versions-border: rgba(251, 113, 133, 0.56);
+
+  --detail-rating-color: #fde047;
+}
+
+/* ---------- 2. 全局圣域天穹画布、文字选区与滚动条 ---------- */
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--text);
+}
+
+.shell {
+  position: relative;
+  background:
+    radial-gradient(ellipse 88% 48% at 50% -6%, rgba(245, 183, 39, 0.16), transparent 62%),
+    radial-gradient(ellipse 64% 46% at 10% 18%, rgba(56, 189, 248, 0.12), transparent 60%),
+    radial-gradient(ellipse 58% 44% at 92% 16%, rgba(26, 106, 232, 0.10), transparent 58%),
+    var(--bg);
+}
+
+:root[data-theme='dark'] .shell {
+  background:
+    radial-gradient(ellipse 84% 52% at 50% -8%, rgba(245, 183, 39, 0.15), transparent 60%),
+    radial-gradient(ellipse 60% 48% at 8% 22%, rgba(56, 189, 248, 0.16), transparent 62%),
+    radial-gradient(ellipse 58% 44% at 92% 14%, rgba(30, 64, 175, 0.26), transparent 62%),
+    var(--bg);
+}
+
+.shell[data-skin-background] {
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 52%, transparent) 0%, color-mix(in srgb, var(--bg) 92%, transparent) 68%, var(--bg) 100%),
+    var(--skin-background-image);
+  background-size: auto, 100% auto;
+  background-position: center top, center top;
+}
+
+:root[data-theme='dark'] .shell[data-skin-background] {
+  background-image:
+    linear-gradient(180deg, rgba(7, 13, 29, 0.58) 0%, rgba(7, 13, 29, 0.92) 70%, #070d1d 100%),
+    var(--skin-background-image);
+}
+
+.page__title {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'New York', Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.page__title::before {
+  content: '';
+  width: 22px;
+  height: 22px;
+  flex: none;
+  background: skin-asset("section-hope-wing.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 8px rgba(245, 183, 39, 0.45));
+}
+
+/* ---------- 3. 开场仪式：数码宝贝经典进化时空隧道（巴达兽 ✦ 进化 ✦ 天使兽） ---------- */
+.skin-boot {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255, 251, 235, 0.96) 0%, rgba(224, 242, 254, 0.94) 36%, #cde4ff 72%, #b6d6fc 100%);
+}
+
+:root[data-theme='dark'] .skin-boot {
+  background:
+    radial-gradient(circle at 50% 48%, #163d86 0%, #091d4a 42%, #040d26 78%, #020714 100%);
+}
+
+.skin-boot__curtain {
+  overflow: hidden;
+  background-color: #dbeeff;
+  border-color: rgba(34, 211, 238, 0.5);
+  transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1), opacity 460ms ease;
+}
+
+.skin-boot__curtain::before {
+  content: '';
+  position: absolute;
+  inset: -40% -20%;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 18px,
+      rgba(14, 165, 233, 0.08) 18px 20px,
+      transparent 20px 44px,
+      rgba(245, 183, 39, 0.08) 44px 46px
+    );
+  pointer-events: none;
+  animation: ang-evo-stream 2.2s linear infinite;
+}
+
+:root[data-theme='dark'] .skin-boot__curtain::before {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 16px,
+      rgba(34, 211, 238, 0.14) 16px 18px,
+      transparent 18px 42px,
+      rgba(245, 183, 39, 0.11) 42px 44px
+    );
+}
+
+.skin-boot__curtain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 100% 50%, rgba(255, 251, 235, 0.56), rgba(56, 189, 248, 0.22) 34%, transparent 66%);
+  animation: ang-evo-pulse 1.5s ease-in-out infinite alternate;
+}
+
+.skin-boot__curtain--right::after {
+  background: radial-gradient(circle at 0% 50%, rgba(255, 251, 235, 0.56), rgba(56, 189, 248, 0.22) 34%, transparent 66%);
+}
+
+:root[data-theme='dark'] .skin-boot__curtain::after {
+  background: radial-gradient(circle at 100% 50%, rgba(253, 224, 71, 0.36), rgba(34, 211, 238, 0.24) 36%, transparent 68%);
+}
+
+:root[data-theme='dark'] .skin-boot__curtain--right::after {
+  background: radial-gradient(circle at 0% 50%, rgba(253, 224, 71, 0.36), rgba(34, 211, 238, 0.24) 36%, transparent 68%);
+}
+
+.skin-boot__curtain--left {
+  background-image:
+    skin-asset("boot-wing-left.svg"),
+    linear-gradient(90deg, #cfe5ff 0%, #e8f4ff 52%, #fff9e6 100%);
+  background-size: 100% 100%, 100% 100%;
+  background-position: right center, center;
+  background-repeat: no-repeat;
+  border-right: 1.5px solid rgba(56, 189, 248, 0.58);
+}
+
+.skin-boot__curtain--right {
+  background-image:
+    skin-asset("boot-wing-right.svg"),
+    linear-gradient(270deg, #cfe5ff 0%, #e8f4ff 52%, #fff9e6 100%);
+  background-size: 100% 100%, 100% 100%;
+  background-position: left center, center;
+  background-repeat: no-repeat;
+  border-left: 1.5px solid rgba(56, 189, 248, 0.58);
+}
+
+:root[data-theme='dark'] .skin-boot__curtain--left {
+  background-color: #040d26;
+  background-image:
+    skin-asset("boot-wing-left.svg"),
+    linear-gradient(90deg, #02081b 0%, #071b45 55%, #123678 100%);
+  border-right-color: rgba(34, 211, 238, 0.72);
+}
+
+:root[data-theme='dark'] .skin-boot__curtain--right {
+  background-color: #040d26;
+  background-image:
+    skin-asset("boot-wing-right.svg"),
+    linear-gradient(270deg, #02081b 0%, #071b45 55%, #123678 100%);
+  border-left-color: rgba(34, 211, 238, 0.72);
+}
+
+.skin-boot__beam-line {
+  width: 10px;
+  background: linear-gradient(180deg, transparent 0%, #22d3ee 14%, #fde047 36%, #ffffff 50%, #fde047 64%, #22d3ee 86%, transparent 100%);
+  box-shadow:
+    0 0 28px #ffffff,
+    0 0 72px #fde047,
+    0 0 140px rgba(34, 211, 238, 0.92);
+}
+
+.skin-boot--parting .skin-boot__beam-line {
+  transform: translateX(-50%) scaleY(1) scaleX(5.5);
+}
+
+.skin-boot__core {
+  gap: 16px;
+  perspective: 960px;
+}
+
+.skin-boot__reticle {
+  width: 244px;
+  height: 244px;
+  transform-style: preserve-3d;
+  animation: ang-evo-surge 1.85s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+}
+
+/* 3D 倾斜高速旋转数码文字进化光环（经典数码宝贝进化镜头） */
+.skin-boot__reticle::before {
+  content: '';
+  position: absolute;
+  inset: -44px;
+  background: skin-asset("digicode-circle.svg") center / contain no-repeat;
+  opacity: 0.88;
+  filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.62));
+  animation: ang-evo-orbit-a 4.2s linear infinite;
+}
+
+.skin-boot__reticle::after {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  border: 2.5px dashed rgba(34, 211, 238, 0.85);
+  box-shadow:
+    0 0 26px rgba(34, 211, 238, 0.52),
+    inset 0 0 22px rgba(245, 183, 39, 0.44);
+  animation: ang-evo-orbit-b 2.8s linear infinite reverse;
+}
+
+.skin-boot__ring--outer {
+  inset: -8px;
+  border: 2px dashed rgba(34, 211, 238, 0.78);
+  box-shadow: 0 0 36px rgba(34, 211, 238, 0.42), inset 0 0 26px rgba(245, 183, 39, 0.28);
+  animation: ang-halo-spin 3.2s linear infinite;
+}
+
+.skin-boot__ring--inner {
+  inset: 10px;
+  border-width: 2.5px;
+  border-color: #fde047 transparent #22d3ee transparent;
+  box-shadow: 0 0 22px rgba(253, 224, 71, 0.48);
+  animation: ang-halo-spin 1.9s linear infinite reverse;
+}
+
+.skin-boot__emblem {
+  position: relative;
+  z-index: 3;
+  width: 196px;
+  height: 196px;
+  filter:
+    drop-shadow(0 0 24px rgba(253, 224, 71, 0.78))
+    drop-shadow(0 0 42px rgba(34, 211, 238, 0.62));
+  animation: ang-evo-flash 1.6s ease-in-out infinite alternate;
+}
+
+.skin-boot__code {
+  padding: 7px 22px;
+  border-radius: 16px;
+  corner-shape: superellipse(1.6);
+  border: 1.5px solid rgba(34, 211, 238, 0.68);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 8px 28px rgba(14, 165, 233, 0.24),
+    0 0 18px rgba(245, 183, 39, 0.28);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: #0c4a6e;
+}
+
+:root[data-theme='dark'] .skin-boot__code {
+  border-color: rgba(253, 224, 71, 0.72);
+  background: rgba(6, 17, 44, 0.86);
+  box-shadow:
+    0 0 28px rgba(34, 211, 238, 0.36),
+    0 0 18px rgba(245, 183, 39, 0.34);
+  color: #fef08a;
+}
+
+.skin-boot__bar {
+  width: min(340px, 78vw);
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.22);
+  border: 1px solid rgba(34, 211, 238, 0.34);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.skin-boot__bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0ea5e9 0%, #22d3ee 32%, #fde047 72%, #ffffff 100%);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.82), 0 0 14px rgba(253, 224, 71, 0.78);
+}
+
+.skin-boot__lines {
+  gap: 5px;
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: #335584;
+}
+
+:root[data-theme='dark'] .skin-boot__lines {
+  color: #7dd3fc;
+}
+
+.skin-boot__lines span.is-done {
+  color: #0b2550;
+  font-weight: 700;
+}
+
+:root[data-theme='dark'] .skin-boot__lines span.is-done {
+  color: #fffbeb;
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.62);
+}
+
+/* ---------- 4. 三栏大教堂圣域登录页（authLayout style: cockpit — 彻底告别旧分屏模版） ---------- */
+.skin-cockpit {
+  position: relative;
+  isolation: isolate;
+  padding: calc(18px + var(--safe-top)) clamp(16px, 3vw, 42px) calc(18px + var(--safe-bottom));
+  background:
+    radial-gradient(ellipse 78% 58% at 50% -10%, rgba(245, 183, 39, 0.26), transparent 62%),
+    radial-gradient(ellipse 62% 54% at 14% 84%, rgba(56, 189, 248, 0.22), transparent 64%),
+    radial-gradient(ellipse 56% 52% at 88% 82%, rgba(26, 106, 232, 0.16), transparent 62%),
+    linear-gradient(180deg, #eef4ff 0%, #f8fbff 54%, #edf4ff 100%);
+}
+
+.skin-cockpit[data-cockpit-mode='dark'] {
+  background:
+    radial-gradient(ellipse 82% 56% at 50% -8%, rgba(245, 183, 39, 0.2), transparent 62%),
+    radial-gradient(ellipse 64% 58% at 14% 82%, rgba(56, 189, 248, 0.22), transparent 64%),
+    radial-gradient(ellipse 60% 54% at 86% 78%, rgba(30, 64, 175, 0.34), transparent 62%),
+    linear-gradient(180deg, #060c1c 0%, #0a142d 55%, #070e20 100%);
+}
+
+.skin-cockpit::before {
+  content: '';
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(1180px, 94vw);
+  height: min(1180px, 94vw);
+  transform: translate(-50%, -50%);
+  background: skin-asset("digicode-circle.svg") center / contain no-repeat;
+  opacity: 0.11;
+  pointer-events: none;
+  z-index: 0;
+  animation: ang-halo-spin-centered 90s linear infinite;
+}
+
+.skin-cockpit[data-cockpit-mode='dark']::before {
+  opacity: 0.16;
+}
+
+.skin-cockpit::after {
+  content: '';
+  position: fixed;
+  inset: -20% -10%;
+  background:
+    linear-gradient(118deg, transparent 28%, rgba(254, 243, 199, 0.28) 38%, transparent 46%),
+    linear-gradient(124deg, transparent 58%, rgba(56, 189, 248, 0.16) 66%, transparent 74%);
+  pointer-events: none;
+  z-index: 0;
+  animation: ang-godray-drift 12s ease-in-out infinite alternate;
+}
+
+.skin-cockpit[data-cockpit-mode='dark']::after {
+  background:
+    linear-gradient(118deg, transparent 28%, rgba(245, 183, 39, 0.12) 38%, transparent 46%),
+    linear-gradient(124deg, transparent 58%, rgba(56, 189, 248, 0.12) 66%, transparent 74%);
+}
+
+/* 顶部星盘圣光横梁 */
+.skin-cockpit__hud-top {
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 10px 18px;
+  border-radius: 24px;
+  corner-shape: superellipse(1.6);
+  border: 1px solid var(--ang-gold-edge);
+  background: var(--ang-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: var(--ang-shadow-sm);
+}
+
+.skin-cockpit__dot {
+  width: 9px;
+  height: 9px;
+  background: var(--ang-gold-hi);
+  box-shadow: 0 0 12px var(--ang-gold-hi);
+  animation: ang-star-pulse 2.2s ease-in-out infinite;
+}
+
+.skin-cockpit__heading {
+  font-family: 'New York', Georgia, 'Songti SC', serif;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--text);
+}
+
+.skin-cockpit__compass {
+  gap: 20px;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+}
+
+.skin-cockpit__compass b {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--ang-gold-mist);
+  border: 1px solid var(--ang-gold-edge);
+  color: var(--ang-gold);
+}
+
+.skin-cockpit__mode-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ang-gold-edge);
+  background: var(--ang-gold-mist);
+  color: var(--text);
+  font-weight: 650;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.skin-cockpit__mode-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--ang-gold-hi);
+  box-shadow: 0 4px 14px rgba(245, 183, 39, 0.28);
+}
+
+/* 左右圣羽刻度梯 */
+.skin-cockpit__ladder {
+  opacity: 0.56;
+  gap: 24px;
+}
+
+.skin-cockpit__ladder span {
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ang-gold-hi), var(--ang-cyan));
+  box-shadow: 0 0 10px rgba(245, 183, 39, 0.45);
+}
+
+/* 三栏祭坛网格 */
+.skin-cockpit__grid {
+  max-width: 1320px;
+  grid-template-columns: minmax(270px, 320px) minmax(350px, 440px) minmax(270px, 320px);
+  gap: clamp(18px, 2.6vw, 32px);
+  padding: 24px 0;
+}
+
+.skin-cockpit__panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  corner-shape: superellipse(1.6);
+  padding: 18px;
+  border: 1px solid var(--ang-gold-edge);
+  background: var(--ang-glass);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: var(--ang-shadow);
+  will-change: transform;
+  transform: perspective(1050px) rotateX(var(--ang-rx, 0deg)) rotateY(var(--ang-ry, 0deg)) translate3d(var(--ang-ox, 0px), var(--ang-oy, 0px), 0);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease, border-color 220ms ease;
+}
+
+/* 跟随鼠标动态偏移的高光折射层（明暗双模兼容） */
+.skin-cockpit__panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: var(--ang-glow-op, 0);
+  background: radial-gradient(
+    circle 260px at var(--ang-gx, 50%) var(--ang-gy, 28%),
+    rgba(255, 251, 235, 0.42) 0%,
+    rgba(245, 183, 39, 0.16) 36%,
+    rgba(56, 189, 248, 0.10) 58%,
+    transparent 76%
+  );
+  transition: opacity 220ms ease;
+}
+
+.skin-cockpit[data-cockpit-mode='dark'] .skin-cockpit__panel::after {
+  background: radial-gradient(
+    circle 270px at var(--ang-gx, 50%) var(--ang-gy, 28%),
+    rgba(253, 224, 71, 0.24) 0%,
+    rgba(56, 189, 248, 0.16) 40%,
+    transparent 74%
+  );
+}
+
+.skin-cockpit__panel-head {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ang-edge);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--ang-gold);
+}
+
+.skin-cockpit__status {
+  color: var(--ang-azure);
+  font-weight: 700;
+}
+
+.skin-cockpit__status i {
+  background: var(--ang-gold-hi);
+  box-shadow: 0 0 10px var(--ang-gold-hi);
+  animation: ang-star-pulse 2s ease-in-out infinite;
+}
+
+.skin-cockpit__tag {
+  border-radius: 999px;
+  padding: 2px 8px;
+  border-color: var(--ang-gold-edge);
+  background: var(--ang-gold-mist);
+  color: var(--ang-gold);
+}
+
+/* 左侧：大教堂尖拱天使兽圣像龛（超椭圆底角 + 6x3 18 区域鼠标跟随 3D 偏移视差） */
+.skin-cockpit__portrait {
+  position: relative;
+  z-index: 2;
+  border-radius: 150px 150px 22px 22px;
+  corner-shape: superellipse(1.5);
+  border: 2px solid var(--ang-gold-edge);
+  box-shadow:
+    0 14px 36px rgba(16, 36, 78, 0.18),
+    inset 0 0 0 3px rgba(255, 251, 235, 0.45);
+  overflow: hidden;
+}
+
+.skin-cockpit__portrait img {
+  object-position: center 12%;
+  transform: translate3d(var(--ang-ix, 0px), var(--ang-iy, 0px), 0) scale(var(--ang-is, 1.06));
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skin-cockpit__scan {
+  background:
+    linear-gradient(125deg, transparent 34%, rgba(255, 251, 235, 0.34) 48%, rgba(245, 183, 39, 0.22) 52%, transparent 66%);
+  background-size: 260% 260%;
+  animation: ang-sheen-sweep 6.4s ease-in-out infinite;
+}
+
+.skin-cockpit__pass-foot {
+  position: static;
+  z-index: 2;
+}
+
+.skin-cockpit__unit {
+  font-family: 'New York', Georgia, 'Songti SC', serif;
+  font-size: 19px;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+
+.skin-cockpit__code {
+  color: var(--ang-azure);
+  font-weight: 600;
+}
+
+.skin-cockpit__code::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ang-gold-hi), var(--ang-azure) 55%, transparent);
+  opacity: 0.72;
+}
+
+/* 桌面端将 18 枚 barcode 节点转化为覆满整张卡片的 6x3 隐形鼠标指向感应网格 */
+.skin-cockpit__barcode {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  height: auto;
+  margin: 0;
+  opacity: 1;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0;
+}
+
+.skin-cockpit__barcode i,
+.skin-cockpit__barcode i:nth-child(3n),
+.skin-cockpit__barcode i:nth-child(4n) {
+  flex: none;
+  background: transparent;
+  opacity: 1;
+  border-radius: 0;
+}
+
+/* 桌面端：左侧立绘卡 & 右侧数码进化光环卡 鼠标指向动态 3D 偏移与联动追踪 */
+@media (hover: hover) and (min-width: 1061px) {
+  .skin-cockpit__pass:hover,
+  .skin-cockpit__radar-panel:hover {
+    --ang-glow-op: 1;
+    border-color: var(--ang-gold-hi);
+    box-shadow:
+      0 26px 64px rgba(16, 36, 78, 0.18),
+      0 0 28px rgba(245, 183, 39, 0.24);
+  }
+
+  .skin-cockpit[data-cockpit-mode='dark'] .skin-cockpit__pass:hover,
+  .skin-cockpit[data-cockpit-mode='dark'] .skin-cockpit__radar-panel:hover {
+    box-shadow:
+      0 28px 70px rgba(2, 6, 18, 0.72),
+      0 0 34px rgba(245, 183, 39, 0.28),
+      0 0 18px rgba(56, 189, 248, 0.22);
+  }
+
+  /* 左侧立绘卡 6x3 行×列组合：平滑连续 18 区间鼠标指向 3D 倾斜 + 图像视差 + 动态高光 */
+  .skin-cockpit__pass:has(.skin-cockpit__barcode i:nth-child(-n+6):hover) {
+    --ang-rx: 10deg;
+    --ang-iy: -9px;
+    --ang-oy: -4px;
+    --ang-gy: 18%;
+    --ang-is: 1.1;
+  }
+
+  .skin-cockpit__pass:has(.skin-cockpit__barcode i:nth-child(n+7):nth-child(-n+12):hover) {
+    --ang-rx: 0deg;
+    --ang-iy: 0px;
+    --ang-oy: -5px;
+    --ang-gy: 50%;
+    --ang-is: 1.1;
+  }
+
+  .skin-cockpit__pass:has(.skin-cockpit__barcode i:nth-child(n+13):hover) {
+    --ang-rx: -10deg;
+    --ang-iy: 9px;
+    --ang-oy: -2px;
+    --ang-gy: 84%;
+    --ang-is: 1.1;
+  }
+
+  .skin-cockpit__pass:has(.skin-cockpit__barcode i:nth-child(6n+1):hover) {
+    --ang-ry: -11deg;
+    --ang-ix: -11px;
+    --ang-ox: -3px;
+    --ang-gx: 10%;
+  }
+
+  .skin-cockpit__pass:has(.skin-cockpit__barcode i:nth-child(6n+2):hover) {
+    --ang-ry: -6.5deg;
+    --ang-ix: -6px;
+    --ang-ox: -1.5px;
+    --ang-gx: 27%;
+  }
+
+  .skin-cockpit__pass:has(.skin-cockpit__barcode i:nth-child(6n+3):hover) {
+    --ang-ry: -2.2deg;
+    --ang-ix: -2px;
+    --ang-ox: -0.5px;
+    --ang-gx: 43%;
+  }
+
+  .skin-cockpit__pass:has(.skin-cockpit__barcode i:nth-child(6n+4):hover) {
+    --ang-ry: 2.2deg;
+    --ang-ix: 2px;
+    --ang-ox: 0.5px;
+    --ang-gx: 57%;
+  }
+
+  .skin-cockpit__pass:has(.skin-cockpit__barcode i:nth-child(6n+5):hover) {
+    --ang-ry: 6.5deg;
+    --ang-ix: 6px;
+    --ang-ox: 1.5px;
+    --ang-gx: 73%;
+  }
+
+  .skin-cockpit__pass:has(.skin-cockpit__barcode i:nth-child(6n+6):hover) {
+    --ang-ry: 11deg;
+    --ang-ix: 11px;
+    --ang-ox: 3px;
+    --ang-gx: 90%;
+  }
+
+  /* 右侧 DIGICODE HALO 卡：全区段鼠标指向动态 3D 倾斜 + 进化法阵视差偏移 + 能量聚焦 */
+  .skin-cockpit__radar-panel:has(.skin-cockpit__panel-head > span:first-child:hover) {
+    --ang-rx: 10deg;
+    --ang-ry: -9deg;
+    --ang-hx: -10px;
+    --ang-hy: -8px;
+    --ang-hs: 1.07;
+    --ang-oy: -4px;
+    --ang-gx: 20%;
+    --ang-gy: 12%;
+  }
+
+  .skin-cockpit__radar-panel:has(.skin-cockpit__panel-head > span:last-child:hover) {
+    --ang-rx: 10deg;
+    --ang-ry: 9deg;
+    --ang-hx: 10px;
+    --ang-hy: -8px;
+    --ang-hs: 1.07;
+    --ang-oy: -4px;
+    --ang-gx: 82%;
+    --ang-gy: 12%;
+  }
+
+  .skin-cockpit__radar-panel:has(.skin-cockpit__radar-box:hover) {
+    --ang-rx: 6deg;
+    --ang-ry: 0deg;
+    --ang-hx: 0px;
+    --ang-hy: -6px;
+    --ang-hs: 1.11;
+    --ang-oy: -6px;
+    --ang-gx: 50%;
+    --ang-gy: 34%;
+  }
+
+  .skin-cockpit__radar-panel:has(.skin-cockpit__ring-item:first-child:hover) {
+    --ang-rx: -1.5deg;
+    --ang-ry: -10deg;
+    --ang-hx: -11px;
+    --ang-hy: 3px;
+    --ang-hs: 1.06;
+    --ang-ox: -2px;
+    --ang-oy: -4px;
+    --ang-gx: 24%;
+    --ang-gy: 60%;
+  }
+
+  .skin-cockpit__radar-panel:has(.skin-cockpit__ring-item:last-child:hover) {
+    --ang-rx: -1.5deg;
+    --ang-ry: 10deg;
+    --ang-hx: 11px;
+    --ang-hy: 3px;
+    --ang-hs: 1.06;
+    --ang-ox: 2px;
+    --ang-oy: -4px;
+    --ang-gx: 76%;
+    --ang-gy: 60%;
+  }
+
+  .skin-cockpit__radar-panel:has(.skin-cockpit__telemetry > div:nth-child(-n+2) dt:hover) {
+    --ang-rx: -6.5deg;
+    --ang-ry: -9deg;
+    --ang-hx: -9px;
+    --ang-hy: 7px;
+    --ang-oy: -3px;
+    --ang-gx: 22%;
+    --ang-gy: 76%;
+  }
+
+  .skin-cockpit__radar-panel:has(.skin-cockpit__telemetry > div:nth-child(-n+2) dd:hover) {
+    --ang-rx: -6.5deg;
+    --ang-ry: 9deg;
+    --ang-hx: 9px;
+    --ang-hy: 7px;
+    --ang-oy: -3px;
+    --ang-gx: 78%;
+    --ang-gy: 76%;
+  }
+
+  .skin-cockpit__radar-panel:has(.skin-cockpit__telemetry > div:nth-child(n+3) dt:hover) {
+    --ang-rx: -11deg;
+    --ang-ry: -10deg;
+    --ang-hx: -11px;
+    --ang-hy: 11px;
+    --ang-oy: -2px;
+    --ang-gx: 18%;
+    --ang-gy: 90%;
+  }
+
+  .skin-cockpit__radar-panel:has(.skin-cockpit__telemetry > div:nth-child(n+3) dd:hover) {
+    --ang-rx: -11deg;
+    --ang-ry: 10deg;
+    --ang-hx: 11px;
+    --ang-hy: 11px;
+    --ang-oy: -2px;
+    --ang-gx: 82%;
+    --ang-gy: 90%;
+  }
+
+  /* 全屏跨区联动：鼠标移至中央登录区、对侧卡片、顶部星盘或底部光带时，双翼卡片同步转向追踪 */
+  .skin-cockpit__grid:has(.skin-cockpit__center:hover) .skin-cockpit__pass {
+    --ang-ry: 7deg;
+    --ang-ix: 7px;
+    --ang-gx: 85%;
+    --ang-glow-op: 0.65;
+  }
+
+  .skin-cockpit__grid:has(.skin-cockpit__center:hover) .skin-cockpit__radar-panel {
+    --ang-ry: -7deg;
+    --ang-hx: -8px;
+    --ang-gx: 15%;
+    --ang-glow-op: 0.65;
+  }
+
+  .skin-cockpit__grid:has(.skin-cockpit__pass:hover) .skin-cockpit__radar-panel {
+    --ang-ry: -9.5deg;
+    --ang-hx: -10px;
+    --ang-gx: 10%;
+    --ang-glow-op: 0.52;
+  }
+
+  .skin-cockpit__grid:has(.skin-cockpit__radar-panel:hover) .skin-cockpit__pass {
+    --ang-ry: 9.5deg;
+    --ang-ix: 9px;
+    --ang-gx: 90%;
+    --ang-glow-op: 0.52;
+  }
+
+  .skin-cockpit:has(.skin-cockpit__hud-top:hover) .skin-cockpit__pass,
+  .skin-cockpit:has(.skin-cockpit__hud-top:hover) .skin-cockpit__radar-panel {
+    --ang-rx: 6.5deg;
+    --ang-iy: -5px;
+    --ang-hy: -5px;
+    --ang-gy: 14%;
+    --ang-glow-op: 0.5;
+  }
+
+  .skin-cockpit:has(.skin-cockpit__dock:hover) .skin-cockpit__pass,
+  .skin-cockpit:has(.skin-cockpit__dock:hover) .skin-cockpit__radar-panel {
+    --ang-rx: -6.5deg;
+    --ang-iy: 5px;
+    --ang-hy: 5px;
+    --ang-gy: 88%;
+    --ang-glow-op: 0.5;
+  }
+}
+
+/* 中央：圣域神圣之门登录祭坛 */
+.skin-cockpit__center {
+  position: relative;
+  gap: 14px;
+  padding: 26px 28px 24px;
+  border-radius: 30px;
+  corner-shape: superellipse(1.6);
+  border: 1.5px solid var(--ang-gold-edge);
+  background: var(--ang-glass-strong);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  box-shadow:
+    var(--ang-shadow),
+    0 0 48px rgba(245, 183, 39, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.skin-cockpit[data-cockpit-mode='dark'] .skin-cockpit__center {
+  box-shadow:
+    var(--ang-shadow),
+    0 0 54px rgba(245, 183, 39, 0.18),
+    inset 0 1px 0 rgba(255, 251, 235, 0.14);
+}
+
+.skin-cockpit__center-head {
+  gap: 6px;
+}
+
+.skin-cockpit__center-head::before {
+  content: '';
+  width: 68px;
+  height: 68px;
+  margin-bottom: 4px;
+  background: skin-asset("crest-hope.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 20px rgba(245, 183, 39, 0.56));
+  animation: ang-float 3.8s ease-in-out infinite;
+}
+
+.skin-cockpit__center-title {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--ang-gold);
+}
+
+.skin-cockpit__center-sub {
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.skin-cockpit__slot .auth-card {
+  background: transparent;
+  padding: 4px 0 0;
+  --n-border-color: transparent;
+}
+
+/* 去除重复的「登录 NovaEmby」品牌标题（上方已呈现希望徽章与圣域标题） */
+.skin-cockpit__slot .auth-card__title {
+  display: none;
+}
+
+/* 右侧：旋转数码文字进化光环祭坛（带 3D 视差偏移与悬停充能） */
+.skin-cockpit__radar-box {
+  position: relative;
+  z-index: 2;
+  width: 196px;
+  height: 196px;
+  margin: 6px auto;
+  transform: translate3d(var(--ang-hx, 0px), var(--ang-hy, 0px), 0) scale(var(--ang-hs, 1));
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), filter 260ms ease;
+}
+
+.skin-cockpit__radar-panel:hover .skin-cockpit__radar-box {
+  filter: drop-shadow(0 0 22px rgba(245, 183, 39, 0.48)) drop-shadow(0 0 14px rgba(56, 189, 248, 0.36));
+}
+
+.skin-cockpit__radar-img {
+  animation: ang-halo-spin 34s linear infinite;
+  filter: drop-shadow(0 0 14px rgba(245, 183, 39, 0.36));
+}
+
+.skin-cockpit__radar-sweep {
+  inset: 18px;
+  background: conic-gradient(from 0deg, rgba(245, 183, 39, 0.44) 0deg, rgba(56, 189, 248, 0.22) 55deg, transparent 105deg, transparent 360deg);
+  animation-duration: 5.6s;
+}
+
+.skin-cockpit__radar-panel:hover .skin-cockpit__radar-sweep {
+  background: conic-gradient(from 0deg, rgba(253, 224, 71, 0.62) 0deg, rgba(34, 211, 238, 0.36) 65deg, transparent 125deg, transparent 360deg);
+}
+
+.skin-cockpit__rings {
+  position: relative;
+  z-index: 2;
+}
+
+.skin-cockpit__ring-item {
+  border-radius: 18px;
+  corner-shape: superellipse(1.6);
+  border-color: var(--ang-edge);
+  background: color-mix(in srgb, var(--surface) 76%, transparent);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.skin-cockpit__ring-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--ang-gold-hi);
+  box-shadow: 0 8px 20px rgba(245, 183, 39, 0.22);
+}
+
+.skin-cockpit__gauge--a {
+  color: var(--ang-gold);
+}
+
+.skin-cockpit__gauge--b {
+  color: var(--ang-azure);
+}
+
+.skin-cockpit__telemetry {
+  position: relative;
+  z-index: 2;
+}
+
+.skin-cockpit__telemetry > div {
+  border-top-color: var(--ang-edge);
+  padding: 8px 6px 2px;
+  border-radius: 8px;
+  corner-shape: superellipse(1.5);
+  transition: background 180ms ease;
+}
+
+.skin-cockpit__telemetry > div:hover {
+  background: var(--ang-gold-mist);
+}
+
+.skin-cockpit__telemetry dd {
+  color: var(--text);
+}
+
+/* 底部圣光地平线 */
+.skin-cockpit__horizon {
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--ang-beam);
+  background-size: 200% 100%;
+  animation: ang-beam-flow 5s linear infinite;
+  opacity: 0.9;
+}
+
+.skin-cockpit__dock-text {
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+/* ---------- 5. 双翼悬浮圣殿顶栏、神圣计划搜索栏、头像悬浮天使光环、HUD 圣光带与抽屉 ---------- */
+@media (min-width: 901px) {
+  .shell[data-skin-nav='topbar'] .skin-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 42;
+    min-height: 70px;
+    padding: 8px max(34px, calc((100% - var(--content-max)) / 2));
+    border-bottom: 1px solid var(--ang-gold-edge);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(243, 248, 255, 0.84) 100%);
+    backdrop-filter: saturate(170%) blur(20px);
+    -webkit-backdrop-filter: saturate(170%) blur(20px);
+    box-shadow: 0 6px 26px rgba(16, 36, 78, 0.07), 0 1px 0 rgba(245, 183, 39, 0.24);
+  }
+
+  :root[data-theme='dark'] .shell[data-skin-nav='topbar'] .skin-topbar {
+    background: linear-gradient(180deg, rgba(11, 22, 46, 0.92) 0%, rgba(8, 16, 34, 0.84) 100%);
+    box-shadow: 0 10px 32px rgba(2, 6, 18, 0.52), 0 1px 0 rgba(245, 183, 39, 0.3);
+  }
+
+  /* 顶栏左右展开圣翼挂饰 */
+  .skin-topbar__ornament {
+    top: 4px;
+    width: min(14vw, 152px);
+    height: 60px;
+    opacity: 0.86;
+    filter: drop-shadow(0 2px 10px rgba(26, 106, 232, 0.16));
+    animation: ang-wing-breathe 6.5s ease-in-out infinite alternate;
+  }
+
+  :root[data-theme='dark'] .skin-topbar__ornament {
+    opacity: 0.68;
+    filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.32));
+  }
+
+  .skin-topbar__brand {
+    position: relative;
+    z-index: 2;
+    gap: 11px;
+    font-family: 'New York', Georgia, 'Songti SC', serif;
+    font-size: 19px;
+    font-weight: 760;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+
+  .skin-topbar__brand-mark {
+    width: 36px;
+    height: 36px;
+    filter: drop-shadow(0 0 10px rgba(245, 183, 39, 0.45));
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .skin-topbar__brand:hover .skin-topbar__brand-mark {
+    transform: rotate(22deg) scale(1.08);
+  }
+
+  .skin-topbar__menu {
+    position: relative;
+    z-index: 2;
+    gap: 6px;
+  }
+
+  .skin-topbar__link {
+    position: relative;
+    min-height: 40px;
+    padding-inline: 16px;
+    font-size: 14px;
+    font-weight: 620;
+    letter-spacing: 0.02em;
+    color: var(--text-2);
+    transition: color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+  }
+
+  .skin-topbar__link:hover {
+    color: var(--ang-azure);
+    background: var(--ang-mist);
+  }
+
+  .skin-topbar--search .skin-topbar__link.is-active,
+  .skin-topbar__link.is-active {
+    color: var(--text);
+    font-weight: 740;
+    background: linear-gradient(135deg, var(--ang-gold-mist), var(--ang-mist));
+    box-shadow: inset 0 -2.5px 0 var(--ang-gold-hi);
+  }
+
+  .skin-topbar__actions {
+    position: relative;
+    z-index: 2;
+    gap: 12px;
+  }
+
+  /* 神圣计划集成搜索框 */
+  .skin-topbar__search {
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    --n-border-color: var(--ang-edge);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 3px 12px rgba(16, 36, 78, 0.06);
+    transition: box-shadow 200ms ease, background 200ms ease;
+  }
+
+  :root[data-theme='dark'] .skin-topbar__search {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 14px rgba(2, 6, 18, 0.36);
+  }
+
+  .skin-topbar__search:focus-within {
+    --n-border-color: var(--ang-gold-hi);
+    box-shadow: 0 0 0 3px var(--ang-gold-mist), 0 4px 18px rgba(245, 183, 39, 0.2);
+  }
+
+  .skin-topbar__search button {
+    color: var(--ang-gold);
+  }
+
+  /* 头像顶部悬浮金色天使光环 */
+  .topbar__me {
+    display: inline-grid;
+    place-items: center;
+    padding: 2px;
+  }
+
+  .topbar__me .n-avatar {
+    box-shadow: 0 0 0 2px var(--ang-gold-edge), 0 4px 14px rgba(245, 183, 39, 0.22);
+  }
+
+  .skin-avatar-ornament {
+    top: -13px;
+    left: 50%;
+    right: auto;
+    width: 38px;
+    height: 22px;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 8px rgba(245, 183, 39, 0.78));
+    animation: ang-halo-float 3.2s ease-in-out infinite;
+  }
+
+  /* 首页顶栏下缘数码文字金饰丝带 */
+  .skin-topbar__decoration {
+    inset: calc(100% - 7px) 0 auto;
+    height: 28px;
+    opacity: 0.92;
+    filter: drop-shadow(0 2px 8px rgba(245, 183, 39, 0.36));
+  }
+}
+
+/* 顶部纤薄数码文字圣光遥测带（SkinHudBar — 彻底摒弃旧版黑胶囊） */
+.skin-hud-bar {
+  position: relative;
+  z-index: 15;
+  padding: 6px max(24px, calc((100% - var(--content-max)) / 2));
+  border-bottom: 1px solid var(--ang-edge);
+  background: linear-gradient(90deg, rgba(236, 244, 255, 0.78) 0%, rgba(255, 251, 235, 0.82) 50%, rgba(236, 244, 255, 0.78) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--text-2);
+}
+
+:root[data-theme='dark'] .skin-hud-bar {
+  background: linear-gradient(90deg, rgba(10, 20, 42, 0.84) 0%, rgba(18, 33, 66, 0.88) 50%, rgba(10, 20, 42, 0.84) 100%);
+  border-bottom-color: rgba(245, 183, 39, 0.22);
+}
+
+.skin-hud-bar__pulse {
+  width: 7px;
+  height: 7px;
+  background: var(--ang-gold-hi);
+  box-shadow: 0 0 10px var(--ang-gold-hi);
+}
+
+.skin-hud-bar__wave i {
+  background: linear-gradient(180deg, var(--ang-gold-hi), var(--ang-azure));
+}
+
+.skin-hud-bar__clock {
+  color: var(--ang-gold);
+  font-weight: 700;
+}
+
+.skin-hud-bar__toggle {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border-color: var(--ang-gold-edge);
+  background: var(--ang-gold-mist);
+  color: var(--ang-gold);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.skin-hud-bar__toggle:hover {
+  transform: rotate(22deg) scale(1.06);
+  box-shadow: 0 0 12px rgba(245, 183, 39, 0.42);
+}
+
+/* 更多抽屉 / 移动侧栏（完整天使圣域定制） */
+.side {
+  background: linear-gradient(180deg, var(--bg-elev) 0%, var(--bg) 100%);
+  border-color: var(--ang-gold-edge);
+}
+
+.shell.drawer-open > .side {
+  visibility: visible;
+  transform: translateX(0);
+  box-shadow: -18px 0 56px rgba(10, 22, 52, 0.24), -1px 0 0 var(--ang-gold-edge);
+}
+
+.skin-side-head {
+  border-radius: 20px;
+  corner-shape: superellipse(1.6);
+  border-color: var(--ang-gold-edge);
+  background: linear-gradient(135deg, var(--ang-gold-mist), var(--ang-mist) 55%, var(--surface));
+  box-shadow: var(--ang-shadow-sm);
+}
+
+.skin-side-head__art {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ang-gold-hi);
+  background: transparent;
+  padding: 2px;
+}
+
+.skin-side-head__art img {
+  object-fit: contain;
+}
+
+.skin-side-head__badge {
+  border-radius: 999px;
+  border-color: var(--ang-gold-edge);
+  background: var(--ang-gold-mist);
+  color: var(--ang-gold);
+}
+
+.skin-side-head__mode {
+  border-radius: 999px;
+  border-color: var(--ang-gold-edge);
+  background: var(--ang-glass);
+  color: var(--ang-gold);
+}
+
+.side__group-label {
+  color: var(--ang-gold);
+  letter-spacing: 0.1em;
+}
+
+.side__item.is-active {
+  position: relative;
+  background: linear-gradient(135deg, var(--ang-gold-mist), var(--ang-mist));
+  color: var(--text);
+  font-weight: 700;
+  --n-border-color: var(--ang-gold-edge);
+}
+
+.side__item.is-active::after {
+  content: '✦';
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ang-gold-hi);
+  text-shadow: 0 0 10px rgba(245, 183, 39, 0.7);
+}
+
+.skin-side-foot {
+  border-radius: 18px;
+  corner-shape: superellipse(1.6);
+  border-color: var(--ang-gold-edge);
+  background: linear-gradient(135deg, var(--ang-mist), var(--ang-gold-mist));
+}
+
+.skin-side-foot__bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--ang-edge);
+}
+
+.skin-side-foot__bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ang-azure), var(--ang-gold-hi), #fffbeb);
+  box-shadow: 0 0 10px rgba(245, 183, 39, 0.55);
+}
+
+/* 移动端底栏（超椭圆上缘圆角） */
+.tabbar {
+  border-radius: 22px 22px 0 0;
+  corner-shape: superellipse(1.6);
+  border-top-color: var(--ang-gold-edge);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: 0 -6px 26px rgba(16, 36, 78, 0.08);
+}
+
+:root[data-theme='dark'] .tabbar {
+  background: rgba(10, 20, 42, 0.9);
+  box-shadow: 0 -8px 28px rgba(2, 6, 18, 0.54);
+}
+
+.tabbar__item.is-active {
+  color: var(--ang-gold);
+  font-weight: 700;
+}
+
+/* ---------- 6. 首页全景六翼天穹祭坛 & 四联水平水晶柱廊（SkinHomeDeck — 彻底重构架构） ---------- */
+.skin-home-deck {
+  overflow: hidden;
+  border-radius: 28px;
+  corner-shape: superellipse(1.6);
+  border: 1.5px solid var(--ang-gold-edge);
+  background: var(--ang-glass-strong);
+  box-shadow: var(--ang-shadow);
+  margin-bottom: var(--sp-2);
+}
+
+:root[data-theme='light'] .skin-home-deck {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(242, 247, 255, 0.96) 100%);
+  border-color: rgba(217, 138, 11, 0.34);
+  box-shadow:
+    0 24px 60px rgba(16, 36, 78, 0.10),
+    0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+}
+
+:root[data-theme='dark'] .skin-home-deck {
+  background: linear-gradient(180deg, rgba(14, 26, 54, 0.96) 0%, rgba(9, 17, 37, 0.98) 100%);
+  border-color: rgba(245, 183, 39, 0.36);
+}
+
+/* 彻底打破旧版左右 2 列模版 -> 改为「上层全宽六翼天穹画幕 + 下层悬浮四联水平水晶柱廊」 */
+.skin-home-deck .skin-home-deck__inner {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  gap: 0;
+}
+
+/* 上层：全宽 100% 天使兽六翼天穹画幕 */
+.skin-home-deck .skin-home-deck__visual {
+  order: -1;
+  width: 100%;
+  min-height: 350px;
+  border-radius: 26px 26px 0 0;
+  corner-shape: superellipse(1.6);
+  border: 0;
+  border-bottom: 1px solid var(--ang-gold-edge);
+  background: #dceafd;
+}
+
+:root[data-theme='dark'] .skin-home-deck .skin-home-deck__visual {
+  background: #071026;
+}
+
+.skin-home-deck .skin-home-deck__art {
+  object-fit: cover;
+  object-position: center 14%;
+  animation: ang-sky-pan 22s ease-in-out infinite alternate;
+}
+
+:root[data-theme='light'] .skin-home-deck[data-mode='light'] .skin-home-deck__art {
+  object-position: center 14%;
+}
+
+:root[data-theme='dark'] .skin-home-deck[data-mode='dark'] .skin-home-deck__art {
+  object-position: center 11%;
+}
+
+/* 天穹画幕柔和光雾衔接下层水晶祭坛（高优先级覆盖宿主默认暗灰遮罩） */
+.skin-home-deck .skin-home-deck__veil,
+:root[data-theme='light'] .skin-home-deck[data-mode='light'] .skin-home-deck__veil {
+  background:
+    linear-gradient(180deg, rgba(255, 251, 235, 0.12) 0%, transparent 28%, rgba(245, 248, 255, 0.22) 72%, rgba(255, 255, 255, 0.96) 100%),
+    radial-gradient(ellipse 60% 80% at 50% 10%, rgba(254, 240, 138, 0.16), transparent 64%);
+}
+
+:root[data-theme='dark'] .skin-home-deck[data-mode='dark'] .skin-home-deck__veil {
+  background:
+    linear-gradient(180deg, rgba(7, 13, 29, 0.20) 0%, transparent 32%, rgba(9, 17, 37, 0.30) 68%, rgba(12, 22, 46, 0.96) 100%),
+    radial-gradient(ellipse 56% 74% at 50% 16%, rgba(245, 183, 39, 0.14), transparent 64%);
+}
+
+/* 居中巨幅旋转数码文字进化魔法阵 */
+.skin-home-deck .skin-home-deck__radar {
+  top: 46%;
+  left: 52%;
+  right: auto;
+  width: 340px;
+  height: 340px;
+  opacity: 0.44;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+  animation: ang-halo-spin-centered 44s linear infinite;
+}
+
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__radar {
+  opacity: 0.36;
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 0 12px rgba(245, 183, 39, 0.42));
+}
+
+.skin-home-deck .skin-home-deck__hud {
+  opacity: 0.88;
+}
+
+/* 斜向大教堂圣光柱扫掠（取代旧版机械横扫线） */
+.skin-home-deck .skin-home-deck__scan {
+  inset: -40% -25%;
+  background: linear-gradient(116deg, transparent 36%, rgba(255, 251, 235, 0.34) 47%, rgba(245, 183, 39, 0.24) 51%, transparent 62%);
+  animation: ang-cathedral-ray 7.5s ease-in-out infinite;
+}
+
+/* 飘升发光圣羽粒子（变形为精致羽叶曲线，不再是旧版圆点） */
+.skin-home-deck .skin-home-deck__sparks i {
+  width: 11px;
+  height: 6px;
+  border-radius: 90% 6% 90% 6%;
+  background: linear-gradient(135deg, #ffffff 0%, #fef08a 70%, #f5b727 100%);
+  box-shadow: 0 0 12px rgba(255, 251, 235, 0.92), 0 0 18px rgba(245, 183, 39, 0.6);
+  animation: ang-feather-rise 7.4s ease-in-out infinite;
+}
+
+.skin-home-deck .skin-home-deck__sparks i:nth-child(2n) {
+  width: 13px;
+  height: 7px;
+  background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 65%, #38bdf8 100%);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.9), 0 0 16px rgba(56, 189, 248, 0.55);
+}
+
+.skin-home-deck .skin-home-deck__visual-foot {
+  top: 16px;
+  bottom: auto;
+  left: 20px;
+  right: 20px;
+}
+
+.skin-home-deck .skin-home-deck__lock,
+.skin-home-deck .skin-home-deck__ver {
+  border-color: rgba(255, 251, 235, 0.52);
+  background: rgba(12, 24, 52, 0.52);
+  color: #fffbeb;
+}
+
+.skin-home-deck .skin-home-deck__lock i {
+  background: #fde047;
+  box-shadow: 0 0 10px #fde047;
+}
+
+/* 下层：悬浮水晶圣殿遥测柱廊 */
+.skin-home-deck .skin-home-deck__main {
+  position: relative;
+  z-index: 4;
+  margin-top: -36px;
+  padding: 20px 24px 22px;
+  gap: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.96) 24%, rgba(245, 249, 255, 0.98) 100%);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-top: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+:root[data-theme='dark'] .skin-home-deck .skin-home-deck__main {
+  background: linear-gradient(180deg, rgba(12, 22, 46, 0.76) 0%, rgba(12, 22, 46, 0.96) 24%, rgba(9, 17, 37, 0.98) 100%);
+  border-top-color: rgba(245, 183, 39, 0.28);
+}
+
+.skin-home-deck .skin-home-deck__crest {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ang-gold-hi);
+  background: radial-gradient(circle, rgba(255, 251, 235, 0.92), var(--ang-gold-mist));
+  box-shadow: 0 0 22px rgba(245, 183, 39, 0.36);
+}
+
+.skin-home-deck .skin-home-deck__crest img {
+  width: 38px;
+  height: 38px;
+}
+
+.skin-home-deck .skin-home-deck__kicker {
+  color: var(--ang-gold);
+  letter-spacing: 0.18em;
+}
+
+.skin-home-deck .skin-home-deck__title {
+  font-family: 'New York', Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 760;
+  letter-spacing: -0.01em;
+}
+
+.skin-home-deck .skin-home-deck__unit {
+  border-color: var(--ang-gold-edge);
+  background: var(--ang-gold-mist);
+  color: var(--ang-gold);
+}
+
+.skin-home-deck .skin-home-deck__live-pill {
+  border-color: var(--ang-gold-edge);
+  background: linear-gradient(135deg, var(--ang-gold-mist), var(--ang-mist));
+}
+
+.skin-home-deck .skin-home-deck__live-pill i {
+  background: var(--ang-gold-hi);
+  box-shadow: 0 0 10px var(--ang-gold-hi);
+}
+
+.skin-home-deck .skin-home-deck__eq i {
+  background: var(--ang-azure);
+}
+
+.skin-home-deck .skin-home-deck__eq i:nth-child(2n) {
+  background: var(--ang-gold-hi);
+}
+
+/* 桌面端 4 列一字排开水平水晶柱廊（与旧版 2x2 盒式完全不同！） */
+.skin-home-deck .skin-home-deck__grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.skin-home-deck .skin-pod {
+  border-radius: 20px;
+  corner-shape: superellipse(1.6);
+  padding: 13px 14px;
+  gap: 12px;
+  border-color: color-mix(in srgb, var(--pod-accent) 26%, var(--border));
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(242, 247, 255, 0.9) 100%);
+  box-shadow: 0 4px 16px rgba(16, 36, 78, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+:root[data-theme='dark'] .skin-home-deck .skin-pod {
+  background:
+    radial-gradient(ellipse 85% 90% at 92% 6%, color-mix(in srgb, var(--pod-accent) 18%, transparent), transparent 64%),
+    rgba(18, 32, 63, 0.86);
+  box-shadow: 0 6px 20px rgba(2, 6, 18, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.skin-home-deck .skin-pod:hover {
+  transform: translateY(-4px);
+  border-color: var(--ang-gold-hi);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--pod-accent) 22%, transparent), 0 0 16px rgba(245, 183, 39, 0.16);
+}
+
+:root[data-theme='light'] .skin-home-deck .skin-pod--cpu { --pod-accent: #1a6ae8; }
+:root[data-theme='light'] .skin-home-deck .skin-pod--mem { --pod-accent: #d98a0b; }
+:root[data-theme='light'] .skin-home-deck .skin-pod--stream { --pod-accent: #0d9488; }
+:root[data-theme='light'] .skin-home-deck .skin-pod--disk { --pod-accent: #7c3aed; }
+
+:root[data-theme='dark'] .skin-home-deck .skin-pod--cpu { --pod-accent: #38bdf8; }
+:root[data-theme='dark'] .skin-home-deck .skin-pod--mem { --pod-accent: #f5b727; }
+:root[data-theme='dark'] .skin-home-deck .skin-pod--stream { --pod-accent: #2dd4bf; }
+:root[data-theme='dark'] .skin-home-deck .skin-pod--disk { --pod-accent: #a78bfa; }
+
+.skin-home-deck .skin-pod__val {
+  font-size: 17px;
+}
+
+.skin-home-deck .skin-home-deck__act {
+  border-radius: 14px;
+  corner-shape: superellipse(1.6);
+}
+
+.skin-home-deck .skin-home-deck__act--primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-color);
+  border: 1px solid var(--btn-primary-border);
+  box-shadow: var(--btn-primary-shadow);
+}
+
+.skin-home-deck .skin-home-deck__act:not(.skin-home-deck__act--primary) {
+  border-color: var(--ang-edge);
+  background: var(--ang-glass);
+}
+
+.skin-home-deck .skin-home-deck__unit,
+.skin-home-deck .skin-home-deck__badge,
+.skin-home-deck .skin-home-deck__live-pill,
+.skin-home-deck .skin-home-deck__lock,
+.skin-home-deck .skin-home-deck__ver {
+  corner-shape: superellipse(1.5);
+}
+
+.skin-home-deck .skin-home-deck__badge {
+  border-color: var(--ang-gold-edge);
+  background: var(--ang-gold-mist);
+  color: var(--text);
+}
+
+.skin-home-deck .skin-home-deck__badge:nth-child(2n) {
+  border-color: var(--ang-edge);
+  background: var(--ang-mist);
+}
+
+.skin-home-deck .skin-home-deck__seam {
+  background: var(--ang-beam);
+  background-size: 220% 100%;
+}
+
+/* ---------- 7. 飘落圣羽分栏电影焦点轮播（HomeSpotlight 原生超椭圆 + 苍穹圣蓝展台适配白色/彩色 Logo + 极简无底 <····>） ---------- */
+.home-spotlight {
+  position: relative;
+  border: 0;
+  border-radius: 24px;
+  corner-shape: superellipse(1.6);
+  box-shadow: inset 0 0 0 1.5px var(--ang-gold-edge);
+  filter: drop-shadow(0 16px 34px rgba(16, 36, 78, 0.15));
+  background:
+    radial-gradient(ellipse 68% 72% at 12% 0%, rgba(253, 224, 71, 0.24), transparent 62%),
+    radial-gradient(ellipse 52% 66% at 44% 100%, rgba(56, 189, 248, 0.24), transparent 64%),
+    linear-gradient(135deg, #163876 0%, #1e4e9e 54%, #2864bd 100%);
+  color: #ffffff;
+}
+
+:root[data-theme='dark'] .home-spotlight {
+  background:
+    radial-gradient(ellipse 64% 68% at 14% 0%, rgba(245, 183, 39, 0.16), transparent 60%),
+    linear-gradient(135deg, rgba(16, 30, 62, 0.96) 0%, rgba(11, 21, 45, 0.98) 60%, rgba(22, 34, 62, 0.96) 100%);
+  filter: drop-shadow(0 20px 44px rgba(2, 6, 18, 0.56));
+  color: #f4f8ff;
+}
+
+.home-spotlight--split .home-spotlight__body {
+  padding: clamp(24px, 3.6vw, 44px);
+  color: #ffffff;
+}
+
+.home-spotlight--split .home-spotlight__title {
+  font-family: 'New York', Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  font-size: clamp(26px, 3.2vw, 42px);
+  color: #ffffff;
+  text-shadow: 0 2px 16px rgba(6, 16, 42, 0.36);
+}
+
+.home-spotlight--split .home-spotlight__meta {
+  color: rgba(224, 242, 254, 0.9);
+}
+
+/* 电影/番剧 ClearLogo 通用高对比方案：苍穹圣蓝底 + 柔白背光 + 暗影，确保纯白 Logo（如史莱姆）与深色/彩色 Logo 在明暗双模均清晰锐利 */
+.home-spotlight__logo {
+  display: block;
+  max-width: min(380px, 100%);
+  max-height: 118px;
+  width: auto;
+  object-fit: contain;
+  object-position: left center;
+  filter:
+    drop-shadow(0 0 10px rgba(255, 255, 255, 0.24))
+    drop-shadow(0 3px 12px rgba(4, 10, 28, 0.54));
+}
+
+.home-spotlight__logo--pending {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.home-spotlight__synopsis {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: rgba(226, 238, 255, 0.88);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 天堂之拳圣金 CTA 按钮（在苍穹圣蓝与星夜底上均有极高对比度） */
+.home-spotlight__open {
+  position: relative;
+  overflow: hidden;
+  padding: 0 22px;
+  background: linear-gradient(135deg, #fef08a 0%, #f5b727 50%, #d9820b 100%);
+  color: #1a1000;
+  border: 0;
+  --n-border-color: rgba(255, 251, 235, 0.78);
+  box-shadow: none;
+  filter: drop-shadow(0 6px 16px rgba(6, 14, 36, 0.34));
+  transition: transform 180ms ease, filter 200ms ease;
+}
+
+.home-spotlight__open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 26%, rgba(255, 255, 255, 0.48) 50%, transparent 74%);
+  transform: translateX(-130%);
+  transition: transform 520ms ease;
+}
+
+.home-spotlight__open:hover {
+  background: linear-gradient(135deg, #fffbeb 0%, #facc15 48%, #f59e0b 100%);
+  color: #1a1000;
+  transform: translateY(-2px);
+  filter: drop-shadow(0 10px 22px rgba(245, 183, 39, 0.44));
+}
+
+.home-spotlight__open:hover::after {
+  transform: translateX(130%);
+}
+
+/* 10 片真实 SVG 天使圣羽飘落动效（重写默认直线落雪为优雅左右摇曳缓落） */
+.home-spotlight__snow {
+  z-index: 3;
+}
+
+.home-spotlight__snow span {
+  opacity: 0.92;
+  animation: ang-feather-drift 11s ease-in-out var(--flake-delay) infinite;
+}
+
+.home-spotlight__snow span:nth-child(2n) {
+  animation-duration: 13.5s;
+}
+
+.home-spotlight__snow span:nth-child(3n) {
+  animation-duration: 9.5s;
+}
+
+.home-spotlight__snow img {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 0 8px rgba(245, 183, 39, 0.55)) drop-shadow(0 2px 6px rgba(6, 16, 42, 0.32));
+}
+
+.home-spotlight__snow span:nth-child(odd) img {
+  width: 20px;
+  height: 20px;
+}
+
+/* 焦点轮播切换控件：全状态（默认/悬停/点击/聚焦）彻底锁死无背景、无磨砂、无边框、无高亮底块，只保留纯粹的 < ···· > */
+.home-spotlight__switch,
+.home-spotlight__switch button,
+.home-spotlight__switch .home-spotlight__arrow,
+.home-spotlight__switch .home-spotlight__arrow.n-btn,
+.home-spotlight__switch .home-spotlight__arrow.n-btn--ghost,
+.home-spotlight__switch .home-spotlight__arrow:hover,
+.home-spotlight__switch .home-spotlight__arrow:hover:not(:disabled),
+.home-spotlight__switch .home-spotlight__arrow:active,
+.home-spotlight__switch .home-spotlight__arrow:active:not(:disabled),
+.home-spotlight__switch .home-spotlight__arrow:focus,
+.home-spotlight__switch .home-spotlight__arrow:focus-visible,
+.home-spotlight__switch .home-spotlight__dot:hover,
+.home-spotlight__switch .home-spotlight__dot:focus,
+.home-spotlight__switch .home-spotlight__dot:focus-visible {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  outline: none !important;
+  --n-border-color: transparent !important;
+  --btn-backdrop: none !important;
+  --btn-ghost-bg: transparent !important;
+  --btn-ghost-hover-bg: transparent !important;
+  --btn-ghost-border: transparent !important;
+  --btn-ghost-hover-border: transparent !important;
+  --btn-focus-border: transparent !important;
+  --btn-shadow: none !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+}
+
+.home-spotlight__switch {
+  padding: 0;
+  gap: 0;
+}
+
+.home-spotlight__switch > .n-surface__border,
+.home-spotlight__switch .n-surface__border,
+.home-spotlight__switch .home-spotlight__arrow::before,
+.home-spotlight__switch .home-spotlight__arrow::after {
+  display: none !important;
+}
+
+.home-spotlight__switch .home-spotlight__arrow {
+  width: 28px;
+  height: 32px;
+  color: rgba(255, 255, 255, 0.92);
+  filter: drop-shadow(0 1px 4px rgba(4, 10, 26, 0.85));
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.home-spotlight__switch .home-spotlight__arrow:hover,
+.home-spotlight__switch .home-spotlight__arrow:hover:not(:disabled),
+.home-spotlight__switch .home-spotlight__arrow:focus-visible {
+  color: #fde047;
+  transform: scale(1.16);
+}
+
+.home-spotlight__dot {
+  width: 18px;
+  height: 32px;
+}
+
+.home-spotlight__dot::before {
+  width: 6.5px;
+  height: 6.5px;
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 1px 4px rgba(4, 10, 26, 0.82);
+  transition: width 200ms ease, background 200ms ease, box-shadow 200ms ease;
+}
+
+.home-spotlight__dot[aria-current]::before {
+  width: 16px;
+  border-radius: 999px;
+  background: var(--ang-gold-hi);
+  box-shadow: 0 0 10px var(--ang-gold-hi), 0 1px 4px rgba(4, 10, 26, 0.82);
+}
+
+/* ---------- 8. 媒体架、五列圣殿媒体库网格、海报卡圣光悬浮、进度条与详情页 ---------- */
+.n-shelf__head {
+  position: relative;
+  gap: 10px;
+}
+
+.n-shelf__head::after {
+  content: '';
+  flex: 1;
+  height: 1.5px;
+  margin-inline: 10px;
+  background: linear-gradient(90deg, var(--ang-gold-edge) 0%, var(--ang-edge) 45%, transparent 100%);
+  order: 1;
+}
+
+.n-shelf__title {
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  font-family: 'New York', Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  font-size: 19px;
+  font-weight: 720;
+  color: var(--text);
+}
+
+.n-shelf__title img {
+  width: 24px;
+  height: 24px;
+  margin-inline-end: 8px;
+  filter: drop-shadow(0 0 6px rgba(245, 183, 39, 0.45));
+}
+
+.n-shelf__all {
+  order: 2;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--ang-edge);
+  background: var(--ang-glass);
+  color: var(--ang-azure);
+  font-weight: 650;
+  transition: border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.n-shelf__all:hover {
+  border-color: var(--ang-gold-hi);
+  color: var(--ang-gold);
+  transform: translateX(2px);
+}
+
+/* 卡片悬浮圣光抬升与金色扫光（保护 NSurface 原生超椭圆路径，使用 drop-shadow 沿曲率贴合） */
+.n-card-item__img {
+  position: relative;
+  border: 0;
+  border-radius: 16px;
+  corner-shape: superellipse(1.6);
+  filter: drop-shadow(0 6px 14px rgba(16, 36, 78, 0.11));
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), filter 240ms ease;
+}
+
+:root[data-theme='dark'] .n-card-item__img {
+  filter: drop-shadow(0 10px 22px rgba(2, 6, 18, 0.48));
+}
+
+.n-card-item__img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg, transparent 30%, rgba(255, 251, 235, 0.32) 50%, transparent 70%);
+  transform: translateX(-140%);
+  transition: transform 560ms ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (hover: hover) {
+  .n-card-item:hover .n-card-item__img {
+    transform: translateY(-5px);
+    filter: drop-shadow(0 14px 26px rgba(26, 106, 232, 0.22)) drop-shadow(0 0 12px rgba(245, 183, 39, 0.32));
+  }
+
+  .n-card-item:hover .n-card-item__img::after {
+    transform: translateX(140%);
+  }
+}
+
+/* 媒体规格胶囊、海报评分胶囊、续播标签补全超椭圆圆角 */
+.n-media-badge,
+.n-card-item__rating,
+.n-card-item__resume-type {
+  corner-shape: superellipse(1.5);
+}
+
+/* 媒体库封面右上角神圣之环角标（精致克制，绝不遮挡画面） */
+.n-card-item__img > .n-card-item__cover-badge {
+  inset: 8px 8px auto auto;
+  width: 34px;
+  height: 34px;
+  filter: drop-shadow(0 2px 8px rgba(10, 20, 48, 0.45));
+  transition: transform 240ms ease;
+}
+
+.n-card-item:hover .n-card-item__img > .n-card-item__cover-badge {
+  transform: scale(1.1) rotate(12deg);
+}
+
+/* 观看进度条：天使圣蓝 -> 天堂之拳圣金流光 */
+.n-card-item__progress {
+  height: 4.5px;
+  border-radius: 999px;
+  background: rgba(12, 24, 52, 0.48);
+  backdrop-filter: blur(4px);
+}
+
+.n-card-item__progress > span {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8 0%, #f5b727 65%, #fffbeb 100%);
+  box-shadow: 0 0 10px rgba(245, 183, 39, 0.72);
+}
+
+/* 已看勾与未看集数徽章 */
+.n-card-item__badge,
+.n-card-item__count {
+  background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+  color: #1a1000;
+  border: 1px solid rgba(255, 251, 235, 0.85);
+  box-shadow: 0 3px 12px rgba(217, 138, 11, 0.42);
+}
+
+/* 连载中徽章 + 脉动希望之星 */
+.n-continuing-badge::before {
+  content: '✦';
+  font-size: 9.5px;
+  color: var(--ang-gold-hi);
+  text-shadow: 0 0 8px rgba(245, 183, 39, 0.85);
+  animation: ang-star-pulse 2s ease-in-out infinite;
+}
+
+/* 详情页圣殿光晕与高对比返回键 */
+.item-back {
+  background: var(--ang-glass-strong);
+  --n-border-color: var(--ang-gold-edge);
+  color: var(--text);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--ang-shadow-sm);
+}
+
+.item-back:hover:not(:disabled) {
+  background: var(--surface);
+  color: var(--ang-azure);
+  --n-border-color: var(--ang-gold-hi);
+}
+
+.item__poster {
+  border: 0;
+  border-radius: 16px;
+  corner-shape: superellipse(1.6);
+  filter: drop-shadow(0 18px 40px rgba(16, 36, 78, 0.26)) drop-shadow(0 0 16px rgba(245, 183, 39, 0.18));
+}
+
+:root[data-theme='light'] .item__logo img {
+  filter:
+    drop-shadow(0 0 2px rgba(12, 24, 54, 0.72))
+    drop-shadow(0 3px 10px rgba(12, 24, 54, 0.34));
+}
+
+.item__rating {
+  padding: 1px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--ang-gold-edge);
+  background: var(--ang-gold-mist);
+  color: var(--detail-rating-color);
+  font-weight: 740;
+}
+
+.n-person__img {
+  border: 0;
+  border-radius: 16px;
+  corner-shape: superellipse(1.6);
+  transition: transform 200ms ease, filter 200ms ease;
+}
+
+.n-person:hover .n-person__img {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 8px 18px rgba(245, 183, 39, 0.32));
+}
+
+/* ---------- 9. 媒体库吸顶偏移、控制台圣殿横幅、统计藏品殿、巴达兽空状态、六翼页脚与侧翼 ---------- */
+@media (min-width: 901px) {
+  .lib__bar {
+    top: 70px;
+    border-radius: 18px;
+    corner-shape: superellipse(1.6);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    border: 0;
+  }
+
+  .lib__select-bar {
+    top: calc(70px + var(--control-h) + var(--sp-3));
+    --n-border-color: var(--ang-gold-edge);
+  }
+}
+
+.lib__check.is-checked {
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  border-color: #fffbeb;
+  color: #1a1000;
+  box-shadow: 0 0 14px rgba(245, 183, 39, 0.56);
+}
+
+/* 控制台神圣计划主视觉横幅（SkinDashHero） */
+.skin-dash-hero {
+  border-radius: 28px;
+  corner-shape: superellipse(1.6);
+  min-height: 236px;
+  border: 1.5px solid var(--ang-gold-edge);
+  box-shadow: var(--ang-shadow);
+}
+
+.skin-dash-hero__art img {
+  object-position: 64% 15%;
+}
+
+.skin-dash-hero__scrim {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(245, 249, 255, 0.88) 40%, rgba(245, 249, 255, 0.28) 68%, transparent 100%);
+}
+
+:root[data-theme='dark'] .skin-dash-hero__scrim {
+  background: linear-gradient(90deg, rgba(11, 21, 45, 0.96) 0%, rgba(11, 21, 45, 0.86) 40%, rgba(11, 21, 45, 0.28) 68%, transparent 100%);
+}
+
+.skin-dash-hero__title {
+  font-family: 'New York', Georgia, 'Songti SC', serif;
+}
+
+.skin-dash-hero__badge {
+  border-radius: 999px;
+  border-color: var(--ang-gold-edge);
+  background: var(--ang-gold-mist);
+  color: var(--text);
+}
+
+.skin-dash-hero__sparks i {
+  width: 9px;
+  height: 5px;
+  border-radius: 90% 6% 90% 6%;
+  background: #fffbeb;
+  box-shadow: 0 0 10px #f5b727;
+}
+
+/* 控制台六色圣光统计卡（NSurface 超椭圆使用 --n-border-color） */
+.adm-stat {
+  position: relative;
+  overflow: hidden;
+  --n-border-color: var(--ang-edge);
+  background: var(--ang-glass-strong);
+  filter: drop-shadow(0 6px 16px rgba(16, 36, 78, 0.08));
+  transition: transform 200ms ease, filter 200ms ease;
+}
+
+:root[data-theme='dark'] .adm-stat {
+  filter: drop-shadow(0 8px 20px rgba(2, 6, 18, 0.42));
+}
+
+.adm-stat::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ang-azure), var(--ang-gold-hi));
+}
+
+.adm-stat:hover {
+  transform: translateY(-2px);
+  --n-border-color: var(--ang-gold-edge);
+  filter: drop-shadow(0 12px 24px rgba(26, 106, 232, 0.14));
+}
+
+.adm-bar,
+.adm-bar > i {
+  border-radius: 999px;
+}
+
+.adm-bar > i {
+  background: linear-gradient(90deg, var(--ang-azure), var(--ang-gold-hi));
+}
+
+/* 首页底部圣域典藏统计甲板（HomeStats） */
+.hstats-wrap {
+  padding: 20px 24px 18px;
+  border-radius: 28px;
+  corner-shape: superellipse(1.6);
+  border: 1.5px solid var(--ang-gold-edge);
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 0%, var(--ang-gold-mist), transparent 68%),
+    var(--ang-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--ang-shadow-sm);
+}
+
+.hstats-deck__code {
+  color: var(--ang-gold);
+}
+
+.hstats-deck__tags i {
+  border-radius: 999px;
+  padding: 2px 10px;
+  border-color: var(--ang-gold-edge);
+  background: var(--ang-gold-mist);
+  color: var(--text-2);
+}
+
+.hstats__tile {
+  width: 132px;
+  height: 82px;
+  gap: 3px;
+  background: var(--surface);
+  --n-border-color: var(--ang-edge);
+  box-shadow: 0 4px 14px rgba(16, 36, 78, 0.06);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.hstats__btn:hover .hstats__tile {
+  transform: translateY(-3px);
+  --n-border-color: var(--ang-gold-hi);
+  box-shadow: 0 12px 26px rgba(245, 183, 39, 0.22);
+}
+
+.hstats__tile img {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 0 6px rgba(245, 183, 39, 0.42));
+}
+
+.hstats__tile strong {
+  font-size: 22px;
+  color: var(--ang-azure);
+}
+
+.hstats__btn:nth-child(2) .hstats__tile strong {
+  color: var(--ang-gold);
+}
+
+.hstats__btn:nth-child(3) .hstats__tile strong {
+  color: var(--ang-emerald);
+}
+
+/* 巴达兽云端圣域空状态（SkinEmptyState） */
+.skin-empty {
+  border-radius: 28px;
+  corner-shape: superellipse(1.6);
+  border: 1.5px dashed var(--ang-gold-edge);
+  background:
+    radial-gradient(ellipse 68% 60% at 50% 24%, var(--ang-gold-mist), transparent 72%),
+    var(--ang-glass);
+  box-shadow: var(--ang-shadow-sm);
+  padding: clamp(32px, 5vw, 56px) 24px;
+}
+
+.skin-empty__art {
+  width: min(320px, 76vw);
+  height: 180px;
+  object-fit: cover;
+  border-radius: 22px;
+  corner-shape: superellipse(1.6);
+  border: 2px solid var(--ang-gold-edge);
+  box-shadow: 0 14px 36px rgba(26, 106, 232, 0.16), 0 0 24px rgba(245, 183, 39, 0.24);
+  opacity: 1;
+  animation: ang-float 4.2s ease-in-out infinite;
+}
+
+.skin-empty__title {
+  margin-top: 10px;
+  font-family: 'New York', Georgia, 'Songti SC', serif;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: var(--ang-gold);
+}
+
+/* 六翼希望徽章圣殿页脚（.skin-footer） */
+.skin-footer {
+  margin-top: var(--sp-6);
+  padding: 12px 0 6px;
+}
+
+.skin-footer img {
+  height: 68px;
+  filter: drop-shadow(0 0 14px rgba(245, 183, 39, 0.42));
+  animation: ang-wing-breathe 5.6s ease-in-out infinite alternate;
+}
+
+/* 宽屏左右六翼圣殿光柱侧翼（重要：适配 topbar 模式将左侧锚定在视口左缘） */
+.skin-flanks__rail {
+  width: 92px;
+}
+
+.skin-flanks__rail--left {
+  left: 10px;
+}
+
+.skin-flanks__rail--right {
+  right: 10px;
+}
+
+.skin-flanks__pulse {
+  width: 28px;
+  height: 2.5px;
+  background: var(--ang-gold-hi);
+  box-shadow: 0 0 14px var(--ang-gold-hi);
+}
+
+/* ---------- 10. 全局 360° 希望徽章神圣之环开关、卡片、弹窗、输入框与加载圈 ---------- */
+.n-switch {
+  background: linear-gradient(90deg, #dbeafe, #e2e8f0);
+  box-shadow: inset 0 1px 3px rgba(16, 36, 78, 0.14);
+}
+
+:root[data-theme='dark'] .n-switch {
+  background: linear-gradient(90deg, #1b2c54, #243868);
+}
+
+.n-switch.is-on {
+  background: linear-gradient(90deg, #1a6ae8 0%, #38bdf8 48%, #f5b727 100%);
+  box-shadow: 0 0 16px rgba(245, 183, 39, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.n-switch__knob {
+  background: #ffffff;
+  border: 1.5px solid rgba(26, 106, 232, 0.28);
+  transition: transform 340ms cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 220ms ease;
+}
+
+.n-switch.is-on .n-switch__knob {
+  transform: translateX(calc(var(--sw-w) - var(--sw-h))) rotate(360deg);
+  background: skin-asset("crest-hope.svg") center / 108% 108% no-repeat;
+  border-color: #fffbeb;
+  box-shadow: 0 0 12px rgba(245, 183, 39, 0.78), 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.n-card {
+  --n-border-color: var(--ang-edge);
+  background: var(--ang-glass-strong);
+  filter: drop-shadow(0 8px 20px rgba(16, 36, 78, 0.08));
+}
+
+:root[data-theme='dark'] .n-card {
+  filter: drop-shadow(0 10px 26px rgba(2, 6, 18, 0.44));
+}
+
+.n-card__title {
+  font-family: 'New York', Georgia, 'Songti SC', serif;
+}
+
+.n-input {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  --n-border-color: var(--ang-edge);
+}
+
+.n-input:focus-within {
+  --n-border-color: var(--ang-gold-hi);
+  box-shadow: 0 0 0 3px var(--ang-gold-mist);
+}
+
+.n-dialog__panel {
+  border: 0;
+  border-radius: 26px;
+  corner-shape: superellipse(1.6);
+  --n-border-color: var(--ang-gold-edge);
+  box-shadow: inset 0 0 0 1.5px var(--ang-gold-edge);
+  background: var(--ang-glass-strong);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  filter: drop-shadow(0 24px 56px rgba(16, 36, 78, 0.24));
+}
+
+:root[data-theme='dark'] .n-dialog__panel {
+  filter: drop-shadow(0 26px 64px rgba(2, 6, 18, 0.68));
+}
+
+.n-dialog__head h2 {
+  font-family: 'New York', Georgia, 'Songti SC', serif;
+}
+
+.n-spinner {
+  color: var(--ang-gold-hi);
+  filter: drop-shadow(0 0 8px rgba(245, 183, 39, 0.65));
+}
+
+/* ---------- 11. 响应式适配（平板 / 移动端全场景无溢出） ---------- */
+@media (max-width: 1120px) {
+  .skin-home-deck .skin-home-deck__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1060px) {
+  .skin-cockpit__hud-top {
+    border-radius: 18px;
+    corner-shape: superellipse(1.6);
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .skin-cockpit__hud-left {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .skin-cockpit__hud-right {
+    flex: none;
+    gap: 6px;
+  }
+
+  .skin-cockpit__heading {
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .skin-cockpit__clock {
+    font-size: 10px;
+  }
+
+  .skin-cockpit__mode-btn {
+    padding: 4px 8px;
+    font-size: 10.5px;
+    white-space: nowrap;
+    flex: none;
+  }
+
+  .skin-cockpit__grid {
+    grid-template-columns: minmax(0, 440px);
+    gap: 16px;
+  }
+
+  .skin-cockpit__panel {
+    transform: none;
+    border-radius: 24px;
+    corner-shape: superellipse(1.6);
+  }
+
+  /* 移动端恢复精简版动漫天使兽超椭圆圣像头图，关闭桌面 3D 感应层保障触控流畅 */
+  .skin-cockpit__pass {
+    display: flex;
+    padding: 12px;
+  }
+
+  .skin-cockpit__portrait {
+    aspect-ratio: 16 / 9;
+    border-radius: 20px;
+    corner-shape: superellipse(1.6);
+  }
+
+  .skin-cockpit__portrait img {
+    object-position: center 16%;
+    transform: none;
+  }
+
+  .skin-cockpit__barcode {
+    display: none;
+  }
+
+  .skin-cockpit__center {
+    padding: 20px 18px;
+    border-radius: 26px;
+    corner-shape: superellipse(1.6);
+  }
+}
+
+@media (max-width: 760px) {
+  .skin-boot__reticle {
+    width: 184px;
+    height: 184px;
+  }
+
+  .skin-boot__reticle::before {
+    inset: -32px;
+  }
+
+  .skin-boot__emblem {
+    width: 148px;
+    height: 148px;
+  }
+
+  .skin-boot__code {
+    padding: 6px 14px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+
+  .skin-boot__lines {
+    font-size: 9.8px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    corner-shape: superellipse(1.6);
+    background: color-mix(in srgb, var(--bg) 74%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: 90vw;
+  }
+
+  .skin-home-deck {
+    border-radius: 24px;
+    corner-shape: superellipse(1.6);
+  }
+
+  .skin-home-deck .skin-home-deck__visual {
+    min-height: 200px;
+    border-radius: 22px 22px 0 0;
+    corner-shape: superellipse(1.6);
+  }
+
+  .skin-home-deck .skin-home-deck__radar {
+    width: 210px;
+    height: 210px;
+  }
+
+  .skin-home-deck .skin-home-deck__main {
+    margin-top: -22px;
+    padding: 16px;
+  }
+
+  .skin-home-deck .skin-home-deck__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-spotlight {
+    border-radius: 22px;
+    corner-shape: superellipse(1.6);
+  }
+
+  .home-spotlight__shade {
+    background: linear-gradient(180deg, rgba(10, 22, 52, 0.14) 0%, rgba(10, 22, 52, 0.48) 52%, rgba(8, 18, 44, 0.90) 100%);
+  }
+
+  .home-spotlight__logo {
+    max-width: min(260px, 76vw);
+    max-height: 82px;
+  }
+
+  .home-spotlight__synopsis {
+    -webkit-line-clamp: 2;
+    margin-bottom: 6px;
+  }
+
+  .hstats__tile {
+    width: 102px;
+    height: 74px;
+  }
+}
+
+/* ---------- 12. 顶级天使兽进化与圣光关键帧动效引擎 ---------- */
+@keyframes ang-evo-stream {
+  from { transform: translateY(-38px); }
+  to { transform: translateY(38px); }
+}
+
+@keyframes ang-evo-pulse {
+  from { opacity: 0.65; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes ang-evo-surge {
+  0% { transform: scale(0.92); }
+  100% { transform: scale(1.04); }
+}
+
+@keyframes ang-evo-orbit-a {
+  from { transform: rotateX(64deg) rotateY(-12deg) rotateZ(0deg); }
+  to { transform: rotateX(64deg) rotateY(-12deg) rotateZ(360deg); }
+}
+
+@keyframes ang-evo-orbit-b {
+  from { transform: rotateX(-52deg) rotateY(46deg) rotateZ(0deg); }
+  to { transform: rotateX(-52deg) rotateY(46deg) rotateZ(360deg); }
+}
+
+@keyframes ang-evo-flash {
+  0% {
+    transform: scale(0.94);
+    filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.72)) drop-shadow(0 0 28px rgba(245, 183, 39, 0.54));
+  }
+  100% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 32px rgba(253, 224, 71, 0.94)) drop-shadow(0 0 54px rgba(34, 211, 238, 0.82));
+  }
+}
+
+@keyframes ang-halo-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ang-halo-spin-centered {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes ang-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes ang-halo-float {
+  0%, 100% { transform: translate(-50%, 0) scale(1); opacity: 0.94; }
+  50% { transform: translate(-50%, -3.5px) scale(1.04); opacity: 1; }
+}
+
+@keyframes ang-wing-breathe {
+  from { transform: scale(1) translateY(0); opacity: 0.8; }
+  to { transform: scale(1.03) translateY(-2px); opacity: 1; }
+}
+
+@keyframes ang-seal-pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(245, 183, 39, 0.56)); }
+  50% { transform: scale(1.05); filter: drop-shadow(0 0 34px rgba(245, 183, 39, 0.86)); }
+}
+
+@keyframes ang-star-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.52; transform: scale(1.24); }
+}
+
+@keyframes ang-sky-pan {
+  0% { transform: scale(1) translateY(0); }
+  100% { transform: scale(1.055) translateY(-6px); }
+}
+
+@keyframes ang-portrait-breathe {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.045); }
+}
+
+@keyframes ang-cathedral-ray {
+  0% { transform: translateX(-46%); opacity: 0; }
+  20%, 78% { opacity: 0.92; }
+  100% { transform: translateX(46%); opacity: 0; }
+}
+
+@keyframes ang-godray-drift {
+  0% { transform: translateX(-2.5%) rotate(-1deg); opacity: 0.72; }
+  100% { transform: translateX(2.5%) rotate(1deg); opacity: 1; }
+}
+
+@keyframes ang-sheen-sweep {
+  0% { background-position: 180% 0%; }
+  100% { background-position: -80% 100%; }
+}
+
+@keyframes ang-beam-flow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes ang-feather-rise {
+  0% { transform: translate(0, 0) rotate(-18deg) scale(0.75); opacity: 0; }
+  18% { opacity: 0.94; }
+  55% { transform: translate(18px, -170px) rotate(14deg) scale(1); opacity: 0.86; }
+  85% { opacity: 0.65; }
+  100% { transform: translate(-12px, -330px) rotate(-10deg) scale(1.1); opacity: 0; }
+}
+
+@keyframes ang-feather-drift {
+  0% { transform: translate(0, -24px) rotate(-22deg); opacity: 0; }
+  12% { opacity: 0.95; }
+  35% { transform: translate(28px, 145px) rotate(18deg); }
+  65% { transform: translate(-18px, 290px) rotate(-14deg); }
+  88% { opacity: 0.82; }
+  100% { transform: translate(22px, 430px) rotate(24deg); opacity: 0; }
+}
+
+/* ---------- 13. 完整尊重系统减少动态效果偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .skin-boot__curtain::before,
+  .skin-boot__curtain::after,
+  .skin-boot__reticle,
+  .skin-boot__reticle::before,
+  .skin-boot__reticle::after,
+  .skin-boot__ring--outer,
+  .skin-boot__ring--inner,
+  .skin-boot__emblem,
+  .skin-cockpit::before,
+  .skin-cockpit::after,
+  .skin-cockpit__dot,
+  .skin-cockpit__status i,
+  .skin-cockpit__portrait img,
+  .skin-cockpit__scan,
+  .skin-cockpit__center-head::before,
+  .skin-cockpit__radar-img,
+  .skin-cockpit__horizon,
+  .skin-topbar__ornament,
+  .skin-avatar-ornament,
+  .skin-home-deck .skin-home-deck__art,
+  .skin-home-deck .skin-home-deck__radar,
+  .skin-home-deck .skin-home-deck__scan,
+  .skin-home-deck .skin-home-deck__sparks i,
+  .home-spotlight__snow span,
+  .n-continuing-badge::before,
+  .skin-empty__art,
+  .skin-footer img {
+    animation: none !important;
+  }
+
+  .skin-cockpit__panel,
+  .skin-cockpit__portrait img,
+  .skin-cockpit__radar-box {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .n-card-item__img,
+  .n-card-item__img::after,
+  .n-switch__knob,
+  .home-spotlight__open::after {
+    transition: none !important;
+  }
+}

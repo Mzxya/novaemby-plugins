@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="topSun" cx="50%" cy="0%" r="72%">
+      <stop offset="0%" stop-color="#F5B727" stop-opacity="0.16"/>
+      <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#1D6FE8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="godRay" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#topSun)"/>
+  <!-- Cathedral Diagonal Light Shafts -->
+  <polygon points="560,0 740,0 440,1000 180,1000" fill="url(#godRay)"/>
+  <polygon points="860,0 1040,0 1420,1000 1160,1000" fill="url(#godRay)"/>
+  <!-- Subtle Sacred Halo Concentric Arcs -->
+  <circle cx="800" cy="40" r="360" fill="none" stroke="#F5B727" stroke-opacity="0.11" stroke-width="1.4"/>
+  <circle cx="800" cy="40" r="520" fill="none" stroke="#38BDF8" stroke-opacity="0.09" stroke-width="1.2" stroke-dasharray="12 10"/>
+  <circle cx="800" cy="40" r="700" fill="none" stroke="#F5B727" stroke-opacity="0.07" stroke-width="1.2"/>
+  <g><line x1="100" y1="0" x2="100" y2="1000" stroke="#3B82F6" stroke-opacity="0.045" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="1000" stroke="#3B82F6" stroke-opacity="0.045" stroke-width="1"/><line x1="380" y1="0" x2="380" y2="1000" stroke="#3B82F6" stroke-opacity="0.045" stroke-width="1"/><line x1="520" y1="0" x2="520" y2="1000" stroke="#3B82F6" stroke-opacity="0.045" stroke-width="1"/><line x1="660" y1="0" x2="660" y2="1000" stroke="#3B82F6" stroke-opacity="0.045" stroke-width="1"/><line x1="800" y1="0" x2="800" y2="1000" stroke="#3B82F6" stroke-opacity="0.045" stroke-width="1"/><line x1="940" y1="0" x2="940" y2="1000" stroke="#3B82F6" stroke-opacity="0.045" stroke-width="1"/><line x1="1080" y1="0" x2="1080" y2="1000" stroke="#3B82F6" stroke-opacity="0.045" stroke-width="1"/><line x1="1220" y1="0" x2="1220" y2="1000" stroke="#3B82F6" stroke-opacity="0.045" stroke-width="1"/><line x1="1360" y1="0" x2="1360" y2="1000" stroke="#3B82F6" stroke-opacity="0.045" stroke-width="1"/><line x1="1500" y1="0" x2="1500" y2="1000" stroke="#3B82F6" stroke-opacity="0.045" stroke-width="1"/><line x1="0" y1="100" x2="1600" y2="100" stroke="#3B82F6" stroke-opacity="0.045" stroke-width="1"/><line x1="0" y1="240" x2="1600" y2="240" stroke="#3B82F6" stroke-opacity="0.045" stroke-width="1"/><line x1="0" y1="380" x2="1600" y2="380" stroke="#3B82F6" stroke-opacity="0.045" stroke-width="1"/><line x1="0" y1="520" x2="1600" y2="520" stroke="#3B82F6" stroke-opacity="0.045" stroke-width="1"/><line x1="0" y1="660" x2="1600" y2="660" stroke="#3B82F6" stroke-opacity="0.045" stroke-width="1"/><line x1="0" y1="800" x2="1600" y2="800" stroke="#3B82F6" stroke-opacity="0.045" stroke-width="1"/><line x1="0" y1="940" x2="1600" y2="940" stroke="#3B82F6" stroke-opacity="0.045" stroke-width="1"/></g>
+</svg>

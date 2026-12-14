@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 36" width="1440" height="36" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="trimLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#1D6FE8" stop-opacity="0.45"/>
+      <stop offset="46%" stop-color="#F5B727" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#FFFBEB" stop-opacity="1"/>
+      <stop offset="54%" stop-color="#F5B727" stop-opacity="0.92"/>
+      <stop offset="78%" stop-color="#1D6FE8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <line x1="60" y1="7" x2="1380" y2="7" stroke="url(#trimLine)" stroke-width="1.6"/>
+  <path d="M540 7 Q640 7 720 26 Q800 7 900 7" fill="none" stroke="url(#trimLine)" stroke-width="1.4"/>
+  <path d="M620 7 C662 15 692 18 720 18 C748 18 778 15 820 7" fill="none" stroke="#FDE68A" stroke-opacity="0.65" stroke-width="1.1"/>
+  <!-- Center Jewel Star -->
+  <path d="M720 6 L721.72 12.84 L727.78 9.22 L724.16 15.28 L731 17 L724.16 18.72 L727.78 24.78 L721.72 21.16 L720 28 L718.28 21.16 L712.22 24.78 L715.84 18.72 L709 17 L715.84 15.28 L712.22 9.22 L718.28 12.84 Z" fill="#F5B727" stroke="#FFFBEB" stroke-width="0.9"/>
+  <circle cx="720" cy="17" r="3.2" fill="#FFFFFF"/>
+  <!-- Symmetric Feather Accents -->
+  <path d="M685 11 C658 6 632 8 606 14 C634 15 660 15 685 11 Z" fill="#FDE68A" fill-opacity="0.62"/>
+  <path d="M755 11 C782 6 808 8 834 14 C806 15 780 15 755 11 Z" fill="#FDE68A" fill-opacity="0.62"/>
+  <circle cx="520" cy="7" r="2.2" fill="#F5B727" opacity="0.7"/>
+  <circle cx="920" cy="7" r="2.2" fill="#F5B727" opacity="0.7"/>
+</svg>

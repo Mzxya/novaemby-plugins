@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="fGrad" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="62%" stop-color="#EBF4FF"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="fQuill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#F5B727"/>
+    </linearGradient>
+  </defs>
+  <path d="M54 8 C42 9 29 17 20 29 C14 37 11 45 9 55 C19 52 29 48 37 40 C43 34 48 25 52 17 L44 21 L53 13 Z" fill="url(#fGrad)" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+  <!-- Delicate feather barbs notch -->
+  <path d="M36 22 L42 19 M28 31 L36 28 M21 40 L29 37" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="0.9" stroke-linecap="round"/>
+  <!-- Golden curving quill -->
+  <path d="M53 9 Q31 28 7 57" fill="none" stroke="url(#fQuill)" stroke-width="1.7" stroke-linecap="round"/>
+  <circle cx="50" cy="12" r="2" fill="#FFFBEB" opacity="0.95"/>
+</svg>
