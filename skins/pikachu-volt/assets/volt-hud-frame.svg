@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="hudVolt" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE135"/>
+      <stop offset="50%" stop-color="#FF3B5C"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <!-- Pokedex #025 rounded corner reticle brackets -->
+  <path d="M22 58 L22 26 Q22 22 26 22 L58 22" stroke="#FFE135" stroke-width="2.2" stroke-linecap="round" opacity="0.82"/>
+  <path d="M742 22 L774 22 Q778 22 778 26 L778 58" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" opacity="0.78"/>
+  <path d="M22 442 L22 474 Q22 478 26 478 L58 478" stroke="#FF3B5C" stroke-width="2.2" stroke-linecap="round" opacity="0.82"/>
+  <path d="M742 478 L774 478 Q778 478 778 474 L778 442" stroke="#FFE135" stroke-width="2.2" stroke-linecap="round" opacity="0.82"/>
+  <!-- Right-edge 4-cell Pikachu Volt Meter -->
+  <rect x="760" y="152" width="5" height="36" rx="2.5" fill="#FFE135" opacity="0.92"/>
+  <rect x="760" y="196" width="5" height="36" rx="2.5" fill="#F59E0B" opacity="0.85"/>
+  <rect x="760" y="240" width="5" height="36" rx="2.5" fill="#FF3B5C" opacity="0.88"/>
+  <rect x="760" y="284" width="5" height="36" rx="2.5" fill="#38BDF8" opacity="0.82"/>
+  <!-- Left-edge electric discharge zigzag gauge -->
+  <polyline points="28,214 38,226 30,236 44,250 32,264 40,274 28,286" stroke="#FFE135" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+  <circle cx="36" cy="250" r="2.6" fill="#FF3B5C" opacity="0.88"/>
+  <!-- Top-right mini Pokeball target icon -->
+  <g transform="translate(690, 34)" opacity="0.8">
+    <circle cx="14" cy="14" r="12" stroke="#FFE135" stroke-width="1.6"/>
+    <path d="M2 14 H10 M18 14 H26" stroke="#FFE135" stroke-width="1.6"/>
+    <circle cx="14" cy="14" r="4" stroke="#FF3B5C" stroke-width="1.6"/>
+    <circle cx="14" cy="14" r="1.6" fill="#FFE135"/>
+  </g>
+  <!-- Bottom subtle voltage waveform line -->
+  <path d="M120 478 H340 L348 470 L356 485 L364 474 L372 478 H680" stroke="url(#hudVolt)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.52"/>
+</svg>

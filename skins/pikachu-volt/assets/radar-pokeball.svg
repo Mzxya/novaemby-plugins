@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="pkRingGrad" x1="20" y1="20" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE135"/>
+      <stop offset="50%" stop-color="#FF3B5C"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="pkTopArc" x1="40" y1="40" x2="200" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF3B5C"/>
+      <stop offset="100%" stop-color="#FACC15"/>
+    </linearGradient>
+    <linearGradient id="pkBotArc" x1="40" y1="120" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#FACC15"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer high-voltage dashed gyro track -->
+  <circle cx="120" cy="120" r="110" stroke="url(#pkRingGrad)" stroke-width="1.8" stroke-dasharray="18 8 4 8" opacity="0.82"/>
+  <circle cx="120" cy="120" r="94" stroke="#FACC15" stroke-width="1.1" stroke-dasharray="2 6" opacity="0.58"/>
+  <!-- Stylized Pokeball dual-hemisphere arcs -->
+  <path d="M 46 112 A 74 74 0 0 1 194 112" stroke="url(#pkTopArc)" stroke-width="2.4" stroke-linecap="round" opacity="0.86"/>
+  <path d="M 194 128 A 74 74 0 0 1 46 128" stroke="url(#pkBotArc)" stroke-width="2.2" stroke-linecap="round" opacity="0.76"/>
+  <!-- Pokeball equator energy conduits -->
+  <line x1="44" y1="120" x2="94" y2="120" stroke="#FACC15" stroke-width="1.6" opacity="0.72"/>
+  <line x1="146" y1="120" x2="196" y2="120" stroke="#FACC15" stroke-width="1.6" opacity="0.72"/>
+  <!-- Inner Pokeball lock core -->
+  <circle cx="120" cy="120" r="26" stroke="#FACC15" stroke-width="2" stroke-dasharray="12 6" opacity="0.85"/>
+  <circle cx="120" cy="120" r="13" stroke="#FF3B5C" stroke-width="1.6" opacity="0.78"/>
+  <circle cx="120" cy="120" r="4.5" fill="#FFE135" opacity="0.9"/>
+  <!-- Cardinal Thunderbolt ticks -->
+  <path d="M122 8 L114 21 L121 21 L118 32 L127 18 L120 18 Z" fill="#FFE135" opacity="0.92"/>
+  <path d="M122 208 L114 221 L121 221 L118 232 L127 218 L120 218 Z" fill="#38BDF8" opacity="0.86"/>
+  <line x1="6" y1="120" x2="24" y2="120" stroke="#FF3B5C" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="216" y1="120" x2="234" y2="120" stroke="#FACC15" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Diagonal electric chevron arcs -->
+  <path d="M54 54 L65 65 M186 54 L175 65 M54 186 L65 175 M186 186 L175 175" stroke="#FACC15" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+  <!-- Orbiting high-voltage spark blips -->
+  <circle cx="192" cy="64" r="4" fill="#FFE135"/>
+  <circle cx="52" cy="176" r="3.5" fill="#FF3B5C"/>
+  <circle cx="54" cy="72" r="3" fill="#38BDF8"/>
+  <circle cx="184" cy="178" r="2.8" fill="#FFE135"/>
+</svg>

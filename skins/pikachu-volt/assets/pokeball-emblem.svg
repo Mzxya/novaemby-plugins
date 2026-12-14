@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <clipPath id="pbClip">
+      <circle cx="48" cy="48" r="41"/>
+    </clipPath>
+  </defs>
+  <!-- Pure 2D anime flat-cel Poké Ball (zero 3D shading) -->
+  <g clip-path="url(#pbClip)">
+    <!-- Lower snow-white hemisphere -->
+    <rect x="0" y="48" width="96" height="48" fill="#FFFFFF"/>
+    <!-- 2D flat cel shadow crescent on lower right -->
+    <path d="M89 48 A41 41 0 0 1 20 79 A39 39 0 0 0 78 48 Z" fill="#E2E8F0"/>
+    <!-- Upper iconic anime red hemisphere -->
+    <rect x="0" y="0" width="96" height="48" fill="#EF3E36"/>
+    <!-- 2D flat cel shadow arc on upper right -->
+    <path d="M68 10 A41 41 0 0 1 89 48 L76 48 A35 35 0 0 0 58 14 Z" fill="#D42828"/>
+    <!-- Crisp 2D anime highlight pill + dot (top-left) -->
+    <path d="M23 26.5 C27 20.5 33.5 16.5 40.5 15" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" opacity="0.88"/>
+    <circle cx="17.5" cy="34.5" r="2.7" fill="#FFFFFF" opacity="0.82"/>
+    <!-- Bold flat equator band -->
+    <rect x="0" y="43.5" width="96" height="9" fill="#1E2436"/>
+  </g>
+  <!-- Crisp uniform ink outer stroke -->
+  <circle cx="48" cy="48" r="41" stroke="#1E2436" stroke-width="4.8"/>
+  <!-- Center release button outer ring -->
+  <circle cx="48" cy="48" r="14.2" fill="#FFFFFF" stroke="#1E2436" stroke-width="4.8"/>
+  <!-- Subtle flat inner ring -->
+  <circle cx="48" cy="48" r="8.2" fill="#FACC15" stroke="#E2E8F0" stroke-width="1.6"/>
+  <!-- Crisp flat highlight dot inside Pikachu golden button -->
+  <circle cx="45.6" cy="45.6" r="2.1" fill="#FEF9C3"/>
+</svg>

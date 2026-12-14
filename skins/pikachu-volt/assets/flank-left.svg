@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 760" fill="none">
+  <defs>
+    <linearGradient id="pkFlankL" x1="18" y1="36" x2="18" y2="724" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE135" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#FFE135" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#FF3B5C" stop-opacity="0.86"/>
+      <stop offset="82%" stop-color="#38BDF8" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pkBoltL" x1="0" y1="0" x2="24" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="55%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <!-- Vertical electric conduit rail -->
+  <line x1="18" y1="36" x2="18" y2="724" stroke="url(#pkFlankL)" stroke-width="1.8"/>
+  <!-- Top NO.025 Pokedex pill -->
+  <g transform="translate(8, 52)">
+    <rect x="0" y="0" width="64" height="22" rx="11" fill="rgba(250,204,21,0.14)" stroke="#FACC15" stroke-width="1.2"/>
+    <path d="M14 5 L9 12 L13 12 L11 17 L17 10 L13 10 Z" fill="#FACC15"/>
+    <text x="23" y="14.5" fill="#FACC15" font-family="ui-monospace,Menlo,monospace" font-size="8.5" font-weight="700" letter-spacing="0.06em">NO.025</text>
+  </g>
+  <!-- High-voltage vernier scale ticks -->
+  <g stroke="#FACC15" stroke-width="1.2" opacity="0.68">
+    <line x1="18" y1="126" x2="36" y2="126"/>
+    <line x1="18" y1="146" x2="27" y2="146"/>
+    <line x1="18" y1="166" x2="27" y2="166"/>
+    <line x1="18" y1="186" x2="36" y2="186"/>
+    <line x1="18" y1="206" x2="27" y2="206"/>
+  </g>
+  <!-- Pikachu iconic 4-color swatch column -->
+  <g transform="translate(26, 252)">
+    <rect x="0" y="0" width="6" height="28" rx="3" fill="#FFE135"/>
+    <rect x="0" y="34" width="6" height="28" rx="3" fill="#FF3B5C"/>
+    <rect x="0" y="68" width="6" height="28" rx="3" fill="#1E293B" stroke="#94A3B8" stroke-width="0.9"/>
+    <rect x="0" y="102" width="6" height="28" rx="3" fill="#38BDF8"/>
+  </g>
+  <!-- Vector Pikachu Ear + Lightning Medallion Crest -->
+  <g transform="translate(28, 434)">
+    <circle cx="18" cy="18" r="17" stroke="#FACC15" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.86"/>
+    <!-- Tiny cute Pikachu ear tips -->
+    <path d="M9 11 L5 2 L13 7 Z" fill="#1E293B" stroke="#FACC15" stroke-width="0.9"/>
+    <path d="M27 11 L31 2 L23 7 Z" fill="#1E293B" stroke="#FACC15" stroke-width="0.9"/>
+    <!-- Center golden bolt -->
+    <path d="M20 8 L12 19 L18 19 L15 29 L25 17 L19 17 Z" fill="url(#pkBoltL)"/>
+    <!-- Rosy cheek dots -->
+    <circle cx="9.5" cy="21" r="2.2" fill="#FF3B5C"/>
+    <circle cx="26.5" cy="21" r="2.2" fill="#FF3B5C"/>
+  </g>
+  <!-- Lower voltage zigzag ticks -->
+  <g stroke="#FF3B5C" stroke-width="1.2" opacity="0.72">
+    <line x1="18" y1="538" x2="36" y2="538"/>
+    <line x1="18" y1="558" x2="27" y2="558"/>
+    <line x1="18" y1="578" x2="36" y2="578"/>
+  </g>
+  <!-- Bottom 100,000V capsule -->
+  <g transform="translate(6, 650)">
+    <rect x="0" y="0" width="70" height="20" rx="10" fill="rgba(255,59,92,0.12)" stroke="#FF3B5C" stroke-width="1.1"/>
+    <text x="35" y="13" text-anchor="middle" fill="#FF3B5C" font-family="ui-monospace,Menlo,monospace" font-size="8" font-weight="700" letter-spacing="0.08em">100,000V</text>
+  </g>
+</svg>

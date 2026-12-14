@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="pbRed" x1="8" y1="6" x2="38" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5E7A"/>
+      <stop offset="55%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </linearGradient>
+    <linearGradient id="pbWhite" x1="12" y1="24" x2="36" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="pbGold" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer golden halo ring -->
+  <circle cx="24" cy="24" r="21.5" fill="#0F172A" fill-opacity="0.58" stroke="url(#pbGold)" stroke-width="2"/>
+  <!-- Top crimson hemisphere -->
+  <path d="M6.5 24 A17.5 17.5 0 0 1 41.5 24 Z" fill="url(#pbRed)"/>
+  <!-- Bottom ivory-white hemisphere -->
+  <path d="M41.5 24 A17.5 17.5 0 0 1 6.5 24 Z" fill="url(#pbWhite)"/>
+  <!-- Glossy dome highlight -->
+  <ellipse cx="17.5" cy="14" rx="5.5" ry="2.8" transform="rotate(-24 17.5 14)" fill="#FFFFFF" opacity="0.45"/>
+  <!-- Equator dark band -->
+  <rect x="6" y="21.8" width="36" height="4.4" rx="2" fill="#1E293B"/>
+  <!-- Center capture button with Pikachu gold spark -->
+  <circle cx="24" cy="24" r="6.4" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.4"/>
+  <circle cx="24" cy="24" r="2.8" fill="#FACC15"/>
+</svg>

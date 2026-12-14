@@ -1,0 +1,193 @@
+{
+  "id": "pikachu-volt",
+  "name": "十万伏特 · Pikachu Volt EX",
+  "version": "1.0.0",
+  "protocol": 3,
+  "description": "宝可梦皮卡丘「十万伏特 · Pikachu Volt EX」全槽位动态协议 3 主题：内置全屏精灵球上下弹开十万伏特入场动画、无框扁平动漫精灵球徽章、无框悬浮十万伏特双态皮卡丘立绘、旋转精灵球陀螺仪、精灵球栏目标题与迷你精灵球开关、红晕脉冲「连载中」标签与宝可梦属性彩色媒体规格徽章，支持「雷鸣夜空（暗色）」与「真新镇晴昼（亮色）」双模一键切换。",
+  "author": "NovaEmby",
+  "minServerVersion": "0.17.89",
+  "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
+  "colorScheme": "dark",
+  "light": {
+    "background": "#FFFDF5",
+    "elevated": "#FFF7DC",
+    "surface": "#FFFFFF",
+    "mutedSurface": "#FEF3C7",
+    "raisedSurface": "#FDE68A",
+    "text": "#1F190E",
+    "secondary": "#4A3E2A",
+    "muted": "#7A6B52",
+    "line": "#F0DFA8",
+    "accent": "#D97706",
+    "onAccent": "#FFFFFF",
+    "glow": "#EF4444"
+  },
+  "dark": {
+    "background": "#090C18",
+    "elevated": "#101528",
+    "surface": "#161D36",
+    "mutedSurface": "#1D2645",
+    "raisedSurface": "#27335C",
+    "text": "#FAF8F0",
+    "secondary": "#C4CCE2",
+    "muted": "#818FB3",
+    "line": "#2A365E",
+    "accent": "#FACC15",
+    "onAccent": "#1A1200",
+    "glow": "#FF3B5C"
+  },
+  "layout": {
+    "navigation": "sidebar",
+    "home": "spotlight",
+    "libraries": "shelves",
+    "detail": "cinema",
+    "typography": "rounded",
+    "width": 1680,
+    "rhythm": 4,
+    "radius": 20
+  },
+  "design": {
+    "homeOrder": ["libraries", "resume", "nextUp", "latest", "stats"],
+    "navigation": ["home", "libraries", "search", "favorites"],
+    "carousel": 5,
+    "focusSource": "mixed",
+    "heroLayout": "overlay",
+    "heroAlign": "left",
+    "heroHeight": 510,
+    "heroStyle": "tactical",
+    "heroLogoPriority": true,
+    "heroOverview": true,
+    "heroAdaptiveTone": false,
+    "heroMobilePoster": true,
+    "detailStyle": "tactical",
+    "adminSectionLabel": "宝可梦联盟中枢",
+    "motion": "fade",
+    "resumeMeta": true,
+    "libraryTitle": false,
+    "cardsPerRow": { "resume": 5, "latest": 7, "libraries": 5 },
+    "cardRatios": { "resume": "wide", "latest": "poster", "libraries": "wide" },
+    "assets": {
+      "preview": "preview.webp",
+      "heroFallback": "pikachu-hero-dark.jpg",
+      "pikachuHeroDark": "pikachu-hero-dark.jpg",
+      "pikachuHeroLight": "pikachu-hero-light.jpg",
+      "pikachuCutoutDark": "pikachu-cutout-dark.png",
+      "pikachuCutoutLight": "pikachu-cutout-light.png",
+      "pokeballEmblem": "pokeball-emblem.svg",
+      "bootPokeballCore": "boot-pokeball-core.svg",
+      "chibiEmpty": "pikachu-empty.jpg",
+      "radarPokeball": "radar-pokeball.svg",
+      "voltHud": "volt-hud-frame.svg",
+      "flankLeft": "flank-left.svg",
+      "flankRight": "flank-right.svg",
+      "sectionIcon": "section-pokeball.svg",
+      "libraryBadge": "pokeball-badge.svg",
+      "moviesIcon": "icon-movies-ball.svg",
+      "seriesIcon": "icon-series-ball.svg",
+      "episodesIcon": "icon-episodes-ball.svg",
+      "footerDecoration": "footer-volt-wave.svg"
+    },
+    "slots": {
+      "bootSplash": {
+        "enabled": true,
+        "durationMs": 1550,
+        "brandCode": "PIKACHU // NO.025 VOLT EX",
+        "bootLines": [
+          "POKEBALL SEAL LOCK ... UNLOCKING",
+          "ELECTRIC CHEEK CAPACITORS ... 100,000V",
+          "GO! PIKACHU MEDIA DECK ... READY"
+        ],
+        "beamReveal": true,
+        "emblemAsset": "bootPokeballCore"
+      },
+      "authLayout": {
+        "style": "split",
+        "topHeading": "POKEDEX #025 // VOLT EX",
+        "topCoords": "KANTO · PALLET TOWN · 100,000V",
+        "portraitAsset": "pikachuHeroDark",
+        "portraitLightAsset": "pikachuHeroLight",
+        "emblemAsset": "pokeballEmblem",
+        "overlayAsset": "voltHud",
+        "portraitTitle": "ELECTRIC MOUSE PARTNER",
+        "portraitUnit": "Pikachu EX",
+        "portraitBadge": "100,000V LIVE",
+        "portraitCode": "NO.025 // THUNDERBOLT OVERDRIVE",
+        "formTitle": "TRAINER POKEDEX LINK",
+        "formSubtitle": "接入真新镇宝可梦图鉴终端 · 唤醒十万伏特影音中枢",
+        "radarAsset": "radarPokeball",
+        "radarTitle": "POKEBALL GYRO",
+        "telemetryItems": [
+          "TYPE:ELECTRIC",
+          "CHARGE:100,000V",
+          "MOVE:VOLT TACKLE"
+        ],
+        "footerDockText": "NO.025 PIKACHU VOLT EX // KANTO MEDIA POKEDEX",
+        "showThemeToggle": true
+      },
+      "hudTop": {
+        "enabled": true,
+        "leftLabel": "NO.025 // PIKACHU VOLT EX",
+        "centerText": "KANTO POKEDEX MEDIA TERMINAL · 100,000V THUNDERBOLT OVERDRIVE",
+        "rightLabel": "LV.100 · MAX"
+      },
+      "sidebarHeader": {
+        "enabled": true,
+        "emblemAsset": "pokeballEmblem",
+        "title": "NO.025",
+        "subtitle": "十万伏特影音馆",
+        "statusBadge": "VOLT",
+        "showThemeToggle": true
+      },
+      "sidebarFooter": {
+        "enabled": true,
+        "label": "THUNDER CHARGE",
+        "value": "100,000V",
+        "progress": 100,
+        "code": "PIKACHU // VOLT TACKLE MAX"
+      },
+      "homeDeck": {
+        "enabled": true,
+        "replaceSpotlight": true,
+        "darkAsset": "pikachuCutoutDark",
+        "lightAsset": "pikachuCutoutLight",
+        "emblemAsset": "pokeballEmblem",
+        "radarAsset": "radarPokeball",
+        "overlayAsset": "voltHud",
+        "kicker": "POKEDEX #025 // THUNDERBOLT DECK",
+        "title": "皮卡丘十万伏特中枢",
+        "subtitle": "高能实时感应核心算力、内存蓄电、并发串流与宝可梦藏品图鉴，支持暗夜雷鸣与真新镇晴昼双模切换。",
+        "unitCode": "NO.025 · PIKACHU EX",
+        "statusBadge": "100,000V LIVE",
+        "badges": ["ELECTRIC", "100,000V", "VOLT TACKLE", "POKEDEX #025"],
+        "showTelemetry": true
+      },
+      "dashboardHero": {
+        "enabled": true,
+        "darkAsset": "pikachuHeroDark",
+        "lightAsset": "pikachuHeroLight",
+        "kicker": "POKEDEX #025 // LEAGUE TELEMETRY",
+        "title": "宝可梦联盟控制台",
+        "subtitle": "高能监测媒体核心负载、直链并发串流与训练家终端在线状态。",
+        "badges": ["THUNDERBOLT", "DIRECT STREAM", "DUAL WEATHER", "LV.100"],
+        "compactOnMobile": true
+      },
+      "statsDeck": {
+        "style": "tactical",
+        "headerCode": "POKEDEX ARCHIVE // KANTO VAULT",
+        "tags": ["TYPE:ELECTRIC", "CHARGE:100,000V"]
+      },
+      "emptyState": {
+        "asset": "chibiEmpty",
+        "title": "PIKACHU RADAR STANDBY",
+        "caption": "皮卡丘正竖起耳朵释放微弱电波搜索，当前区域暂未发现目标媒体藏品。"
+      },
+      "viewportFlanks": {
+        "enabled": true,
+        "leftAsset": "flankLeft",
+        "rightAsset": "flankRight",
+        "opacity": 0.78
+      }
+    }
+  }
+}

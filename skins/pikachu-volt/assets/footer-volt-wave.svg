@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 54" fill="none">
+  <defs>
+    <linearGradient id="ftLine" x1="40" y1="27" x2="920" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FACC15" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#FACC15" stop-opacity="0.72"/>
+      <stop offset="46%" stop-color="#FF3B5C" stop-opacity="0.88"/>
+      <stop offset="54%" stop-color="#38BDF8" stop-opacity="0.88"/>
+      <stop offset="78%" stop-color="#FACC15" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FACC15" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Left electric pulse waveform -->
+  <polyline points="40,27 290,27 302,16 312,38 322,20 332,32 340,27 446,27" stroke="url(#ftLine)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right electric pulse waveform -->
+  <polyline points="514,27 620,27 628,22 638,34 648,16 658,38 670,27 920,27" stroke="url(#ftLine)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Center Pokeball + Pikachu Ears Emblem -->
+  <g transform="translate(454, 5)">
+    <path d="M12 10 L7 1 L17 6 Z" fill="#1E293B" stroke="#FACC15" stroke-width="1"/>
+    <path d="M40 10 L45 1 L35 6 Z" fill="#1E293B" stroke="#FACC15" stroke-width="1"/>
+    <circle cx="26" cy="22" r="15" stroke="#FACC15" stroke-width="1.6" fill="rgba(15,23,42,0.35)"/>
+    <path d="M11.6 22 A14.4 14.4 0 0 1 40.4 22 Z" fill="rgba(255,59,92,0.45)"/>
+    <line x1="11" y1="22" x2="21" y2="22" stroke="#FACC15" stroke-width="1.6"/>
+    <line x1="31" y1="22" x2="41" y2="22" stroke="#FACC15" stroke-width="1.6"/>
+    <circle cx="26" cy="22" r="4.6" stroke="#FACC15" stroke-width="1.6" fill="#0F172A"/>
+    <circle cx="26" cy="22" r="2" fill="#FFE135"/>
+  </g>
+  <!-- Flanking lightning spark diamonds -->
+  <polygon points="418,27 423,22 428,27 423,32" fill="#FACC15" opacity="0.82"/>
+  <polygon points="532,27 537,22 542,27 537,32" fill="#38BDF8" opacity="0.82"/>
+  <circle cx="388" cy="27" r="2.2" fill="#FF3B5C" opacity="0.82"/>
+  <circle cx="572" cy="27" r="2.2" fill="#FF3B5C" opacity="0.82"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="spRed" x1="6" y1="4" x2="30" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5B73"/>
+      <stop offset="52%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </linearGradient>
+    <linearGradient id="spWhite" x1="10" y1="18" x2="28" y2="33" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="spGold" x1="12" y1="12" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <!-- Crisp outer silhouette ring for high contrast on both light & dark modes -->
+  <circle cx="18" cy="18" r="15.2" fill="url(#spWhite)" stroke="#1E293B" stroke-width="2.2"/>
+  <!-- Upper glossy crimson hemisphere -->
+  <path d="M2.9 18 A15.1 15.1 0 0 1 33.1 18 Z" fill="url(#spRed)"/>
+  <!-- Glossy enamel specular highlight -->
+  <ellipse cx="12.6" cy="10.4" rx="4.4" ry="2.2" transform="rotate(-26 12.6 10.4)" fill="#FFFFFF" opacity="0.55"/>
+  <!-- Subtle bottom rim reflection -->
+  <path d="M8.5 26.8 A12.5 12.5 0 0 0 27.5 26.8" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+  <!-- Equator titanium band -->
+  <rect x="2.6" y="16.2" width="30.8" height="3.6" fill="#1E293B"/>
+  <!-- Center capture button collar -->
+  <circle cx="18" cy="18" r="5.6" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
+  <!-- Pikachu electric gold capture core -->
+  <circle cx="18" cy="18" r="2.6" fill="url(#spGold)"/>
+</svg>

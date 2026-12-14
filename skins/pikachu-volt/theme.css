@@ -1,0 +1,1858 @@
+/* ============================================================================
+ * 十万伏特 · Pikachu Volt EX（协议 3 全槽位旗舰宝可梦皮卡丘皮肤）
+ * 视觉基因：电光金 #FACC15 / #FFE135 × 电气颊绯红 #FF3B5C × 电弧青 #38BDF8 × 连续曲率超椭圆
+ * 双模气象：暗色「雷鸣夜空 · 100,000V Storm EX」 / 亮色「真新镇晴昼 · Pallet Sunbeam」
+ * ============================================================================ */
+
+/* ---------- 1. 全局雷云光场 / 晴昼日光场与微电点阵 ---------- */
+::selection {
+  background: rgba(250, 204, 21, 0.36);
+  color: var(--text);
+}
+
+.shell {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 68% 44% at 86% -6%, rgba(250, 204, 21, 0.17), transparent 62%),
+    radial-gradient(ellipse 46% 36% at 8% 102%, rgba(255, 59, 92, 0.15), transparent 60%),
+    radial-gradient(ellipse 42% 30% at 52% -8%, rgba(56, 189, 248, 0.13), transparent 64%),
+    radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.16) 1px, transparent 1px);
+  background-size: auto, auto, auto, 30px 30px;
+}
+
+:root[data-theme='light'] .shell {
+  background-image:
+    radial-gradient(ellipse 72% 46% at 88% -6%, rgba(250, 204, 21, 0.24), transparent 60%),
+    radial-gradient(ellipse 48% 36% at 6% 102%, rgba(239, 68, 68, 0.09), transparent 58%),
+    radial-gradient(ellipse 44% 32% at 50% -8%, rgba(56, 189, 248, 0.12), transparent 62%),
+    radial-gradient(circle at 50% 50%, rgba(217, 119, 6, 0.18) 1px, transparent 1px);
+  background-size: auto, auto, auto, 28px 28px;
+}
+
+.shell--admin > .main {
+  background: transparent !important;
+}
+
+/* ---------- 2. 启动自检：全屏 3D 精灵球蓄电摇晃 & 上下裂开十万伏特入场动画 ---------- */
+.skin-boot {
+  background: transparent;
+}
+
+/* 上半壳：亮漆绯红精灵球穹顶（开启时向上掀开） */
+.skin-boot__curtain--left {
+  top: 0;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 50.4%;
+  background:
+    radial-gradient(ellipse 52% 28% at 50% 14%, rgba(255, 255, 255, 0.34), transparent 68%),
+    radial-gradient(circle at 50% 100%, rgba(250, 204, 21, 0.32), rgba(255, 59, 92, 0.14) 38%, transparent 66%),
+    linear-gradient(180deg, #991b1b 0%, #dc2626 36%, #ef4444 80%, #b91c1c 100%);
+  border-bottom: 11px solid #0f172a;
+  box-shadow:
+    inset 0 -10px 26px rgba(0, 0, 0, 0.44),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 2px 0 rgba(255, 255, 255, 0.26);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 460ms ease;
+}
+
+/* 下半壳：珍珠白釉面精灵球底壳（开启时向下掀开） */
+.skin-boot__curtain--right {
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 50.4%;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.24), transparent 44%),
+    radial-gradient(ellipse 84% 92% at 50% 10%, #f8fafc 0%, #e2e8f0 48%, #94a3b8 84%, #475569 100%);
+  border-top: 11px solid #0f172a;
+  box-shadow:
+    inset 0 10px 26px rgba(15, 23, 42, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 460ms ease;
+}
+
+:root[data-theme='light'] .skin-boot__curtain--right {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.22), transparent 44%),
+    radial-gradient(ellipse 88% 94% at 50% 8%, #ffffff 0%, #fffdf7 48%, #f1f5f9 84%, #dbe3ee 100%);
+}
+
+/* 精灵球上下弹开：覆盖默认左右分幕为实体球壳上下裂开 */
+.skin-boot--parting .skin-boot__curtain--left {
+  transform: translateY(-108%);
+  opacity: 1;
+}
+
+.skin-boot--parting .skin-boot__curtain--right {
+  transform: translateY(108%);
+  opacity: 1;
+}
+
+/* 水平赤道十万伏特白金电弧爆裂缝（精灵球开启瞬间迸发耀眼电光） */
+.skin-boot__beam-line {
+  top: 50%;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 3;
+  transform: translateY(-50%) scaleX(0.16);
+  background: linear-gradient(
+    90deg,
+    transparent 2%,
+    rgba(56, 189, 248, 0.72) 15%,
+    #facc15 32%,
+    #ffffff 50%,
+    #ffe135 68%,
+    rgba(255, 59, 92, 0.72) 85%,
+    transparent 98%
+  );
+  box-shadow:
+    0 0 12px #ffffff,
+    0 0 32px #ffe135,
+    0 0 76px #facc15,
+    0 0 132px rgba(56, 189, 248, 0.72);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), opacity 340ms ease;
+}
+
+.skin-boot--parting .skin-boot__beam-line {
+  transform: translateY(-50%) scaleX(1.04) scaleY(1.8);
+  opacity: 1;
+}
+
+/* 核心布局：让精灵球中央锁定按钮精准卡在 50% 赤道缝上，自检文案稳定落在光环下方 */
+.skin-boot__core {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: calc(50vh + 118px) 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 11px;
+  transition: opacity 280ms ease, transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skin-boot--parting .skin-boot__core {
+  opacity: 0;
+  transform: scale(1.18);
+}
+
+.skin-boot__reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 164px;
+  height: 164px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  z-index: 4;
+}
+
+.skin-boot__ring--outer {
+  inset: -14px;
+  border: 2px dashed rgba(250, 204, 21, 0.92);
+  box-shadow:
+    0 0 28px rgba(250, 204, 21, 0.45),
+    inset 0 0 24px rgba(250, 204, 21, 0.2);
+}
+
+.skin-boot__ring--inner {
+  inset: -4px;
+  border-width: 2.5px;
+  border-color: transparent #ff3b5c transparent #38bdf8;
+}
+
+.skin-boot__emblem {
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+  object-fit: contain;
+  border: 0;
+  background: transparent;
+  box-shadow:
+    0 12px 36px rgba(15, 23, 42, 0.56),
+    0 0 42px rgba(250, 204, 21, 0.62);
+  animation: pk-boot-ball-rock 1.35s ease-in-out infinite;
+}
+
+.skin-boot__code {
+  margin-top: 0;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(250, 204, 21, 0.68);
+  color: #fde047;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.24);
+  text-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+}
+
+.skin-boot__bar {
+  width: min(300px, 76vw);
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(15, 23, 42, 0.22);
+}
+
+.skin-boot__bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ef4444, #facc15, #fffbeb, #38bdf8);
+  background-size: 200% 100%;
+  animation: pk-volt-flow 1.3s linear infinite;
+}
+
+.skin-boot__lines {
+  color: #475569;
+  font-weight: 600;
+}
+
+.skin-boot__lines span.is-done {
+  color: #0f172a;
+}
+
+/* ---------- 3. 全景超椭圆分屏登录舞台：图鉴 #025 × 雷鸣 / 晴昼双模 ---------- */
+.skin-split-auth {
+  background-image:
+    radial-gradient(ellipse 64% 48% at 14% 8%, rgba(250, 204, 21, 0.16), transparent 62%),
+    radial-gradient(ellipse 52% 44% at 92% 94%, rgba(255, 59, 92, 0.15), transparent 60%),
+    radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.15) 1px, transparent 1px);
+  background-size: auto, auto, 26px 26px;
+}
+
+:root[data-theme='light'] .skin-split-auth {
+  background-image:
+    radial-gradient(ellipse 68% 48% at 14% 8%, rgba(250, 204, 21, 0.22), transparent 62%),
+    radial-gradient(ellipse 52% 44% at 92% 94%, rgba(239, 68, 68, 0.1), transparent 60%),
+    radial-gradient(circle at 50% 50%, rgba(217, 119, 6, 0.17) 1px, transparent 1px);
+  background-size: auto, auto, 26px 26px;
+}
+
+.skin-split-auth__stage {
+  border-radius: 32px;
+  border: 1.5px solid rgba(250, 204, 21, 0.36);
+  box-shadow:
+    0 34px 92px rgba(0, 0, 0, 0.56),
+    0 0 46px rgba(250, 204, 21, 0.18),
+    inset 0 1px 0 rgba(255, 251, 235, 0.16);
+  animation: pk-stage-charge 5.2s ease-in-out infinite alternate;
+}
+
+:root[data-theme='light'] .skin-split-auth__stage {
+  border-color: rgba(217, 119, 6, 0.3);
+  box-shadow:
+    0 28px 72px rgba(120, 53, 15, 0.13),
+    0 0 0 1px rgba(250, 204, 21, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  animation: pk-stage-charge-light 5.4s ease-in-out infinite alternate;
+}
+
+/* 精准聚焦右侧皮卡丘主体（耳朵与闪电尾完整呈现） */
+.skin-split-auth__art {
+  object-position: 78% 22%;
+}
+
+:root[data-theme='light'] .skin-split-auth__art {
+  object-position: 76% 24%;
+}
+
+.skin-split-auth__art-veil {
+  background:
+    linear-gradient(180deg, rgba(9, 12, 24, 0.34) 0%, transparent 30%, rgba(9, 12, 24, 0.18) 58%, rgba(9, 12, 24, 0.88) 100%);
+}
+
+:root[data-theme='light'] .skin-split-auth__art-veil {
+  background:
+    linear-gradient(180deg, rgba(31, 25, 14, 0.12) 0%, transparent 28%, rgba(31, 25, 14, 0.14) 56%, rgba(31, 25, 14, 0.78) 100%);
+}
+
+.skin-split-auth__gyro {
+  opacity: 0.74;
+  filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.42));
+}
+
+.skin-split-auth__scan {
+  background: linear-gradient(180deg, transparent 40%, rgba(250, 204, 21, 0.26) 49%, rgba(56, 189, 248, 0.22) 51%, transparent 60%);
+}
+
+/* 高压电弧上升粒子（电光金 / 电气颊红 / 等离子青） */
+.skin-split-auth__sparks i {
+  width: 4.5px;
+  height: 4.5px;
+  background: #ffe135;
+  box-shadow: 0 0 10px #ffe135, 0 0 20px #f59e0b;
+}
+
+.skin-split-auth__sparks i:nth-child(3n + 2) {
+  background: #ff3b5c;
+  box-shadow: 0 0 10px #ff3b5c, 0 0 18px #ff3b5c;
+}
+
+.skin-split-auth__sparks i:nth-child(3n) {
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8, 0 0 18px #38bdf8;
+}
+
+.skin-split-auth__pill--live i {
+  background: #ffe135;
+  box-shadow: 0 0 10px #ffe135, 0 0 16px #ff3b5c;
+}
+
+:root[data-theme='light'] .skin-split-auth__pill--live i {
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.72), 0 0 14px rgba(245, 158, 11, 0.55);
+}
+
+.skin-split-auth__kicker {
+  color: #fde047;
+}
+
+.skin-split-auth__wave i {
+  background: #facc15;
+}
+
+.skin-split-auth__wave i:nth-child(3n) {
+  background: #ff3b5c;
+}
+
+.skin-split-auth__wave i:nth-child(5n) {
+  background: #38bdf8;
+}
+
+:root[data-theme='light'] .skin-split-auth__pill,
+:root[data-theme='light'] .skin-split-auth__mode-pill {
+  background: rgba(255, 253, 245, 0.88);
+  border-color: rgba(217, 119, 6, 0.28);
+  color: #1f190e;
+}
+
+:root[data-theme='light'] .skin-split-auth__mode-pill:hover {
+  background: #ffffff;
+  border-color: #d97706;
+  color: #b45309;
+}
+
+/* 右侧训练家图鉴登录控制舱 */
+.skin-split-auth__console {
+  position: relative;
+  overflow: hidden;
+  background-color: #11172d;
+  background-image:
+    radial-gradient(ellipse 92% 54% at 96% 0%, rgba(250, 204, 21, 0.16), transparent 64%),
+    radial-gradient(ellipse 76% 48% at 4% 100%, rgba(255, 59, 92, 0.14), transparent 62%),
+    radial-gradient(ellipse 56% 36% at 50% 10%, rgba(56, 189, 248, 0.1), transparent 64%),
+    radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.16) 1px, transparent 1px);
+  background-size: auto, auto, auto, 22px 22px;
+  border-left: 1px solid rgba(250, 204, 21, 0.28);
+}
+
+:root[data-theme='light'] .skin-split-auth__console {
+  background-color: #fffaf0;
+  background-image:
+    radial-gradient(ellipse 92% 54% at 96% 0%, rgba(250, 204, 21, 0.22), transparent 62%),
+    radial-gradient(ellipse 74% 46% at 4% 100%, rgba(239, 68, 68, 0.1), transparent 60%),
+    radial-gradient(ellipse 50% 34% at 50% 8%, rgba(56, 189, 248, 0.09), transparent 62%),
+    radial-gradient(circle at 50% 50%, rgba(217, 119, 6, 0.17) 1px, transparent 1px);
+  background-size: auto, auto, auto, 22px 22px;
+  border-left-color: rgba(217, 119, 6, 0.22);
+}
+
+.skin-split-auth__console-body {
+  padding: 8px 0 12px;
+  gap: 10px;
+}
+
+/* 无框扁平动漫精灵球登录徽章（零外框 + 轻摇浮动动效） */
+.skin-split-auth__crest {
+  width: 66px;
+  height: 66px;
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  animation: pk-ball-bob 4.2s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .skin-split-auth__crest {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.skin-split-auth__crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(250, 204, 21, 0.28));
+}
+
+:root[data-theme='light'] .skin-split-auth__crest img {
+  filter: drop-shadow(0 5px 10px rgba(30, 36, 54, 0.16));
+}
+
+.skin-split-auth__console .auth-card {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 22px 18px;
+  --n-border-color: rgba(250, 204, 21, 0.34);
+  background:
+    radial-gradient(ellipse 88% 48% at 50% 0%, rgba(250, 204, 21, 0.13), transparent 70%),
+    linear-gradient(166deg, rgba(22, 29, 54, 0.92) 0%, rgba(12, 17, 34, 0.96) 100%);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.44),
+    0 0 30px rgba(250, 204, 21, 0.14),
+    inset 0 1px 0 rgba(255, 251, 235, 0.14);
+  backdrop-filter: blur(16px) saturate(155%);
+  -webkit-backdrop-filter: blur(16px) saturate(155%);
+}
+
+:root[data-theme='light'] .skin-split-auth__console .auth-card {
+  --n-border-color: rgba(217, 119, 6, 0.28);
+  background:
+    radial-gradient(ellipse 88% 46% at 50% 0%, rgba(250, 204, 21, 0.16), transparent 72%),
+    linear-gradient(168deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 250, 235, 0.93) 100%);
+  box-shadow:
+    0 16px 38px rgba(217, 119, 6, 0.11),
+    0 2px 10px rgba(31, 25, 14, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+/* 十万伏特电光流光接缝 */
+.skin-split-auth__console .auth-card::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #ff3b5c, #facc15, #fffbeb, #38bdf8, #facc15, transparent);
+  background-size: 220% 100%;
+  animation: pk-volt-flow 3.2s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.skin-split-auth__console .auth-card__title {
+  display: none;
+}
+
+.skin-split-auth__console .auth-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+}
+
+.skin-split-auth__console .auth-label::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 12px;
+  border-radius: 999px;
+  background: #facc15;
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.7);
+  flex: none;
+}
+
+.skin-split-auth__console .auth-label:nth-of-type(2)::before {
+  background: #ff3b5c;
+  box-shadow: 0 0 8px rgba(255, 59, 92, 0.65);
+}
+
+.skin-split-auth__console .n-input {
+  height: 44px;
+  background: rgba(8, 11, 22, 0.78);
+  --n-border-color: rgba(250, 204, 21, 0.28);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.36);
+  transition: box-shadow 180ms ease, background 180ms ease;
+}
+
+:root[data-theme='light'] .skin-split-auth__console .n-input {
+  background: linear-gradient(180deg, #fff9e6 0%, #fffdf7 100%);
+  --n-border-color: rgba(217, 119, 6, 0.28);
+  box-shadow: inset 0 2px 4px rgba(120, 53, 15, 0.05);
+}
+
+.skin-split-auth__console .n-input:focus-within {
+  --n-border-color: #ffe135;
+  background: rgba(14, 20, 39, 0.94);
+  box-shadow:
+    0 0 0 3px rgba(250, 204, 21, 0.22),
+    0 0 22px rgba(250, 204, 21, 0.24);
+}
+
+:root[data-theme='light'] .skin-split-auth__console .n-input:focus-within {
+  --n-border-color: #d97706;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 3px rgba(245, 158, 11, 0.2),
+    0 0 18px rgba(250, 204, 21, 0.2);
+}
+
+.skin-split-auth__console .auth-form .n-btn--primary {
+  position: relative;
+  overflow: hidden;
+  margin-top: 14px;
+  height: 46px;
+  background: linear-gradient(135deg, #ffe135 0%, #facc15 48%, #f59e0b 100%);
+  color: #1a1200;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  box-shadow:
+    0 10px 28px rgba(250, 204, 21, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  transition: transform 160ms ease, box-shadow 180ms ease;
+}
+
+.skin-split-auth__console .auth-form .n-btn--primary:hover {
+  transform: translateY(-1.5px);
+  box-shadow:
+    0 14px 34px rgba(250, 204, 21, 0.48),
+    0 0 22px rgba(255, 59, 92, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.skin-split-auth__console .auth-form .n-btn--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.65) 50%, transparent 78%);
+  transform: translateX(-120%);
+  animation: pk-bolt-sheen 3s ease-in-out infinite;
+}
+
+.skin-split-auth__console .auth-form .n-btn--secondary {
+  margin-top: 6px;
+  width: auto;
+  height: 34px;
+  padding: 0 18px;
+  align-self: center;
+  background: transparent;
+  --n-border-color: transparent;
+  color: var(--text-3);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.skin-split-auth__console .auth-form .n-btn--secondary:hover {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  --n-border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+}
+
+.skin-split-auth__seam {
+  background: linear-gradient(90deg, transparent, #ff3b5c, #facc15, #38bdf8, transparent);
+  background-size: 220% 100%;
+  animation: pk-volt-flow 3.8s linear infinite;
+}
+
+/* ---------- 4. 悬浮图鉴电波 HUD 顶栏 & 侧栏 3D 皮卡丘徽章舱 ---------- */
+.skin-hud-bar {
+  margin: 12px clamp(14px, 3vw, 40px) 0;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow:
+    0 8px 26px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 251, 235, 0.12);
+}
+
+:root[data-theme='light'] .skin-hud-bar {
+  border-color: rgba(217, 119, 6, 0.26);
+  background: rgba(255, 253, 245, 0.88);
+  box-shadow:
+    0 6px 20px rgba(120, 53, 15, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.skin-hud-bar__pulse {
+  background: #ff3b5c;
+  box-shadow: 0 0 10px #ff3b5c, 0 0 18px rgba(250, 204, 21, 0.65);
+}
+
+.skin-hud-bar__wave i {
+  background: #facc15;
+}
+
+.skin-hud-bar__wave i:nth-child(3) {
+  background: #ff3b5c;
+}
+
+.skin-hud-bar__wave i:nth-child(4) {
+  background: #38bdf8;
+}
+
+.skin-hud-bar__toggle {
+  border-radius: 999px;
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 160ms ease, color 160ms ease;
+}
+
+.skin-hud-bar__toggle:hover {
+  transform: rotate(22deg) scale(1.08);
+  border-color: #facc15;
+  color: #facc15;
+}
+
+:root[data-theme='light'] .skin-hud-bar__toggle:hover {
+  border-color: #d97706;
+  color: #d97706;
+}
+
+.side {
+  background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  border-right: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border));
+}
+
+.skin-side-head {
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 18px;
+  border: 1px solid rgba(250, 204, 21, 0.36);
+  background: linear-gradient(145deg, rgba(250, 204, 21, 0.16), var(--surface) 64%, rgba(255, 59, 92, 0.12));
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.36);
+}
+
+:root[data-theme='light'] .skin-side-head {
+  border-color: rgba(217, 119, 6, 0.28);
+  background: linear-gradient(145deg, rgba(250, 204, 21, 0.2), #ffffff 66%, rgba(239, 68, 68, 0.08));
+  box-shadow: 0 6px 18px rgba(120, 53, 15, 0.08);
+}
+
+/* 侧栏无框扁平动漫精灵球徽章（零外框、零底色 + 悬停捕获轻旋） */
+.skin-side-head__art {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root[data-theme='light'] .skin-side-head__art {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.skin-side-head__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.24));
+}
+
+:root[data-theme='light'] .skin-side-head__art img {
+  filter: drop-shadow(0 2px 5px rgba(30, 36, 54, 0.14));
+}
+
+.skin-side-head:hover .skin-side-head__art {
+  transform: scale(1.12) rotate(-14deg);
+  box-shadow: none;
+}
+
+.skin-side-head__badge {
+  border-radius: 999px;
+  padding: 1px 7px;
+  background: rgba(250, 204, 21, 0.18);
+  border-color: rgba(250, 204, 21, 0.54);
+  color: #fde047;
+}
+
+:root[data-theme='light'] .skin-side-head__badge {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #b45309;
+}
+
+.skin-side-head__mode {
+  border-radius: 999px;
+  transition: transform 180ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.skin-side-head__mode:hover {
+  transform: scale(1.08) rotate(14deg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.skin-side-foot {
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+}
+
+.skin-side-foot__bar {
+  border-radius: 999px;
+  height: 5px;
+}
+
+.skin-side-foot__bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff3b5c, #facc15, #fffbeb, #38bdf8, #facc15);
+  background-size: 220% 100%;
+  animation: pk-volt-flow 3.4s linear infinite;
+}
+
+.side__group-label {
+  background: transparent;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0.14em;
+  color: color-mix(in srgb, var(--accent) 76%, var(--text-3));
+}
+
+.side__item {
+  transition: transform 160ms ease, background 180ms ease, color 180ms ease;
+}
+
+.side__item:hover {
+  background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+  transform: translateX(3px);
+}
+
+/* 连续曲率超椭圆闭合电光金描边（零圆角裁切） */
+.side__item.is-active {
+  background: linear-gradient(100deg, rgba(250, 204, 21, 0.22), rgba(255, 59, 92, 0.08) 72%, color-mix(in srgb, var(--surface) 76%, transparent));
+  color: var(--text);
+  --n-border-color: rgba(250, 204, 21, 0.62);
+}
+
+:root[data-theme='light'] .side__item.is-active {
+  background: linear-gradient(100deg, rgba(250, 204, 21, 0.24), rgba(239, 68, 68, 0.06) 72%, #ffffff);
+  --n-border-color: rgba(217, 119, 6, 0.54);
+}
+
+/* ---------- 5. 首页十万伏特遥测主控台：无框悬浮皮卡丘 × 旋转精灵球陀螺 ---------- */
+.skin-home-deck {
+  border-color: rgba(250, 204, 21, 0.36);
+  box-shadow:
+    0 24px 66px rgba(0, 0, 0, 0.5),
+    0 0 42px rgba(250, 204, 21, 0.15),
+    inset 0 1px 0 rgba(255, 251, 235, 0.14);
+  animation: pk-stage-charge 5.8s ease-in-out infinite alternate;
+}
+
+:root[data-theme='light'] .skin-home-deck {
+  background: rgba(255, 253, 245, 0.92);
+  border-color: rgba(217, 119, 6, 0.28);
+  box-shadow:
+    0 20px 54px rgba(120, 53, 15, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  animation: pk-stage-charge-light 6s ease-in-out infinite alternate;
+}
+
+.skin-home-deck__seam {
+  height: 3.5px;
+  background: linear-gradient(90deg, transparent, #ff3b5c, #facc15, #fffbeb, #38bdf8, #facc15, transparent);
+  background-size: 220% 100%;
+  animation: pk-volt-flow 3.2s linear infinite;
+}
+
+/* 主控台左上无框扁平动漫精灵球徽章（零外框、零底色、禁用组件默认方框脉冲） */
+.skin-home-deck__crest {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  animation: none;
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root[data-theme='light'] .skin-home-deck__crest {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.skin-home-deck__crest:hover {
+  transform: scale(1.12) rotate(-14deg);
+}
+
+.skin-home-deck__crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 10px rgba(250, 204, 21, 0.26));
+}
+
+:root[data-theme='light'] .skin-home-deck__crest img {
+  filter: drop-shadow(0 3px 7px rgba(30, 36, 54, 0.15));
+}
+
+.skin-home-deck__live-pill {
+  border-color: rgba(250, 204, 21, 0.5);
+  background: rgba(250, 204, 21, 0.14);
+  color: #fde047;
+}
+
+:root[data-theme='light'] .skin-home-deck__live-pill {
+  border-color: rgba(217, 119, 6, 0.44);
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.skin-home-deck__live-pill i {
+  background: #ff3b5c;
+  box-shadow: 0 0 10px #ff3b5c;
+}
+
+.skin-home-deck__eq i {
+  background: #facc15;
+}
+
+.skin-home-deck__eq i:nth-child(3),
+.skin-home-deck__eq i:nth-child(6) {
+  background: #38bdf8;
+}
+
+.skin-home-deck__eq i:nth-child(4) {
+  background: #ff3b5c;
+}
+
+/* 四联宝可梦属性仪表卡（电系金 / 火红颊 / 电弧青 / 苍翠草） */
+.skin-home-deck .skin-pod--cpu { --pod-accent: #facc15; }
+.skin-home-deck .skin-pod--mem { --pod-accent: #ff3b5c; }
+.skin-home-deck .skin-pod--stream { --pod-accent: #38bdf8; }
+.skin-home-deck .skin-pod--disk { --pod-accent: #34d399; }
+
+:root[data-theme='light'] .skin-home-deck .skin-pod--cpu { --pod-accent: #d97706; }
+:root[data-theme='light'] .skin-home-deck .skin-pod--mem { --pod-accent: #e11d48; }
+:root[data-theme='light'] .skin-home-deck .skin-pod--stream { --pod-accent: #0284c7; }
+:root[data-theme='light'] .skin-home-deck .skin-pod--disk { --pod-accent: #059669; }
+
+:root[data-theme='light'] .skin-home-deck .skin-pod {
+  background:
+    radial-gradient(ellipse 80% 90% at 96% 8%, color-mix(in srgb, var(--pod-accent) 16%, transparent), transparent 64%),
+    rgba(255, 253, 245, 0.94);
+}
+
+/* 主控台右侧：无背景框、悬浮透底皮卡丘立绘 + 后置居中旋转精灵球陀螺光环 */
+.skin-home-deck .skin-home-deck__visual {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+  box-shadow: none;
+}
+
+.skin-home-deck .skin-home-deck__veil {
+  z-index: 0;
+  inset: -14px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 52% 48%, rgba(250, 204, 21, 0.30) 0%, rgba(255, 59, 92, 0.14) 38%, rgba(56, 189, 248, 0.12) 58%, transparent 74%);
+  animation: pk-aura-pulse 4.4s ease-in-out infinite alternate;
+}
+
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__veil {
+  background:
+    radial-gradient(circle at 52% 48%, rgba(250, 204, 21, 0.28) 0%, rgba(245, 158, 11, 0.16) 36%, rgba(56, 189, 248, 0.09) 56%, transparent 74%);
+}
+
+.skin-home-deck .skin-home-deck__hud,
+.skin-home-deck .skin-home-deck__scan {
+  display: none;
+}
+
+.skin-home-deck .skin-home-deck__radar {
+  z-index: 1;
+  inset: 0;
+  margin: auto;
+  width: 316px;
+  height: 316px;
+  opacity: 0.84;
+  filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.34));
+}
+
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__radar {
+  opacity: 0.72;
+}
+
+.skin-home-deck .skin-home-deck__art {
+  z-index: 2;
+  inset: -16px -8px -22px -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 38px);
+  object-fit: contain;
+  object-position: center center;
+  filter:
+    drop-shadow(0 20px 28px rgba(0, 0, 0, 0.56))
+    drop-shadow(0 0 26px rgba(250, 204, 21, 0.44))
+    drop-shadow(0 0 12px rgba(56, 189, 248, 0.28));
+  animation: pk-pika-float 4.8s ease-in-out infinite alternate;
+}
+
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__art {
+  filter:
+    drop-shadow(0 18px 26px rgba(120, 53, 15, 0.22))
+    drop-shadow(0 0 22px rgba(250, 204, 21, 0.38));
+}
+
+.skin-home-deck .skin-home-deck__sparks {
+  z-index: 3;
+}
+
+.skin-home-deck .skin-home-deck__sparks i {
+  width: 4.5px;
+  height: 4.5px;
+  background: #ffe135;
+  box-shadow: 0 0 10px #ffe135, 0 0 18px #f59e0b;
+}
+
+.skin-home-deck .skin-home-deck__sparks i:nth-child(3n + 2) {
+  background: #ff3b5c;
+  box-shadow: 0 0 10px #ff3b5c;
+}
+
+.skin-home-deck .skin-home-deck__sparks i:nth-child(3n) {
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+}
+
+.skin-home-deck .skin-home-deck__visual-foot {
+  z-index: 4;
+  left: 6px;
+  right: 6px;
+  bottom: 0;
+}
+
+.skin-home-deck .skin-home-deck__lock i {
+  background: #ffe135;
+  box-shadow: 0 0 10px #ffe135;
+}
+
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__lock,
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__ver {
+  background: rgba(255, 253, 245, 0.9);
+  border-color: rgba(217, 119, 6, 0.3);
+  color: #1f190e;
+  box-shadow: 0 4px 14px rgba(120, 53, 15, 0.08);
+}
+
+.skin-home-deck__act--primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffe135 0%, #facc15 54%, #f59e0b 100%);
+  color: #1a1200;
+  font-weight: 760;
+  box-shadow: 0 8px 24px rgba(250, 204, 21, 0.36);
+}
+
+.skin-home-deck__act--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 24%, rgba(255, 255, 255, 0.65) 50%, transparent 76%);
+  transform: translateX(-120%);
+  animation: pk-bolt-sheen 3.2s ease-in-out infinite;
+}
+
+.skin-home-deck__badge:nth-child(4n + 1) {
+  border-color: rgba(250, 204, 21, 0.5);
+  background: rgba(250, 204, 21, 0.14);
+  color: #fde047;
+}
+
+.skin-home-deck__badge:nth-child(4n + 2) {
+  border-color: rgba(255, 59, 92, 0.48);
+  background: rgba(255, 59, 92, 0.13);
+  color: #fda4af;
+}
+
+.skin-home-deck__badge:nth-child(4n + 3) {
+  border-color: rgba(56, 189, 248, 0.46);
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+}
+
+:root[data-theme='light'] .skin-home-deck__badge:nth-child(4n + 1) { color: #b45309; background: #fef3c7; }
+:root[data-theme='light'] .skin-home-deck__badge:nth-child(4n + 2) { color: #be123c; background: #ffe4e6; }
+:root[data-theme='light'] .skin-home-deck__badge:nth-child(4n + 3) { color: #0369a1; background: #e0f2fe; }
+
+/* ---------- 6. 控制台宝可梦联盟主视觉横幅 & 六色属性统计卡 ---------- */
+.skin-dash-hero {
+  min-height: 248px;
+  border-radius: 26px;
+  border: 1px solid rgba(250, 204, 21, 0.36);
+  box-shadow:
+    0 20px 52px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 251, 235, 0.14);
+  margin-bottom: var(--sp-2);
+}
+
+:root[data-theme='light'] .skin-dash-hero {
+  border-color: rgba(217, 119, 6, 0.3);
+  box-shadow:
+    0 16px 40px rgba(120, 53, 15, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.skin-dash-hero::after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #ff3b5c, #facc15, #fffbeb, #38bdf8, transparent);
+  background-size: 220% 100%;
+  animation: pk-volt-flow 4.4s linear infinite;
+}
+
+.skin-dash-hero__art img {
+  object-position: 78% 42%;
+  animation: pk-hero-breathe 20s ease-in-out infinite alternate;
+}
+
+:root[data-theme='light'] .skin-dash-hero__art img {
+  object-position: 76% 45%;
+}
+
+.skin-dash-hero__badge {
+  border-radius: 999px;
+  padding: 4px 12px;
+  border: 1px solid rgba(250, 204, 21, 0.46);
+  background: rgba(250, 204, 21, 0.14);
+}
+
+.skin-dash-hero__badge:nth-child(3n + 2) {
+  border-color: rgba(255, 59, 92, 0.45);
+  background: rgba(255, 59, 92, 0.13);
+}
+
+.skin-dash-hero__badge:nth-child(3n) {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.13);
+}
+
+@media (min-width: 1120px) {
+  .adm-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.adm-stats .adm-stat {
+  position: relative;
+  overflow: hidden;
+  --pk-card-accent: var(--accent);
+  background:
+    radial-gradient(ellipse 84% 72% at 96% 6%, color-mix(in srgb, var(--pk-card-accent) 18%, transparent), transparent 64%),
+    color-mix(in srgb, var(--surface) 94%, transparent);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+}
+
+.adm-stats .adm-stat::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 28%, rgba(254, 240, 138, 0.14) 50%, transparent 72%);
+  transform: translateX(-130%);
+  transition: transform 520ms ease;
+  pointer-events: none;
+}
+
+.adm-stats .adm-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--pk-card-accent) 22%, transparent);
+}
+
+.adm-stats .adm-stat:hover::after {
+  transform: translateX(130%);
+}
+
+.adm-stats > :nth-child(1) { --pk-card-accent: #facc15; }
+.adm-stats > :nth-child(2) { --pk-card-accent: #ff3b5c; }
+.adm-stats > :nth-child(3) { --pk-card-accent: #38bdf8; }
+.adm-stats > :nth-child(4) { --pk-card-accent: #fb923c; }
+.adm-stats > :nth-child(5) .adm-stat { --pk-card-accent: #c084fc; }
+.adm-stats > :nth-child(6) { --pk-card-accent: #34d399; }
+
+.adm-stat__label {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0.06em;
+  font-size: 11.5px;
+}
+
+.adm-stat__label::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--pk-card-accent, var(--accent));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--pk-card-accent, var(--accent)) 65%, transparent);
+  margin-right: 2px;
+  flex: none;
+}
+
+.adm-bar,
+.adm-bar > i {
+  border-radius: 999px;
+}
+
+.adm-bar > i {
+  background: linear-gradient(90deg, #ff3b5c, #facc15, #38bdf8);
+  background-size: 200% 100%;
+  animation: pk-volt-flow 4s linear infinite;
+}
+
+/* ---------- 7. 媒体架精灵球徽章标题、精灵球角标、卡片电光悬浮与进度条 ---------- */
+.n-shelf__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.01em;
+}
+
+.n-shelf__title img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 2px 6px rgba(239, 68, 68, 0.32));
+  animation: pk-ball-wiggle 5.2s ease-in-out infinite;
+}
+
+.n-shelf__title::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 1.05em;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe135 0%, #f59e0b 52%, #ff3b5c 100%);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
+  flex: none;
+}
+
+.n-card-item {
+  transition: transform 220ms cubic-bezier(0.34, 1.45, 0.64, 1), filter 220ms ease;
+}
+
+.n-card-item:hover {
+  transform: translateY(-5px);
+  filter: drop-shadow(0 12px 26px rgba(250, 204, 21, 0.28));
+}
+
+:root[data-theme='light'] .n-card-item:hover {
+  filter: drop-shadow(0 12px 24px rgba(217, 119, 6, 0.24));
+}
+
+.n-card-item:hover .n-card-item__img {
+  --n-border-color: #facc15;
+}
+
+/* 媒体库封面精灵球迷你角标（精致小巧不遮挡封面主视觉，悬停轻旋） */
+.n-card-item__img > .n-card-item__cover-badge {
+  inset: 8px 8px auto auto;
+  width: 26px;
+  height: 26px;
+  opacity: 0.92;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.n-card-item:hover .n-card-item__cover-badge {
+  transform: rotate(24deg) scale(1.14);
+}
+
+/* 播放进度条：十万伏特流光电柱 */
+.n-card-item__progress {
+  border-radius: 999px;
+  background: rgba(9, 12, 24, 0.62);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.n-card-item__progress > span {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff3b5c, #facc15, #fffbeb);
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.85);
+}
+
+/* 未看集数胶囊与已看徽章：皮卡丘金 × 电气光晕 */
+.n-card-item__count,
+.n-card-item__badge {
+  background: linear-gradient(135deg, #ffe135 0%, #f59e0b 100%);
+  color: #1a1200;
+  box-shadow: 0 3px 10px rgba(250, 204, 21, 0.44);
+}
+
+/* ---------- 8. 媒体库无框通透工具栏 & 多选操作舱 ---------- */
+.lib__bar {
+  width: fit-content;
+  max-width: 100%;
+  align-self: flex-start;
+  top: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.lib__select-bar {
+  top: calc(var(--control-h) + 20px);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  --n-border-color: rgba(250, 204, 21, 0.38);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
+}
+
+:root[data-theme='light'] .lib__select-bar {
+  background: rgba(255, 253, 245, 0.92);
+  --n-border-color: rgba(217, 119, 6, 0.32);
+  box-shadow: 0 6px 20px rgba(120, 53, 15, 0.08);
+}
+
+/* ---------- 9. 底部图鉴藏品甲板（精灵球三件套）、页脚电波与 3D 零重力空状态 ---------- */
+.hstats-wrap[data-stats-style='tactical'] {
+  width: 100%;
+  padding: 20px 24px;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  background:
+    radial-gradient(ellipse 70% 100% at 50% 0%, rgba(250, 204, 21, 0.12), transparent 72%),
+    color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.hstats-deck__tags i {
+  border-radius: 999px;
+  padding: 2px 10px;
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--border));
+}
+
+.hstats-wrap[data-stats-style='tactical'] .hstats__tile {
+  width: 142px;
+  height: 82px;
+  gap: 3px;
+  background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+  --n-border-color: color-mix(in srgb, var(--accent) 26%, var(--border));
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), background 180ms ease;
+}
+
+.hstats-wrap[data-stats-style='tactical'] .hstats__tile img {
+  width: 22px;
+  height: 22px;
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hstats-wrap[data-stats-style='tactical'] .hstats__btn:hover .hstats__tile {
+  transform: translateY(-4px);
+  --n-border-color: #facc15;
+}
+
+.hstats-wrap[data-stats-style='tactical'] .hstats__btn:hover .hstats__tile img {
+  transform: rotate(22deg) scale(1.16);
+}
+
+.hstats-wrap[data-stats-style='tactical'] .hstats__tile strong {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 22px;
+}
+
+/* 页脚电波分隔饰条 */
+.skin-footer {
+  margin-top: var(--sp-6);
+  opacity: 0.86;
+}
+
+.skin-footer img {
+  height: 44px;
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.36));
+}
+
+/* 空状态：3D 皮卡丘 × 透明全息精灵球零重力悬浮展框 */
+.skin-empty {
+  border-radius: 28px;
+  border: 1.5px dashed rgba(250, 204, 21, 0.44);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(250, 204, 21, 0.14), transparent 62%),
+    radial-gradient(circle at 72% 78%, rgba(255, 59, 92, 0.09), transparent 56%),
+    color-mix(in srgb, var(--surface) 78%, transparent);
+}
+
+.skin-empty__art {
+  width: 152px;
+  height: 152px;
+  border-radius: 32px;
+  object-fit: cover;
+  opacity: 1;
+  border: 2.5px solid #facc15;
+  box-shadow:
+    0 18px 42px rgba(250, 204, 21, 0.28),
+    0 0 0 6px rgba(255, 59, 92, 0.14);
+  animation: pk-toy-float 4.6s ease-in-out infinite alternate;
+}
+
+/* ---------- 10. 宽屏左右图鉴电流侧翼强化 ---------- */
+.skin-flanks__pulse {
+  width: 28px;
+  height: 2.5px;
+  background: #ffe135;
+  box-shadow: 0 0 12px #ffe135, 0 0 22px #f59e0b;
+}
+
+.skin-flanks__rail--right .skin-flanks__pulse {
+  background: #ff3b5c;
+  box-shadow: 0 0 12px #ff3b5c, 0 0 22px #ff3b5c;
+}
+
+.skin-flanks__pulse--alt {
+  background: #38bdf8;
+  box-shadow: 0 0 12px #38bdf8;
+}
+
+:root[data-theme='light'] .skin-flanks__wing {
+  filter: drop-shadow(0 0 1px rgba(180, 83, 9, 0.42)) contrast(1.08);
+}
+
+/* ---------- 11. 弹窗、开关、卡片与移动底栏全面主题化 ---------- */
+.n-dialog__panel {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.45),
+    0 0 32px rgba(250, 204, 21, 0.12);
+}
+
+.n-dialog__panel::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #ff3b5c, #facc15, #38bdf8, transparent);
+  background-size: 200% 100%;
+  animation: pk-volt-flow 3.6s linear infinite;
+}
+
+.n-dialog__close:hover {
+  color: var(--accent);
+  transform: rotate(90deg);
+}
+
+/* 开关滑块：纯 CSS 迷你精灵球（红顶 / 黑赤道 / 白底 / 开启时电光金芯） */
+.n-switch__knob {
+  background: linear-gradient(180deg, #ef4444 0 43%, #0f172a 43% 57%, #ffffff 57% 100%);
+  box-shadow:
+    inset 0 0 0 1.5px #0f172a,
+    0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.n-switch__knob::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  border: 2px solid #0f172a;
+  transition: background 200ms ease, box-shadow 200ms ease;
+}
+
+.n-switch.is-on {
+  background: linear-gradient(135deg, #ffe135 0%, #f59e0b 100%);
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.46);
+}
+
+.n-switch.is-on .n-switch__knob {
+  background: linear-gradient(180deg, #ef4444 0 43%, #0f172a 43% 57%, #ffffff 57% 100%);
+}
+
+.n-switch.is-on .n-switch__knob::after {
+  background: #facc15;
+  box-shadow: 0 0 6px #facc15;
+}
+
+/* 影片/剧集详情页电影感强化 */
+.item__poster {
+  --n-border-color: rgba(250, 204, 21, 0.36);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.45),
+    0 0 26px rgba(250, 204, 21, 0.14);
+}
+
+:root[data-theme='light'] .item__poster {
+  --n-border-color: rgba(217, 119, 6, 0.32);
+  box-shadow:
+    0 18px 42px rgba(120, 53, 15, 0.16),
+    0 0 20px rgba(250, 204, 21, 0.16);
+}
+
+.item:has(.item__backdrop) .item-back {
+  margin: 10px 0 0 12px;
+  background: rgba(16, 21, 40, 0.82);
+  color: #faf8f0;
+  --n-border-color: rgba(250, 204, 21, 0.52);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+:root[data-theme='light'] .item:has(.item__backdrop) .item-back {
+  background: rgba(255, 253, 245, 0.92);
+  color: #1f190e;
+  --n-border-color: rgba(217, 119, 6, 0.44);
+}
+
+/* ---------- 12. 顶级全局按钮、分段、下拉、「连载中」红晕脉冲 & 宝可梦属性彩色媒体信息 ---------- */
+:root {
+  /* 暗色「雷鸣夜空 · 100,000V Storm EX」全站按钮与控件系统 */
+  --btn-font-weight: 660;
+  --btn-letter-spacing: 0.025em;
+
+  --btn-primary-bg: linear-gradient(135deg, #ffe135 0%, #facc15 54%, #f59e0b 100%);
+  --btn-primary-color: #1a1200;
+  --btn-primary-border: rgba(254, 249, 195, 0.72);
+  --btn-primary-shadow: 0 6px 22px rgba(250, 204, 21, 0.34);
+  --btn-primary-hover-opacity: 0.98;
+  --btn-primary-hover-border: rgba(255, 255, 255, 0.9);
+  --btn-primary-hover-shadow: 0 10px 28px rgba(250, 204, 21, 0.48), 0 0 18px rgba(255, 59, 92, 0.2);
+
+  --btn-secondary-bg: linear-gradient(180deg, rgba(29, 38, 69, 0.94) 0%, rgba(18, 24, 46, 0.96) 100%);
+  --btn-secondary-color: #faf8f0;
+  --btn-secondary-border: rgba(250, 204, 21, 0.34);
+  --btn-secondary-shadow: 0 4px 14px rgba(2, 6, 23, 0.4);
+  --btn-secondary-hover-bg: linear-gradient(180deg, rgba(39, 51, 92, 0.96) 0%, rgba(24, 33, 62, 0.98) 100%);
+  --btn-secondary-hover-color: #fef08a;
+  --btn-secondary-hover-border: rgba(250, 204, 21, 0.72);
+  --btn-secondary-hover-shadow: 0 6px 20px rgba(250, 204, 21, 0.24);
+
+  --btn-ghost-color: #cbd5e1;
+  --btn-ghost-border: transparent;
+  --btn-ghost-hover-bg: rgba(250, 204, 21, 0.14);
+  --btn-ghost-hover-color: #fde047;
+  --btn-ghost-hover-border: rgba(250, 204, 21, 0.38);
+
+  --btn-danger-bg: rgba(255, 59, 92, 0.18);
+  --btn-danger-color: #fda4af;
+  --btn-danger-border: rgba(255, 59, 92, 0.48);
+  --btn-danger-hover-bg: linear-gradient(135deg, #ff3b5c 0%, #e11d48 100%);
+  --btn-danger-hover-color: #ffffff;
+  --btn-danger-hover-border: rgba(254, 205, 211, 0.72);
+
+  --btn-focus-border: #ffe135;
+
+  --seg-bg: rgba(16, 21, 40, 0.94);
+  --seg-border: rgba(250, 204, 21, 0.26);
+  --seg-item-color: #a8b4d4;
+  --seg-item-hover-color: #faf8f0;
+  --seg-active-bg: linear-gradient(135deg, rgba(250, 204, 21, 0.26), rgba(245, 158, 11, 0.22));
+  --seg-active-color: #fef08a;
+  --seg-active-border: rgba(250, 204, 21, 0.58);
+  --seg-active-shadow: 0 2px 10px rgba(250, 204, 21, 0.2);
+
+  --select-bg: linear-gradient(180deg, rgba(29, 38, 69, 0.94) 0%, rgba(18, 24, 46, 0.96) 100%);
+  --select-border: rgba(250, 204, 21, 0.34);
+  --select-hover-border: rgba(250, 204, 21, 0.68);
+  --select-focus-border: #ffe135;
+
+  /* 连载中徽章（皮卡丘十万伏特金底 × 红晕电气颊脉动点） */
+  --continuing-bg: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(255, 59, 92, 0.16));
+  --continuing-color: #fef08a;
+  --continuing-border: rgba(250, 204, 21, 0.64);
+  --continuing-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --continuing-font-size: 10.5px;
+  --continuing-font-weight: 700;
+  --continuing-letter-spacing: 0.05em;
+  --continuing-padding: 3px 8px 3px 7px;
+  --continuing-gap: 5px;
+  --continuing-shadow: 0 0 12px rgba(250, 204, 21, 0.16);
+
+  /* 宝可梦属性彩色媒体规格徽章 & 道馆金星评分（暗色） */
+  --media-badge-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --media-badge-radius: 7px;
+  --media-badge-padding: 3px 9px;
+  --media-badge-font-size: 11px;
+  --media-badge-font-weight: 700;
+  --media-badge-letter-spacing: 0.04em;
+
+  /* 分辨率 4K/1080p -> 电系皮卡丘金 */
+  --media-badge-res-bg: rgba(250, 204, 21, 0.22);
+  --media-badge-res-color: #fef08a;
+  --media-badge-res-border: rgba(250, 204, 21, 0.58);
+
+  /* HDR10 -> 火系焰橙 */
+  --media-badge-hdr-bg: rgba(251, 146, 60, 0.22);
+  --media-badge-hdr-color: #fed7aa;
+  --media-badge-hdr-border: rgba(251, 146, 60, 0.54);
+
+  /* Dolby Vision -> 超能/大师球紫 */
+  --media-badge-dv-bg: rgba(192, 132, 252, 0.24);
+  --media-badge-dv-color: #f3e8ff;
+  --media-badge-dv-border: rgba(192, 132, 252, 0.56);
+
+  /* 视频编码 HEVC/AV1 -> 草系苍翠 */
+  --media-badge-codec-bg: rgba(52, 211, 153, 0.20);
+  --media-badge-codec-color: #a7f3d0;
+  --media-badge-codec-border: rgba(52, 211, 153, 0.48);
+
+  /* 音频 Atmos/TrueHD -> 水/电弧青 */
+  --media-badge-audio-bg: rgba(56, 189, 248, 0.20);
+  --media-badge-audio-color: #bae6fd;
+  --media-badge-audio-border: rgba(56, 189, 248, 0.48);
+
+  /* 容器 MKV/MP4 -> 钢系冷银 */
+  --media-badge-container-bg: rgba(148, 163, 184, 0.16);
+  --media-badge-container-color: #e2e8f0;
+  --media-badge-container-border: rgba(148, 163, 184, 0.36);
+
+  /* 多版本 -> 精灵球绯红 */
+  --media-badge-versions-bg: rgba(255, 59, 92, 0.22);
+  --media-badge-versions-color: #fecdd3;
+  --media-badge-versions-border: rgba(255, 59, 92, 0.52);
+
+  /* 海报卡片浮层徽章（高对比磨砂电光胶囊） */
+  --media-badge-poster-res-bg: rgba(34, 24, 4, 0.88);
+  --media-badge-poster-res-color: #fef08a;
+  --media-badge-poster-res-border: rgba(250, 204, 21, 0.78);
+
+  --media-badge-poster-hdr-bg: rgba(45, 20, 6, 0.88);
+  --media-badge-poster-hdr-color: #fed7aa;
+  --media-badge-poster-hdr-border: rgba(251, 146, 60, 0.74);
+
+  --media-badge-poster-dv-bg: rgba(38, 14, 58, 0.88);
+  --media-badge-poster-dv-color: #f3e8ff;
+  --media-badge-poster-dv-border: rgba(192, 132, 252, 0.74);
+
+  --media-badge-poster-codec-bg: rgba(6, 36, 28, 0.88);
+  --media-badge-poster-codec-color: #a7f3d0;
+  --media-badge-poster-codec-border: rgba(52, 211, 153, 0.66);
+
+  /* 海报评分徽章：黄金道馆星章 */
+  --media-badge-rating-bg: rgba(12, 16, 32, 0.88);
+  --media-badge-rating-color: #fef9c3;
+  --media-badge-rating-border: rgba(250, 204, 21, 0.76);
+  --media-badge-rating-star: #ffe135;
+  --media-badge-rating-shadow: 0 4px 16px rgba(0, 0, 0, 0.48), 0 0 10px rgba(250, 204, 21, 0.24);
+}
+
+:root[data-theme='light'] {
+  /* 亮色「真新镇晴昼 · Pallet Sunbeam」全站按钮与控件系统 */
+  --btn-primary-bg: linear-gradient(135deg, #facc15 0%, #f59e0b 56%, #d97706 100%);
+  --btn-primary-color: #1f190e;
+  --btn-primary-border: rgba(180, 83, 9, 0.36);
+  --btn-primary-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
+  --btn-primary-hover-border: rgba(180, 83, 9, 0.66);
+  --btn-primary-hover-shadow: 0 10px 24px rgba(245, 158, 11, 0.38);
+
+  --btn-secondary-bg: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+  --btn-secondary-color: #1f190e;
+  --btn-secondary-border: rgba(217, 119, 6, 0.28);
+  --btn-secondary-shadow: 0 2px 8px rgba(120, 53, 15, 0.06);
+  --btn-secondary-hover-bg: linear-gradient(180deg, #ffffff 0%, #fef3c7 100%);
+  --btn-secondary-hover-color: #b45309;
+  --btn-secondary-hover-border: rgba(217, 119, 6, 0.62);
+  --btn-secondary-hover-shadow: 0 6px 16px rgba(245, 158, 11, 0.16);
+
+  --btn-ghost-color: #4a3e2a;
+  --btn-ghost-hover-bg: rgba(245, 158, 11, 0.12);
+  --btn-ghost-hover-color: #b45309;
+  --btn-ghost-hover-border: rgba(217, 119, 6, 0.28);
+
+  --btn-danger-bg: rgba(239, 68, 68, 0.10);
+  --btn-danger-color: #dc2626;
+  --btn-danger-border: rgba(239, 68, 68, 0.36);
+
+  --btn-focus-border: #d97706;
+
+  --seg-bg: #fef3c7;
+  --seg-border: rgba(217, 119, 6, 0.22);
+  --seg-item-color: #5c4b2f;
+  --seg-item-hover-color: #1f190e;
+  --seg-active-bg: #ffffff;
+  --seg-active-color: #b45309;
+  --seg-active-border: rgba(217, 119, 6, 0.44);
+  --seg-active-shadow: 0 2px 8px rgba(120, 53, 15, 0.08);
+
+  --select-bg: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+  --select-border: rgba(217, 119, 6, 0.28);
+  --select-hover-border: rgba(217, 119, 6, 0.6);
+  --select-focus-border: #d97706;
+
+  --continuing-bg: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+  --continuing-color: #78350f;
+  --continuing-border: #f59e0b;
+  --continuing-shadow: 0 2px 8px rgba(245, 158, 11, 0.22);
+
+  /* 宝可梦属性彩色珐琅徽章（亮色晴昼） */
+  --media-badge-res-bg: #fef9c3;
+  --media-badge-res-color: #92400e;
+  --media-badge-res-border: #eab308;
+
+  --media-badge-hdr-bg: #ffedd5;
+  --media-badge-hdr-color: #c2410c;
+  --media-badge-hdr-border: #fb923c;
+
+  --media-badge-dv-bg: #f3e8ff;
+  --media-badge-dv-color: #7e22ce;
+  --media-badge-dv-border: #c084fc;
+
+  --media-badge-codec-bg: #d1fae5;
+  --media-badge-codec-color: #047857;
+  --media-badge-codec-border: #34d399;
+
+  --media-badge-audio-bg: #e0f2fe;
+  --media-badge-audio-color: #0369a1;
+  --media-badge-audio-border: #38bdf8;
+
+  --media-badge-container-bg: #f1f5f9;
+  --media-badge-container-color: #334155;
+  --media-badge-container-border: #cbd5e1;
+
+  --media-badge-versions-bg: #ffe4e6;
+  --media-badge-versions-color: #be123c;
+  --media-badge-versions-border: #fb7185;
+}
+
+/* 连载中红晕电气颊呼吸状态灯 */
+.n-continuing-badge::before {
+  content: '';
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #ff3b5c;
+  box-shadow: 0 0 8px #ff3b5c, 0 0 12px rgba(250, 204, 21, 0.65);
+  animation: pk-cheek-pulse 1.8s ease-in-out infinite;
+}
+
+/* 详情页黄金道馆星章评分 */
+.item--media-badges .item__rating {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.24), rgba(245, 158, 11, 0.20));
+  border: 1px solid rgba(250, 204, 21, 0.62);
+  color: #fef08a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.16);
+}
+
+:root[data-theme='light'] .item--media-badges .item__rating {
+  background: linear-gradient(135deg, #fef9c3 0%, #fde68a 100%);
+  border-color: #eab308;
+  color: #854d0e;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.18);
+}
+
+/* 手机底部标签栏电光毛玻璃 */
+@media (max-width: 900px) {
+  .tabbar {
+    border-top: 1px solid color-mix(in srgb, var(--accent) 34%, var(--border));
+    background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.22);
+  }
+  .tabbar__item.is-active {
+    color: var(--accent);
+    text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .skin-hud-bar {
+    margin: 8px 12px 0;
+  }
+  .lib__count {
+    display: inline;
+  }
+  .lib__count-m {
+    display: none;
+  }
+  .lib__bar {
+    width: 100%;
+    align-self: stretch;
+    flex-wrap: wrap;
+    top: calc(var(--safe-top) + 6px);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+  }
+  .lib__sort {
+    flex: 1 1 124px;
+    min-width: 118px;
+    max-width: 180px;
+  }
+  .lib__bar .n-btn:not(.n-btn--icon) {
+    padding: 0 11px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .lib__select-bar {
+    top: calc(var(--safe-top) + var(--control-h) + 16px);
+  }
+  .skin-home-deck .skin-home-deck__radar {
+    width: 220px;
+    height: 220px;
+  }
+  .hstats-wrap[data-stats-style='tactical'] .hstats__tile {
+    width: 104px;
+  }
+}
+
+/* ---------- 13. 顶级皮卡丘十万伏特关键帧动效 ---------- */
+@keyframes pk-volt-flow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 220% 50%; }
+}
+
+@keyframes pk-bolt-sheen {
+  0%, 62% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
+}
+
+@keyframes pk-hero-breathe {
+  from { transform: scale(1); }
+  to { transform: scale(1.048); }
+}
+
+@keyframes pk-boot-ball-rock {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.56), 0 0 28px rgba(250, 204, 21, 0.48);
+  }
+  18% {
+    transform: rotate(-14deg) scale(1.04);
+    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.6), 0 0 46px rgba(255, 59, 92, 0.72);
+  }
+  36% {
+    transform: rotate(12deg) scale(1.04);
+    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.6), 0 0 54px rgba(250, 204, 21, 0.85);
+  }
+  52% {
+    transform: rotate(-5deg) scale(1.02);
+  }
+  68% {
+    transform: rotate(0deg) scale(1.06);
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.56), 0 0 62px rgba(255, 225, 53, 0.95);
+  }
+}
+
+@keyframes pk-ball-bob {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  45% { transform: translateY(-5px) rotate(-6deg); }
+  75% { transform: translateY(-2px) rotate(5deg); }
+}
+
+@keyframes pk-ball-wiggle {
+  0%, 78%, 100% { transform: rotate(0deg) scale(1); filter: drop-shadow(0 2px 5px rgba(239, 68, 68, 0.28)); }
+  84% { transform: rotate(-16deg) scale(1.1); filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.85)); }
+  91% { transform: rotate(13deg) scale(1.08); filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.72)); }
+  96% { transform: rotate(-4deg) scale(1.03); }
+}
+
+@keyframes pk-pika-float {
+  from { transform: translateY(4px) scale(1); }
+  to { transform: translateY(-8px) scale(1.03); }
+}
+
+@keyframes pk-aura-pulse {
+  from { opacity: 0.72; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes pk-toy-float {
+  from { transform: translateY(0px) rotate(-2deg); }
+  to { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes pk-cheek-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.46; transform: scale(0.8); }
+}
+
+@keyframes pk-stage-charge {
+  from {
+    box-shadow:
+      0 26px 72px rgba(0, 0, 0, 0.52),
+      0 0 24px rgba(250, 204, 21, 0.14),
+      inset 0 1px 0 rgba(255, 251, 235, 0.14);
+  }
+  to {
+    box-shadow:
+      0 32px 84px rgba(0, 0, 0, 0.6),
+      0 0 46px rgba(250, 204, 21, 0.28),
+      inset 0 1px 0 rgba(255, 251, 235, 0.22);
+  }
+}
+
+@keyframes pk-stage-charge-light {
+  from {
+    box-shadow:
+      0 20px 54px rgba(120, 53, 15, 0.09),
+      0 0 20px rgba(250, 204, 21, 0.14);
+  }
+  to {
+    box-shadow:
+      0 26px 68px rgba(120, 53, 15, 0.13),
+      0 0 38px rgba(245, 158, 11, 0.24);
+  }
+}
+
+/* ---------- 14. 尊重系统减少动态效果偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .skin-boot__emblem,
+  .skin-boot__bar > i,
+  .skin-split-auth__stage,
+  .skin-split-auth__crest,
+  .skin-split-auth__console .auth-card::before,
+  .skin-split-auth__console .auth-form .n-btn--primary::after,
+  .skin-split-auth__seam,
+  .skin-side-foot__bar > i,
+  .skin-home-deck,
+  .skin-home-deck__seam,
+  .skin-home-deck .skin-home-deck__veil,
+  .skin-home-deck .skin-home-deck__art,
+  .skin-home-deck__act--primary::after,
+  .skin-dash-hero::after,
+  .skin-dash-hero__art img,
+  .adm-bar > i,
+  .n-shelf__title img,
+  .skin-empty__art,
+  .n-dialog__panel::before,
+  .n-continuing-badge::before {
+    animation: none;
+  }
+}
