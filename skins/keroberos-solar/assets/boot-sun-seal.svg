@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 240">
+  <defs>
+    <radialGradient id="bootAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF5C2" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#FFB830" stop-opacity="0.38"/>
+      <stop offset="80%" stop-color="#EF4444" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wingBoot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="62%" stop-color="#FFF6D6"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
+    </linearGradient>
+    <linearGradient id="goldBoot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="45%" stop-color="#FFB830"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+    <linearGradient id="flameBoot" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="50%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </linearGradient>
+    <radialGradient id="crimsonBoot" cx="44%" cy="38%" r="64%">
+      <stop offset="0%" stop-color="#B91C1C"/>
+      <stop offset="56%" stop-color="#580C12"/>
+      <stop offset="100%" stop-color="#1E0407"/>
+    </radialGradient>
+    <radialGradient id="rubyBoot" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFF1F2"/>
+      <stop offset="28%" stop-color="#FB7185"/>
+      <stop offset="70%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="170" cy="122" rx="164" ry="108" fill="url(#bootAura)"/>
+  <circle cx="170" cy="122" r="88" fill="none" stroke="#FFD966" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.72"/>
+  <g transform="translate(134.0,120.0) scale(-1.050,1.050)">
+  <path d="M6,4 C28,-36 74,-52 118,-44 C98,-26 76,-16 42,-8 Z" fill="url(#wingBoot)" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M12,10 C42,-18 82,-26 116,-16 C92,-2 68,6 38,10 Z" fill="url(#wingBoot)" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M14,16 C42,0 76,-4 104,8 C80,18 56,22 30,20 Z" fill="url(#wingBoot)" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M12,22 C38,14 66,14 88,28 C66,34 44,34 22,28 Z" fill="url(#wingBoot)" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M8,26 C30,24 52,28 68,42 C48,44 30,40 14,32 Z" fill="url(#wingBoot)" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M4,6 C24,-16 54,-24 82,-18 C64,-6 44,0 20,6 Z" fill="url(#wingBoot)" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M6,14 C24,4 48,4 68,14 C50,20 32,20 14,18 Z" fill="url(#wingBoot)" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M12,2 C38,-22 72,-34 106,-38" fill="none" stroke="#FFF4C2" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+  <path d="M16,10 C44,-6 74,-12 102,-12" fill="none" stroke="#FFF4C2" stroke-width="1.0" stroke-linecap="round" opacity="0.72"/>
+  <path d="M18,18 C42,8 66,6 90,10" fill="none" stroke="#FDE68A" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+</g>
+  <g transform="translate(206.0,120.0) scale(1.050,1.050)">
+  <path d="M6,4 C28,-36 74,-52 118,-44 C98,-26 76,-16 42,-8 Z" fill="url(#wingBoot)" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M12,10 C42,-18 82,-26 116,-16 C92,-2 68,6 38,10 Z" fill="url(#wingBoot)" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M14,16 C42,0 76,-4 104,8 C80,18 56,22 30,20 Z" fill="url(#wingBoot)" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M12,22 C38,14 66,14 88,28 C66,34 44,34 22,28 Z" fill="url(#wingBoot)" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M8,26 C30,24 52,28 68,42 C48,44 30,40 14,32 Z" fill="url(#wingBoot)" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M4,6 C24,-16 54,-24 82,-18 C64,-6 44,0 20,6 Z" fill="url(#wingBoot)" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M6,14 C24,4 48,4 68,14 C50,20 32,20 14,18 Z" fill="url(#wingBoot)" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M12,2 C38,-22 72,-34 106,-38" fill="none" stroke="#FFF4C2" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+  <path d="M16,10 C44,-6 74,-12 102,-12" fill="none" stroke="#FFF4C2" stroke-width="1.0" stroke-linecap="round" opacity="0.72"/>
+  <path d="M18,18 C42,8 66,6 90,10" fill="none" stroke="#FDE68A" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+</g>
+  <path d="M156,176 L170,224 L184,176 Z" fill="#B91C1C" stroke="#FDE68A" stroke-width="1.8"/>
+  <path d="M163,180 L170,210 L177,180 Z" fill="#FFB830" opacity="0.9"/>
+  <path d="M180.76,81.40 C191.46,73.69 189.97,64.55 196.02,59.18 C192.28,65.50 197.89,76.40 191.10,85.68 Z M206.32,100.90 C219.33,103.01 224.74,95.50 232.82,95.98 C225.70,97.80 221.96,109.47 210.60,111.24 Z M210.60,132.76 C218.31,143.46 227.45,141.97 232.82,148.02 C226.50,144.28 215.60,149.89 206.32,143.10 Z M191.10,158.32 C188.99,171.33 196.50,176.74 196.02,184.82 C194.20,177.70 182.53,173.96 180.76,162.60 Z M159.24,162.60 C148.54,170.31 150.03,179.45 143.98,184.82 C147.72,178.50 142.11,167.60 148.90,158.32 Z M133.68,143.10 C120.67,140.99 115.26,148.50 107.18,148.02 C114.30,146.20 118.04,134.53 129.40,132.76 Z M129.40,111.24 C121.69,100.54 112.55,102.03 107.18,95.98 C113.50,99.72 124.40,94.11 133.68,100.90 Z M148.90,85.68 C151.01,72.67 143.50,67.26 143.98,59.18 C145.80,66.30 157.47,70.04 159.24,81.40 Z" fill="url(#flameBoot)" stroke="#7C2D12" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M164.41,80.37 L170.00,48.00 L175.59,80.37 Z M195.48,88.61 L222.33,69.67 L203.39,96.52 Z M211.63,116.41 L244.00,122.00 L211.63,127.59 Z M203.39,147.48 L222.33,174.33 L195.48,155.39 Z M175.59,163.63 L170.00,196.00 L164.41,163.63 Z M144.52,155.39 L117.67,174.33 L136.61,147.48 Z M128.37,127.59 L96.00,122.00 L128.37,116.41 Z M136.61,96.52 L117.67,69.67 L144.52,88.61 Z" fill="url(#goldBoot)" stroke="#92400E" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="170" cy="122" r="44" fill="url(#crimsonBoot)" stroke="url(#goldBoot)" stroke-width="4.5"/>
+  <circle cx="170" cy="122" r="36" fill="none" stroke="#FDE68A" stroke-width="1.4" stroke-dasharray="5 3.5"/>
+  <circle cx="170" cy="122" r="28" fill="none" stroke="#FFB830" stroke-width="1.6"/>
+  <path d="M170.00,98.00 L173.25,114.15 L181.67,110.33 L177.85,118.75 L194.00,122.00 L177.85,125.25 L181.67,133.67 L173.25,129.85 L170.00,146.00 L166.75,129.85 L158.33,133.67 L162.15,125.25 L146.00,122.00 L162.15,118.75 L158.33,110.33 L166.75,114.15 Z" fill="url(#goldBoot)" stroke="#7C2D12" stroke-width="1.0"/>
+  <ellipse cx="170" cy="122" rx="11.5" ry="16" fill="url(#rubyBoot)" stroke="#FFF7CC" stroke-width="2.0"/>
+  <ellipse cx="166.5" cy="116" rx="3.5" ry="5.4" fill="#FFFFFF" opacity="0.86"/>
+  <path d="M148,44 L170,18 L192,44 L182,56 L158,56 Z" fill="url(#goldBoot)" stroke="#92400E" stroke-width="1.5"/>
+  <ellipse cx="170" cy="39" rx="6.5" ry="8.5" fill="url(#rubyBoot)" stroke="#FFF7CC" stroke-width="1.4"/>
+  <path d="M72.00,39.00 L73.78,46.22 L81.00,48.00 L73.78,49.78 L72.00,57.00 L70.22,49.78 L63.00,48.00 L70.22,46.22 Z" fill="#FFF4C2" opacity="0.92"/>
+  <path d="M268.00,39.00 L269.78,46.22 L277.00,48.00 L269.78,49.78 L268.00,57.00 L266.22,49.78 L259.00,48.00 L266.22,46.22 Z" fill="#FFF4C2" opacity="0.92"/>
+  <path d="M102.00,181.00 L103.39,186.61 L109.00,188.00 L103.39,189.39 L102.00,195.00 L100.61,189.39 L95.00,188.00 L100.61,186.61 Z" fill="#FFD966" opacity="0.88"/>
+  <path d="M238.00,181.00 L239.39,186.61 L245.00,188.00 L239.39,189.39 L238.00,195.00 L236.61,189.39 L231.00,188.00 L236.61,186.61 Z" fill="#FFD966" opacity="0.88"/>
+</svg>

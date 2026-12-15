@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="pudCustard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="55%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="pudCaramel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9A3412"/>
+      <stop offset="100%" stop-color="#581C0C"/>
+    </linearGradient>
+  </defs>
+  <!-- Porcelain Plate -->
+  <ellipse cx="24" cy="37" rx="20" ry="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <ellipse cx="24" cy="36.5" rx="14" ry="3.2" fill="#FDE68A" opacity="0.65"/>
+  <!-- Pudding Body -->
+  <path d="M12,35 L16,18 C17,15 31,15 32,18 L36,35 C32,38 16,38 12,35 Z" fill="url(#pudCustard)" stroke="#B45309" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- Glossy Caramel Topping with Drips -->
+  <path d="M15.4,20 C16.4,15.5 31.6,15.5 32.6,20 C33.4,23.2 31.5,25 30,23.2 C28.8,21.8 27.6,25.5 25.5,24.8 C23.6,24.2 22.8,21.2 21.2,23.5 C19.6,25.6 17.5,22.8 16.5,23.6 C15.2,24.5 14.8,22.2 15.4,20 Z" fill="url(#pudCaramel)"/>
+  <!-- Whipped Cream & Ruby Cherry on Top -->
+  <path d="M19,16 C20,12 28,12 29,16 C27,17.5 21,17.5 19,16 Z" fill="#FFFFFF" stroke="#FDE68A" stroke-width="0.9"/>
+  <circle cx="24" cy="11.5" r="3.6" fill="#E11D48" stroke="#FFF1F2" stroke-width="0.9"/>
+  <circle cx="22.8" cy="10.4" r="1.1" fill="#FFFFFF" opacity="0.9"/>
+  <path d="M25,8.5 C27,5.5 30,5.5 31.5,6.5" fill="none" stroke="#15803D" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

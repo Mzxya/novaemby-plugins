@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="bookRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DC2626"/>
+      <stop offset="55%" stop-color="#991B1B"/>
+      <stop offset="100%" stop-color="#450A0A"/>
+    </linearGradient>
+    <linearGradient id="bookGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7CC"/>
+      <stop offset="50%" stop-color="#FFB830"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <rect x="9" y="6" width="30" height="36" rx="4" fill="url(#bookRed)" stroke="url(#bookGold)" stroke-width="2.2"/>
+  <line x1="15" y1="6.5" x2="15" y2="41.5" stroke="#FFB830" stroke-width="1.8"/>
+  <rect x="18" y="10" width="17" height="28" rx="2" fill="none" stroke="#FDE68A" stroke-width="1.0" opacity="0.85"/>
+  <path d="M24.94,19.11 L26.00,14.50 L27.06,19.11 Z M30.32,21.48 L35.04,21.06 L30.97,23.50 Z M29.73,27.33 L31.58,31.69 L28.01,28.58 Z M23.99,28.58 L20.42,31.69 L22.27,27.33 Z M21.03,23.50 L16.96,21.06 L21.68,21.48 Z" fill="url(#bookGold)"/>
+  <circle cx="26" cy="24" r="4.8" fill="#7F1D1D" stroke="#FFF7CC" stroke-width="1.2"/>
+  <circle cx="26" cy="24" r="2.0" fill="#FB7185"/>
+  <rect x="37" y="19" width="4" height="10" rx="1.5" fill="url(#bookGold)" stroke="#7C2D12" stroke-width="0.9"/>
+</svg>

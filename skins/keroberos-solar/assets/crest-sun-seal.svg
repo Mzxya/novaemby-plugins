@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="sunAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF5C2" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#FFB830" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldRay" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF6CC"/>
+      <stop offset="45%" stop-color="#FFB830"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+    <linearGradient id="flameRay" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="52%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </linearGradient>
+    <radialGradient id="crimsonCore" cx="42%" cy="36%" r="62%">
+      <stop offset="0%" stop-color="#991B1B"/>
+      <stop offset="58%" stop-color="#580C12"/>
+      <stop offset="100%" stop-color="#270408"/>
+    </radialGradient>
+    <radialGradient id="rubyGem" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FFE4E6"/>
+      <stop offset="28%" stop-color="#FB7185"/>
+      <stop offset="68%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </radialGradient>
+  </defs>
+  <circle cx="64" cy="64" r="62" fill="url(#sunAura)"/>
+  <circle cx="64" cy="64" r="50" fill="none" stroke="#FFD966" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.72"/>
+  <path d="M72.71,31.14 C81.64,24.57 80.31,16.81 85.43,12.26 C82.26,17.62 86.92,26.79 81.08,34.60 Z M93.40,46.92 C104.36,48.60 108.90,42.16 115.74,42.57 C109.71,44.11 106.51,53.89 96.86,55.29 Z M96.86,72.71 C103.43,81.64 111.19,80.31 115.74,85.43 C110.38,82.26 101.21,86.92 93.40,81.08 Z M81.08,93.40 C79.40,104.36 85.84,108.90 85.43,115.74 C83.89,109.71 74.11,106.51 72.71,96.86 Z M55.29,96.86 C46.36,103.43 47.69,111.19 42.57,115.74 C45.74,110.38 41.08,101.21 46.92,93.40 Z M34.60,81.08 C23.64,79.40 19.10,85.84 12.26,85.43 C18.29,83.89 21.49,74.11 31.14,72.71 Z M31.14,55.29 C24.57,46.36 16.81,47.69 12.26,42.57 C17.62,45.74 26.79,41.08 34.60,46.92 Z M46.92,34.60 C48.60,23.64 42.16,19.10 42.57,12.26 C44.11,18.29 53.89,21.49 55.29,31.14 Z" fill="url(#flameRay)" stroke="#7C2D12" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M59.47,30.30 L64.00,4.00 L68.53,30.30 Z M84.63,36.97 L106.43,21.57 L91.03,43.37 Z M97.70,59.47 L124.00,64.00 L97.70,68.53 Z M91.03,84.63 L106.43,106.43 L84.63,91.03 Z M68.53,97.70 L64.00,124.00 L59.47,97.70 Z M43.37,91.03 L21.57,106.43 L36.97,84.63 Z M30.30,68.53 L4.00,64.00 L30.30,59.47 Z M36.97,43.37 L21.57,21.57 L43.37,36.97 Z" fill="url(#goldRay)" stroke="#92400E" stroke-width="1.15" stroke-linejoin="round"/>
+  <circle cx="64" cy="64" r="35" fill="url(#crimsonCore)" stroke="url(#goldRay)" stroke-width="3.6"/>
+  <circle cx="64" cy="64" r="29" fill="none" stroke="#FDE68A" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.88"/>
+  <circle cx="64" cy="64" r="23" fill="none" stroke="#FFB830" stroke-width="1.6" opacity="0.9"/>
+  <path d="M64.00,47.00 L66.30,58.46 L72.49,55.51 L69.54,61.70 L81.00,64.00 L69.54,66.30 L72.49,72.49 L66.30,69.54 L64.00,81.00 L61.70,69.54 L55.51,72.49 L58.46,66.30 L47.00,64.00 L58.46,61.70 L55.51,55.51 L61.70,58.46 Z" fill="url(#goldRay)" stroke="#7C2D12" stroke-width="0.9"/>
+  <ellipse cx="64" cy="64" rx="8.5" ry="11.5" fill="url(#rubyGem)" stroke="#FFF4C2" stroke-width="1.5"/>
+  <ellipse cx="61.5" cy="60" rx="2.6" ry="3.8" fill="#FFFFFF" opacity="0.82"/>
+</svg>

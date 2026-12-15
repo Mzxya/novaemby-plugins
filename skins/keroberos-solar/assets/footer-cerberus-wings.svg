@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 112">
+  <defs>
+    <linearGradient id="ftGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFB830" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#FFB830" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#FFF7CC"/>
+      <stop offset="78%" stop-color="#F97316" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ftWing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#FFF5D1"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
+    </linearGradient>
+    <radialGradient id="ftCore" cx="44%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#B91C1C"/>
+      <stop offset="62%" stop-color="#580C12"/>
+      <stop offset="100%" stop-color="#220307"/>
+    </radialGradient>
+  </defs>
+  <line x1="20" y1="56" x2="290" y2="56" stroke="url(#ftGold)" stroke-width="1.6"/>
+  <line x1="470" y1="56" x2="740" y2="56" stroke="url(#ftGold)" stroke-width="1.6"/>
+  <line x1="68" y1="64" x2="262" y2="64" stroke="#F43F5E" stroke-width="0.9" stroke-dasharray="4 5" opacity="0.58"/>
+  <line x1="498" y1="64" x2="692" y2="64" stroke="#F43F5E" stroke-width="0.9" stroke-dasharray="4 5" opacity="0.58"/>
+  <path d="M132.00,48.50 L133.48,54.52 L139.50,56.00 L133.48,57.48 L132.00,63.50 L130.52,57.48 L124.50,56.00 L130.52,54.52 Z" fill="#FFD966"/>
+  <path d="M216.00,50.50 L217.13,54.87 L221.50,56.00 L217.13,57.13 L216.00,61.50 L214.87,57.13 L210.50,56.00 L214.87,54.87 Z" fill="#FB7185"/>
+  <path d="M544.00,50.50 L545.13,54.87 L549.50,56.00 L545.13,57.13 L544.00,61.50 L542.87,57.13 L538.50,56.00 L542.87,54.87 Z" fill="#FB7185"/>
+  <path d="M628.00,48.50 L629.48,54.52 L635.50,56.00 L629.48,57.48 L628.00,63.50 L626.52,57.48 L620.50,56.00 L626.52,54.52 Z" fill="#FFD966"/>
+  <g transform="translate(348.0,54.0) scale(-0.720,0.720)">
+  <path d="M6,4 C28,-36 74,-52 118,-44 C98,-26 76,-16 42,-8 Z" fill="url(#ftWing)" stroke="#D97706" stroke-width="1.3" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M12,10 C42,-18 82,-26 116,-16 C92,-2 68,6 38,10 Z" fill="url(#ftWing)" stroke="#D97706" stroke-width="1.3" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M14,16 C42,0 76,-4 104,8 C80,18 56,22 30,20 Z" fill="url(#ftWing)" stroke="#D97706" stroke-width="1.3" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M12,22 C38,14 66,14 88,28 C66,34 44,34 22,28 Z" fill="url(#ftWing)" stroke="#D97706" stroke-width="1.3" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M8,26 C30,24 52,28 68,42 C48,44 30,40 14,32 Z" fill="url(#ftWing)" stroke="#D97706" stroke-width="1.3" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M4,6 C24,-16 54,-24 82,-18 C64,-6 44,0 20,6 Z" fill="url(#ftWing)" stroke="#D97706" stroke-width="1.3" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M6,14 C24,4 48,4 68,14 C50,20 32,20 14,18 Z" fill="url(#ftWing)" stroke="#D97706" stroke-width="1.3" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M12,2 C38,-22 72,-34 106,-38" fill="none" stroke="#FFF4C2" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+  <path d="M16,10 C44,-6 74,-12 102,-12" fill="none" stroke="#FFF4C2" stroke-width="1.0" stroke-linecap="round" opacity="0.72"/>
+  <path d="M18,18 C42,8 66,6 90,10" fill="none" stroke="#FDE68A" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+</g>
+  <g transform="translate(412.0,54.0) scale(0.720,0.720)">
+  <path d="M6,4 C28,-36 74,-52 118,-44 C98,-26 76,-16 42,-8 Z" fill="url(#ftWing)" stroke="#D97706" stroke-width="1.3" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M12,10 C42,-18 82,-26 116,-16 C92,-2 68,6 38,10 Z" fill="url(#ftWing)" stroke="#D97706" stroke-width="1.3" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M14,16 C42,0 76,-4 104,8 C80,18 56,22 30,20 Z" fill="url(#ftWing)" stroke="#D97706" stroke-width="1.3" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M12,22 C38,14 66,14 88,28 C66,34 44,34 22,28 Z" fill="url(#ftWing)" stroke="#D97706" stroke-width="1.3" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M8,26 C30,24 52,28 68,42 C48,44 30,40 14,32 Z" fill="url(#ftWing)" stroke="#D97706" stroke-width="1.3" stroke-linejoin="round" opacity="0.96"/>
+  <path d="M4,6 C24,-16 54,-24 82,-18 C64,-6 44,0 20,6 Z" fill="url(#ftWing)" stroke="#D97706" stroke-width="1.3" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M6,14 C24,4 48,4 68,14 C50,20 32,20 14,18 Z" fill="url(#ftWing)" stroke="#D97706" stroke-width="1.3" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M12,2 C38,-22 72,-34 106,-38" fill="none" stroke="#FFF4C2" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+  <path d="M16,10 C44,-6 74,-12 102,-12" fill="none" stroke="#FFF4C2" stroke-width="1.0" stroke-linecap="round" opacity="0.72"/>
+  <path d="M18,18 C42,8 66,6 90,10" fill="none" stroke="#FDE68A" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+</g>
+  <path d="M385.64,34.73 C391.35,30.57 390.52,25.63 393.78,22.74 C391.76,26.15 394.74,32.00 391.05,36.98 Z M399.02,44.95 C406.01,46.04 408.91,41.96 413.26,42.22 C409.42,43.21 407.40,49.45 401.27,50.36 Z M401.27,61.64 C405.43,67.35 410.37,66.52 413.26,69.78 C409.85,67.76 404.00,70.74 399.02,67.05 Z M391.05,75.02 C389.96,82.01 394.04,84.91 393.78,89.26 C392.79,85.42 386.55,83.40 385.64,77.27 Z M374.36,77.27 C368.65,81.43 369.48,86.37 366.22,89.26 C368.24,85.85 365.26,80.00 368.95,75.02 Z M360.98,67.05 C353.99,65.96 351.09,70.04 346.74,69.78 C350.58,68.79 352.60,62.55 358.73,61.64 Z M358.73,50.36 C354.57,44.65 349.63,45.48 346.74,42.22 C350.15,44.24 356.00,41.26 360.98,44.95 Z M368.95,36.98 C370.04,29.99 365.96,27.09 366.22,22.74 C367.21,26.58 373.45,28.60 374.36,34.73 Z" fill="#F97316" stroke="#9A3412" stroke-width="0.9"/>
+  <path d="M377.07,34.20 L380.00,17.00 L382.93,34.20 Z M393.35,38.51 L407.58,28.42 L397.49,42.65 Z M401.80,53.07 L419.00,56.00 L401.80,58.93 Z M397.49,69.35 L407.58,83.58 L393.35,73.49 Z M382.93,77.80 L380.00,95.00 L377.07,77.80 Z M366.65,73.49 L352.42,83.58 L362.51,69.35 Z M358.20,58.93 L341.00,56.00 L358.20,53.07 Z M362.51,42.65 L352.42,28.42 L366.65,38.51 Z" fill="#FFB830" stroke="#92400E" stroke-width="1.0"/>
+  <circle cx="380" cy="56" r="23" fill="url(#ftCore)" stroke="#FFF4C2" stroke-width="2.6"/>
+  <path d="M380.00,42.00 L381.72,51.84 L386.36,49.64 L384.16,54.28 L394.00,56.00 L384.16,57.72 L386.36,62.36 L381.72,60.16 L380.00,70.00 L378.28,60.16 L373.64,62.36 L375.84,57.72 L366.00,56.00 L375.84,54.28 L373.64,49.64 L378.28,51.84 Z" fill="#FFF5C2"/>
+  <ellipse cx="380" cy="56" rx="5.8" ry="8" fill="#F43F5E" stroke="#FFFBEB" stroke-width="1.2"/>
+  <text x="172" y="42" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="2.8" fill="#D97706">CARDCAPTOR SAKURA</text>
+  <text x="172" y="82" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9" font-weight="600" letter-spacing="2.2" fill="#B45309" opacity="0.86">GUARDIAN OF THE SUN</text>
+  <text x="588" y="42" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="2.8" fill="#D97706">KERO-CHAN &amp; CERBERUS</text>
+  <text x="588" y="82" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9" font-weight="600" letter-spacing="2.2" fill="#B45309" opacity="0.86">CLOW BOOK SOLAR VAULT</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 920" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="clowGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5C2"/>
+      <stop offset="45%" stop-color="#FFB830"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <radialGradient id="seamGlow" cx="100%" cy="50%" r="72%">
+      <stop offset="0%" stop-color="#FFB830" stop-opacity="0.28"/>
+      <stop offset="48%" stop-color="#DC2626" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="760" height="920" fill="url(#seamGlow)"/>
+  <rect x="24" y="28" width="710" height="864" rx="22" fill="none" stroke="url(#clowGold)" stroke-width="2.2" opacity="0.58"/>
+  <rect x="38" y="42" width="682" height="836" rx="16" fill="none" stroke="#FDE68A" stroke-width="1" stroke-dasharray="7 5" opacity="0.4"/>
+  <circle cx="760" cy="460" r="390" fill="none" stroke="url(#clowGold)" stroke-width="2" opacity="0.46"/>
+  <circle cx="760" cy="460" r="340" fill="none" stroke="#FFB830" stroke-width="1.2" stroke-dasharray="10 8" opacity="0.38"/>
+  <circle cx="760" cy="460" r="260" fill="none" stroke="#F97316" stroke-width="1.5" opacity="0.42"/>
+  <circle cx="760" cy="460" r="196" fill="none" stroke="#FFF4C2" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.46"/>
+  <line x1="52" y1="460" x2="760" y2="460" stroke="#FFB830" stroke-width="1" opacity="0.28"/>
+  <line x1="52" y1="220" x2="760" y2="220" stroke="#F97316" stroke-width="0.8" stroke-dasharray="4 8" opacity="0.22"/>
+  <line x1="52" y1="700" x2="760" y2="700" stroke="#F97316" stroke-width="0.8" stroke-dasharray="4 8" opacity="0.22"/>
+  <circle cx="84" cy="88" r="24" fill="none" stroke="url(#clowGold)" stroke-width="1.8" opacity="0.72"/>
+  <path d="M84.00,71.00 L85.91,83.38 L91.78,80.22 L88.62,86.09 L101.00,88.00 L88.62,89.91 L91.78,95.78 L85.91,92.62 L84.00,105.00 L82.09,92.62 L76.22,95.78 L79.38,89.91 L67.00,88.00 L79.38,86.09 L76.22,80.22 L82.09,83.38 Z" fill="url(#clowGold)" opacity="0.76"/>
+  <circle cx="84" cy="832" r="24" fill="none" stroke="url(#clowGold)" stroke-width="1.8" opacity="0.72"/>
+  <path d="M84.00,815.00 L85.91,827.38 L91.78,824.22 L88.62,830.09 L101.00,832.00 L88.62,833.91 L91.78,839.78 L85.91,836.62 L84.00,849.00 L82.09,836.62 L76.22,839.78 L79.38,833.91 L67.00,832.00 L79.38,830.09 L76.22,824.22 L82.09,827.38 Z" fill="url(#clowGold)" opacity="0.76"/>
+  <path d="M160.00,171.00 L161.77,178.23 L169.00,180.00 L161.77,181.77 L160.00,189.00 L158.23,181.77 L151.00,180.00 L158.23,178.23 Z" fill="#FFD966" opacity="0.72"/><path d="M260.00,311.00 L261.77,318.23 L269.00,320.00 L261.77,321.77 L260.00,329.00 L258.23,321.77 L251.00,320.00 L258.23,318.23 Z" fill="#FFD966" opacity="0.72"/><path d="M140.00,551.00 L141.77,558.23 L149.00,560.00 L141.77,561.77 L140.00,569.00 L138.23,561.77 L131.00,560.00 L138.23,558.23 Z" fill="#FFD966" opacity="0.72"/><path d="M290.00,731.00 L291.77,738.23 L299.00,740.00 L291.77,741.77 L290.00,749.00 L288.23,741.77 L281.00,740.00 L288.23,738.23 Z" fill="#FFD966" opacity="0.72"/><path d="M490.00,141.00 L491.77,148.23 L499.00,150.00 L491.77,151.77 L490.00,159.00 L488.23,151.77 L481.00,150.00 L488.23,148.23 Z" fill="#FFD966" opacity="0.72"/><path d="M540.00,761.00 L541.77,768.23 L549.00,770.00 L541.77,771.77 L540.00,779.00 L538.23,771.77 L531.00,770.00 L538.23,768.23 Z" fill="#FFD966" opacity="0.72"/>
+  <text x="88" y="148" text-anchor="start" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="3" fill="#D97706" opacity="0.82">THE CLOW // GUARDIAN BEAST OF THE SUN</text>
+  <text x="88" y="782" text-anchor="start" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="3" fill="#D97706" opacity="0.78">EAST CARDINAL · FIREY &amp; EARTHY</text>
+</svg>

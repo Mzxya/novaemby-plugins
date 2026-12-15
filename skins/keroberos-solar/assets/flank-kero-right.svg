@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 720">
+  <defs>
+    <linearGradient id="flGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5C2"/>
+      <stop offset="50%" stop-color="#FFB830"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="flCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#991B1B" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FFB830" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <line x1="48" y1="102" x2="48" y2="618" stroke="url(#flGold)" stroke-width="1.6" opacity="0.72"/>
+  <line x1="34" y1="146" x2="34" y2="574" stroke="#F43F5E" stroke-width="0.9" stroke-dasharray="4 8" opacity="0.46"/>
+  <line x1="62" y1="146" x2="62" y2="574" stroke="#F43F5E" stroke-width="0.9" stroke-dasharray="4 8" opacity="0.46"/>
+  <!-- Top Winged Sun Node -->
+  <path d="M45.70,59.21 L48.00,47.00 L50.30,59.21 Z M57.93,63.61 L69.65,59.50 L60.23,67.60 Z M60.23,76.40 L69.65,84.50 L57.93,80.39 Z M50.30,84.79 L48.00,97.00 L45.70,84.79 Z M38.07,80.39 L26.35,84.50 L35.77,76.40 Z M35.77,67.60 L26.35,59.50 L38.07,63.61 Z" fill="url(#flGold)"/>
+  <circle cx="48" cy="72" r="13" fill="#580C12" stroke="#FFF4C2" stroke-width="1.8"/>
+  <circle cx="48" cy="72" r="5" fill="#F43F5E"/>
+  <!-- Miniature Clow Card Seal Frame in Center -->
+  <rect x="26" y="302" width="44" height="116" rx="8" fill="url(#flCard)" stroke="url(#flGold)" stroke-width="1.6"/>
+  <rect x="31" y="308" width="34" height="104" rx="5" fill="none" stroke="#FFF4C2" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.75"/>
+  <path d="M48.00,346.00 L49.61,356.12 L54.36,353.64 L51.88,358.39 L62.00,360.00 L51.88,361.61 L54.36,366.36 L49.61,363.88 L48.00,374.00 L46.39,363.88 L41.64,366.36 L44.12,361.61 L34.00,360.00 L44.12,358.39 L41.64,353.64 L46.39,356.12 Z" fill="#FFD966"/>
+  <circle cx="48" cy="360" r="4" fill="#F43F5E"/>
+  <!-- Mid Ember Sparkles -->
+  <path d="M48.00,201.00 L49.77,208.23 L57.00,210.00 L49.77,211.77 L48.00,219.00 L46.23,211.77 L39.00,210.00 L46.23,208.23 Z" fill="#FFF4C2"/>
+  <path d="M48.00,501.00 L49.77,508.23 L57.00,510.00 L49.77,511.77 L48.00,519.00 L46.23,511.77 L39.00,510.00 L46.23,508.23 Z" fill="#FFF4C2"/>
+  <!-- Bottom Sun Node & Crimson Tassel -->
+  <path d="M45.70,635.21 L48.00,623.00 L50.30,635.21 Z M57.93,639.61 L69.65,635.50 L60.23,643.60 Z M60.23,652.40 L69.65,660.50 L57.93,656.39 Z M50.30,660.79 L48.00,673.00 L45.70,660.79 Z M38.07,656.39 L26.35,660.50 L35.77,652.40 Z M35.77,643.60 L26.35,635.50 L38.07,639.61 Z" fill="url(#flGold)"/>
+  <circle cx="48" cy="648" r="13" fill="#580C12" stroke="#FFF4C2" stroke-width="1.8"/>
+  <circle cx="48" cy="648" r="5" fill="#F43F5E"/>
+  <path d="M44,672 L48,708 L52,672 Z" fill="#DC2626" stroke="#FDE68A" stroke-width="0.9"/>
+  <text x="16" y="360" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9" font-weight="700" letter-spacing="2.4" fill="#FFD966" opacity="0.68" transform="rotate(90 16 360)">FIRE · EARTH</text>
+</svg>

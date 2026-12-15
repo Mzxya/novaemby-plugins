@@ -1,0 +1,213 @@
+{
+  "id": "keroberos-solar",
+  "name": "魔卡少女樱 · 可鲁贝洛斯 Keroberos",
+  "version": "1.0.0",
+  "protocol": 3,
+  "minServerVersion": "0.17.90",
+  "author": "NovaEmby",
+  "description": "《魔卡少女樱》封印之兽可鲁贝洛斯协议 3 全槽位旗舰动效主题：以「真身觉醒 · 太阳封印之兽（暗色默认）」与「友枝暖阳 · 小可甜点屋（亮色）」双形态一键蜕变为核心，包含库洛魔法书金红双扉与 3D 太阳魔法阵揭幕、2.8K 双态全景登录与太阳流苏焰带、零蓝边贴底精抠双态立绘 × 八层日冕太阳阵主控台、炽金飞羽焦点轮播、360° 太阳纹章开关、小可打电动章鱼烧布丁空态与七色库洛牌元素规格徽章。",
+  "colorScheme": "dark",
+  "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
+  "dark": {
+    "background": "#0D0708",
+    "elevated": "#170C0E",
+    "surface": "#201114",
+    "mutedSurface": "#2C181C",
+    "raisedSurface": "#3A2026",
+    "text": "#FFF9ED",
+    "secondary": "#EBD4BD",
+    "muted": "#B5917A",
+    "line": "#4C282D",
+    "accent": "#FFB830",
+    "onAccent": "#240B06",
+    "glow": "#F43F5E"
+  },
+  "light": {
+    "background": "#FFFBF2",
+    "elevated": "#FFF4DE",
+    "surface": "#FFFFFF",
+    "mutedSurface": "#FDEBD0",
+    "raisedSurface": "#FBDCA8",
+    "text": "#2F1B0C",
+    "secondary": "#704622",
+    "muted": "#A37246",
+    "line": "#F0CF9B",
+    "accent": "#D97706",
+    "onAccent": "#FFFFFF",
+    "glow": "#DC2626"
+  },
+  "layout": {
+    "navigation": "sidebar",
+    "home": "spotlight",
+    "libraries": "shelves",
+    "detail": "cinema",
+    "typography": "system",
+    "width": 1560,
+    "rhythm": 4,
+    "radius": 20
+  },
+  "design": {
+    "homeOrder": ["libraries", "resume", "nextUp", "latest", "stats"],
+    "carousel": 5,
+    "focusSource": "mixed",
+    "heroLayout": "overlay",
+    "heroAlign": "left",
+    "heroPosition": "center",
+    "heroHeight": 380,
+    "heroStyle": "tactical",
+    "heroLogoPriority": true,
+    "heroOverview": true,
+    "heroAdaptiveTone": false,
+    "heroMobilePoster": true,
+    "detailStyle": "tactical",
+    "adminSectionLabel": "库洛魔法书 · 太阳中枢",
+    "motion": "snow",
+    "search": true,
+    "resumeMeta": true,
+    "libraryTitle": false,
+    "cardsPerRow": {
+      "libraries": 5,
+      "resume": 4,
+      "latest": 7
+    },
+    "cardRatios": {
+      "libraries": "wide",
+      "resume": "wide",
+      "latest": "poster"
+    },
+    "assets": {
+      "preview": "preview.webp",
+      "heroFallback": "kero-login-dark.jpg",
+      "decoration": "spotlight-sun-garland.svg",
+      "heroDecoration": "kero-solar-reticle.svg",
+      "snowflake": "solar-feather.svg",
+      "sectionIcon": "section-sun-wing.svg",
+      "libraryBadge": "library-clow-seal.svg",
+      "moviesIcon": "icon-movies-clowbook.svg",
+      "seriesIcon": "icon-series-suncrest.svg",
+      "episodesIcon": "icon-episodes-sweets.svg",
+      "footerDecoration": "footer-cerberus-wings.svg",
+      "crestSun": "crest-sun-seal.svg",
+      "authCrest": "kero-auth-crest.svg",
+      "bootSeal": "boot-sun-seal.svg",
+      "bootClowLeft": "boot-clow-left.svg",
+      "bootClowRight": "boot-clow-right.svg",
+      "magicCircle": "magic-circle-sun.svg",
+      "sunBurst": "kero-sunburst.svg",
+      "clowBg": "kero-clow-bg.svg",
+      "authRibbons": "auth-flame-ribbons.svg",
+      "authCanopy": "auth-sun-canopy.svg",
+      "authEmbers": "auth-solar-embers.svg",
+      "cutoutDark": "kero-cutout-dark.png",
+      "cutoutLight": "kero-cutout-light.png",
+      "loginDark": "kero-login-dark.jpg",
+      "loginLight": "kero-login-light.jpg",
+      "keroEmpty": "kero-empty-sweets.jpg",
+      "flankLeft": "flank-kero-left.svg",
+      "flankRight": "flank-kero-right.svg"
+    },
+    "slots": {
+      "bootSplash": {
+        "enabled": true,
+        "durationMs": 1900,
+        "brandCode": "SOLAR SEAL ☀ 封印之兽觉醒 ☀ CERBERUS",
+        "bootLines": [
+          "库洛魔法书太阳封印共鸣 · 掌管东方与火焰的守护兽苏醒",
+          "吾乃选定者之守护兽 · 可鲁贝洛斯 [CERBERUS TRUE FORM]",
+          "THE FIREY & THE EARTHY ... 太阳魔力回路 100% 满载",
+          "好咧！友枝太阳典藏影库 · 包在可鲁贝洛斯大人身上！"
+        ],
+        "beamReveal": true,
+        "emblemAsset": "bootSeal"
+      },
+      "authLayout": {
+        "style": "split",
+        "topHeading": "SOLAR SEAL // CERBERUS",
+        "topCoords": "EAST CARDINAL · CLOW BOOK · SUN",
+        "portraitAsset": "loginDark",
+        "portraitLightAsset": "loginLight",
+        "overlayAsset": "authRibbons",
+        "emblemAsset": "crestSun",
+        "radarAsset": "authEmbers",
+        "portraitTitle": "GUARDIAN OF THE SUN",
+        "portraitUnit": "KEROBEROS · CERBERUS",
+        "portraitBadge": "SOLAR 100%",
+        "portraitCode": "CLOW BOOK // THE FIREY & THE EARTHY",
+        "formTitle": "CLOW SOLAR SANCTUARY",
+        "formSubtitle": "感应库洛太阳封印 · 步入可鲁贝洛斯守护的友枝影音殿堂",
+        "radarTitle": "SOLAR MAGIC CIRCLE",
+        "telemetryItems": [
+          "真身:封印之兽 CERBERUS",
+          "支配:火牌 · 地牌 · 太阳",
+          "爱好:章鱼烧 · 焦糖布丁 · 电动",
+          "口号:包在可鲁贝洛斯大人身上"
+        ],
+        "footerDockText": "NOVAEMBY × CARDCAPTOR SAKURA // KEROBEROS SOLAR SEAL",
+        "showThemeToggle": true
+      },
+      "hudTop": {
+        "enabled": true,
+        "leftLabel": "CERBERUS // SOLAR GUARDIAN",
+        "centerText": "CLOW BOOK VAULT · GUARDIAN OF THE SUN · 包在可鲁贝洛斯大人身上！",
+        "rightLabel": "SOLAR SEAL 100%"
+      },
+      "sidebarHeader": {
+        "enabled": true,
+        "emblemAsset": "crestSun",
+        "title": "可鲁贝洛斯",
+        "subtitle": "太阳封印之兽 · 小可",
+        "statusBadge": "SUN",
+        "showThemeToggle": true
+      },
+      "sidebarFooter": {
+        "enabled": true,
+        "label": "太阳魔力 · 甜点充能",
+        "value": "100% SUN",
+        "progress": 100,
+        "code": "封印之兽 ☀ CLOW BOOK"
+      },
+      "homeDeck": {
+        "enabled": true,
+        "replaceSpotlight": false,
+        "darkAsset": "cutoutDark",
+        "lightAsset": "cutoutLight",
+        "emblemAsset": "crestSun",
+        "radarAsset": "magicCircle",
+        "kicker": "CARDCAPTOR SAKURA // GUARDIAN OF THE SUN",
+        "title": "可鲁贝洛斯 · 太阳封印",
+        "subtitle": "掌管太阳与东方的库洛魔法书守护兽坐镇友枝影库，实时洞悉炽焰核心、流金内存、直链串流与典藏卡片，一键切换真身觉醒与暖阳小可形态。",
+        "unitCode": "SUN · FIRE",
+        "statusBadge": "TRUE FORM",
+        "badges": ["THE FIREY", "THE EARTHY", "THE LIGHT", "THE POWER"],
+        "showTelemetry": true
+      },
+      "dashboardHero": {
+        "enabled": true,
+        "darkAsset": "loginDark",
+        "lightAsset": "loginLight",
+        "kicker": "CLOW BOOK // SOLAR COMMAND",
+        "title": "太阳封印之兽 · 库洛控制台",
+        "subtitle": "在可鲁贝洛斯的日冕羽翼守护下，全景掌控媒体算力核心、炽金内存示波器、直链并发串流与在线设备矩阵。",
+        "badges": ["TRUE FORM", "THE FIREY", "THE EARTHY", "CLOW VAULT"],
+        "compactOnMobile": true
+      },
+      "statsDeck": {
+        "style": "tactical",
+        "headerCode": "CLOW BOOK VAULT // CERBERUS SOLAR ARCHIVE",
+        "tags": ["SUN:GUARDIAN", "FIRE:EARTH", "SWEETS:MAX"]
+      },
+      "emptyState": {
+        "asset": "keroEmpty",
+        "title": "可鲁贝洛斯大人正在打游戏吃章鱼烧！",
+        "caption": "这里暂时没有封印任何媒体藏品哦，不如先陪小可吃块焦糖布丁再去寻卡吧！"
+      },
+      "viewportFlanks": {
+        "enabled": true,
+        "leftAsset": "flankLeft",
+        "rightAsset": "flankRight",
+        "opacity": 0.82
+      }
+    }
+  }
+}

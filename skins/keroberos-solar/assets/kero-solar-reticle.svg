@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="retGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7CC"/>
+      <stop offset="50%" stop-color="#FFB830"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+  </defs>
+  <path d="M22,52 L22,22 L52,22 M188,22 L218,22 L218,52 M22,162 L22,192 L52,192 M188,192 L218,192 L218,162" fill="none" stroke="url(#retGold)" stroke-width="2.2" stroke-linecap="round" opacity="0.86"/>
+  <circle cx="120" cy="106" r="72" fill="none" stroke="#FFD966" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.72"/>
+  <circle cx="120" cy="106" r="56" fill="none" stroke="#F43F5E" stroke-width="1.6" opacity="0.78"/>
+  <path d="M126.66,80.87 C133.83,75.46 132.65,69.07 136.84,65.35 C134.24,69.73 137.94,77.19 133.06,83.52 Z M142.48,92.94 C151.38,94.18 155.06,88.83 160.65,89.16 C155.72,90.43 153.06,98.31 145.13,99.34 Z M145.13,112.66 C150.54,119.83 156.93,118.65 160.65,122.84 C156.27,120.24 148.81,123.94 142.48,119.06 Z M133.06,128.48 C131.82,137.38 137.17,141.06 136.84,146.65 C135.57,141.72 127.69,139.06 126.66,131.13 Z M113.34,131.13 C106.17,136.54 107.35,142.93 103.16,146.65 C105.76,142.27 102.06,134.81 106.94,128.48 Z M97.52,119.06 C88.62,117.82 84.94,123.17 79.35,122.84 C84.28,121.57 86.94,113.69 94.87,112.66 Z M94.87,99.34 C89.46,92.17 83.07,93.35 79.35,89.16 C83.73,91.76 91.19,88.06 97.52,92.94 Z M106.94,83.52 C108.18,74.62 102.83,70.94 103.16,65.35 C104.43,70.28 112.31,72.94 113.34,80.87 Z" fill="#F97316" opacity="0.74"/>
+  <path d="M116.54,80.23 L120.00,58.00 L123.46,80.23 Z M135.77,85.33 L153.94,72.06 L140.67,90.23 Z M145.77,102.54 L168.00,106.00 L145.77,109.46 Z M140.67,121.77 L153.94,139.94 L135.77,126.67 Z M123.46,131.77 L120.00,154.00 L116.54,131.77 Z M104.23,126.67 L86.06,139.94 L99.33,121.77 Z M94.23,109.46 L72.00,106.00 L94.23,102.54 Z M99.33,90.23 L86.06,72.06 L104.23,85.33 Z" fill="url(#retGold)" opacity="0.92"/>
+  <circle cx="120" cy="106" r="26" fill="#450A0A" fill-opacity="0.65" stroke="#FFF4C2" stroke-width="2.0"/>
+  <path d="M120.00,89.00 L121.91,101.38 L127.78,98.22 L124.62,104.09 L137.00,106.00 L124.62,107.91 L127.78,113.78 L121.91,110.62 L120.00,123.00 L118.09,110.62 L112.22,113.78 L115.38,107.91 L103.00,106.00 L115.38,104.09 L112.22,98.22 L118.09,101.38 Z" fill="#FFF5C2"/>
+  <circle cx="120" cy="106" r="6" fill="#F43F5E" stroke="#FFFBEB" stroke-width="1.2"/>
+  <text x="120" y="210" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="2.4" fill="#FFF4C2">SOLAR SEAL LOCK</text>
+  <text x="120" y="226" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="2" fill="#FFB830" opacity="0.86">CERBERUS // EAST · SUN</text>
+</svg>

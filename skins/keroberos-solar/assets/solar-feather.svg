@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="sfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="56%" stop-color="#FFF3B0"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <path d="M36,6 C24,10 14,20 9,34 C16,32 22,28 24,23 C25,27 21,34 12,41 C26,38 38,26 40,12 C39,9 38,7 36,6 Z" fill="url(#sfGrad)" stroke="#D97706" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M36,8 Q22,22 8,42" fill="none" stroke="#FFFBEB" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="35" cy="9" r="2.2" fill="#FFFFFF"/>
+</svg>

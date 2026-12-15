@@ -1,0 +1,3898 @@
+/* ==========================================================================
+   魔卡少女樱 · 可鲁贝洛斯 Cardcaptor Sakura · Keroberos Solar Seal (keroberos-solar)
+   NovaEmby Web Skin Protocol v3 — Full-Slot Flagship VFX & Motion Theme
+   Dark Default: 真身觉醒 · 太阳封印之兽 (True Form Cerberus)
+   Light Mode:   友枝暖阳 · 小可甜点屋 (Tomoeda Sunbeam Kero-chan)
+   ========================================================================== */
+
+/* ---------- 1. CORE PALETTE & 0.17.90 GLOBAL CONTROL TOKENS (DARK DEFAULT: TRUE FORM CERBERUS) ---------- */
+:root {
+  --kb-gold: #ffb830;
+  --kb-gold-hi: #ffe899;
+  --kb-gold-pale: #fff7d6;
+  --kb-amber: #f97316;
+  --kb-crimson: #f43f5e;
+  --kb-crimson-deep: #be123c;
+  --kb-ruby: #e11d48;
+  --kb-sky: #38bdf8;
+  --kb-violet: #c084fc;
+  --kb-emerald: #34d399;
+
+  --kb-edge: rgba(255, 184, 48, 0.32);
+  --kb-edge-strong: rgba(255, 217, 102, 0.62);
+  --kb-crimson-edge: rgba(244, 63, 94, 0.38);
+
+  --kb-ribbon-bar: repeating-linear-gradient(
+    -45deg,
+    rgba(220, 38, 38, 0.94) 0 8px,
+    rgba(255, 184, 48, 0.96) 8px 15px,
+    rgba(24, 10, 12, 0.96) 15px 21px,
+    rgba(255, 244, 194, 0.9) 21px 26px
+  );
+  --kb-beam: linear-gradient(
+    90deg,
+    transparent 0%,
+    #f43f5e 16%,
+    #f97316 34%,
+    #ffb830 47%,
+    #fff9db 52%,
+    #ffb830 62%,
+    #f43f5e 84%,
+    transparent 100%
+  );
+  --kb-foil-sheen: linear-gradient(
+    118deg,
+    transparent 16%,
+    rgba(255, 250, 224, 0.72) 28%,
+    transparent 33%,
+    rgba(255, 184, 48, 0.56) 45%,
+    rgba(255, 232, 153, 0.68) 51%,
+    rgba(244, 63, 94, 0.42) 57%,
+    transparent 65%
+  );
+
+  /* Global 0.17.90 Button Tokens (Dark Default: True Form Solar Cerberus) */
+  --btn-font: var(--font);
+  --btn-font-weight: 700;
+  --btn-letter-spacing: 0.025em;
+  --btn-backdrop: blur(12px) saturate(155%);
+  --btn-focus-border: #ffb830;
+
+  --btn-primary-bg: linear-gradient(90deg, #dc2626 0%, #f97316 26%, #ffd966 50%, #f97316 74%, #dc2626 100%);
+  --btn-primary-color: #240905;
+  --btn-primary-border: rgba(255, 244, 194, 0.84);
+  --btn-primary-hover-bg: linear-gradient(90deg, #ef4444 0%, #fb923c 26%, #fff0a8 50%, #fb923c 74%, #ef4444 100%);
+  --btn-primary-hover-color: #180503;
+  --btn-primary-hover-border: #fffbeb;
+  --btn-primary-hover-opacity: 1;
+
+  --btn-secondary-bg: linear-gradient(180deg, rgba(46, 24, 28, 0.94), rgba(24, 12, 15, 0.97));
+  --btn-secondary-color: #fff9ed;
+  --btn-secondary-border: rgba(255, 184, 48, 0.36);
+  --btn-secondary-hover-bg: linear-gradient(180deg, rgba(64, 32, 36, 0.96), rgba(36, 17, 21, 0.98));
+  --btn-secondary-hover-color: #ffe899;
+  --btn-secondary-hover-border: rgba(255, 217, 102, 0.74);
+
+  --btn-ghost-bg: transparent;
+  --btn-ghost-color: #ebd4bd;
+  --btn-ghost-border: transparent;
+  --btn-ghost-hover-bg: rgba(255, 184, 48, 0.14);
+  --btn-ghost-hover-color: #ffe899;
+  --btn-ghost-hover-border: rgba(255, 184, 48, 0.36);
+
+  --btn-danger-bg: rgba(244, 63, 94, 0.18);
+  --btn-danger-color: #fda4af;
+  --btn-danger-border: rgba(244, 63, 94, 0.54);
+  --btn-danger-hover-bg: linear-gradient(135deg, #f43f5e, #b91c1c);
+  --btn-danger-hover-color: #ffffff;
+  --btn-danger-hover-border: rgba(255, 228, 230, 0.82);
+
+  /* Segmented & Select Tokens (Dark Default) */
+  --seg-bg: rgba(22, 11, 14, 0.94);
+  --seg-border: rgba(255, 184, 48, 0.32);
+  --seg-item-color: #cbb09c;
+  --seg-item-hover-color: #fff9ed;
+  --seg-active-bg: linear-gradient(135deg, rgba(244, 63, 94, 0.28), rgba(255, 184, 48, 0.24));
+  --seg-active-color: #fff4cc;
+  --seg-active-border: rgba(255, 217, 102, 0.76);
+
+  --select-bg: rgba(28, 14, 18, 0.95);
+  --select-border: rgba(255, 184, 48, 0.34);
+  --select-hover-border: rgba(255, 217, 102, 0.68);
+  --select-focus-border: #ffb830;
+
+  /* Continuing Badge Tokens (Solar Flame Crest) */
+  --continuing-bg: linear-gradient(135deg, rgba(244, 63, 94, 0.26), rgba(255, 184, 48, 0.24));
+  --continuing-color: #fff4d2;
+  --continuing-border: rgba(255, 184, 48, 0.68);
+  --continuing-font: var(--font-mono);
+  --continuing-font-size: 10.5px;
+  --continuing-font-weight: 760;
+  --continuing-letter-spacing: 0.06em;
+  --continuing-padding: 3px 8px 3px 7px;
+  --continuing-gap: 5px;
+
+  /* 7-Channel Clow Card Elemental Media Spec & Rating Badges (Dark Default) */
+  --media-badge-radius: 7px;
+  --media-badge-padding: 3px 8px;
+  --media-badge-font: var(--font-mono);
+  --media-badge-font-size: 11px;
+  --media-badge-font-weight: 750;
+  --media-badge-letter-spacing: 0.045em;
+  --media-badge-backdrop: blur(10px) saturate(155%);
+
+  /* 4K / Res -> THE LIGHT (Radiant Solar Gold) */
+  --media-badge-res-bg: rgba(255, 184, 48, 0.22);
+  --media-badge-res-color: #fff0a6;
+  --media-badge-res-border: rgba(255, 217, 102, 0.66);
+
+  /* HDR -> THE FIREY (Clow Ruby Flame) */
+  --media-badge-hdr-bg: rgba(244, 63, 94, 0.24);
+  --media-badge-hdr-color: #fecdd3;
+  --media-badge-hdr-border: rgba(251, 113, 133, 0.64);
+
+  /* Dolby Vision -> SOLAR ECLIPSE (Royal Amethyst-Gold) */
+  --media-badge-dv-bg: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(255, 184, 48, 0.22));
+  --media-badge-dv-color: #f5d0fe;
+  --media-badge-dv-border: rgba(192, 132, 252, 0.64);
+
+  /* HEVC / AV1 -> THE THUNDER / WINDY (Sky Azure) */
+  --media-badge-codec-bg: rgba(56, 189, 248, 0.18);
+  --media-badge-codec-color: #bae6fd;
+  --media-badge-codec-border: rgba(56, 189, 248, 0.56);
+
+  /* Atmos / Audio -> THE EARTHY (Terracotta Amber) */
+  --media-badge-audio-bg: rgba(249, 115, 22, 0.22);
+  --media-badge-audio-color: #fed7aa;
+  --media-badge-audio-border: rgba(251, 146, 60, 0.6);
+
+  /* MKV / Container -> THE SHIELD (Burnished Bronze Silver) */
+  --media-badge-container-bg: rgba(214, 211, 209, 0.18);
+  --media-badge-container-color: #f5f5f4;
+  --media-badge-container-border: rgba(214, 211, 209, 0.46);
+
+  /* Multi-Version -> THE WOOD (Jade Emerald) */
+  --media-badge-versions-bg: rgba(52, 211, 153, 0.18);
+  --media-badge-versions-color: #a7f3d0;
+  --media-badge-versions-border: rgba(52, 211, 153, 0.54);
+
+  /* Poster Overlay Media Badges (High-Contrast Clow Obsidian-Gold Glass) */
+  --media-badge-poster-padding: 2px 6px;
+  --media-badge-poster-radius: 6px;
+  --media-badge-poster-font-size: 9.5px;
+  --media-badge-poster-font-weight: 760;
+  --media-badge-poster-backdrop: blur(10px) saturate(160%);
+  --media-badge-poster-bg: rgba(24, 10, 12, 0.86);
+  --media-badge-poster-color: #fff9ed;
+  --media-badge-poster-border: rgba(255, 184, 48, 0.58);
+  --media-badge-poster-res-bg: rgba(44, 24, 6, 0.9);
+  --media-badge-poster-res-color: #ffe88a;
+  --media-badge-poster-res-border: rgba(255, 217, 102, 0.82);
+  --media-badge-poster-hdr-bg: rgba(58, 12, 20, 0.9);
+  --media-badge-poster-hdr-color: #fecdd3;
+  --media-badge-poster-hdr-border: rgba(244, 63, 94, 0.82);
+  --media-badge-poster-dv-bg: rgba(38, 14, 52, 0.9);
+  --media-badge-poster-dv-color: #f5d0fe;
+  --media-badge-poster-dv-border: rgba(192, 132, 252, 0.78);
+  --media-badge-poster-codec-bg: rgba(8, 28, 46, 0.9);
+  --media-badge-poster-codec-color: #bae6fd;
+  --media-badge-poster-codec-border: rgba(56, 189, 248, 0.76);
+
+  --media-badge-rating-bg: rgba(36, 14, 10, 0.9);
+  --media-badge-rating-color: #fff3b0;
+  --media-badge-rating-border: rgba(255, 184, 48, 0.86);
+  --media-badge-rating-star: #ffd966;
+  --detail-rating-color: #ffd966;
+}
+
+/* ---------- LIGHT MODE: TOMOEDA SUNBEAM KERO-CHAN (友枝暖阳 · 小可甜点屋) ---------- */
+:root[data-theme='light'] {
+  --kb-gold: #d97706;
+  --kb-gold-hi: #f59e0b;
+  --kb-gold-pale: #fef3c7;
+  --kb-amber: #ea580c;
+  --kb-crimson: #dc2626;
+  --kb-crimson-deep: #991b1b;
+  --kb-ruby: #e11d48;
+  --kb-sky: #0284c7;
+  --kb-violet: #9333ea;
+  --kb-emerald: #059669;
+
+  --kb-edge: rgba(217, 119, 6, 0.26);
+  --kb-edge-strong: rgba(217, 119, 6, 0.54);
+  --kb-crimson-edge: rgba(220, 38, 38, 0.28);
+
+  --kb-ribbon-bar: repeating-linear-gradient(
+    -45deg,
+    rgba(220, 38, 38, 0.88) 0 8px,
+    rgba(245, 158, 11, 0.94) 8px 15px,
+    rgba(255, 251, 242, 0.96) 15px 21px,
+    rgba(251, 146, 60, 0.88) 21px 26px
+  );
+
+  --btn-focus-border: #d97706;
+  --btn-primary-bg: linear-gradient(90deg, #dc2626 0%, #ea580c 26%, #f59e0b 50%, #ea580c 74%, #dc2626 100%);
+  --btn-primary-color: #ffffff;
+  --btn-primary-border: rgba(254, 243, 199, 0.88);
+  --btn-primary-hover-bg: linear-gradient(90deg, #ef4444 0%, #f97316 26%, #fbbf24 50%, #f97316 74%, #ef4444 100%);
+  --btn-primary-hover-color: #ffffff;
+  --btn-primary-hover-border: #fffbeb;
+  --btn-primary-hover-opacity: 1;
+
+  --btn-secondary-bg: linear-gradient(180deg, #ffffff 0%, #fff7e6 100%);
+  --btn-secondary-color: #3f220d;
+  --btn-secondary-border: rgba(217, 119, 6, 0.3);
+  --btn-secondary-hover-bg: linear-gradient(180deg, #ffffff 0%, #ffedd5 100%);
+  --btn-secondary-hover-color: #b45309;
+  --btn-secondary-hover-border: rgba(217, 119, 6, 0.6);
+
+  --btn-ghost-color: #704622;
+  --btn-ghost-hover-bg: rgba(217, 119, 6, 0.1);
+  --btn-ghost-hover-color: #b45309;
+  --btn-ghost-hover-border: rgba(217, 119, 6, 0.28);
+
+  --btn-danger-bg: rgba(220, 38, 38, 0.1);
+  --btn-danger-color: #b91c1c;
+  --btn-danger-border: rgba(220, 38, 38, 0.38);
+  --btn-danger-hover-bg: linear-gradient(135deg, #ef4444, #b91c1c);
+  --btn-danger-hover-color: #ffffff;
+
+  --seg-bg: #faebd2;
+  --seg-border: rgba(217, 119, 6, 0.26);
+  --seg-item-color: #7c4d25;
+  --seg-item-hover-color: #2f1b0c;
+  --seg-active-bg: linear-gradient(135deg, #ffffff 0%, #fff6e0 100%);
+  --seg-active-color: #b45309;
+  --seg-active-border: rgba(217, 119, 6, 0.52);
+
+  --select-bg: #ffffff;
+  --select-border: rgba(217, 119, 6, 0.3);
+  --select-hover-border: rgba(217, 119, 6, 0.58);
+  --select-focus-border: #d97706;
+
+  --continuing-bg: linear-gradient(135deg, rgba(254, 243, 199, 0.98), rgba(255, 228, 230, 0.94));
+  --continuing-color: #b45309;
+  --continuing-border: rgba(217, 119, 6, 0.52);
+
+  /* Light Mode 7-Channel Clow Card Media Badges */
+  --media-badge-res-bg: rgba(254, 243, 199, 0.96);
+  --media-badge-res-color: #92400e;
+  --media-badge-res-border: rgba(217, 119, 6, 0.54);
+
+  --media-badge-hdr-bg: rgba(255, 228, 230, 0.96);
+  --media-badge-hdr-color: #be123c;
+  --media-badge-hdr-border: rgba(225, 29, 72, 0.48);
+
+  --media-badge-dv-bg: rgba(243, 232, 255, 0.96);
+  --media-badge-dv-color: #6b21a8;
+  --media-badge-dv-border: rgba(147, 51, 234, 0.44);
+
+  --media-badge-codec-bg: rgba(224, 242, 254, 0.96);
+  --media-badge-codec-color: #0369a1;
+  --media-badge-codec-border: rgba(2, 132, 199, 0.44);
+
+  --media-badge-audio-bg: rgba(255, 237, 213, 0.96);
+  --media-badge-audio-color: #c2410c;
+  --media-badge-audio-border: rgba(234, 88, 12, 0.48);
+
+  --media-badge-container-bg: rgba(245, 245, 244, 0.96);
+  --media-badge-container-color: #44403c;
+  --media-badge-container-border: rgba(120, 113, 108, 0.42);
+
+  --media-badge-versions-bg: rgba(209, 250, 229, 0.96);
+  --media-badge-versions-color: #065f46;
+  --media-badge-versions-border: rgba(16, 185, 129, 0.44);
+
+  --detail-rating-color: #b45309;
+}
+
+/* ---------- 2. GLOBAL CANVAS, SELECTION & MOLTEN-GOLD SCROLLBARS ---------- */
+::selection {
+  background: rgba(255, 184, 48, 0.34);
+  color: #ffffff;
+}
+
+:root[data-theme='light'] ::selection {
+  background: rgba(217, 119, 6, 0.24);
+  color: #2f1b0c;
+}
+
+html::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.side__nav::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+html::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track,
+.side__nav::-webkit-scrollbar-track {
+  background: rgba(24, 11, 14, 0.62);
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb,
+.side__nav::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 184, 48, 0.88) 0%, rgba(244, 63, 94, 0.82) 100%);
+  border: 1px solid rgba(13, 7, 8, 0.62);
+}
+
+html::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover,
+.side__nav::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ffe899 0%, #f43f5e 100%);
+}
+
+html::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner,
+.side__nav::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html[data-theme='light']::-webkit-scrollbar-track,
+:root[data-theme='light'] *::-webkit-scrollbar-track,
+:root[data-theme='light'] .side__nav::-webkit-scrollbar-track {
+  background: rgba(217, 119, 6, 0.08);
+}
+
+html[data-theme='light']::-webkit-scrollbar-thumb,
+:root[data-theme='light'] *::-webkit-scrollbar-thumb,
+:root[data-theme='light'] .side__nav::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.78) 0%, rgba(220, 38, 38, 0.7) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+}
+
+.n-shelf__track::-webkit-scrollbar,
+.n-seg::-webkit-scrollbar,
+.logs-tabs::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.side__nav {
+  padding-right: 4px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  body,
+  .side__nav,
+  .n-dialog__body {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 184, 48, 0.72) rgba(24, 11, 14, 0.56);
+  }
+
+  html[data-theme='light'],
+  :root[data-theme='light'] body,
+  :root[data-theme='light'] .side__nav,
+  :root[data-theme='light'] .n-dialog__body {
+    scrollbar-color: rgba(217, 119, 6, 0.56) rgba(217, 119, 6, 0.08);
+  }
+}
+
+.shell {
+  position: relative;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 72% 48% at 86% -6%, rgba(255, 184, 48, 0.2), transparent 62%),
+    radial-gradient(ellipse 56% 40% at 14% 12%, rgba(244, 63, 94, 0.16), transparent 58%),
+    radial-gradient(ellipse 46% 36% at 90% 94%, rgba(249, 115, 22, 0.13), transparent 58%),
+    skin-asset("kero-clow-bg.svg");
+  background-size: auto, auto, auto, 144px 144px;
+  background-attachment: fixed;
+}
+
+.shell::before {
+  content: '';
+  position: fixed;
+  inset: -14% -12%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 80% 18%, rgba(255, 184, 48, 0.16), transparent 44%),
+    radial-gradient(circle at 18% 76%, rgba(244, 63, 94, 0.14), transparent 44%),
+    radial-gradient(circle at 88% 78%, rgba(249, 115, 22, 0.11), transparent 42%);
+  animation: kb-ambient-drift 12s ease-in-out infinite alternate;
+}
+
+.shell::after {
+  content: '';
+  position: fixed;
+  inset: -38% 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 44%,
+    rgba(255, 184, 48, 0.045) 49.5%,
+    rgba(244, 63, 94, 0.035) 51.5%,
+    transparent 56%
+  );
+  animation: kb-scan-vertical 10.5s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .shell {
+  background-image:
+    radial-gradient(ellipse 72% 46% at 88% -6%, rgba(251, 191, 36, 0.2), transparent 60%),
+    radial-gradient(ellipse 54% 38% at 12% 10%, rgba(251, 146, 60, 0.14), transparent 58%),
+    radial-gradient(ellipse 46% 36% at 90% 94%, rgba(244, 63, 94, 0.08), transparent 58%),
+    skin-asset("kero-clow-bg.svg");
+  background-size: auto, auto, auto, 152px 152px;
+}
+
+:root[data-theme='light'] .shell::before {
+  background:
+    radial-gradient(circle at 80% 18%, rgba(251, 191, 36, 0.14), transparent 44%),
+    radial-gradient(circle at 18% 76%, rgba(251, 146, 60, 0.1), transparent 44%),
+    radial-gradient(circle at 88% 78%, rgba(220, 38, 38, 0.06), transparent 42%);
+}
+
+.shell--admin > .main {
+  background: linear-gradient(180deg, rgba(255, 184, 48, 0.08) 0%, transparent 280px);
+}
+
+:root[data-theme='light'] .shell--admin > .main {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, transparent 280px);
+}
+
+.page__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page__title::before {
+  content: '';
+  width: 26px;
+  height: 26px;
+  flex: none;
+  background: skin-asset("section-sun-wing.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 10px rgba(255, 184, 48, 0.62));
+}
+
+:root[data-theme='light'] .page__title::before {
+  filter: drop-shadow(0 0 8px rgba(217, 119, 6, 0.42));
+}
+
+/* ---------- 3. VFX 1: "SOLAR SEAL UNLEASHED!" CLOW BOOK TWIN GATES & 3D SUN MAGIC CIRCLE BOOT SPLASH ---------- */
+.skin-boot {
+  background: radial-gradient(circle at 50% 48%, #3a0f14 0%, #1b080b 48%, #0d0507 82%, #070203 100%);
+}
+
+:root[data-theme='light'] .skin-boot {
+  background: radial-gradient(circle at 50% 48%, #fffbeb 0%, #fef0c7 46%, #fde2a8 80%, #fbd693 100%);
+}
+
+.skin-boot__curtain {
+  overflow: hidden;
+  transition: transform 580ms cubic-bezier(0.16, 1, 0.3, 1), opacity 460ms ease;
+}
+
+.skin-boot__curtain::before {
+  content: '';
+  position: absolute;
+  inset: -40% -20%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 18px,
+    rgba(255, 184, 48, 0.1) 18px 20px,
+    transparent 20px 44px,
+    rgba(244, 63, 94, 0.1) 44px 46px
+  );
+  animation: kb-flame-stream 2.2s linear infinite;
+}
+
+.skin-boot__curtain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 100% 50%, rgba(255, 217, 102, 0.46), rgba(244, 63, 94, 0.24) 40%, transparent 72%);
+  animation: kb-core-flare 1.5s ease-in-out infinite alternate;
+}
+
+.skin-boot__curtain--right::after {
+  background: radial-gradient(circle at 0% 50%, rgba(255, 217, 102, 0.46), rgba(244, 63, 94, 0.24) 40%, transparent 72%);
+}
+
+.skin-boot__curtain--left {
+  background-color: #140709;
+  background-image:
+    skin-asset("boot-clow-left.svg"),
+    linear-gradient(90deg, #0b0405 0%, #240b0e 56%, #4a1216 100%);
+  background-size: 100% 100%, 100% 100%;
+  background-position: right center, center;
+  background-repeat: no-repeat;
+  border-right: 2px solid rgba(255, 217, 102, 0.85);
+}
+
+.skin-boot__curtain--right {
+  background-color: #140709;
+  background-image:
+    skin-asset("boot-clow-right.svg"),
+    linear-gradient(270deg, #0b0405 0%, #240b0e 56%, #4a1216 100%);
+  background-size: 100% 100%, 100% 100%;
+  background-position: left center, center;
+  background-repeat: no-repeat;
+  border-left: 2px solid rgba(255, 217, 102, 0.85);
+}
+
+:root[data-theme='light'] .skin-boot__curtain--left {
+  background-color: #fff6e0;
+  background-image:
+    skin-asset("boot-clow-left.svg"),
+    linear-gradient(90deg, #fde8b8 0%, #fff6e2 56%, #fffbeb 100%);
+  border-right-color: rgba(217, 119, 6, 0.72);
+}
+
+:root[data-theme='light'] .skin-boot__curtain--right {
+  background-color: #fff6e0;
+  background-image:
+    skin-asset("boot-clow-right.svg"),
+    linear-gradient(270deg, #fde8b8 0%, #fff6e2 56%, #fffbeb 100%);
+  border-left-color: rgba(217, 119, 6, 0.72);
+}
+
+.skin-boot__beam-line {
+  width: 10px;
+  background: linear-gradient(180deg, transparent 0%, #f43f5e 14%, #f97316 32%, #ffd966 44%, #ffffff 50%, #ffd966 56%, #f97316 68%, #f43f5e 86%, transparent 100%);
+  box-shadow:
+    0 0 28px #ffffff,
+    0 0 72px #ffb830,
+    0 0 144px rgba(244, 63, 94, 0.94);
+}
+
+.skin-boot--parting .skin-boot__beam-line {
+  transform: translateX(-50%) scaleY(1) scaleX(6.5);
+}
+
+.skin-boot__core {
+  gap: 15px;
+  perspective: 980px;
+}
+
+.skin-boot__reticle {
+  width: 256px;
+  height: 256px;
+  transform-style: preserve-3d;
+  animation: kb-seal-surge 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+}
+
+/* 3D Tilted Spinning Clow Sun Magic Circle */
+.skin-boot__reticle::before {
+  content: '';
+  position: absolute;
+  inset: -52px;
+  background: skin-asset("magic-circle-sun.svg") center / contain no-repeat;
+  opacity: 0.96;
+  filter: drop-shadow(0 0 18px rgba(255, 184, 48, 0.7)) drop-shadow(0 0 32px rgba(244, 63, 94, 0.56));
+  animation: kb-magic-orbit-a 4.8s linear infinite;
+}
+
+.skin-boot__reticle::after {
+  content: '';
+  position: absolute;
+  inset: -26px;
+  border-radius: 50%;
+  border: 2.5px dashed rgba(244, 63, 94, 0.84);
+  box-shadow:
+    0 0 30px rgba(244, 63, 94, 0.48),
+    inset 0 0 26px rgba(255, 184, 48, 0.44);
+  animation: kb-magic-orbit-b 3.1s linear infinite reverse;
+}
+
+.skin-boot__ring--outer {
+  inset: -8px;
+  border: 2px dashed rgba(255, 217, 102, 0.88);
+  box-shadow: 0 0 34px rgba(255, 184, 48, 0.44), inset 0 0 24px rgba(244, 63, 94, 0.32);
+  animation: kb-spin-cw 3.6s linear infinite;
+}
+
+.skin-boot__ring--inner {
+  inset: 10px;
+  border-width: 2.5px;
+  border-color: #ffd966 transparent #f43f5e transparent;
+  box-shadow: 0 0 24px rgba(255, 184, 48, 0.52);
+  animation: kb-spin-ccw 2.1s linear infinite;
+}
+
+.skin-boot__emblem {
+  position: relative;
+  z-index: 3;
+  width: 244px;
+  height: 174px;
+  filter:
+    drop-shadow(0 0 24px rgba(255, 217, 102, 0.88))
+    drop-shadow(0 0 46px rgba(244, 63, 94, 0.6));
+  animation: kb-seal-flash 1.6s ease-in-out infinite alternate;
+}
+
+.skin-boot__code {
+  padding: 7px 22px;
+  border-radius: 16px;
+  corner-shape: superellipse(1.6);
+  border: 1.5px solid rgba(255, 217, 102, 0.8);
+  background: rgba(26, 11, 14, 0.92);
+  box-shadow:
+    0 0 34px rgba(244, 63, 94, 0.44),
+    0 0 20px rgba(255, 184, 48, 0.42);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #fff2b8;
+}
+
+:root[data-theme='light'] .skin-boot__code {
+  border-color: rgba(217, 119, 6, 0.62);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 10px 30px rgba(217, 119, 6, 0.22),
+    0 0 18px rgba(244, 63, 94, 0.22);
+  color: #b45309;
+}
+
+.skin-boot__bar {
+  width: min(370px, 78vw);
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 184, 48, 0.18);
+  border: 1px solid rgba(255, 217, 102, 0.5);
+}
+
+.skin-boot__bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #dc2626 0%, #f97316 26%, #ffd966 50%, #fffbeb 62%, #f97316 82%, #dc2626 100%);
+  background-size: 200% 100%;
+  box-shadow: 0 0 18px rgba(255, 184, 48, 0.84), 0 0 16px rgba(244, 63, 94, 0.72);
+  animation: kb-flow-x 1.5s linear infinite;
+}
+
+.skin-boot__lines {
+  gap: 5px;
+  padding: 11px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 217, 102, 0.34);
+  background: rgba(20, 9, 12, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.54);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: #e4c7b0;
+}
+
+:root[data-theme='light'] .skin-boot__lines {
+  background: rgba(255, 252, 245, 0.9);
+  border-color: rgba(217, 119, 6, 0.32);
+  box-shadow: 0 12px 28px rgba(180, 83, 9, 0.14);
+  color: #704622;
+}
+
+.skin-boot__lines span {
+  position: relative;
+  padding-left: 16px;
+}
+
+.skin-boot__lines span::before {
+  content: '☀';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  color: rgba(255, 184, 48, 0.55);
+}
+
+.skin-boot__lines span.is-done {
+  color: #fff4d2;
+  font-weight: 700;
+  text-shadow: 0 0 12px rgba(255, 184, 48, 0.62);
+}
+
+.skin-boot__lines span.is-done::before {
+  color: #ffd966;
+  text-shadow: 0 0 10px #ffb830;
+}
+
+:root[data-theme='light'] .skin-boot__lines span.is-done {
+  color: #b45309;
+  text-shadow: none;
+}
+
+:root[data-theme='light'] .skin-boot__lines span.is-done::before {
+  color: #dc2626;
+  text-shadow: none;
+}
+
+/* ---------- 4. VFX 2: CINEMATIC FULL-BLEED SPLIT LOGIN (TRUE FORM CERBERUS × SUNLIT KERO-CHAN) ---------- */
+.skin-split-auth {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #0d0708;
+  background-image:
+    radial-gradient(ellipse 56% 78% at 74% 50%, rgba(255, 184, 48, 0.24) 0%, rgba(244, 63, 94, 0.14) 44%, transparent 72%),
+    radial-gradient(ellipse 46% 42% at 18% 82%, rgba(249, 115, 22, 0.1) 0%, transparent 66%),
+    radial-gradient(ellipse 38% 36% at 12% 18%, rgba(244, 63, 94, 0.08) 0%, transparent 64%);
+}
+
+.skin-split-auth[data-auth-mode='light'] {
+  background-color: #fffbf2;
+  background-image:
+    radial-gradient(ellipse 56% 78% at 74% 50%, rgba(251, 191, 36, 0.24) 0%, rgba(251, 146, 60, 0.12) 44%, transparent 74%),
+    radial-gradient(ellipse 46% 42% at 16% 82%, rgba(217, 119, 6, 0.08) 0%, transparent 66%),
+    radial-gradient(ellipse 40% 36% at 14% 16%, rgba(254, 240, 138, 0.18) 0%, transparent 64%);
+}
+
+.skin-split-auth__ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.skin-split-auth__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(84px);
+  pointer-events: none;
+}
+
+.skin-split-auth__orb--a {
+  width: 680px;
+  height: 680px;
+  top: 50%;
+  left: 73%;
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 184, 48, 0.36) 0%, rgba(244, 63, 94, 0.2) 48%, transparent 72%);
+  opacity: 0.84;
+  animation: kb-solar-aura 7s ease-in-out infinite alternate;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__orb--a {
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.34) 0%, rgba(251, 146, 60, 0.16) 50%, transparent 72%);
+  opacity: 0.78;
+}
+
+.skin-split-auth__orb--b {
+  width: 480px;
+  height: 360px;
+  left: 14%;
+  bottom: -140px;
+  right: auto;
+  top: auto;
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.24) 0%, rgba(255, 184, 48, 0.16) 52%, transparent 72%);
+  opacity: 0.62;
+}
+
+.skin-split-auth__ring--outer,
+.skin-split-auth__ring--inner {
+  display: none;
+}
+
+.skin-split-auth__stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.skin-split-auth__visual {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  background: transparent;
+  pointer-events: none;
+  overflow: hidden;
+  display: block;
+}
+
+/* CLAMP Art-Nouveau Clow Solar Filigree Arch & Hanging Sun Pendants Canopy (Zero Circle Over Cerberus/Kero!) */
+.skin-split-auth__visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  background: skin-asset("auth-sun-canopy.svg") center / cover no-repeat;
+  opacity: 0.96;
+  filter: drop-shadow(0 0 12px rgba(255, 184, 48, 0.5)) drop-shadow(0 0 18px rgba(244, 63, 94, 0.28));
+  pointer-events: none;
+  z-index: 2;
+  animation: kb-canopy-shimmer 5.2s ease-in-out infinite alternate;
+}
+
+/* Soft Diagonal Solar Sunbeam / Crimson-Gold Torchlight Veil */
+.skin-split-auth__visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  background: linear-gradient(
+    122deg,
+    rgba(255, 184, 48, 0.1) 0%,
+    transparent 26%,
+    rgba(244, 63, 94, 0.08) 42%,
+    transparent 58%
+  );
+  pointer-events: none;
+  z-index: 2;
+  animation: kb-beam-breathe 6.4s ease-in-out infinite alternate;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__visual::before {
+  opacity: 0.92;
+  filter: drop-shadow(0 2px 8px rgba(217, 119, 6, 0.28));
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__visual::after {
+  background: linear-gradient(
+    118deg,
+    rgba(255, 250, 232, 0.2) 0%,
+    transparent 26%,
+    rgba(251, 191, 36, 0.12) 42%,
+    transparent 58%
+  );
+}
+
+.skin-split-auth__art-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(13, 7, 8, 0.66) 0%,
+      rgba(13, 7, 8, 0.28) 34%,
+      rgba(13, 7, 8, 0.05) 46%,
+      transparent 54%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(13, 7, 8, 0.14) 0%,
+      transparent 18%,
+      transparent 86%,
+      rgba(13, 7, 8, 0.36) 100%
+    );
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__art-veil {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 251, 242, 0.44) 0%,
+      rgba(255, 251, 242, 0.16) 32%,
+      transparent 48%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 84%,
+      rgba(255, 251, 242, 0.28) 100%
+    );
+}
+
+/* Gently Drifting Golden Angel Feathers & Solar Embers Atmosphere (Zero Circular Mask!) */
+.skin-split-auth__gyro {
+  position: absolute;
+  inset: -3% -4%;
+  top: -3%;
+  left: -4%;
+  right: auto;
+  width: 108%;
+  height: 106%;
+  max-width: none;
+  object-fit: cover;
+  transform: none;
+  opacity: 0.94;
+  filter: drop-shadow(0 0 10px rgba(255, 184, 48, 0.56)) drop-shadow(0 0 18px rgba(244, 63, 94, 0.34));
+  -webkit-mask-image: none;
+  mask-image: none;
+  pointer-events: none;
+  z-index: 2;
+  animation: kb-breeze-drift 13s ease-in-out infinite alternate;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__gyro {
+  opacity: 0.9;
+  filter: drop-shadow(0 2px 6px rgba(217, 119, 6, 0.26));
+}
+
+/* Seamlessly Scrolling Multi-Strand Solar Flame Ribbons along Lower Skyline */
+.skin-split-auth__hud {
+  position: absolute;
+  inset: auto auto 1.2vh 0;
+  width: 3840px;
+  max-width: none;
+  height: 215px;
+  object-fit: fill;
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 3;
+  filter:
+    drop-shadow(0 0 14px rgba(255, 184, 48, 0.72))
+    drop-shadow(0 0 24px rgba(244, 63, 94, 0.5));
+  animation: kb-wave-scroll 12s linear infinite;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__hud {
+  opacity: 0.8;
+  filter:
+    drop-shadow(0 0 10px rgba(217, 119, 6, 0.34))
+    saturate(1.16);
+}
+
+/* Full-Bleed 2880x1620 Retina Pixel-Locked Twin Key Visuals (Zero Scale Blur!) */
+.skin-split-auth__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 62% center;
+  z-index: 0;
+  pointer-events: none;
+  filter: none;
+  transform: none;
+  animation: none;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__art {
+  object-position: 62% center;
+}
+
+.skin-split-auth__scan {
+  display: none;
+}
+
+/* Rising 4-Point CLAMP Solar Flare & Ember Motes */
+.skin-split-auth__sparks {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.skin-split-auth__sparks i {
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  transform: none;
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  background: #fff4c2;
+  box-shadow: 0 0 14px #ffb830, 0 0 26px rgba(244, 63, 94, 0.88);
+  animation-duration: 4.8s;
+}
+
+.skin-split-auth__sparks i:nth-child(2n) {
+  background: #ffb830;
+  box-shadow: 0 0 12px #f97316, 0 0 22px rgba(244, 63, 94, 0.72);
+}
+
+.skin-split-auth__sparks i:nth-child(3n) {
+  background: #fb7185;
+  box-shadow: 0 0 12px #f43f5e;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__sparks i {
+  background: #f59e0b;
+  box-shadow: 0 0 12px rgba(217, 119, 6, 0.56), 0 0 20px rgba(251, 191, 36, 0.56);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__sparks i:nth-child(2n) {
+  background: #ea580c;
+  box-shadow: 0 0 10px rgba(234, 88, 12, 0.56);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__sparks i:nth-child(3n) {
+  background: #dc2626;
+  box-shadow: 0 0 10px rgba(220, 38, 38, 0.48);
+}
+
+/* Top-Right Floating Minimalist Dual-Form Mode Switch Pill */
+.skin-split-auth__visual-top {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 30;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+}
+
+.skin-split-auth__pill,
+.skin-split-auth__visual-foot,
+.skin-split-auth__console-bar,
+.skin-split-auth__console-foot,
+.skin-split-auth__crest,
+.skin-split-auth__form-head {
+  display: none;
+}
+
+.skin-split-auth__mode-pill {
+  margin-left: 0;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 217, 102, 0.52);
+  background: rgba(24, 11, 14, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fff2b8;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.44);
+}
+
+.skin-split-auth__mode-pill:hover {
+  border-color: #ffd966;
+  background: rgba(244, 63, 94, 0.28);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 184, 48, 0.4);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__mode-pill {
+  border-color: rgba(217, 119, 6, 0.42);
+  background: rgba(255, 255, 255, 0.9);
+  color: #b45309;
+  box-shadow: 0 8px 22px rgba(180, 83, 9, 0.14);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__mode-pill:hover {
+  border-color: #d97706;
+  background: #fff7e6;
+  color: #92400e;
+  box-shadow: 0 0 18px rgba(217, 119, 6, 0.24);
+}
+
+/* Left-Half Floating Frosted Clow-Crimson / Sunlit-Honey Glass Login Console */
+.skin-split-auth__console {
+  position: relative;
+  z-index: 10;
+  width: min(430px, 90vw);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-left: clamp(4vw, 10vw, 176px);
+  padding: 28px 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.skin-split-auth__console-body {
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+
+.skin-split-auth__slot {
+  width: 100%;
+  filter:
+    drop-shadow(0 28px 66px rgba(0, 0, 0, 0.74))
+    drop-shadow(0 0 38px rgba(255, 184, 48, 0.24));
+  animation: kb-card-glow-breathe 4.8s ease-in-out infinite alternate;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot {
+  filter:
+    drop-shadow(0 24px 56px rgba(180, 83, 9, 0.16))
+    drop-shadow(0 0 28px rgba(251, 191, 36, 0.2));
+  animation: kb-card-glow-breathe-light 4.8s ease-in-out infinite alternate;
+}
+
+/* Frosted Glass Login Card (NSurface: --n-border-color, zero rectangular box-shadow!) */
+.skin-split-auth__slot .auth-card {
+  position: relative;
+  background:
+    radial-gradient(ellipse 90% 52% at 50% 0%, rgba(255, 184, 48, 0.2), transparent 64%),
+    linear-gradient(165deg, rgba(34, 16, 20, 0.84) 0%, rgba(16, 8, 10, 0.92) 100%);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  --n-border-color: rgba(255, 217, 102, 0.42);
+  padding: 34px 30px 26px;
+}
+
+.skin-split-auth__slot .auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #f43f5e, #ffb830, #fff4c2, #f43f5e, transparent);
+  background-size: 200% 100%;
+  animation: kb-flow-x 3.4s linear infinite;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-card {
+  background:
+    radial-gradient(ellipse 90% 52% at 50% 0%, rgba(251, 191, 36, 0.18), transparent 64%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 248, 232, 0.94) 100%);
+  --n-border-color: rgba(217, 119, 6, 0.36);
+}
+
+/* Exclusive Winged Cerberus Sun Crest + Flowing Molten-Gold Title inside Floating Card */
+.skin-split-auth__slot .auth-card__title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-bottom: 24px;
+  padding: 4px 6px 16px;
+}
+
+.skin-split-auth__slot .auth-card__title::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(244, 63, 94, 0.72), rgba(255, 217, 102, 0.94), rgba(249, 115, 22, 0.68), transparent);
+  background-size: 220% 100%;
+  animation: kb-flow-x 3.8s linear infinite;
+}
+
+.skin-split-auth__slot .auth-card__title .n-brand {
+  position: relative;
+  flex: none;
+  min-width: 64px;
+  min-height: 54px;
+  background: skin-asset("kero-auth-crest.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 14px rgba(255, 184, 48, 0.62)) drop-shadow(0 4px 12px rgba(244, 63, 94, 0.42));
+  animation: kb-crest-breathe 3.4s ease-in-out infinite;
+}
+
+.skin-split-auth__slot .auth-card__title .n-brand::before {
+  content: '';
+  position: absolute;
+  inset: -12px -6px;
+  background: skin-asset("magic-circle-sun.svg") center / contain no-repeat;
+  opacity: 0.48;
+  pointer-events: none;
+  animation: kb-spin-cw 22s linear infinite;
+}
+
+.skin-split-auth__slot .auth-card__title .n-brand > * {
+  display: none;
+}
+
+.skin-split-auth__slot .auth-card__title > span:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  text-align: left;
+}
+
+.skin-split-auth__slot .auth-card__title > span:last-child::before {
+  content: '可鲁贝洛斯 · 太阳封印';
+  font-size: 19px;
+  font-weight: 850;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  background: linear-gradient(90deg, #ffffff 0%, #ffd966 32%, #fb923c 60%, #fda4af 84%, #ffffff 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: kb-flow-x 5.2s linear infinite;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-card__title > span:last-child::before {
+  background: linear-gradient(90deg, #451a03 0%, #dc2626 36%, #d97706 70%, #b45309 92%, #451a03 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skin-split-auth__slot .auth-card__title > span:last-child::after {
+  content: 'CERBERUS // GUARDIAN OF THE SUN';
+  font-family: var(--font-mono);
+  font-size: 9.6px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.13em;
+  color: #ffd966;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-card__title > span:last-child::after {
+  color: #b45309;
+}
+
+.skin-split-auth__slot .auth-label {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(246, 224, 198, 0.88);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-label {
+  color: #704622;
+}
+
+.skin-split-auth__slot .auth-form .n-input {
+  background: rgba(255, 240, 210, 0.055);
+  --n-border-color: rgba(255, 217, 102, 0.32);
+}
+
+.skin-split-auth__slot .auth-form .n-input:focus-within {
+  background: rgba(255, 184, 48, 0.1);
+  --n-border-color: #ffd966;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-input {
+  background: rgba(255, 255, 255, 0.94);
+  --n-border-color: rgba(217, 119, 6, 0.32);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-input:focus-within {
+  background: #ffffff;
+  --n-border-color: #d97706;
+}
+
+.skin-split-auth__slot .auth-form .n-btn--primary {
+  margin-top: 20px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary) {
+  margin-top: 8px;
+  background: transparent;
+  --n-border-color: transparent;
+  color: rgba(235, 212, 189, 0.82);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary):hover {
+  background: rgba(255, 184, 48, 0.14);
+  color: #fff2b8;
+  --n-border-color: rgba(255, 217, 102, 0.34);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary) {
+  color: #8a5a2b;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary):hover {
+  background: rgba(217, 119, 6, 0.1);
+  color: #b45309;
+  --n-border-color: rgba(217, 119, 6, 0.28);
+}
+
+/* Mobile Responsive Full-Bleed Split Login: Cerberus / Kero-chan Framed Above Centered Glass Card */
+@media (max-width: 960px) {
+  .skin-split-auth__visual::before,
+  .skin-split-auth__visual::after,
+  .skin-split-auth__gyro {
+    display: none;
+  }
+
+  .skin-split-auth__art {
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 54vh;
+    object-fit: cover;
+    object-position: 82% 18%;
+    animation: none;
+  }
+
+  .skin-split-auth[data-auth-mode='light'] .skin-split-auth__art {
+    object-position: 86% 24%;
+  }
+
+  .skin-split-auth__art-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(13, 7, 8, 0.1) 0%,
+      transparent 28%,
+      rgba(13, 7, 8, 0.74) 47%,
+      #0d0708 55%,
+      #0d0708 100%
+    );
+  }
+
+  .skin-split-auth[data-auth-mode='light'] .skin-split-auth__art-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 251, 242, 0.06) 0%,
+      transparent 28%,
+      rgba(255, 251, 242, 0.72) 47%,
+      #fffbf2 55%,
+      #fffbf2 100%
+    );
+  }
+
+  .skin-split-auth__hud {
+    bottom: -24px;
+    width: 3840px;
+    height: 260px;
+    opacity: 0.74;
+  }
+
+  .skin-split-auth__visual-top {
+    top: 14px;
+    right: 14px;
+  }
+
+  .skin-split-auth__console {
+    width: min(400px, 92vw);
+    margin: 0 auto;
+    padding: 332px 0 28px;
+    justify-content: flex-end;
+  }
+
+  .skin-split-auth__slot .auth-card {
+    padding: 24px 20px 20px;
+  }
+
+  .skin-split-auth__slot .auth-card__title {
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 2px 2px 14px;
+  }
+
+  .skin-split-auth__slot .auth-card__title .n-brand {
+    min-width: 50px;
+    min-height: 44px;
+  }
+
+  .skin-split-auth__slot .auth-card__title > span:last-child::before {
+    font-size: 16.5px;
+    white-space: nowrap;
+  }
+
+  .skin-split-auth__slot .auth-card__title > span:last-child::after {
+    font-size: 8.6px;
+    letter-spacing: 0.09em;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- 5. VFX 3: PERSISTENT SOLAR GUARDIAN HUD BAR & CLOW GRIMOIRE SIDEBAR ---------- */
+.skin-hud-bar {
+  position: relative;
+  border-bottom: 1px solid rgba(255, 217, 102, 0.28);
+  background: linear-gradient(90deg, rgba(244, 63, 94, 0.16), rgba(20, 10, 12, 0.94) 28%, rgba(20, 10, 12, 0.94) 72%, rgba(255, 184, 48, 0.16));
+  backdrop-filter: blur(16px) saturate(155%);
+  -webkit-backdrop-filter: blur(16px) saturate(155%);
+  overflow: hidden;
+}
+
+.skin-hud-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: var(--kb-beam);
+  background-size: 200% 100%;
+  box-shadow: 0 0 12px rgba(255, 184, 48, 0.56);
+  opacity: 0.96;
+  animation: kb-flow-x 2.5s linear infinite;
+}
+
+:root[data-theme='light'] .skin-hud-bar {
+  border-bottom-color: rgba(217, 119, 6, 0.24);
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.16), rgba(255, 255, 255, 0.94) 28%, rgba(255, 255, 255, 0.94) 72%, rgba(244, 63, 94, 0.1));
+}
+
+.skin-hud-bar__left {
+  font-weight: 740;
+  color: var(--text);
+}
+
+.skin-hud-bar__pulse {
+  width: 7px;
+  height: 7px;
+  background: #ffb830;
+  box-shadow: 0 0 10px #ffb830;
+  animation: kb-sonar-dot 2s ease-out infinite;
+}
+
+:root[data-theme='light'] .skin-hud-bar__pulse {
+  background: #dc2626;
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.62);
+}
+
+.skin-hud-bar__wave i:nth-child(1) { background: #f43f5e; }
+.skin-hud-bar__wave i:nth-child(2) { background: #ffb830; }
+.skin-hud-bar__wave i:nth-child(3) { background: #f97316; }
+.skin-hud-bar__wave i:nth-child(4) { background: #ffe899; }
+
+:root[data-theme='light'] .skin-hud-bar__wave i:nth-child(4) { background: #d97706; }
+
+.skin-hud-bar__clock {
+  font-weight: 750;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: rgba(255, 184, 48, 0.14);
+  border: 1px solid rgba(255, 217, 102, 0.42);
+  color: #fff2b8;
+}
+
+:root[data-theme='light'] .skin-hud-bar__clock {
+  background: rgba(217, 119, 6, 0.1);
+  border-color: rgba(217, 119, 6, 0.34);
+  color: #b45309;
+}
+
+.skin-hud-bar__toggle {
+  border-radius: 9px;
+  border-color: rgba(255, 217, 102, 0.46);
+  background: rgba(244, 63, 94, 0.16);
+  color: #ffe899;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.skin-hud-bar__toggle:hover {
+  transform: rotate(18deg) scale(1.06);
+  border-color: #ffd966;
+  box-shadow: 0 0 14px rgba(255, 184, 48, 0.4);
+}
+
+:root[data-theme='light'] .skin-hud-bar__toggle {
+  border-color: rgba(217, 119, 6, 0.36);
+  background: rgba(251, 191, 36, 0.16);
+  color: #b45309;
+}
+
+/* Clow Book Solar Command Sidebar */
+.side {
+  background-color: rgba(20, 10, 12, 0.96);
+  background-image:
+    linear-gradient(180deg, rgba(244, 63, 94, 0.16) 0%, transparent 28%, transparent 74%, rgba(255, 184, 48, 0.12) 100%),
+    skin-asset("kero-clow-bg.svg");
+  background-size: auto, 116px 116px;
+  border-right: 1px solid rgba(255, 184, 48, 0.24);
+}
+
+:root[data-theme='light'] .side {
+  background-color: rgba(255, 250, 238, 0.97);
+  background-image:
+    linear-gradient(180deg, rgba(251, 191, 36, 0.16) 0%, transparent 28%, transparent 74%, rgba(244, 63, 94, 0.08) 100%),
+    skin-asset("kero-clow-bg.svg");
+  border-right: 1px solid rgba(217, 119, 6, 0.22);
+}
+
+.side__brand {
+  padding-bottom: var(--sp-3);
+}
+
+.side__name {
+  font-weight: 820;
+  letter-spacing: -0.01em;
+}
+
+.side__version {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 184, 48, 0.16);
+  border: 1px solid rgba(255, 217, 102, 0.42);
+  color: #ffe899;
+}
+
+:root[data-theme='light'] .side__version {
+  background: rgba(217, 119, 6, 0.1);
+  border-color: rgba(217, 119, 6, 0.3);
+  color: #b45309;
+}
+
+/* Sidebar Header: Keroberos Solar Guardian Identity Card */
+.skin-side-head {
+  position: relative;
+  gap: 7px;
+  border-radius: 18px;
+  corner-shape: superellipse(1.6);
+  padding: 8px 9px;
+  border: 1px solid rgba(255, 217, 102, 0.44);
+  background:
+    radial-gradient(circle at 12% 50%, rgba(244, 63, 94, 0.26), transparent 62%),
+    linear-gradient(135deg, rgba(44, 20, 24, 0.96), rgba(22, 10, 14, 0.98));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+}
+
+.skin-side-head::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, #f43f5e, #ffb830, #fff4c2, #f97316, #f43f5e);
+  background-size: 220% 100%;
+  animation: kb-flow-x 3.4s linear infinite;
+}
+
+.skin-side-head::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--kb-foil-sheen);
+  transform: translateX(-140%);
+  animation: kb-auto-sheen 6.4s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .skin-side-head {
+  background:
+    radial-gradient(circle at 12% 50%, rgba(251, 191, 36, 0.22), transparent 64%),
+    linear-gradient(135deg, #ffffff, #fff5dc);
+  border-color: rgba(217, 119, 6, 0.36);
+  box-shadow: 0 8px 22px rgba(180, 83, 9, 0.11);
+}
+
+.skin-side-head__art {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  padding: 2px;
+  border: 1.5px solid rgba(255, 217, 102, 0.8);
+  background: radial-gradient(circle at 50% 50%, rgba(244, 63, 94, 0.32), #1d0a0e 76%);
+  box-shadow: 0 0 16px rgba(255, 184, 48, 0.48);
+  animation: kb-crest-breathe 3.4s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .skin-side-head__art {
+  border-color: rgba(217, 119, 6, 0.72);
+  background: radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.28), #ffffff 78%);
+  box-shadow: 0 0 14px rgba(217, 119, 6, 0.28);
+}
+
+.skin-side-head__art img {
+  object-fit: contain;
+}
+
+.skin-side-head__row {
+  gap: 4px;
+}
+
+.skin-side-head__title {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.skin-side-head__sub {
+  font-size: 10px;
+}
+
+.skin-side-head__badge {
+  flex: none;
+  border-radius: 999px;
+  font-size: 8.5px;
+  padding: 1px 5px;
+  background: rgba(255, 184, 48, 0.18);
+  border-color: rgba(255, 217, 102, 0.64);
+  color: #fff2b8;
+}
+
+:root[data-theme='light'] .skin-side-head__badge {
+  background: rgba(217, 119, 6, 0.12);
+  border-color: rgba(217, 119, 6, 0.46);
+  color: #b45309;
+}
+
+.skin-side-head__mode {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  border-color: rgba(255, 217, 102, 0.38);
+  background: rgba(255, 184, 48, 0.14);
+  color: var(--text);
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.skin-side-head__mode:hover {
+  transform: rotate(18deg) scale(1.06);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Sidebar Navigation Items (Native NSurface SVG Squircle Border!) */
+.side__group-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #ffd966;
+}
+
+.side__group-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 217, 102, 0.5), rgba(244, 63, 94, 0.3), transparent);
+}
+
+:root[data-theme='light'] .side__group-label {
+  color: #b45309;
+}
+
+:root[data-theme='light'] .side__group-label::after {
+  background: linear-gradient(90deg, rgba(217, 119, 6, 0.4), rgba(220, 38, 38, 0.24), transparent);
+}
+
+.side__item {
+  position: relative;
+  --n-border-color: transparent;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.side__item:hover {
+  background: linear-gradient(90deg, rgba(244, 63, 94, 0.2), rgba(255, 184, 48, 0.1));
+  --n-border-color: rgba(255, 217, 102, 0.46);
+  transform: translateX(2px);
+}
+
+:root[data-theme='light'] .side__item:hover {
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.18), rgba(220, 38, 38, 0.08));
+  --n-border-color: rgba(217, 119, 6, 0.36);
+}
+
+.side__item.is-active {
+  background: linear-gradient(90deg, rgba(244, 63, 94, 0.26), rgba(249, 115, 22, 0.18) 68%, rgba(255, 184, 48, 0.12));
+  color: #ffffff;
+  font-weight: 740;
+  --n-border-color: rgba(255, 217, 102, 0.82);
+}
+
+:root[data-theme='light'] .side__item.is-active {
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.24), rgba(254, 243, 199, 0.48) 72%, rgba(244, 63, 94, 0.08));
+  color: #92400e;
+  --n-border-color: rgba(217, 119, 6, 0.66);
+}
+
+.side__item.is-active::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  bottom: 8px;
+  width: 3.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f43f5e, #ffb830, #fff4c2, #f43f5e);
+  background-size: 100% 240%;
+  box-shadow: 0 0 14px rgba(255, 184, 48, 0.92), 0 0 22px rgba(244, 63, 94, 0.64);
+  animation: kb-flow-y 2s linear infinite;
+}
+
+.side__item.is-active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--kb-foil-sheen);
+  opacity: 0.42;
+  transform: translateX(-140%);
+  animation: kb-auto-sheen 6s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .side__item.is-active::before {
+  box-shadow: 0 0 10px rgba(217, 119, 6, 0.56);
+}
+
+.side__item.is-active svg {
+  color: #ffd966;
+  filter: drop-shadow(0 0 6px rgba(255, 184, 48, 0.72));
+}
+
+:root[data-theme='light'] .side__item.is-active svg {
+  color: #dc2626;
+  filter: none;
+}
+
+/* Sidebar Footer: Solar Magic & Sweets Energy Gauge */
+.skin-side-foot {
+  position: relative;
+  border-radius: 16px;
+  corner-shape: superellipse(1.6);
+  padding: 10px 11px;
+  border: 1px solid rgba(255, 217, 102, 0.44);
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.18), rgba(24, 12, 15, 0.95) 56%);
+  overflow: hidden;
+}
+
+:root[data-theme='light'] .skin-side-foot {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(255, 255, 255, 0.96) 58%);
+  border-color: rgba(217, 119, 6, 0.34);
+}
+
+.skin-side-foot__val {
+  color: #ffe899;
+  font-size: 11.5px;
+  text-shadow: 0 0 10px rgba(255, 184, 48, 0.56);
+}
+
+:root[data-theme='light'] .skin-side-foot__val {
+  color: #b45309;
+  text-shadow: none;
+}
+
+.skin-side-foot__bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 184, 48, 0.16);
+}
+
+.skin-side-foot__bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #dc2626 0%, #f97316 28%, #ffd966 54%, #fffbeb 68%, #dc2626 100%);
+  background-size: 200% 100%;
+  box-shadow: 0 0 14px rgba(255, 184, 48, 0.68);
+  animation: kb-flow-x 2s linear infinite;
+}
+
+.skin-side-foot__code {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+}
+
+.side__user {
+  border-top-color: rgba(255, 217, 102, 0.24);
+}
+
+:root[data-theme='light'] .side__user {
+  border-top-color: rgba(217, 119, 6, 0.22);
+}
+
+.side__me .n-avatar {
+  box-shadow: 0 0 0 2px rgba(255, 217, 102, 0.8), 0 0 14px rgba(244, 63, 94, 0.5);
+}
+
+:root[data-theme='light'] .side__me .n-avatar {
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.56), 0 0 12px rgba(245, 158, 11, 0.34);
+}
+
+.side__logout {
+  border-radius: 10px;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.side__logout:hover {
+  background: rgba(244, 63, 94, 0.16);
+  color: #f43f5e;
+}
+
+/* Viewport Flanks: Wide-Display Clow Solar Pillar Rails (>=1760px) */
+@media (min-width: 1400px) and (max-width: 1759px) {
+  .skin-flanks {
+    display: none;
+  }
+}
+
+.skin-flanks__rail {
+  width: 68px;
+}
+
+.skin-flanks__wing {
+  filter: drop-shadow(0 0 14px rgba(255, 184, 48, 0.44));
+}
+
+:root[data-theme='light'] .skin-flanks__wing {
+  filter: drop-shadow(0 0 10px rgba(217, 119, 6, 0.26));
+}
+
+.skin-flanks__rail--left .skin-flanks__pulse {
+  background: #f43f5e;
+  box-shadow: 0 0 14px #f43f5e, 0 0 28px rgba(244, 63, 94, 0.62);
+}
+
+.skin-flanks__rail--right .skin-flanks__pulse {
+  background: #ffb830;
+  box-shadow: 0 0 14px #ffb830, 0 0 28px rgba(255, 184, 48, 0.62);
+}
+
+/* ---------- 6. VFX 4: HOME SOLAR GUARDIAN COMMAND DECK (8-LAYER CORONA MAGIC CIRCLE STAGE) ---------- */
+.skin-home-deck {
+  border-radius: 28px;
+  corner-shape: superellipse(1.6);
+  border: 1px solid rgba(255, 217, 102, 0.44);
+  background:
+    radial-gradient(ellipse 68% 72% at 6% 4%, rgba(244, 63, 94, 0.24), transparent 58%),
+    radial-gradient(ellipse 52% 60% at 46% 100%, rgba(255, 184, 48, 0.16), transparent 60%),
+    linear-gradient(135deg, rgba(36, 17, 20, 0.96), rgba(16, 8, 10, 0.98)),
+    skin-asset("kero-clow-bg.svg");
+  background-size: auto, auto, auto, 136px 136px;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.6),
+    0 0 42px rgba(255, 184, 48, 0.16),
+    inset 0 1px 0 rgba(255, 240, 200, 0.14);
+}
+
+.skin-home-deck::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 4;
+  background: var(--kb-ribbon-bar);
+  opacity: 0.96;
+  animation: kb-stripe-scroll 9s linear infinite;
+}
+
+.skin-home-deck[data-mode='light'] {
+  border-color: rgba(217, 119, 6, 0.34);
+  background:
+    radial-gradient(ellipse 68% 72% at 6% 4%, rgba(251, 191, 36, 0.18), transparent 58%),
+    radial-gradient(ellipse 52% 60% at 46% 100%, rgba(244, 63, 94, 0.1), transparent 60%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.97), rgba(255, 246, 224, 0.98)),
+    skin-asset("kero-clow-bg.svg");
+  box-shadow:
+    0 22px 54px rgba(180, 83, 9, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.skin-home-deck__inner {
+  padding: 24px 22px 22px;
+}
+
+.skin-home-deck__crest {
+  position: relative;
+  overflow: visible;
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  border-color: rgba(255, 217, 102, 0.8);
+  background: radial-gradient(circle at 50% 45%, rgba(244, 63, 94, 0.34), rgba(26, 11, 14, 0.96));
+  box-shadow: 0 0 28px rgba(255, 184, 48, 0.56), 0 0 46px rgba(244, 63, 94, 0.32);
+  animation: kb-crest-breathe 2.8s ease-in-out infinite;
+}
+
+.skin-home-deck__crest::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 232, 153, 0.8);
+  pointer-events: none;
+  animation: kb-spin-cw 11s linear infinite;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__crest {
+  border-color: rgba(217, 119, 6, 0.6);
+  background: radial-gradient(circle at 50% 45%, rgba(251, 191, 36, 0.26), #ffffff);
+  box-shadow: 0 0 22px rgba(217, 119, 6, 0.3), 0 0 36px rgba(220, 38, 38, 0.18);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__crest::before {
+  border-color: rgba(217, 119, 6, 0.72);
+}
+
+.skin-home-deck__crest img {
+  width: 42px;
+  height: 42px;
+}
+
+.skin-home-deck__kicker {
+  color: #ffd966;
+  letter-spacing: 0.18em;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__kicker {
+  color: #b45309;
+}
+
+.skin-home-deck__title {
+  font-weight: 840;
+  background: linear-gradient(90deg, #ffffff 0%, #ffd966 30%, #fb923c 58%, #fda4af 82%, #ffffff 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: kb-flow-x 5.6s linear infinite;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__title {
+  background: linear-gradient(90deg, #451a03 0%, #dc2626 36%, #d97706 66%, #ea580c 88%, #451a03 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skin-home-deck__unit {
+  border-color: rgba(244, 63, 94, 0.56);
+  background: rgba(244, 63, 94, 0.18);
+  color: #fecdd3;
+  font-weight: 720;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__unit {
+  border-color: rgba(220, 38, 38, 0.42);
+  background: rgba(254, 226, 226, 0.78);
+  color: #b91c1c;
+}
+
+.skin-home-deck__live-pill {
+  border-color: rgba(255, 217, 102, 0.66);
+  background: rgba(255, 184, 48, 0.16);
+  color: #fff2b8;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__live-pill {
+  border-color: rgba(217, 119, 6, 0.5);
+  background: rgba(254, 243, 199, 0.94);
+  color: #92400e;
+}
+
+.skin-home-deck__eq i:nth-child(odd) { background: #ffb830; }
+.skin-home-deck__eq i:nth-child(2n) { background: #f43f5e; }
+.skin-home-deck__eq i:nth-child(4) { background: #fff4c2; }
+.skin-home-deck[data-mode='light'] .skin-home-deck__eq i:nth-child(4) { background: #ea580c; }
+
+/* 4-Channel Clow Card Elemental Telemetry Pods with Staggered Golden Foil Sheen */
+.skin-pod {
+  border-radius: 20px;
+  corner-shape: superellipse(1.6);
+  border: 1px solid color-mix(in srgb, var(--pod-accent) 44%, rgba(255, 217, 102, 0.24));
+  background:
+    radial-gradient(ellipse 84% 92% at 96% 8%, color-mix(in srgb, var(--pod-accent) 26%, transparent), transparent 64%),
+    rgba(28, 14, 18, 0.92);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 240ms ease;
+}
+
+.skin-home-deck[data-mode='light'] .skin-pod {
+  border-color: color-mix(in srgb, var(--pod-accent) 36%, rgba(217, 119, 6, 0.2));
+  background:
+    radial-gradient(ellipse 84% 92% at 96% 8%, color-mix(in srgb, var(--pod-accent) 15%, transparent), transparent 64%),
+    rgba(255, 255, 255, 0.96);
+}
+
+.skin-pod:hover {
+  transform: translateY(-4px) scale(1.016);
+  border-color: var(--pod-accent);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.54),
+    0 0 26px color-mix(in srgb, var(--pod-accent) 40%, transparent);
+}
+
+.skin-home-deck[data-mode='light'] .skin-pod:hover {
+  box-shadow:
+    0 14px 32px color-mix(in srgb, var(--pod-accent) 22%, transparent),
+    0 0 22px color-mix(in srgb, var(--pod-accent) 24%, transparent);
+}
+
+.skin-pod::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: var(--pod-accent);
+  box-shadow: 0 0 12px var(--pod-accent);
+  opacity: 0.94;
+  animation: kb-diamond-pulse 1.9s ease-in-out infinite;
+}
+
+.skin-pod::after {
+  background: var(--kb-foil-sheen);
+  opacity: 0.55;
+  transform: translateX(-140%);
+  animation: kb-auto-sheen 6.4s ease-in-out infinite;
+}
+
+.skin-pod--mem::before { animation-delay: 0.4s; }
+.skin-pod--stream::before { animation-delay: 0.8s; }
+.skin-pod--disk::before { animation-delay: 1.2s; }
+.skin-pod--mem::after { animation-delay: 1.6s; }
+.skin-pod--stream::after { animation-delay: 3.2s; }
+.skin-pod--disk::after { animation-delay: 4.8s; }
+
+/* 4 Elemental Channels under Cerberus: THE FIREY / THE LIGHT / THE EARTHY / THE POWER */
+.skin-pod--cpu { --pod-accent: #f43f5e; }
+.skin-pod--mem { --pod-accent: #ffb830; }
+.skin-pod--stream { --pod-accent: #fb923c; }
+.skin-pod--disk { --pod-accent: #38bdf8; }
+
+.skin-home-deck[data-mode='light'] .skin-pod--cpu { --pod-accent: #dc2626; }
+.skin-home-deck[data-mode='light'] .skin-pod--mem { --pod-accent: #d97706; }
+.skin-home-deck[data-mode='light'] .skin-pod--stream { --pod-accent: #ea580c; }
+.skin-home-deck[data-mode='light'] .skin-pod--disk { --pod-accent: #0284c7; }
+
+.skin-pod__bar > i {
+  background: linear-gradient(90deg, var(--pod-accent), #fff7cc, var(--pod-accent));
+  background-size: 220% 100%;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--pod-accent) 72%, transparent);
+  animation: kb-flow-x 2.2s linear infinite;
+}
+
+.skin-home-deck__act {
+  border-color: rgba(255, 217, 102, 0.36);
+  background: rgba(34, 17, 21, 0.94);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__act {
+  border-color: rgba(217, 119, 6, 0.3);
+  background: #ffffff;
+}
+
+.skin-home-deck__act--primary {
+  background: linear-gradient(135deg, #f97316 0%, #ffb830 52%, #ffe899 136%);
+  color: #240905;
+  box-shadow: 0 8px 24px rgba(255, 184, 48, 0.38);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__act--primary {
+  background: linear-gradient(135deg, #ef4444 0%, #ea580c 52%, #f59e0b 135%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(217, 119, 6, 0.3);
+}
+
+.skin-home-deck__badge {
+  border-color: rgba(244, 63, 94, 0.5);
+  background: rgba(244, 63, 94, 0.16);
+  color: #fecdd3;
+}
+
+.skin-home-deck__badge:nth-child(2n) {
+  border-color: rgba(255, 217, 102, 0.52);
+  background: rgba(255, 184, 48, 0.16);
+  color: #fff2b8;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__badge {
+  border-color: rgba(220, 38, 38, 0.36);
+  background: rgba(254, 226, 226, 0.84);
+  color: #b91c1c;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__badge:nth-child(2n) {
+  border-color: rgba(217, 119, 6, 0.4);
+  background: rgba(254, 243, 199, 0.88);
+  color: #92400e;
+}
+
+/* HomeDeck Right Stage — 8-Layer Solar Corona Magic Circle Reactor (100% Uncropped Dual-Form Cutouts!) */
+.skin-home-deck .skin-home-deck__visual {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 368px;
+  margin: -10px 6px -22px 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+/* Layer 0: Breathing Molten Solar Corona Aurora */
+.skin-home-deck .skin-home-deck__visual::before {
+  content: '';
+  position: absolute;
+  inset: -48px -32px -12px -68px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 72% at 52% 48%, rgba(255, 217, 102, 0.48) 0%, rgba(249, 115, 22, 0.42) 34%, rgba(244, 63, 94, 0.28) 56%, transparent 74%),
+    radial-gradient(circle at 44% 34%, rgba(255, 240, 178, 0.36) 0%, transparent 48%),
+    radial-gradient(circle at 66% 64%, rgba(220, 38, 38, 0.26) 0%, transparent 52%);
+  animation: kb-aura-pulse 3.4s ease-in-out infinite alternate;
+}
+
+/* Layer 3: Expanding Concentric Solar Seal Shockwave Ring */
+.skin-home-deck .skin-home-deck__visual::after {
+  content: '';
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 266px;
+  height: 266px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 217, 102, 0.86);
+  box-shadow:
+    0 0 26px rgba(255, 184, 48, 0.76),
+    inset 0 0 22px rgba(244, 63, 94, 0.5);
+  transform: translate(-50%, -50%) scale(0.55);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  animation: kb-shockwave-ring 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__visual::before {
+  background:
+    radial-gradient(ellipse 66% 70% at 52% 48%, rgba(254, 240, 138, 0.52) 0%, rgba(251, 191, 36, 0.32) 38%, rgba(251, 146, 60, 0.2) 58%, transparent 76%),
+    radial-gradient(circle at 44% 34%, rgba(251, 191, 36, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 66% 64%, rgba(244, 63, 94, 0.14) 0%, transparent 52%);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__visual::after {
+  border-color: rgba(217, 119, 6, 0.58);
+  box-shadow:
+    0 0 20px rgba(251, 191, 36, 0.5),
+    inset 0 0 18px rgba(249, 115, 22, 0.32);
+}
+
+/* Layer 1: Continuous 360° Rotating Solar Sunburst & Conic Corona Rays */
+.skin-home-deck .skin-home-deck__veil {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  inset: auto;
+  width: 468px;
+  height: 468px;
+  margin-top: -234px;
+  margin-left: -234px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    skin-asset("kero-sunburst.svg") center / 448px 448px no-repeat,
+    conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(255, 217, 102, 0.44) 0deg,
+      transparent 36deg,
+      rgba(244, 63, 94, 0.36) 90deg,
+      transparent 130deg,
+      rgba(249, 115, 22, 0.34) 184deg,
+      transparent 228deg,
+      rgba(255, 240, 178, 0.32) 276deg,
+      transparent 320deg,
+      rgba(255, 217, 102, 0.44) 360deg
+    );
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 30%, rgba(0, 0, 0, 0.52) 56%, transparent 74%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 30%, rgba(0, 0, 0, 0.52) 56%, transparent 74%);
+  opacity: 0.98;
+  animation: kb-sunburst-spin 18s linear infinite;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__veil {
+  background:
+    skin-asset("kero-sunburst.svg") center / 448px 448px no-repeat,
+    conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(251, 191, 36, 0.34) 0deg,
+      transparent 38deg,
+      rgba(249, 115, 22, 0.24) 92deg,
+      transparent 136deg,
+      rgba(244, 63, 94, 0.18) 190deg,
+      transparent 236deg,
+      rgba(254, 240, 138, 0.3) 282deg,
+      transparent 324deg,
+      rgba(251, 191, 36, 0.34) 360deg
+    );
+  opacity: 0.88;
+}
+
+.skin-home-deck .skin-home-deck__hud {
+  display: none;
+}
+
+/* Layer 2: Hyper-Luminous Counter-Rotating Clow Sun Magic Circle behind Cerberus / Kero-chan */
+.skin-home-deck .skin-home-deck__radar {
+  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  width: 376px;
+  height: 376px;
+  z-index: 1;
+  opacity: 0.94;
+  filter: drop-shadow(0 0 24px rgba(255, 184, 48, 0.78)) drop-shadow(0 0 14px rgba(244, 63, 94, 0.56));
+  animation: skin-deck-spin 14s linear infinite;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__radar {
+  opacity: 0.74;
+  filter: drop-shadow(0 0 16px rgba(217, 119, 6, 0.38)) drop-shadow(0 0 10px rgba(244, 63, 94, 0.24));
+}
+
+/* Layer 4: Feathered Solar Flare Sweep */
+.skin-home-deck .skin-home-deck__scan {
+  display: block;
+  position: absolute;
+  inset: -24% -8%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 40%, rgba(255, 244, 194, 0.48) 49%, rgba(255, 184, 48, 0.36) 52.5%, rgba(244, 63, 94, 0.24) 55%, transparent 62%);
+  -webkit-mask-image: radial-gradient(ellipse 66% 70% at 52% 52%, #000 32%, transparent 74%);
+  mask-image: radial-gradient(ellipse 66% 70% at 52% 52%, #000 32%, transparent 74%);
+  animation: kb-feathered-scan 3.2s ease-in-out infinite;
+}
+
+/* Layer 5: Multi-Speed Rising Blazing Embers & Solar Sparkles */
+.skin-home-deck .skin-home-deck__sparks {
+  z-index: 3;
+}
+
+.skin-home-deck .skin-home-deck__sparks i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: #fff4c2;
+  box-shadow: 0 0 14px #ffb830, 0 0 26px rgba(244, 63, 94, 0.88);
+  animation: kb-sparkle-rise 3s linear infinite;
+}
+
+.skin-home-deck .skin-home-deck__sparks i:nth-child(2n) {
+  width: 8px;
+  height: 8px;
+  background: #ffb830;
+  box-shadow: 0 0 14px #f97316, 0 0 24px rgba(234, 88, 12, 0.84);
+  animation-duration: 3.6s;
+}
+
+.skin-home-deck .skin-home-deck__sparks i:nth-child(3n) {
+  width: 7px;
+  height: 7px;
+  background: #fb7185;
+  box-shadow: 0 0 14px #f43f5e, 0 0 24px rgba(220, 38, 38, 0.82);
+  animation-duration: 2.7s;
+}
+
+/* Layer 6: 100% Uncropped Dual-Form Cutouts Anchored Flush (0px) to Deck Floor */
+.skin-home-deck .skin-home-deck__art {
+  position: relative;
+  inset: auto;
+  z-index: 2;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 410px;
+  margin: 0 auto;
+  padding: 0;
+  object-fit: contain;
+  object-position: center bottom;
+  filter:
+    drop-shadow(0 14px 28px rgba(10, 4, 5, 0.88))
+    drop-shadow(0 0 32px rgba(255, 184, 48, 0.52))
+    drop-shadow(0 0 54px rgba(244, 63, 94, 0.4));
+  transform-origin: center bottom;
+  animation: kb-cutout-breathe 3.6s ease-in-out infinite alternate;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__art {
+  max-height: 392px;
+  filter:
+    drop-shadow(0 12px 24px rgba(180, 83, 9, 0.24))
+    drop-shadow(0 0 24px rgba(251, 191, 36, 0.36));
+  animation: kb-cutout-float 3.8s ease-in-out infinite alternate;
+}
+
+.skin-home-deck .skin-home-deck__visual-foot {
+  left: 6px;
+  right: 6px;
+  bottom: 14px;
+  z-index: 4;
+}
+
+.skin-home-deck .skin-home-deck__lock,
+.skin-home-deck .skin-home-deck__ver {
+  border-color: rgba(255, 217, 102, 0.46);
+  background: rgba(24, 11, 14, 0.84);
+  color: #fff2cc;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.44);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__lock,
+.skin-home-deck[data-mode='light'] .skin-home-deck__ver {
+  border-color: rgba(217, 119, 6, 0.34);
+  background: rgba(255, 255, 255, 0.92);
+  color: #92400e;
+  box-shadow: 0 8px 18px rgba(180, 83, 9, 0.12);
+}
+
+.skin-home-deck .skin-home-deck__lock i {
+  background: #ffb830;
+  box-shadow: 0 0 10px #ffb830;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__lock i {
+  background: #dc2626;
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.56);
+}
+
+.skin-home-deck__seam {
+  background: var(--kb-beam);
+  background-size: 220% 100%;
+  box-shadow: 0 0 18px rgba(255, 184, 48, 0.64), 0 0 28px rgba(244, 63, 94, 0.44);
+  animation: kb-flow-x 2.4s linear infinite;
+}
+
+/* ---------- 7. VFX 5: GOLDEN FEATHER & SOLAR GARLAND SPOTLIGHT CAROUSEL ---------- */
+.home-spotlight {
+  position: relative;
+  border: 0;
+}
+
+.home-spotlight__art {
+  background: #1b0b0e;
+}
+
+.home-spotlight__art img {
+  animation: kb-hero-breathe 11s ease-in-out infinite alternate;
+}
+
+.home-spotlight__shade {
+  background:
+    linear-gradient(90deg, rgba(16, 7, 9, 0.92) 0%, rgba(34, 13, 16, 0.54) 54%, transparent 100%),
+    linear-gradient(0deg, rgba(15, 6, 8, 0.88) 0%, transparent 72%);
+}
+
+/* Top Hanging Clow Sun & Crimson Tassel Garland */
+.home-spotlight__lights {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 58px;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.94;
+  filter: drop-shadow(0 2px 10px rgba(255, 184, 48, 0.62));
+  animation: kb-garland-shimmer 4.4s ease-in-out infinite alternate;
+}
+
+.home-spotlight__title {
+  color: #ffffff;
+  text-shadow: 0 4px 22px rgba(24, 6, 8, 0.66);
+}
+
+.home-spotlight h1 {
+  font-size: clamp(26px, 3.5vw, 48px);
+}
+
+.home-spotlight__meta {
+  color: #fde6be;
+}
+
+.home-spotlight__synopsis {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: rgba(255, 249, 237, 0.9);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 58ch;
+}
+
+.home-spotlight__logo {
+  filter: drop-shadow(0 0 12px rgba(255, 184, 48, 0.34)) drop-shadow(0 4px 14px rgba(0, 0, 0, 0.68));
+}
+
+.home-spotlight__ornament {
+  right: 22px;
+  bottom: 66px;
+  width: min(24%, 228px);
+  opacity: 0.96;
+  filter: drop-shadow(0 0 18px rgba(255, 184, 48, 0.78)) drop-shadow(0 0 28px rgba(244, 63, 94, 0.48));
+  animation: kb-reticle-pulse 4s ease-in-out infinite alternate;
+}
+
+/* Fluttering Luminous Golden Angel Feathers (motion: "snow") */
+.home-spotlight__snow span {
+  opacity: 0.96;
+  animation: kb-feather-drift 7.2s linear var(--flake-delay) infinite;
+}
+
+.home-spotlight__snow img {
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 0 12px rgba(255, 217, 102, 0.94)) drop-shadow(0 0 8px rgba(249, 115, 22, 0.76));
+}
+
+.home-spotlight__open {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #dc2626 0%, #f97316 28%, #ffd966 50%, #f97316 72%, #dc2626 100%);
+  background-size: 200% 100%;
+  color: #240905;
+  border: 0;
+  box-shadow: none;
+  font-weight: 820;
+  letter-spacing: 0.04em;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+  animation: kb-flow-x 3.8s linear infinite;
+}
+
+.home-spotlight__open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--kb-foil-sheen);
+  transform: translateX(-140%);
+  animation: kb-auto-sheen 3.4s ease-in-out infinite;
+  transition: transform 420ms ease;
+}
+
+.home-spotlight__open:hover,
+.home-spotlight__open:active {
+  border: 0;
+  box-shadow: none;
+}
+
+.home-spotlight__open:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.08);
+}
+
+.home-spotlight__open:hover::after {
+  animation: none;
+  transform: translateX(140%);
+}
+
+.home-spotlight__switch {
+  background: rgba(24, 10, 12, 0.74);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  --n-border-color: rgba(255, 217, 102, 0.56);
+}
+
+.home-spotlight__dot::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 232, 184, 0.52);
+  transition: width 220ms ease, background 220ms ease, box-shadow 220ms ease;
+}
+
+.home-spotlight__dot[aria-current]::before {
+  width: 22px;
+  background: linear-gradient(90deg, #f43f5e, #ffd966);
+  box-shadow: 0 0 10px #ffb830;
+}
+
+/* ---------- 8. SHELVES, HOLOGRAPHIC CLOW CARD HOVER EFFECTS & BADGES ---------- */
+.n-shelf__head {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.n-shelf__title {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 780;
+  letter-spacing: -0.01em;
+}
+
+.n-shelf__title img {
+  width: 1.38em;
+  height: 1.38em;
+  margin-inline-end: 0.45em;
+  vertical-align: -0.22em;
+  filter: drop-shadow(0 0 12px rgba(255, 184, 48, 0.76));
+  animation: kb-crest-breathe 3.4s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .n-shelf__title img {
+  filter: drop-shadow(0 0 8px rgba(217, 119, 6, 0.48));
+}
+
+.n-shelf__title::after {
+  content: '';
+  flex: 1;
+  min-width: 24px;
+  height: 2px;
+  margin-left: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 184, 48, 0.84), rgba(244, 63, 94, 0.62) 44%, rgba(249, 115, 22, 0.36) 74%, transparent 100%);
+  background-size: 200% 100%;
+  animation: kb-flow-x 4.2s linear infinite;
+}
+
+:root[data-theme='light'] .n-shelf__title::after {
+  background: linear-gradient(90deg, rgba(217, 119, 6, 0.56), rgba(220, 38, 38, 0.4) 44%, rgba(251, 146, 60, 0.28) 74%, transparent 100%);
+}
+
+.n-shelf__all {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 217, 102, 0.4);
+  background: rgba(255, 184, 48, 0.12);
+  color: #fff2b8;
+  font-size: 12px;
+  font-weight: 660;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.n-shelf__all:hover {
+  border-color: #ffd966;
+  background: rgba(244, 63, 94, 0.24);
+  color: #ffffff;
+}
+
+:root[data-theme='light'] .n-shelf__all {
+  border-color: rgba(217, 119, 6, 0.34);
+  background: rgba(251, 191, 36, 0.14);
+  color: #b45309;
+}
+
+:root[data-theme='light'] .n-shelf__all:hover {
+  border-color: #d97706;
+  background: rgba(217, 119, 6, 0.18);
+  color: #78350f;
+}
+
+.n-shelf__nav {
+  background: rgba(28, 13, 16, 0.92);
+  color: #ffe899;
+  --n-border-color: rgba(255, 217, 102, 0.56);
+}
+
+:root[data-theme='light'] .n-shelf__nav {
+  background: rgba(255, 255, 255, 0.95);
+  color: #b45309;
+  --n-border-color: rgba(217, 119, 6, 0.4);
+}
+
+/* Media Item Cards: Native Squircle Drop-Shadow + Holographic Clow Gold Foil Sweep! */
+.n-card-item {
+  transition: filter 220ms ease;
+}
+
+.n-card-item__img {
+  position: relative;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.n-card-item__img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--kb-foil-sheen);
+  transform: translateX(-140%);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .n-card-item:hover {
+    filter: drop-shadow(0 18px 34px rgba(255, 184, 48, 0.46)) drop-shadow(0 0 22px rgba(244, 63, 94, 0.42));
+  }
+
+  :root[data-theme='light'] .n-card-item:hover {
+    filter: drop-shadow(0 16px 30px rgba(217, 119, 6, 0.28)) drop-shadow(0 0 18px rgba(220, 38, 38, 0.2));
+  }
+
+  .n-card-item:hover .n-card-item__img {
+    transform: translateY(-7px) scale(1.032);
+  }
+
+  .n-card-item:hover .n-card-item__img::after {
+    transform: translateX(140%);
+  }
+
+  .n-card-item:hover .n-card-item__title {
+    color: var(--accent);
+  }
+}
+
+.n-card-item__img > .n-card-item__cover-badge {
+  inset: 6px 6px auto auto;
+  width: 36px;
+  height: 36px;
+  opacity: 0.96;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.54)) drop-shadow(0 0 10px rgba(255, 184, 48, 0.56));
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), filter 260ms ease;
+}
+
+.n-card-item:hover .n-card-item__img > .n-card-item__cover-badge {
+  transform: scale(1.18) rotate(22deg);
+  filter: drop-shadow(0 0 16px rgba(255, 184, 48, 0.9));
+}
+
+.n-card-item__badge,
+.n-card-item__count {
+  background: linear-gradient(135deg, #ffd966, #f97316);
+  color: #240905;
+  font-weight: 780;
+}
+
+.n-card-item__badge {
+  box-shadow: 0 2px 12px rgba(255, 184, 48, 0.5);
+}
+
+:root[data-theme='light'] .n-card-item__badge,
+:root[data-theme='light'] .n-card-item__count {
+  background: linear-gradient(135deg, #f97316, #dc2626);
+  color: #ffffff;
+}
+
+.n-card-item__progress {
+  height: 4.5px;
+  border-radius: 999px;
+  background: rgba(20, 8, 10, 0.76);
+}
+
+.n-card-item__progress > span {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #dc2626 0%, #f97316 28%, #ffd966 54%, #fffbeb 72%, #dc2626 100%);
+  background-size: 200% 100%;
+  box-shadow: 0 0 14px rgba(255, 184, 48, 0.88), 0 0 18px rgba(244, 63, 94, 0.58);
+  animation: kb-flow-x 2s linear infinite;
+}
+
+/* Continuing Badge: Pulsing Radiant Solar Sun Emblem */
+.n-continuing-badge::before {
+  content: '☀';
+  font-size: 10px;
+  line-height: 1;
+  color: #ffd966;
+  text-shadow: 0 0 8px #ffb830;
+  animation: kb-sun-pulse 2s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .n-continuing-badge::before {
+  color: #dc2626;
+  text-shadow: none;
+}
+
+.n-media-badge,
+.n-card-item__rating,
+.n-card-item__resume-type {
+  corner-shape: superellipse(1.5);
+}
+
+/* Detail Rating Pill */
+.item--media-badges .item__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: rgba(255, 184, 48, 0.18);
+  border: 1px solid rgba(255, 217, 102, 0.6);
+  color: #fff2b8;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+:root[data-theme='light'] .item--media-badges .item__rating {
+  background: rgba(254, 243, 199, 0.96);
+  border-color: rgba(217, 119, 6, 0.48);
+  color: #92400e;
+}
+
+/* ---------- 9. HOME STATS VAULT & GRAND CERBERUS WINGED SUN FOOTER ---------- */
+.hstats-wrap {
+  padding-top: var(--sp-2);
+}
+
+.hstats-deck__head {
+  padding: 5px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 217, 102, 0.38);
+  background: rgba(28, 13, 16, 0.88);
+}
+
+:root[data-theme='light'] .hstats-deck__head {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(217, 119, 6, 0.3);
+}
+
+.hstats-deck__code {
+  color: #ffe899;
+}
+
+:root[data-theme='light'] .hstats-deck__code {
+  color: #b45309;
+}
+
+.hstats-deck__tags i {
+  border-radius: 999px;
+  padding: 2px 8px;
+  border-color: rgba(244, 63, 94, 0.46);
+  background: rgba(244, 63, 94, 0.14);
+  color: #fecdd3;
+}
+
+:root[data-theme='light'] .hstats-deck__tags i {
+  border-color: rgba(217, 119, 6, 0.34);
+  background: rgba(254, 243, 199, 0.9);
+  color: #92400e;
+}
+
+.hstats {
+  gap: 14px;
+}
+
+.hstats__tile {
+  width: 132px;
+  height: 86px;
+  gap: 2px;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(244, 63, 94, 0.22), transparent 64%),
+    rgba(30, 14, 18, 0.95);
+  --n-border-color: rgba(244, 63, 94, 0.48);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease;
+}
+
+.hstats__btn:nth-child(2) .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(255, 184, 48, 0.22), transparent 64%),
+    rgba(30, 14, 18, 0.95);
+  --n-border-color: rgba(255, 217, 102, 0.5);
+}
+
+.hstats__btn:nth-child(3) .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(249, 115, 22, 0.22), transparent 64%),
+    rgba(30, 14, 18, 0.95);
+  --n-border-color: rgba(251, 146, 60, 0.48);
+}
+
+:root[data-theme='light'] .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(220, 38, 38, 0.14), transparent 64%),
+    #ffffff;
+  --n-border-color: rgba(220, 38, 38, 0.34);
+}
+
+:root[data-theme='light'] .hstats__btn:nth-child(2) .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(245, 158, 11, 0.18), transparent 64%),
+    #ffffff;
+  --n-border-color: rgba(217, 119, 6, 0.38);
+}
+
+:root[data-theme='light'] .hstats__btn:nth-child(3) .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(234, 88, 12, 0.16), transparent 64%),
+    #ffffff;
+  --n-border-color: rgba(234, 88, 12, 0.36);
+}
+
+.hstats__btn:hover .hstats__tile {
+  transform: translateY(-6px) scale(1.04);
+  filter: drop-shadow(0 12px 24px rgba(255, 184, 48, 0.34));
+}
+
+.hstats__tile img {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 2px;
+  filter: drop-shadow(0 0 8px rgba(255, 184, 48, 0.48));
+  animation: kb-crest-breathe 3.4s ease-in-out infinite;
+}
+
+.hstats__btn:nth-child(1) .hstats__tile strong { color: #fda4af; }
+.hstats__btn:nth-child(2) .hstats__tile strong { color: #ffe899; }
+.hstats__btn:nth-child(3) .hstats__tile strong { color: #fdba74; }
+
+:root[data-theme='light'] .hstats__btn:nth-child(1) .hstats__tile strong { color: #dc2626; }
+:root[data-theme='light'] .hstats__btn:nth-child(2) .hstats__tile strong { color: #d97706; }
+:root[data-theme='light'] .hstats__btn:nth-child(3) .hstats__tile strong { color: #ea580c; }
+
+.skin-footer {
+  margin-top: var(--sp-6);
+  padding: 6px 0 var(--sp-3);
+}
+
+.skin-footer img {
+  height: 70px;
+  filter: drop-shadow(0 0 18px rgba(255, 184, 48, 0.56)) drop-shadow(0 0 28px rgba(244, 63, 94, 0.32));
+  animation: kb-crest-breathe 4.2s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .skin-footer img {
+  filter: drop-shadow(0 4px 12px rgba(180, 83, 9, 0.24));
+}
+
+/* ---------- 10. VFX 6: GLOBAL BUTTONS, 360° SOLAR SUN SEAL SWITCH & INPUTS ---------- */
+.n-btn--primary {
+  background-size: 200% 100%;
+  animation: kb-flow-x 4s linear infinite;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+}
+
+.n-btn--primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 8px 22px rgba(255, 184, 48, 0.48)) brightness(1.06);
+}
+
+.n-btn--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--kb-foil-sheen);
+  transform: translateX(-140%);
+  animation: kb-auto-sheen 4s ease-in-out infinite;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.n-btn--primary:hover:not(:disabled)::after {
+  animation: none;
+  transform: translateX(140%);
+}
+
+/* Signature 360° Rotating Clow Sun Seal Toggle Switch */
+.n-switch {
+  background: linear-gradient(135deg, #33191d, #482128);
+  --n-border-color: rgba(255, 217, 102, 0.48);
+}
+
+:root[data-theme='light'] .n-switch {
+  background: #f5dfb8;
+  --n-border-color: rgba(217, 119, 6, 0.38);
+}
+
+.n-switch.is-on {
+  background: linear-gradient(90deg, #dc2626 0%, #f97316 30%, #ffd966 56%, #f97316 80%, #dc2626 100%);
+  background-size: 200% 100%;
+  animation: kb-flow-x 2.6s linear infinite;
+}
+
+:root[data-theme='light'] .n-switch.is-on {
+  background: linear-gradient(90deg, #dc2626 0%, #ea580c 30%, #f59e0b 54%, #ea580c 78%, #dc2626 100%);
+  background-size: 200% 100%;
+  animation: kb-flow-x 2.8s linear infinite;
+}
+
+.n-switch__knob {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 38% 34%, #fffbeb, #fde68a);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), background 240ms ease, box-shadow 240ms ease;
+}
+
+.n-switch__knob::after {
+  content: '';
+  width: 84%;
+  height: 84%;
+  border-radius: 50%;
+  background: skin-asset("crest-sun-seal.svg") center / contain no-repeat;
+  opacity: 0.48;
+  filter: grayscale(0.7);
+  transition: opacity 260ms ease, filter 260ms ease;
+}
+
+.n-switch.is-on .n-switch__knob {
+  background: #22090b;
+  transform: translateX(calc(var(--sw-w) - var(--sw-h))) rotate(360deg);
+  box-shadow: 0 0 18px rgba(255, 184, 48, 0.96), 0 0 10px rgba(244, 63, 94, 0.84);
+}
+
+:root[data-theme='light'] .n-switch.is-on .n-switch__knob {
+  background: #fffdf7;
+  box-shadow: 0 2px 12px rgba(217, 119, 6, 0.48), 0 0 14px rgba(220, 38, 38, 0.42);
+}
+
+.n-switch.is-on .n-switch__knob::after {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(255, 184, 48, 0.8));
+  animation: kb-spin-cw 8s linear infinite;
+}
+
+/* Inputs & Search Box */
+.n-input,
+.search__box {
+  background: rgba(28, 14, 18, 0.94);
+  --n-border-color: rgba(255, 184, 48, 0.34);
+}
+
+:root[data-theme='light'] .n-input,
+:root[data-theme='light'] .search__box {
+  background: #ffffff;
+  --n-border-color: rgba(217, 119, 6, 0.3);
+}
+
+.n-input:focus-within,
+.search__box:focus-within {
+  --n-border-color: #ffd966;
+  background: rgba(40, 19, 24, 0.96);
+}
+
+:root[data-theme='light'] .n-input:focus-within,
+:root[data-theme='light'] .search__box:focus-within {
+  --n-border-color: #d97706;
+  background: #ffffff;
+}
+
+.n-input__el,
+.search__input {
+  caret-color: var(--accent);
+}
+
+.search__chip {
+  background: rgba(255, 184, 48, 0.14);
+  --n-border-color: rgba(255, 217, 102, 0.34);
+  color: var(--text);
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.search__chip:hover {
+  background: rgba(244, 63, 94, 0.22);
+  transform: translateY(-1px);
+}
+
+.search__function {
+  border-color: rgba(255, 184, 48, 0.32);
+  background: rgba(28, 14, 18, 0.86);
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.search__function:hover {
+  border-color: var(--accent);
+  background: rgba(44, 22, 26, 0.96);
+  transform: translateY(-1px);
+}
+
+:root[data-theme='light'] .search__function {
+  background: #ffffff;
+  border-color: rgba(217, 119, 6, 0.26);
+}
+
+:root[data-theme='light'] .search__function:hover {
+  background: #fff7e6;
+}
+
+/* ---------- 11. ITEM DETAIL CINEMA & FRAMELESS LIBRARY TOOLBAR ---------- */
+.item-back,
+.lib__back {
+  background: rgba(26, 11, 14, 0.86);
+  color: #fff9ed;
+  --n-border-color: rgba(255, 217, 102, 0.56);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+}
+
+.item-back:hover:not(:disabled),
+.lib__back:hover:not(:disabled) {
+  background: rgba(48, 20, 24, 0.96);
+  color: #ffe899;
+  --n-border-color: #ffd966;
+}
+
+:root[data-theme='light'] .item-back,
+:root[data-theme='light'] .lib__back {
+  background: rgba(255, 255, 255, 0.92);
+  color: #92400e;
+  --n-border-color: rgba(217, 119, 6, 0.42);
+}
+
+:root[data-theme='light'] .item-back:hover:not(:disabled),
+:root[data-theme='light'] .lib__back:hover:not(:disabled) {
+  background: #fff7e6;
+  color: #b45309;
+  --n-border-color: #d97706;
+}
+
+.item__backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 4px, rgba(255, 184, 48, 0.03) 4px 5px),
+    radial-gradient(ellipse 80% 50% at 80% 10%, rgba(255, 184, 48, 0.16), transparent 62%);
+}
+
+.item__poster {
+  box-shadow: none;
+}
+
+.mi__ver {
+  border-color: rgba(255, 184, 48, 0.34);
+  background: rgba(30, 14, 18, 0.9);
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+:root[data-theme='light'] .mi__ver {
+  background: #ffffff;
+  border-color: rgba(217, 119, 6, 0.28);
+}
+
+.mi__ver:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 217, 102, 0.62);
+}
+
+.mi__ver.is-active {
+  border-color: #ffd966;
+  box-shadow: 0 0 0 1px #ffd966 inset, 0 0 18px rgba(255, 184, 48, 0.26);
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.18), rgba(255, 184, 48, 0.16));
+}
+
+:root[data-theme='light'] .mi__ver.is-active {
+  border-color: #d97706;
+  box-shadow: 0 0 0 1px #d97706 inset, 0 8px 20px rgba(217, 119, 6, 0.16);
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.78), rgba(254, 226, 226, 0.6));
+}
+
+.n-person__img {
+  box-shadow: 0 0 0 2px rgba(255, 217, 102, 0.4);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.n-person:hover .n-person__img {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 2.5px #ffd966, 0 0 16px rgba(244, 63, 94, 0.5);
+}
+
+:root[data-theme='light'] .n-person__img {
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.34);
+}
+
+:root[data-theme='light'] .n-person:hover .n-person__img {
+  box-shadow: 0 0 0 2.5px #d97706, 0 6px 16px rgba(217, 119, 6, 0.28);
+}
+
+/* Clean Frameless Sticky Library Toolbar */
+.lib__bar {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.lib__select-bar {
+  background: rgba(30, 14, 18, 0.95);
+  --n-border-color: rgba(255, 217, 102, 0.58);
+}
+
+:root[data-theme='light'] .lib__select-bar {
+  background: rgba(255, 255, 255, 0.96);
+  --n-border-color: rgba(217, 119, 6, 0.5);
+}
+
+.lib__check.is-checked {
+  background: linear-gradient(135deg, #ffb830, #dc2626);
+  border-color: #fffbeb;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 184, 48, 0.56);
+}
+
+/* ---------- 12. DASHBOARD HERO, SOLAR FLAME OSCILLOSCOPE, KERO SWEETS EMPTY STATE & DIALOGS ---------- */
+.skin-dash-hero {
+  border-radius: 26px;
+  corner-shape: superellipse(1.6);
+  min-height: 234px;
+  border: 1px solid rgba(255, 217, 102, 0.46);
+  background: #1a0b0e;
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.56);
+}
+
+.skin-dash-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 3;
+  background: var(--kb-ribbon-bar);
+  animation: kb-stripe-scroll 9.5s linear infinite;
+}
+
+.skin-dash-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  z-index: 3;
+  background: var(--kb-beam);
+  background-size: 220% 100%;
+  box-shadow: 0 0 14px rgba(255, 184, 48, 0.62);
+  animation: kb-flow-x 2.8s linear infinite;
+}
+
+.skin-dash-hero[data-hero-mode='light'] {
+  background: #fff7e6;
+  border-color: rgba(217, 119, 6, 0.34);
+  box-shadow: 0 18px 44px rgba(180, 83, 9, 0.12);
+}
+
+.skin-dash-hero__art img {
+  object-position: 80% 34%;
+  animation: kb-hero-breathe 12s ease-in-out infinite alternate;
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__art img {
+  object-position: 80% 42%;
+}
+
+.skin-dash-hero__scrim {
+  background: linear-gradient(90deg, rgba(16, 7, 9, 0.96) 0%, rgba(28, 12, 15, 0.88) 38%, rgba(28, 12, 15, 0.3) 64%, transparent 100%);
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__scrim {
+  background: linear-gradient(90deg, rgba(255, 251, 242, 0.96) 0%, rgba(255, 251, 242, 0.86) 40%, rgba(255, 251, 242, 0.24) 66%, transparent 100%);
+}
+
+.skin-dash-hero__kicker {
+  color: #ffd966;
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__kicker {
+  color: #b45309;
+}
+
+.skin-dash-hero__badge {
+  border-radius: 999px;
+  border-color: rgba(255, 217, 102, 0.54);
+  background: rgba(255, 184, 48, 0.16);
+  color: #fff2b8;
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__badge {
+  border-color: rgba(217, 119, 6, 0.4);
+  background: rgba(254, 243, 199, 0.9);
+  color: #92400e;
+}
+
+.skin-dash-hero__orbit span:first-child {
+  border-color: rgba(255, 184, 48, 0.46);
+}
+
+.skin-dash-hero__orbit span:last-child {
+  border-color: transparent rgba(244, 63, 94, 0.56) transparent rgba(255, 217, 102, 0.5);
+}
+
+.skin-dash-hero__sparks i {
+  width: 5px;
+  height: 5px;
+  border-radius: 1.5px;
+  background: #ffd966;
+  box-shadow: 0 0 10px #f97316;
+}
+
+/* Admin Cards & Stat Pods */
+.n-card {
+  position: relative;
+  background:
+    radial-gradient(ellipse 70% 45% at 100% 0%, rgba(255, 184, 48, 0.12), transparent 60%),
+    rgba(30, 14, 18, 0.95);
+  --n-border-color: rgba(255, 217, 102, 0.3);
+}
+
+:root[data-theme='light'] .n-card {
+  background:
+    radial-gradient(ellipse 70% 45% at 100% 0%, rgba(251, 191, 36, 0.1), transparent 60%),
+    rgba(255, 255, 255, 0.97);
+  --n-border-color: rgba(217, 119, 6, 0.24);
+}
+
+.adm-stat {
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 70% at 100% 0%, rgba(244, 63, 94, 0.14), transparent 62%),
+    rgba(32, 15, 19, 0.96);
+  --n-border-color: rgba(255, 217, 102, 0.36);
+  transition: transform 200ms ease, background 200ms ease;
+}
+
+.adm-stat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3.5px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #ffd966, #f97316, #f43f5e, #ffd966);
+  background-size: 100% 240%;
+  box-shadow: 0 0 12px rgba(255, 184, 48, 0.56);
+  animation: kb-flow-y 2.6s linear infinite;
+}
+
+.adm-stat:nth-child(2n)::before {
+  background: linear-gradient(180deg, #fb7185, #dc2626, #ffb830, #fb7185);
+  background-size: 100% 240%;
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.52);
+}
+
+:root[data-theme='light'] .adm-stat {
+  background: rgba(255, 255, 255, 0.97);
+  --n-border-color: rgba(217, 119, 6, 0.26);
+}
+
+.adm-stat-link:hover .adm-stat,
+.adm-stat:hover {
+  --n-border-color: rgba(255, 217, 102, 0.74);
+  transform: translateY(-2px);
+}
+
+:root[data-theme='light'] .adm-stat-link:hover .adm-stat,
+:root[data-theme='light'] .adm-stat:hover {
+  --n-border-color: rgba(217, 119, 6, 0.6);
+}
+
+.adm-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 184, 48, 0.16);
+}
+
+.adm-bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #dc2626, #f97316, #ffd966);
+  box-shadow: 0 0 10px rgba(255, 184, 48, 0.58);
+}
+
+/* Solar Flame Memory Oscilloscope */
+.memchart__grid {
+  border-top-style: dashed;
+  border-top-color: rgba(255, 217, 102, 0.24);
+}
+
+.memchart__area {
+  fill: rgba(255, 184, 48, 0.18);
+}
+
+.memchart__rss {
+  stroke: #ffb830;
+  stroke-width: 2.8;
+  filter: drop-shadow(0 0 10px rgba(255, 184, 48, 0.94)) drop-shadow(0 0 20px rgba(244, 63, 94, 0.6));
+  animation: kb-osc-pulse 2.1s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .memchart__grid {
+  border-top-color: rgba(217, 119, 6, 0.22);
+}
+
+:root[data-theme='light'] .memchart__area {
+  fill: rgba(217, 119, 6, 0.14);
+}
+
+:root[data-theme='light'] .memchart__rss {
+  stroke: #dc2626;
+  filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.36));
+  animation: none;
+}
+
+.memchart__limit {
+  stroke: #f43f5e;
+}
+
+.memchart__tip {
+  background: rgba(26, 11, 14, 0.96);
+  --n-border-color: rgba(255, 217, 102, 0.6);
+}
+
+:root[data-theme='light'] .memchart__tip {
+  background: rgba(255, 255, 255, 0.97);
+  --n-border-color: rgba(217, 119, 6, 0.46);
+}
+
+/* Empty State: Kero-chan Gaming with Takoyaki, Caramel Pudding & Clow Book */
+.skin-empty {
+  position: relative;
+  border-radius: 24px;
+  corner-shape: superellipse(1.6);
+  border: 1.5px dashed rgba(255, 217, 102, 0.48);
+  background:
+    radial-gradient(ellipse 65% 60% at 50% 42%, rgba(255, 184, 48, 0.16), transparent 68%),
+    rgba(28, 13, 16, 0.84);
+  overflow: hidden;
+  gap: 12px;
+}
+
+:root[data-theme='light'] .skin-empty {
+  background:
+    radial-gradient(ellipse 65% 60% at 50% 42%, rgba(251, 191, 36, 0.14), transparent 68%),
+    rgba(255, 255, 255, 0.94);
+  border-color: rgba(217, 119, 6, 0.4);
+}
+
+.skin-empty__art {
+  width: min(388px, 80vw);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 18px;
+  corner-shape: superellipse(1.6);
+  border: 1.5px solid rgba(255, 217, 102, 0.56);
+  opacity: 0.98;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 26px rgba(255, 184, 48, 0.24);
+  animation: kb-empty-float 5.2s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .skin-empty__art {
+  border-color: rgba(217, 119, 6, 0.46);
+  box-shadow: 0 14px 34px rgba(180, 83, 9, 0.18);
+}
+
+.skin-empty__title {
+  color: #ffe899;
+  letter-spacing: 0.12em;
+  font-size: 14px;
+}
+
+:root[data-theme='light'] .skin-empty__title {
+  color: #b45309;
+}
+
+/* Dialogs, Spinners, Badges & Store Rows */
+.n-dialog {
+  background: rgba(12, 4, 6, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+:root[data-theme='light'] .n-dialog {
+  background: rgba(48, 24, 10, 0.52);
+}
+
+.n-dialog__panel {
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(255, 184, 48, 0.18), transparent 64%),
+    rgba(28, 13, 16, 0.97);
+  --n-border-color: rgba(255, 217, 102, 0.5);
+}
+
+.n-dialog__panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #dc2626, #ffb830, #fff4c2, #f97316);
+}
+
+:root[data-theme='light'] .n-dialog__panel {
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(251, 191, 36, 0.14), transparent 64%),
+    #ffffff;
+  --n-border-color: rgba(217, 119, 6, 0.38);
+}
+
+.n-spinner {
+  color: var(--accent);
+  filter: drop-shadow(0 0 8px rgba(255, 184, 48, 0.62));
+}
+
+.n-badge--accent {
+  background: rgba(255, 184, 48, 0.18);
+  color: #fff2b8;
+}
+
+:root[data-theme='light'] .n-badge--accent {
+  background: rgba(217, 119, 6, 0.12);
+  color: #b45309;
+}
+
+.skin-feature,
+.skin-list__row,
+.skin-list__empty {
+  --n-border-color: rgba(255, 217, 102, 0.38);
+}
+
+:root[data-theme='light'] .skin-feature,
+:root[data-theme='light'] .skin-list__row,
+:root[data-theme='light'] .skin-list__empty {
+  --n-border-color: rgba(217, 119, 6, 0.3);
+}
+
+/* ---------- 13. MOBILE TABBAR & RESPONSIVE POLISH ---------- */
+@media (max-width: 900px) {
+  .tabbar {
+    border-radius: 22px 22px 0 0;
+    corner-shape: superellipse(1.6);
+    background: rgba(24, 11, 14, 0.95);
+    border-top: 1px solid rgba(255, 217, 102, 0.38);
+    box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.5);
+  }
+
+  :root[data-theme='light'] .tabbar {
+    background: rgba(255, 252, 245, 0.95);
+    border-top-color: rgba(217, 119, 6, 0.26);
+    box-shadow: 0 -8px 24px rgba(180, 83, 9, 0.1);
+  }
+
+  .tabbar__item {
+    position: relative;
+  }
+
+  .tabbar__item.is-active {
+    color: #ffb830;
+  }
+
+  :root[data-theme='light'] .tabbar__item.is-active {
+    color: #dc2626;
+  }
+
+  .tabbar__item.is-active::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 22%;
+    right: 22%;
+    height: 2.5px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, #f43f5e, #ffd966);
+    box-shadow: 0 0 10px rgba(255, 184, 48, 0.72);
+  }
+
+  .lib__bar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .lib__sort {
+    min-width: 118px;
+    flex: 1 1 124px;
+    max-width: none;
+  }
+
+  .home-spotlight__ornament {
+    width: 136px;
+    right: 10px;
+    bottom: 58px;
+    opacity: 0.64;
+  }
+}
+
+@media (max-width: 1080px) {
+  .skin-home-deck .skin-home-deck__visual {
+    margin: 0;
+    min-height: 266px;
+  }
+
+  .skin-home-deck .skin-home-deck__visual::before {
+    inset: -24px -16px -8px -16px;
+  }
+
+  .skin-home-deck .skin-home-deck__veil {
+    top: 50%;
+    left: 50%;
+    inset: auto;
+    width: 316px;
+    height: 316px;
+    margin-top: -158px;
+    margin-left: -158px;
+    background-size: 300px 300px, auto;
+    background-position: center, center;
+  }
+
+  .skin-home-deck .skin-home-deck__visual::after {
+    width: 214px;
+    height: 214px;
+  }
+
+  .skin-home-deck .skin-home-deck__art {
+    max-height: 286px;
+  }
+
+  .skin-home-deck .skin-home-deck__radar {
+    width: 236px;
+    height: 236px;
+  }
+}
+
+@media (max-width: 640px) {
+  .skin-hud-bar {
+    padding: 6px 12px;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .skin-hud-bar__left {
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .skin-home-deck__inner {
+    gap: 14px;
+    padding: 16px 14px 16px;
+  }
+
+  .skin-home-deck .skin-home-deck__visual {
+    order: -1;
+    margin: -4px 0 2px;
+    min-height: 252px;
+    border-bottom: 1.5px solid rgba(255, 217, 102, 0.34);
+  }
+
+  .skin-home-deck[data-mode='light'] .skin-home-deck__visual {
+    border-bottom-color: rgba(217, 119, 6, 0.26);
+  }
+
+  .skin-home-deck .skin-home-deck__art {
+    max-height: 268px;
+  }
+
+  .skin-home-deck .skin-home-deck__radar {
+    width: 220px;
+    height: 220px;
+  }
+
+  .skin-home-deck .skin-home-deck__visual-foot {
+    bottom: 4px;
+  }
+
+  .skin-pod {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  .skin-boot__reticle {
+    width: 192px;
+    height: 192px;
+  }
+
+  .skin-boot__emblem {
+    width: 184px;
+    height: 132px;
+  }
+
+  .skin-boot__code {
+    font-size: 11px;
+    padding: 6px 14px;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* ---------- 14. KEYFRAMES & REDUCED MOTION ACCESSIBILITY ---------- */
+@keyframes kb-spin-cw {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes kb-spin-ccw {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes kb-flow-x {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes kb-flow-y {
+  0% { background-position: 50% 0%; }
+  100% { background-position: 50% 240%; }
+}
+
+@keyframes kb-stripe-scroll {
+  0% { background-position: 0 0; }
+  100% { background-position: 220.62px 0; }
+}
+
+@keyframes kb-ambient-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.78; }
+  100% { transform: translate3d(-2%, 2.5%, 0) scale(1.08); opacity: 1; }
+}
+
+@keyframes kb-flame-stream {
+  0% { transform: translateY(-46px); }
+  100% { transform: translateY(46px); }
+}
+
+@keyframes kb-core-flare {
+  0% { opacity: 0.62; }
+  100% { opacity: 1; }
+}
+
+@keyframes kb-seal-surge {
+  0% { transform: scale(0.96); }
+  100% { transform: scale(1.04); }
+}
+
+@keyframes kb-magic-orbit-a {
+  0% { transform: rotateX(62deg) rotateY(-16deg) rotateZ(0deg); }
+  100% { transform: rotateX(62deg) rotateY(-16deg) rotateZ(360deg); }
+}
+
+@keyframes kb-magic-orbit-b {
+  0% { transform: rotateX(56deg) rotateY(22deg) rotateZ(0deg); }
+  100% { transform: rotateX(56deg) rotateY(22deg) rotateZ(360deg); }
+}
+
+@keyframes kb-seal-flash {
+  0% {
+    transform: scale(0.97);
+    filter: drop-shadow(0 0 18px rgba(255, 217, 102, 0.76)) drop-shadow(0 0 34px rgba(244, 63, 94, 0.5));
+  }
+  100% {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 34px rgba(255, 244, 194, 0.96)) drop-shadow(0 0 58px rgba(244, 63, 94, 0.82));
+  }
+}
+
+@keyframes kb-crest-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes kb-sun-pulse {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50% { opacity: 0.64; transform: scale(1.26) rotate(45deg); }
+}
+
+@keyframes kb-sonar-dot {
+  0% { box-shadow: 0 0 0 0 rgba(255, 184, 48, 0.78); transform: scale(1); }
+  70% { box-shadow: 0 0 0 8px rgba(255, 184, 48, 0); transform: scale(1.12); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 184, 48, 0); transform: scale(1); }
+}
+
+@keyframes kb-scan-vertical {
+  0% { transform: translateY(-42%); opacity: 0; }
+  20%, 80% { opacity: 0.9; }
+  100% { transform: translateY(42%); opacity: 0; }
+}
+
+@keyframes kb-feathered-scan {
+  0% { transform: translateY(-56%); opacity: 0; }
+  18%, 82% { opacity: 0.9; }
+  100% { transform: translateY(56%); opacity: 0; }
+}
+
+@keyframes kb-aura-pulse {
+  0% { transform: scale(0.95); opacity: 0.78; }
+  100% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes kb-cutout-float {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.022); }
+}
+
+@keyframes kb-cutout-breathe {
+  0% {
+    transform: scale(1);
+    filter:
+      drop-shadow(0 14px 26px rgba(10, 4, 5, 0.84))
+      drop-shadow(0 0 24px rgba(255, 184, 48, 0.4))
+      drop-shadow(0 0 38px rgba(244, 63, 94, 0.28));
+  }
+  100% {
+    transform: scale(1.024);
+    filter:
+      drop-shadow(0 16px 30px rgba(10, 4, 5, 0.92))
+      drop-shadow(0 0 38px rgba(255, 217, 102, 0.68))
+      drop-shadow(0 0 58px rgba(244, 63, 94, 0.48));
+  }
+}
+
+@keyframes kb-canopy-shimmer {
+  0% { opacity: 0.88; }
+  100% { opacity: 1; }
+}
+
+@keyframes kb-beam-breathe {
+  0% { opacity: 0.72; }
+  100% { opacity: 1; }
+}
+
+@keyframes kb-breeze-drift {
+  0% { transform: translate3d(-10px, -6px, 0); }
+  50% { transform: translate3d(8px, 6px, 0); }
+  100% { transform: translate3d(14px, -4px, 0); }
+}
+
+@keyframes kb-sparkle-rise {
+  0% { transform: translateY(0) rotate(45deg) scale(0.6); opacity: 0; }
+  20% { opacity: 0.96; }
+  80% { opacity: 0.74; }
+  100% { transform: translateY(-320px) rotate(225deg) scale(1.15); opacity: 0; }
+}
+
+@keyframes kb-feather-drift {
+  0% { transform: translate(0, 0) rotate(-18deg) scale(0.84); opacity: 0; }
+  14% { opacity: 0.96; }
+  50% { transform: translate(36px, 240px) rotate(110deg) scale(1.06); }
+  85% { opacity: 0.78; }
+  100% { transform: translate(58px, 490px) rotate(245deg) scale(0.92); opacity: 0; }
+}
+
+@keyframes kb-garland-shimmer {
+  0% { opacity: 0.84; filter: drop-shadow(0 2px 8px rgba(255, 184, 48, 0.46)); }
+  100% { opacity: 1; filter: drop-shadow(0 2px 14px rgba(244, 63, 94, 0.7)); }
+}
+
+@keyframes kb-diamond-pulse {
+  0%, 100% { transform: rotate(45deg) scale(1); opacity: 0.68; }
+  50% { transform: rotate(45deg) scale(1.4); opacity: 1; }
+}
+
+@keyframes kb-reticle-pulse {
+  0% { transform: scale(0.96) rotate(-4deg); opacity: 0.78; }
+  100% { transform: scale(1.05) rotate(6deg); opacity: 0.98; }
+}
+
+@keyframes kb-auto-sheen {
+  0%, 74% { transform: translateX(-140%); }
+  100% { transform: translateX(140%); }
+}
+
+@keyframes kb-osc-pulse {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(255, 184, 48, 0.68)); }
+  50% { filter: drop-shadow(0 0 14px rgba(244, 63, 94, 0.98)); }
+}
+
+@keyframes kb-hero-breathe {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.055); }
+}
+
+@keyframes kb-empty-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes kb-solar-aura {
+  0% { transform: translate(-50%, -50%) scale(0.94); opacity: 0.74; }
+  100% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.96; }
+}
+
+@keyframes kb-wave-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-1280px); }
+}
+
+@keyframes kb-sunburst-spin {
+  0% { transform: rotate(0deg) scale(0.98); opacity: 0.88; }
+  50% { transform: rotate(180deg) scale(1.05); opacity: 1; }
+  100% { transform: rotate(360deg) scale(0.98); opacity: 0.88; }
+}
+
+@keyframes kb-shockwave-ring {
+  0% { transform: translate(-50%, -50%) scale(0.48); opacity: 0.86; }
+  70% { opacity: 0.36; }
+  100% { transform: translate(-50%, -50%) scale(1.42); opacity: 0; }
+}
+
+@keyframes kb-card-glow-breathe {
+  0% {
+    filter:
+      drop-shadow(0 26px 60px rgba(0, 0, 0, 0.7))
+      drop-shadow(0 0 24px rgba(255, 184, 48, 0.2));
+  }
+  100% {
+    filter:
+      drop-shadow(0 30px 70px rgba(0, 0, 0, 0.78))
+      drop-shadow(0 0 42px rgba(244, 63, 94, 0.34));
+  }
+}
+
+@keyframes kb-card-glow-breathe-light {
+  0% {
+    filter:
+      drop-shadow(0 22px 48px rgba(180, 83, 9, 0.14))
+      drop-shadow(0 0 20px rgba(251, 191, 36, 0.16));
+  }
+  100% {
+    filter:
+      drop-shadow(0 26px 58px rgba(180, 83, 9, 0.2))
+      drop-shadow(0 0 34px rgba(244, 63, 94, 0.22));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell::before,
+  .shell::after,
+  .skin-boot__curtain::before,
+  .skin-boot__curtain::after,
+  .skin-boot__reticle,
+  .skin-boot__reticle::before,
+  .skin-boot__reticle::after,
+  .skin-boot__ring--outer,
+  .skin-boot__ring--inner,
+  .skin-boot__emblem,
+  .skin-boot__bar > i,
+  .skin-split-auth__orb--a,
+  .skin-split-auth__visual::before,
+  .skin-split-auth__visual::after,
+  .skin-split-auth__gyro,
+  .skin-split-auth__hud,
+  .skin-split-auth__art,
+  .skin-split-auth__sparks i,
+  .skin-split-auth__slot,
+  .skin-split-auth__slot .auth-card::before,
+  .skin-split-auth__slot .auth-card__title::after,
+  .skin-split-auth__slot .auth-card__title .n-brand,
+  .skin-split-auth__slot .auth-card__title .n-brand::before,
+  .skin-split-auth__slot .auth-card__title > span:last-child::before,
+  .skin-hud-bar::after,
+  .skin-hud-bar__pulse,
+  .skin-side-head::before,
+  .skin-side-head::after,
+  .skin-side-head__art,
+  .side__item.is-active::before,
+  .side__item.is-active::after,
+  .skin-side-foot__bar > i,
+  .skin-home-deck::before,
+  .skin-home-deck__crest,
+  .skin-home-deck__crest::before,
+  .skin-home-deck__title,
+  .skin-home-deck__seam,
+  .skin-pod::before,
+  .skin-pod::after,
+  .skin-pod__bar > i,
+  .skin-home-deck .skin-home-deck__visual::before,
+  .skin-home-deck .skin-home-deck__visual::after,
+  .skin-home-deck .skin-home-deck__veil,
+  .skin-home-deck .skin-home-deck__radar,
+  .skin-home-deck .skin-home-deck__scan,
+  .skin-home-deck .skin-home-deck__sparks i,
+  .skin-home-deck .skin-home-deck__art,
+  .home-spotlight__art img,
+  .home-spotlight__lights,
+  .home-spotlight__ornament,
+  .home-spotlight__snow span,
+  .home-spotlight__open,
+  .home-spotlight__open::after,
+  .n-shelf__title img,
+  .n-shelf__title::after,
+  .n-card-item__progress > span,
+  .n-continuing-badge::before,
+  .hstats__tile img,
+  .skin-footer img,
+  .n-btn--primary,
+  .n-btn--primary::after,
+  .n-switch.is-on,
+  .n-switch.is-on .n-switch__knob::after,
+  .skin-dash-hero::before,
+  .skin-dash-hero::after,
+  .skin-dash-hero__art img,
+  .adm-stat::before,
+  .memchart__rss,
+  .skin-empty__art {
+    animation: none !important;
+  }
+}

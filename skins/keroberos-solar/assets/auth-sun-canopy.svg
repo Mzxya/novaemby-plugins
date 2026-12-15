@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="canGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="48%" stop-color="#FFB830"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="tasselRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#991B1B"/>
+    </linearGradient>
+  </defs>
+  <!-- Sweeping Art-Nouveau Golden Filigree Swag on Upper-Left -->
+  <path d="M-10,118 C85,112 162,72 246,38 C340,0 448,38 566,56 C650,68 724,38 796,12" fill="none" stroke="url(#canGold)" stroke-width="1.8" opacity="0.86"/>
+  <path d="M26,0 C42,64 114,94 218,86 C318,78 416,32 528,28 C610,25 686,44 748,26" fill="none" stroke="#FFF4C2" stroke-width="1.1" stroke-dasharray="5 5" opacity="0.68"/>
+  <!-- Hanging Clow Solar Medallions & Crimson Tassels -->
+  <line x1="112" y1="22" x2="112" y2="68" stroke="#FFD966" stroke-width="1.2" opacity="0.8"/>
+  <path d="M110.23,76.16 L112.00,66.00 L113.77,76.16 Z M119.64,79.55 L129.32,76.00 L121.41,82.61 Z M121.41,89.39 L129.32,96.00 L119.64,92.45 Z M113.77,95.84 L112.00,106.00 L110.23,95.84 Z M104.36,92.45 L94.68,96.00 L102.59,89.39 Z M102.59,82.61 L94.68,76.00 L104.36,79.55 Z" fill="#FFB830" opacity="0.92"/>
+  <circle cx="112" cy="86" r="10.5" fill="#7F1D1D" stroke="#FFF4C2" stroke-width="1.5"/>
+  <circle cx="112" cy="86" r="4.2" fill="#FB7185"/>
+  <path d="M108,98 L112,120 L116,98 Z" fill="url(#tasselRed)" opacity="0.9"/>
+
+  <line x1="252" y1="36" x2="252" y2="122" stroke="#FFD966" stroke-width="1.1" opacity="0.72"/>
+  <path d="M252.00,120.00 L253.34,128.77 L257.30,126.70 L255.23,130.66 L264.00,132.00 L255.23,133.34 L257.30,137.30 L253.34,135.23 L252.00,144.00 L250.66,135.23 L246.70,137.30 L248.77,133.34 L240.00,132.00 L248.77,130.66 L246.70,126.70 L250.66,128.77 Z" fill="#FFF4C2" stroke="#D97706" stroke-width="0.8"/>
+  <path d="M249,144 L252,160 L255,144 Z" fill="url(#tasselRed)" opacity="0.84"/>
+
+  <line x1="398" y1="24" x2="398" y2="94" stroke="#FFD966" stroke-width="1.1" opacity="0.74"/>
+  <path d="M398.00,91.00 L400.12,99.88 L409.00,102.00 L400.12,104.12 L398.00,113.00 L395.88,104.12 L387.00,102.00 L395.88,99.88 Z" fill="#FFD966"/>
+  <circle cx="398" cy="102" r="3" fill="#FFFBEB"/>
+
+  <line x1="546" y1="52" x2="546" y2="132" stroke="#FFD966" stroke-width="1.0" opacity="0.66"/>
+  <path d="M546.00,130.00 L547.98,138.02 L556.00,140.00 L547.98,141.98 L546.00,150.00 L544.02,141.98 L536.00,140.00 L544.02,138.02 Z" fill="#FFF4C2"/>
+  <circle cx="546" cy="116" r="2.8" fill="#FB7185"/>
+
+  <line x1="686" y1="36" x2="686" y2="86" stroke="#FFD966" stroke-width="0.95" opacity="0.58"/>
+  <path d="M686.00,85.50 L687.70,92.30 L694.50,94.00 L687.70,95.70 L686.00,102.50 L684.30,95.70 L677.50,94.00 L684.30,92.30 Z" fill="#FDE047"/>
+
+  <!-- Delicate Constellation Lines in Upper Left Sky -->
+  <path d="M156,162 L214,148 L272,174 L334,146 L402,166" fill="none" stroke="#FFD966" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.5"/>
+  <path d="M156.00,156.00 L157.27,160.73 L162.00,162.00 L157.27,163.27 L156.00,168.00 L154.73,163.27 L150.00,162.00 L154.73,160.73 Z" fill="#FFF4C2"/>
+  <path d="M214.00,143.00 L215.06,146.94 L219.00,148.00 L215.06,149.06 L214.00,153.00 L212.94,149.06 L209.00,148.00 L212.94,146.94 Z" fill="#FFD966"/>
+  <path d="M272.00,167.00 L273.41,172.59 L279.00,174.00 L273.41,175.41 L272.00,181.00 L270.59,175.41 L265.00,174.00 L270.59,172.59 Z" fill="#FFF4C2"/>
+  <path d="M334.00,141.00 L335.06,144.94 L339.00,146.00 L335.06,147.06 L334.00,151.00 L332.94,147.06 L329.00,146.00 L332.94,144.94 Z" fill="#FB7185"/>
+  <path d="M402.00,159.50 L403.34,164.66 L408.50,166.00 L403.34,167.34 L402.00,172.50 L400.66,167.34 L395.50,166.00 L400.66,164.66 Z" fill="#FFD966"/>
+
+  <!-- Subtle Bottom-Left Solar Signature Filigree -->
+  <path d="M24,856 L112,856" stroke="url(#canGold)" stroke-width="1.1" opacity="0.58"/>
+  <path d="M68.00,849.00 L69.41,854.59 L75.00,856.00 L69.41,857.41 L68.00,863.00 L66.59,857.41 L61.00,856.00 L66.59,854.59 Z" fill="#FFD966" opacity="0.82"/>
+  <text x="126" y="860" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="4" fill="#D97706" opacity="0.86">CARDCAPTOR SAKURA // KERO-CHAN &amp; CERBERUS SOLAR SEAL</text>
+</svg>

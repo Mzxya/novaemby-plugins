@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="secGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7CC"/>
+      <stop offset="50%" stop-color="#FFB830"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="secWing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+  </defs>
+  <path d="M16,22 C10,13 4,13 2,17 C5,21 8,24 14,25 Z" fill="url(#secWing)" stroke="#D97706" stroke-width="1.0"/>
+  <path d="M15,26 C9,24 5,27 4,31 C8,31 12,30 16,28 Z" fill="url(#secWing)" stroke="#D97706" stroke-width="0.9"/>
+  <path d="M32,22 C38,13 44,13 46,17 C43,21 40,24 34,25 Z" fill="url(#secWing)" stroke="#D97706" stroke-width="1.0"/>
+  <path d="M33,26 C39,24 43,27 44,31 C40,31 36,30 32,28 Z" fill="url(#secWing)" stroke="#D97706" stroke-width="0.9"/>
+  <path d="M22.58,16.13 L24.00,9.00 L25.42,16.13 Z M30.11,18.84 L36.99,16.50 L31.53,21.29 Z M31.53,26.71 L36.99,31.50 L30.11,29.16 Z M25.42,31.87 L24.00,39.00 L22.58,31.87 Z M17.89,29.16 L11.01,31.50 L16.47,26.71 Z M16.47,21.29 L11.01,16.50 L17.89,18.84 Z" fill="url(#secGold)" stroke="#92400E" stroke-width="0.8"/>
+  <circle cx="24" cy="24" r="8.5" fill="#7F1D1D" stroke="#FFF4C2" stroke-width="1.6"/>
+  <ellipse cx="24" cy="24" rx="3.4" ry="4.6" fill="#FB7185" stroke="#FFFBEB" stroke-width="0.9"/>
+</svg>
