@@ -1,0 +1,3980 @@
+/* ==========================================================================
+   魔神英雄传 · 龙神丸 Mashin Hero Wataru · Ryujinmaru (ryujinmaru-dragon)
+   NovaEmby Web Skin Protocol v3 — Full-Slot Flagship VFX & Motion Theme
+   Dark Default: 登龙雷夜 Toryuken Night | Light Mode: 创界圣昼 Soukaizan Dawn
+   ========================================================================== */
+
+/* ---------- 1. CORE PALETTE & 0.17.90 GLOBAL CONTROL TOKENS (DARK DEFAULT: TORYUKEN NIGHT) ---------- */
+:root {
+  --ry-gold: #ffb81c;
+  --ry-gold-hi: #ffe680;
+  --ry-gold-pale: #fff7cc;
+  --ry-blue: #3b82f6;
+  --ry-blue-deep: #1d4ed8;
+  --ry-cyan: #22d3ee;
+  --ry-cyan-hi: #a5f3fc;
+  --ry-red: #ef4444;
+  --ry-red-hi: #fb7185;
+  --ry-jade: #10b981;
+  --ry-jade-hi: #6ee7b7;
+  --ry-violet: #a855f7;
+
+  --ry-edge: rgba(255, 184, 28, 0.32);
+  --ry-edge-strong: rgba(255, 230, 128, 0.62);
+  --ry-cyan-edge: rgba(34, 211, 238, 0.36);
+  --ry-red-edge: rgba(239, 68, 68, 0.42);
+
+  /* Ryujinmaru Iconic White-Blue-Red-Gold Mashin Armor Stripe */
+  --ry-armor-bar: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 184, 28, 0.94) 0 8px,
+    rgba(239, 68, 68, 0.92) 8px 14px,
+    rgba(11, 18, 38, 0.96) 14px 20px,
+    rgba(34, 211, 238, 0.88) 20px 26px
+  );
+
+  /* Soukaizan Seven-Realm Rainbow + Toryuken Gold Beam */
+  --ry-rainbow-beam: linear-gradient(
+    90deg,
+    transparent 0%,
+    #ef4444 14%,
+    #ffb81c 30%,
+    #fff7cc 42%,
+    #10b981 54%,
+    #22d3ee 68%,
+    #3b82f6 80%,
+    #a855f7 90%,
+    transparent 100%
+  );
+
+  /* Toryuken Diagonal Blade-Slash Metallic Sheen */
+  --ry-slash-sheen: linear-gradient(
+    118deg,
+    transparent 16%,
+    rgba(255, 247, 204, 0.72) 28%,
+    transparent 33%,
+    rgba(255, 184, 28, 0.56) 44%,
+    rgba(255, 255, 255, 0.76) 50%,
+    rgba(34, 211, 238, 0.56) 56%,
+    transparent 64%
+  );
+
+  /* Global 0.17.90 Button Tokens (Dark Default: Toryuken Night) */
+  --btn-font: var(--font);
+  --btn-font-weight: 700;
+  --btn-letter-spacing: 0.03em;
+  --btn-backdrop: blur(12px) saturate(155%);
+  --btn-focus-border: #ffb81c;
+
+  --btn-primary-bg: linear-gradient(90deg, #d97706 0%, #ffb81c 28%, #ffe680 50%, #ffb81c 72%, #e11d48 100%);
+  --btn-primary-color: #160a00;
+  --btn-primary-border: rgba(255, 244, 194, 0.82);
+  --btn-primary-hover-bg: linear-gradient(90deg, #f59e0b 0%, #ffd046 28%, #fff7cc 50%, #ffd046 72%, #f43f5e 100%);
+  --btn-primary-hover-color: #120700;
+  --btn-primary-hover-border: #fffbeb;
+  --btn-primary-hover-opacity: 1;
+
+  --btn-secondary-bg: linear-gradient(180deg, rgba(28, 42, 78, 0.94), rgba(16, 25, 50, 0.96));
+  --btn-secondary-color: #f4f8ff;
+  --btn-secondary-border: rgba(56, 189, 248, 0.38);
+  --btn-secondary-hover-bg: linear-gradient(180deg, rgba(38, 56, 102, 0.98), rgba(22, 34, 68, 0.98));
+  --btn-secondary-hover-color: #ffe680;
+  --btn-secondary-hover-border: rgba(255, 184, 28, 0.76);
+
+  --btn-ghost-bg: transparent;
+  --btn-ghost-color: #c6d8f2;
+  --btn-ghost-border: transparent;
+  --btn-ghost-hover-bg: rgba(255, 184, 28, 0.14);
+  --btn-ghost-hover-color: #ffe680;
+  --btn-ghost-hover-border: rgba(255, 184, 28, 0.36);
+
+  --ry-back-bg: rgba(11, 18, 38, 0.88);
+  --ry-back-color: #f4f8ff;
+  --ry-back-border: rgba(255, 184, 28, 0.58);
+  --ry-back-hover-bg: rgba(24, 38, 76, 0.96);
+  --ry-back-hover-color: #ffe680;
+  --ry-back-hover-border: #ffb81c;
+  --ry-back-shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
+
+  --btn-danger-bg: rgba(239, 68, 68, 0.18);
+  --btn-danger-color: #fca5a5;
+  --btn-danger-border: rgba(239, 68, 68, 0.54);
+  --btn-danger-hover-bg: linear-gradient(135deg, #ef4444, #be123c);
+  --btn-danger-hover-color: #ffffff;
+  --btn-danger-hover-border: rgba(255, 224, 228, 0.85);
+
+  /* Segmented & Select Tokens */
+  --seg-bg: rgba(11, 18, 38, 0.94);
+  --seg-border: rgba(56, 189, 248, 0.32);
+  --seg-item-color: #9bb4d8;
+  --seg-item-hover-color: #f4f8ff;
+  --seg-active-bg: linear-gradient(135deg, rgba(255, 184, 28, 0.28), rgba(34, 211, 238, 0.22));
+  --seg-active-color: #fff7cc;
+  --seg-active-border: rgba(255, 184, 28, 0.76);
+
+  --select-bg: rgba(16, 25, 50, 0.95);
+  --select-border: rgba(56, 189, 248, 0.36);
+  --select-hover-border: rgba(255, 184, 28, 0.68);
+  --select-focus-border: #ffb81c;
+
+  /* Continuing Badge Tokens (Dragon Jade & Imperial Gold) */
+  --continuing-bg: linear-gradient(135deg, rgba(255, 184, 28, 0.24), rgba(16, 185, 129, 0.22));
+  --continuing-color: #fff5cc;
+  --continuing-border: rgba(255, 184, 28, 0.7);
+  --continuing-font: var(--font-mono);
+  --continuing-font-size: 10.5px;
+  --continuing-font-weight: 760;
+  --continuing-letter-spacing: 0.06em;
+  --continuing-padding: 3px 8px 3px 7px;
+  --continuing-gap: 5px;
+
+  /* 7-Channel Soukaizan Seven-Realm Rainbow Media Spec & Rating Badges (Dark Default) */
+  --media-badge-radius: 7px;
+  --media-badge-padding: 3px 8px;
+  --media-badge-font: var(--font-mono);
+  --media-badge-font-size: 11px;
+  --media-badge-font-weight: 760;
+  --media-badge-letter-spacing: 0.045em;
+  --media-badge-backdrop: blur(10px) saturate(155%);
+
+  /* Realm 1: 4K / Res -> Imperial Dragon Gold */
+  --media-badge-res-bg: rgba(255, 184, 28, 0.22);
+  --media-badge-res-color: #fff0a8;
+  --media-badge-res-border: rgba(255, 184, 28, 0.66);
+
+  /* Realm 2: HDR -> Flame Dragon Vermilion Orange */
+  --media-badge-hdr-bg: rgba(249, 115, 22, 0.24);
+  --media-badge-hdr-color: #fed7aa;
+  --media-badge-hdr-border: rgba(251, 146, 60, 0.66);
+
+  /* Realm 3: Dolby Vision -> Astral Dragon Violet */
+  --media-badge-dv-bg: linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(59, 130, 246, 0.24));
+  --media-badge-dv-color: #f3e8ff;
+  --media-badge-dv-border: rgba(192, 132, 252, 0.68);
+
+  /* Realm 4: HEVC / AV1 -> Dragon Thunder Cyan */
+  --media-badge-codec-bg: rgba(34, 211, 238, 0.2);
+  --media-badge-codec-color: #a5f3fc;
+  --media-badge-codec-border: rgba(34, 211, 238, 0.6);
+
+  /* Realm 5: Atmos / Audio -> Magatama Crimson */
+  --media-badge-audio-bg: rgba(239, 68, 68, 0.22);
+  --media-badge-audio-color: #fecaca;
+  --media-badge-audio-border: rgba(248, 113, 113, 0.6);
+
+  /* Realm 6: MKV / Container -> Porcelain White Armor Silver */
+  --media-badge-container-bg: rgba(203, 213, 225, 0.18);
+  --media-badge-container-color: #e2e8f0;
+  --media-badge-container-border: rgba(203, 213, 225, 0.48);
+
+  /* Realm 7: Multi-Version -> Ryujin Pond Jade Emerald */
+  --media-badge-versions-bg: rgba(16, 185, 129, 0.22);
+  --media-badge-versions-color: #a7f3d0;
+  --media-badge-versions-border: rgba(52, 211, 153, 0.58);
+
+  /* Poster Overlay Media Badges (High-Contrast Sapphire Glass for Universal Poster Readability) */
+  --media-badge-poster-padding: 2px 6px;
+  --media-badge-poster-radius: 6px;
+  --media-badge-poster-font-size: 9.5px;
+  --media-badge-poster-font-weight: 760;
+  --media-badge-poster-backdrop: blur(10px) saturate(160%);
+  --media-badge-poster-bg: rgba(8, 14, 30, 0.86);
+  --media-badge-poster-color: #f4f8ff;
+  --media-badge-poster-border: rgba(56, 189, 248, 0.58);
+  --media-badge-poster-res-bg: rgba(38, 24, 4, 0.9);
+  --media-badge-poster-res-color: #ffe680;
+  --media-badge-poster-res-border: rgba(255, 184, 28, 0.82);
+  --media-badge-poster-hdr-bg: rgba(48, 18, 6, 0.9);
+  --media-badge-poster-hdr-color: #fed7aa;
+  --media-badge-poster-hdr-border: rgba(249, 115, 22, 0.82);
+  --media-badge-poster-dv-bg: rgba(28, 12, 52, 0.9);
+  --media-badge-poster-dv-color: #e9d5ff;
+  --media-badge-poster-dv-border: rgba(192, 132, 252, 0.8);
+  --media-badge-poster-codec-bg: rgba(6, 28, 42, 0.9);
+  --media-badge-poster-codec-color: #a5f3fc;
+  --media-badge-poster-codec-border: rgba(34, 211, 238, 0.78);
+
+  --media-badge-rating-bg: rgba(12, 18, 36, 0.9);
+  --media-badge-rating-color: #fff2b2;
+  --media-badge-rating-border: rgba(255, 184, 28, 0.84);
+  --media-badge-rating-star: #ffb81c;
+  --detail-rating-color: #ffb81c;
+}
+
+/* ---------- LIGHT MODE: SOUKAIZAN RAINBOW DAWN (创界圣昼 · 虹桥白甲) ---------- */
+:root[data-theme='light'] {
+  --ry-gold: #c67b00;
+  --ry-gold-hi: #f59e0b;
+  --ry-blue: #1d4ed8;
+  --ry-cyan: #0284c7;
+  --ry-red: #dc2626;
+  --ry-jade: #059669;
+  --ry-violet: #7c3aed;
+
+  --ry-edge: rgba(29, 78, 216, 0.24);
+  --ry-edge-strong: rgba(29, 78, 216, 0.56);
+  --ry-cyan-edge: rgba(2, 132, 199, 0.3);
+  --ry-red-edge: rgba(220, 38, 38, 0.34);
+
+  --ry-armor-bar: repeating-linear-gradient(
+    -45deg,
+    rgba(29, 78, 216, 0.9) 0 8px,
+    rgba(245, 158, 11, 0.92) 8px 14px,
+    rgba(255, 255, 255, 0.98) 14px 20px,
+    rgba(220, 38, 38, 0.88) 20px 26px
+  );
+
+  --btn-focus-border: #1d4ed8;
+  --btn-primary-bg: linear-gradient(90deg, #1d4ed8 0%, #2563eb 28%, #f59e0b 54%, #2563eb 78%, #dc2626 100%);
+  --btn-primary-color: #ffffff;
+  --btn-primary-border: rgba(255, 255, 255, 0.82);
+  --btn-primary-hover-bg: linear-gradient(90deg, #1e40af 0%, #3b82f6 28%, #fbbf24 54%, #3b82f6 78%, #ef4444 100%);
+  --btn-primary-hover-color: #ffffff;
+  --btn-primary-hover-border: #ffffff;
+
+  --btn-secondary-bg: linear-gradient(180deg, #ffffff 0%, #eef5ff 100%);
+  --btn-secondary-color: #0f1d3a;
+  --btn-secondary-border: rgba(29, 78, 216, 0.28);
+  --btn-secondary-hover-bg: linear-gradient(180deg, #ffffff 0%, #e0eeff 100%);
+  --btn-secondary-hover-color: #1d4ed8;
+  --btn-secondary-hover-border: rgba(29, 78, 216, 0.58);
+
+  --btn-ghost-color: #3b527a;
+  --btn-ghost-hover-bg: rgba(29, 78, 216, 0.09);
+  --btn-ghost-hover-color: #1d4ed8;
+  --btn-ghost-hover-border: rgba(29, 78, 216, 0.26);
+
+  --ry-back-bg: rgba(255, 255, 255, 0.94);
+  --ry-back-color: #1e3a8a;
+  --ry-back-border: rgba(29, 78, 216, 0.42);
+  --ry-back-hover-bg: #eef6ff;
+  --ry-back-hover-color: #1d4ed8;
+  --ry-back-hover-border: #1d4ed8;
+  --ry-back-shadow: 0 4px 14px rgba(29, 78, 216, 0.14);
+
+  --btn-danger-bg: rgba(220, 38, 38, 0.1);
+  --btn-danger-color: #b91c1c;
+  --btn-danger-border: rgba(220, 38, 38, 0.36);
+  --btn-danger-hover-bg: linear-gradient(135deg, #ef4444, #b91c1c);
+  --btn-danger-hover-color: #ffffff;
+
+  --seg-bg: #e3eefc;
+  --seg-border: rgba(29, 78, 216, 0.24);
+  --seg-item-color: #4b6591;
+  --seg-item-hover-color: #0f1d3a;
+  --seg-active-bg: linear-gradient(135deg, #ffffff 0%, #f0f6ff 100%);
+  --seg-active-color: #1d4ed8;
+  --seg-active-border: rgba(29, 78, 216, 0.5);
+
+  --select-bg: #ffffff;
+  --select-border: rgba(29, 78, 216, 0.28);
+  --select-hover-border: rgba(29, 78, 216, 0.58);
+  --select-focus-border: #1d4ed8;
+
+  --continuing-bg: linear-gradient(135deg, rgba(254, 243, 199, 0.96), rgba(209, 250, 229, 0.95));
+  --continuing-color: #92400e;
+  --continuing-border: rgba(217, 119, 6, 0.54);
+
+  /* Light Mode 7-Realm Rainbow Media Spec Badges */
+  --media-badge-res-bg: rgba(254, 243, 199, 0.96);
+  --media-badge-res-color: #92400e;
+  --media-badge-res-border: rgba(217, 119, 6, 0.52);
+
+  --media-badge-hdr-bg: rgba(255, 237, 213, 0.96);
+  --media-badge-hdr-color: #9a3412;
+  --media-badge-hdr-border: rgba(234, 88, 12, 0.48);
+
+  --media-badge-dv-bg: rgba(243, 232, 255, 0.96);
+  --media-badge-dv-color: #6b21a8;
+  --media-badge-dv-border: rgba(147, 51, 234, 0.46);
+
+  --media-badge-codec-bg: rgba(224, 242, 254, 0.96);
+  --media-badge-codec-color: #0369a1;
+  --media-badge-codec-border: rgba(2, 132, 199, 0.46);
+
+  --media-badge-audio-bg: rgba(254, 226, 226, 0.96);
+  --media-badge-audio-color: #991b1b;
+  --media-badge-audio-border: rgba(220, 38, 38, 0.46);
+
+  --media-badge-container-bg: rgba(241, 245, 249, 0.96);
+  --media-badge-container-color: #334155;
+  --media-badge-container-border: rgba(100, 116, 139, 0.42);
+
+  --media-badge-versions-bg: rgba(209, 250, 229, 0.96);
+  --media-badge-versions-color: #065f46;
+  --media-badge-versions-border: rgba(16, 185, 129, 0.46);
+
+  --detail-rating-color: #b45309;
+}
+
+/* ---------- 2. GLOBAL CANVAS, SELECTION & DRAGON GOLD-AZURE SCROLLBARS ---------- */
+::selection {
+  background: rgba(255, 184, 28, 0.34);
+  color: #ffffff;
+}
+
+:root[data-theme='light'] ::selection {
+  background: rgba(29, 78, 216, 0.22);
+  color: #0f1d3a;
+}
+
+html::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.side__nav::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+html::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track,
+.side__nav::-webkit-scrollbar-track {
+  background: rgba(13, 20, 38, 0.62);
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb,
+.side__nav::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 184, 28, 0.86) 0%, rgba(34, 211, 238, 0.82) 100%);
+  border: 1px solid rgba(7, 11, 22, 0.64);
+}
+
+html::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover,
+.side__nav::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ffe680 0%, #38bdf8 100%);
+}
+
+html::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner,
+.side__nav::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html[data-theme='light']::-webkit-scrollbar-track,
+:root[data-theme='light'] *::-webkit-scrollbar-track,
+:root[data-theme='light'] .side__nav::-webkit-scrollbar-track {
+  background: rgba(29, 78, 216, 0.08);
+}
+
+html[data-theme='light']::-webkit-scrollbar-thumb,
+:root[data-theme='light'] *::-webkit-scrollbar-thumb,
+:root[data-theme='light'] .side__nav::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(29, 78, 216, 0.72) 0%, rgba(217, 119, 6, 0.72) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+}
+
+html[data-theme='light']::-webkit-scrollbar-thumb:hover,
+:root[data-theme='light'] *::-webkit-scrollbar-thumb:hover,
+:root[data-theme='light'] .side__nav::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #1d4ed8 0%, #d97706 100%);
+}
+
+.n-shelf__track::-webkit-scrollbar,
+.n-seg::-webkit-scrollbar,
+.logs-tabs::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.side__nav {
+  padding-right: 4px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  body,
+  .side__nav,
+  .n-dialog__body {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 184, 28, 0.72) rgba(13, 20, 38, 0.6);
+  }
+
+  html[data-theme='light'],
+  :root[data-theme='light'] body,
+  :root[data-theme='light'] .side__nav,
+  :root[data-theme='light'] .n-dialog__body {
+    scrollbar-color: rgba(29, 78, 216, 0.56) rgba(29, 78, 216, 0.08);
+  }
+}
+
+.shell {
+  position: relative;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 74% 48% at 86% -6%, rgba(255, 184, 28, 0.18), transparent 62%),
+    radial-gradient(ellipse 56% 40% at 14% 12%, rgba(34, 211, 238, 0.14), transparent 58%),
+    radial-gradient(ellipse 46% 36% at 92% 94%, rgba(239, 68, 68, 0.12), transparent 58%),
+    skin-asset("dragon-scale-bg.svg");
+  background-size: auto, auto, auto, 148px 148px;
+  background-attachment: fixed;
+}
+
+.shell::before {
+  content: '';
+  position: fixed;
+  inset: -14% -12%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 80% 18%, rgba(255, 184, 28, 0.15), transparent 44%),
+    radial-gradient(circle at 18% 76%, rgba(34, 211, 238, 0.12), transparent 44%),
+    radial-gradient(circle at 88% 78%, rgba(239, 68, 68, 0.1), transparent 42%);
+  animation: ry-ambient-drift 12s ease-in-out infinite alternate;
+}
+
+.shell::after {
+  content: '';
+  position: fixed;
+  inset: -38% 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 44%,
+    rgba(255, 184, 28, 0.04) 49.5%,
+    rgba(34, 211, 238, 0.035) 51.5%,
+    transparent 56%
+  );
+  animation: ry-scan-vertical 10s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .shell {
+  background-image:
+    radial-gradient(ellipse 72% 46% at 88% -6%, rgba(56, 189, 248, 0.16), transparent 60%),
+    radial-gradient(ellipse 54% 38% at 12% 10%, rgba(245, 158, 11, 0.12), transparent 58%),
+    radial-gradient(ellipse 46% 36% at 90% 94%, rgba(29, 78, 216, 0.1), transparent 58%),
+    skin-asset("dragon-scale-bg.svg");
+  background-size: auto, auto, auto, 152px 152px;
+}
+
+:root[data-theme='light'] .shell::before {
+  background:
+    radial-gradient(circle at 80% 18%, rgba(56, 189, 248, 0.12), transparent 44%),
+    radial-gradient(circle at 18% 76%, rgba(245, 158, 11, 0.1), transparent 44%),
+    radial-gradient(circle at 88% 78%, rgba(16, 185, 129, 0.08), transparent 42%);
+}
+
+.shell--admin > .main {
+  background: linear-gradient(180deg, rgba(255, 184, 28, 0.08) 0%, transparent 280px);
+}
+
+:root[data-theme='light'] .shell--admin > .main {
+  background: linear-gradient(180deg, rgba(29, 78, 216, 0.07) 0%, transparent 280px);
+}
+
+.page__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page__title::before {
+  content: '';
+  width: 26px;
+  height: 26px;
+  flex: none;
+  background: skin-asset("section-dragon-horn.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 10px rgba(255, 184, 28, 0.62));
+}
+
+:root[data-theme='light'] .page__title::before {
+  filter: drop-shadow(0 2px 6px rgba(29, 78, 216, 0.34));
+}
+
+/* ---------- 3. VFX 1: "HISSATSU TORYUKEN!" SOUKAIZAN TWIN GATES & 3D GOLDEN DRAGON CIRCLE BOOT SPLASH ---------- */
+.skin-boot {
+  background: radial-gradient(circle at 50% 48%, #1a2d62 0%, #0d1633 48%, #070b18 82%, #040710 100%);
+}
+
+:root[data-theme='light'] .skin-boot {
+  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #e5f1ff 46%, #d0e4fd 80%, #dbeafe 100%);
+}
+
+.skin-boot__curtain {
+  overflow: hidden;
+  transition: transform 580ms cubic-bezier(0.16, 1, 0.3, 1), opacity 460ms ease;
+}
+
+.skin-boot__curtain::before {
+  content: '';
+  position: absolute;
+  inset: -40% -20%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 18px,
+    rgba(255, 184, 28, 0.12) 18px 20px,
+    transparent 20px 44px,
+    rgba(34, 211, 238, 0.12) 44px 46px
+  );
+  animation: ry-thunder-stream 2s linear infinite;
+}
+
+.skin-boot__curtain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 100% 50%, rgba(255, 230, 128, 0.44), rgba(34, 211, 238, 0.24) 40%, transparent 70%);
+  animation: ry-core-flare 1.5s ease-in-out infinite alternate;
+}
+
+.skin-boot__curtain--right::after {
+  background: radial-gradient(circle at 0% 50%, rgba(255, 230, 128, 0.44), rgba(34, 211, 238, 0.24) 40%, transparent 70%);
+}
+
+.skin-boot__curtain--left {
+  background-color: #091024;
+  background-image:
+    skin-asset("boot-gate-left.svg"),
+    linear-gradient(90deg, #050915 0%, #0d1938 56%, #1f2e64 100%);
+  background-size: 100% 100%, 100% 100%;
+  background-position: right center, center;
+  background-repeat: no-repeat;
+  border-right: 2px solid rgba(255, 184, 28, 0.84);
+}
+
+.skin-boot__curtain--right {
+  background-color: #091024;
+  background-image:
+    skin-asset("boot-gate-right.svg"),
+    linear-gradient(270deg, #050915 0%, #0d1938 56%, #1f2e64 100%);
+  background-size: 100% 100%, 100% 100%;
+  background-position: left center, center;
+  background-repeat: no-repeat;
+  border-left: 2px solid rgba(255, 184, 28, 0.84);
+}
+
+:root[data-theme='light'] .skin-boot__curtain--left {
+  background-color: #eef5ff;
+  background-image:
+    skin-asset("boot-gate-left.svg"),
+    linear-gradient(90deg, #dceafe 0%, #eef6ff 56%, #fff9e6 100%);
+  border-right-color: rgba(29, 78, 216, 0.68);
+}
+
+:root[data-theme='light'] .skin-boot__curtain--right {
+  background-color: #eef5ff;
+  background-image:
+    skin-asset("boot-gate-right.svg"),
+    linear-gradient(270deg, #dceafe 0%, #eef6ff 56%, #fff9e6 100%);
+  border-left-color: rgba(29, 78, 216, 0.68);
+}
+
+/* Center Seven-Color Toryuken Thunder Pillar Reveal */
+.skin-boot__beam-line {
+  width: 10px;
+  background: linear-gradient(180deg, transparent 0%, #22d3ee 14%, #ef4444 30%, #ffb81c 44%, #ffffff 50%, #ffb81c 56%, #ef4444 70%, #22d3ee 86%, transparent 100%);
+  box-shadow:
+    0 0 28px #ffffff,
+    0 0 68px #ffb81c,
+    0 0 136px rgba(34, 211, 238, 0.92);
+}
+
+.skin-boot--parting .skin-boot__beam-line {
+  transform: translateX(-50%) scaleY(1) scaleX(6);
+}
+
+.skin-boot__core {
+  gap: 12px;
+  perspective: 980px;
+}
+
+.skin-boot__core::before {
+  content: '';
+  display: block;
+  width: min(296px, 74vw);
+  height: 120px;
+  margin-bottom: 2px;
+  background: skin-asset("wataru-logo.png") center / contain no-repeat;
+  filter: drop-shadow(0 6px 24px rgba(255, 184, 28, 0.56)) drop-shadow(0 2px 12px rgba(0, 0, 0, 0.72));
+}
+
+.skin-boot__reticle {
+  width: 244px;
+  height: 244px;
+  transform-style: preserve-3d;
+  animation: ry-seal-surge 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+}
+
+/* 3D Tilted Spinning Golden Dragon Soukaizan 7-Realm Magic Circle */
+.skin-boot__reticle::before {
+  content: '';
+  position: absolute;
+  inset: -48px;
+  background: skin-asset("dragon-circle.svg") center / contain no-repeat;
+  opacity: 0.96;
+  filter: drop-shadow(0 0 18px rgba(255, 184, 28, 0.68)) drop-shadow(0 0 26px rgba(34, 211, 238, 0.56));
+  animation: ry-magic-orbit-a 4.6s linear infinite;
+}
+
+.skin-boot__reticle::after {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  border: 2.5px dashed rgba(34, 211, 238, 0.86);
+  box-shadow:
+    0 0 28px rgba(34, 211, 238, 0.48),
+    inset 0 0 24px rgba(255, 184, 28, 0.38);
+  animation: ry-magic-orbit-b 3s linear infinite reverse;
+}
+
+.skin-boot__ring--outer {
+  inset: -8px;
+  border: 2px dashed rgba(255, 184, 28, 0.88);
+  box-shadow: 0 0 32px rgba(255, 184, 28, 0.42), inset 0 0 24px rgba(34, 211, 238, 0.3);
+  animation: ry-spin-cw 3.5s linear infinite;
+}
+
+.skin-boot__ring--inner {
+  inset: 10px;
+  border-width: 2.5px;
+  border-color: #ffb81c transparent #22d3ee transparent;
+  box-shadow: 0 0 24px rgba(239, 68, 68, 0.48);
+  animation: ry-spin-ccw 2.1s linear infinite;
+}
+
+.skin-boot__emblem {
+  position: relative;
+  z-index: 3;
+  width: 234px;
+  height: 234px;
+  filter:
+    drop-shadow(0 0 22px rgba(255, 184, 28, 0.86))
+    drop-shadow(0 0 42px rgba(34, 211, 238, 0.56));
+  animation: ry-seal-flash 1.6s ease-in-out infinite alternate;
+}
+
+.skin-boot__code {
+  padding: 7px 22px;
+  border-radius: 16px;
+  corner-shape: superellipse(1.6);
+  border: 1.5px solid rgba(255, 184, 28, 0.82);
+  background: rgba(11, 18, 38, 0.92);
+  box-shadow:
+    0 0 32px rgba(255, 184, 28, 0.42),
+    0 0 18px rgba(34, 211, 238, 0.34);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #fff2b2;
+}
+
+:root[data-theme='light'] .skin-boot__code {
+  border-color: rgba(29, 78, 216, 0.54);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 10px 30px rgba(29, 78, 216, 0.18),
+    0 0 18px rgba(245, 158, 11, 0.28);
+  color: #1e3a8a;
+}
+
+.skin-boot__bar {
+  width: min(368px, 78vw);
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(255, 184, 28, 0.52);
+}
+
+.skin-boot__bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ef4444 0%, #ffb81c 26%, #10b981 50%, #22d3ee 74%, #a855f7 100%);
+  background-size: 200% 100%;
+  box-shadow: 0 0 18px rgba(255, 184, 28, 0.82), 0 0 14px rgba(34, 211, 238, 0.72);
+  animation: ry-flow-x 1.5s linear infinite;
+}
+
+.skin-boot__lines {
+  gap: 5px;
+  padding: 11px 22px;
+  border-radius: 16px;
+  corner-shape: superellipse(1.6);
+  border: 1px solid rgba(255, 184, 28, 0.34);
+  background: rgba(11, 18, 38, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: #b6cbe8;
+}
+
+:root[data-theme='light'] .skin-boot__lines {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(29, 78, 216, 0.28);
+  box-shadow: 0 12px 28px rgba(29, 78, 216, 0.12);
+  color: #3b527a;
+}
+
+.skin-boot__lines span {
+  position: relative;
+  padding-left: 15px;
+}
+
+.skin-boot__lines span::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  color: rgba(34, 211, 238, 0.5);
+}
+
+.skin-boot__lines span.is-done {
+  color: #fff4c6;
+  font-weight: 700;
+  text-shadow: 0 0 12px rgba(255, 184, 28, 0.58);
+}
+
+.skin-boot__lines span.is-done::before {
+  color: #ffb81c;
+  text-shadow: 0 0 10px #ffb81c;
+}
+
+:root[data-theme='light'] .skin-boot__lines span.is-done {
+  color: #1e3a8a;
+  text-shadow: none;
+}
+
+:root[data-theme='light'] .skin-boot__lines span.is-done::before {
+  color: #d97706;
+  text-shadow: none;
+}
+
+/* ---------- 4. VFX 2: CINEMATIC FULL-BLEED SPLIT LOGIN (TORYUKEN NIGHT × SOUKAIZAN RAINBOW DAWN) ---------- */
+.skin-split-auth {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #070b16;
+  background-image:
+    radial-gradient(ellipse 56% 78% at 74% 50%, rgba(255, 184, 28, 0.22) 0%, rgba(34, 211, 238, 0.14) 44%, transparent 72%),
+    radial-gradient(ellipse 46% 42% at 18% 82%, rgba(29, 78, 216, 0.14) 0%, transparent 66%),
+    radial-gradient(ellipse 38% 36% at 12% 18%, rgba(239, 68, 68, 0.08) 0%, transparent 64%);
+}
+
+.skin-split-auth[data-auth-mode='light'] {
+  background-color: #f4f9ff;
+  background-image:
+    radial-gradient(ellipse 56% 78% at 74% 50%, rgba(56, 189, 248, 0.22) 0%, rgba(245, 158, 11, 0.14) 44%, transparent 74%),
+    radial-gradient(ellipse 46% 42% at 16% 82%, rgba(29, 78, 216, 0.09) 0%, transparent 66%),
+    radial-gradient(ellipse 40% 36% at 14% 16%, rgba(16, 185, 129, 0.09) 0%, transparent 64%);
+}
+
+.skin-split-auth__ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.skin-split-auth__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(84px);
+  pointer-events: none;
+}
+
+.skin-split-auth__orb--a {
+  width: 680px;
+  height: 680px;
+  top: 50%;
+  left: 72%;
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 184, 28, 0.36) 0%, rgba(34, 211, 238, 0.18) 48%, transparent 72%);
+  opacity: 0.84;
+  animation: ry-eclipse-aura 7s ease-in-out infinite alternate;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__orb--a {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.34) 0%, rgba(245, 158, 11, 0.18) 50%, transparent 72%);
+  opacity: 0.76;
+}
+
+.skin-split-auth__orb--b {
+  width: 480px;
+  height: 360px;
+  left: 14%;
+  bottom: -140px;
+  right: auto;
+  top: auto;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.24) 0%, rgba(239, 68, 68, 0.16) 52%, transparent 72%);
+  opacity: 0.62;
+}
+
+.skin-split-auth__ring--outer,
+.skin-split-auth__ring--inner {
+  display: none;
+}
+
+.skin-split-auth__stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.skin-split-auth__visual {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  background: transparent;
+  pointer-events: none;
+  overflow: hidden;
+  display: block;
+}
+
+/* Upper-Left Soukaizan Golden Dragon Cloud Canopy & Hanging 7-Realm Rainbow Gems (Zero Obstruction on Ryujinmaru!) */
+.skin-split-auth__visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  background: skin-asset("auth-dragon-canopy.svg") center / cover no-repeat;
+  opacity: 0.94;
+  filter: drop-shadow(0 0 12px rgba(255, 184, 28, 0.44)) drop-shadow(0 0 18px rgba(34, 211, 238, 0.26));
+  pointer-events: none;
+  z-index: 2;
+  animation: ry-canopy-shimmer 5.2s ease-in-out infinite alternate;
+}
+
+/* Soft Diagonal Golden Lightning / Morning Sunbeam Atmospheric Veil */
+.skin-split-auth__visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  background: linear-gradient(
+    122deg,
+    rgba(34, 211, 238, 0.08) 0%,
+    transparent 26%,
+    rgba(255, 184, 28, 0.08) 42%,
+    transparent 58%
+  );
+  pointer-events: none;
+  z-index: 2;
+  animation: ry-beam-breathe 6.4s ease-in-out infinite alternate;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__visual::before {
+  opacity: 0.92;
+  filter: drop-shadow(0 2px 8px rgba(29, 78, 216, 0.22));
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__visual::after {
+  background: linear-gradient(
+    118deg,
+    rgba(255, 250, 230, 0.2) 0%,
+    transparent 26%,
+    rgba(255, 230, 128, 0.14) 42%,
+    transparent 58%
+  );
+}
+
+.skin-split-auth__art-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(6, 10, 22, 0.62) 0%,
+      rgba(6, 10, 22, 0.26) 34%,
+      rgba(6, 10, 22, 0.04) 46%,
+      transparent 54%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(6, 10, 22, 0.14) 0%,
+      transparent 18%,
+      transparent 86%,
+      rgba(6, 10, 22, 0.36) 100%
+    );
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__art-veil {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(244, 249, 255, 0.42) 0%,
+      rgba(244, 249, 255, 0.14) 32%,
+      transparent 48%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 84%,
+      rgba(244, 249, 255, 0.28) 100%
+    );
+}
+
+/* Gently Drifting Golden Dragon Lightning Sparks & Celestial Stars (Zero Circle Blocking Subject!) */
+.skin-split-auth__gyro {
+  position: absolute;
+  inset: -3% -4%;
+  top: -3%;
+  left: -4%;
+  right: auto;
+  width: 108%;
+  height: 106%;
+  max-width: none;
+  object-fit: cover;
+  transform: none;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 10px rgba(255, 184, 28, 0.56)) drop-shadow(0 0 16px rgba(34, 211, 238, 0.36));
+  -webkit-mask-image: none;
+  mask-image: none;
+  pointer-events: none;
+  z-index: 2;
+  animation: ry-breeze-drift 13s ease-in-out infinite alternate;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__gyro {
+  opacity: 0.88;
+  filter: drop-shadow(0 2px 6px rgba(29, 78, 216, 0.24));
+}
+
+/* Seamlessly Scrolling 3840px Soukaizan Seven-Rainbow & Dragon Thunder Energy Waves (Exact 1280px Period!) */
+.skin-split-auth__hud {
+  position: absolute;
+  inset: auto auto 1vh 0;
+  width: 3840px;
+  max-width: none;
+  height: 215px;
+  object-fit: fill;
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 3;
+  filter:
+    drop-shadow(0 0 14px rgba(255, 184, 28, 0.66))
+    drop-shadow(0 0 24px rgba(34, 211, 238, 0.48));
+  animation: ry-wave-scroll 11s linear infinite;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__hud {
+  opacity: 0.82;
+  filter:
+    drop-shadow(0 0 10px rgba(29, 78, 216, 0.32))
+    saturate(1.18);
+}
+
+/* Full-Bleed 2688x1512 Ultra-Crisp 1988 Cel-Shaded Ryujinmaru + Soukaizan Rainbow Key Visuals */
+.skin-split-auth::after {
+  content: '';
+  position: fixed;
+  left: 30px;
+  bottom: 16px;
+  width: 224px;
+  height: 124px;
+  z-index: 6;
+  pointer-events: none;
+  background: skin-asset("wataru-logo.png") left center / contain no-repeat;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 16px rgba(255, 184, 28, 0.36));
+}
+
+.skin-split-auth[data-auth-mode='light']::after {
+  filter: drop-shadow(0 4px 12px rgba(29, 78, 216, 0.28));
+}
+
+.skin-split-auth__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 66% center;
+  z-index: 0;
+  pointer-events: none;
+  filter: none;
+  transform: none;
+  animation: none;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__art {
+  object-position: 62% center;
+}
+
+.skin-split-auth__scan {
+  display: none;
+}
+
+/* Rising 4-Point Golden Dragon Sparks & Thunder Motes */
+.skin-split-auth__sparks {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.skin-split-auth__sparks i {
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  transform: none;
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  background: #ffe680;
+  box-shadow: 0 0 14px #ffb81c, 0 0 24px rgba(239, 68, 68, 0.85);
+  animation-duration: 4.8s;
+}
+
+.skin-split-auth__sparks i:nth-child(2n) {
+  background: #22d3ee;
+  box-shadow: 0 0 12px #22d3ee, 0 0 20px rgba(59, 130, 246, 0.78);
+}
+
+.skin-split-auth__sparks i:nth-child(3n) {
+  background: #fb7185;
+  box-shadow: 0 0 12px #ef4444;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__sparks i {
+  background: #f59e0b;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.65);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__sparks i:nth-child(2n) {
+  background: #0284c7;
+  box-shadow: 0 0 10px rgba(2, 132, 199, 0.56);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__sparks i:nth-child(3n) {
+  background: #10b981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.56);
+}
+
+/* Top-Right Floating Minimalist Theme Switch Pill */
+.skin-split-auth__visual-top {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 30;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+}
+
+.skin-split-auth__pill,
+.skin-split-auth__visual-foot,
+.skin-split-auth__console-bar,
+.skin-split-auth__console-foot,
+.skin-split-auth__crest,
+.skin-split-auth__form-head {
+  display: none;
+}
+
+.skin-split-auth__mode-pill {
+  margin-left: 0;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 184, 28, 0.52);
+  background: rgba(11, 18, 38, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fff2b2;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.44);
+}
+
+.skin-split-auth__mode-pill:hover {
+  border-color: #ffe680;
+  background: rgba(255, 184, 28, 0.24);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 184, 28, 0.38);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__mode-pill {
+  border-color: rgba(29, 78, 216, 0.36);
+  background: rgba(255, 255, 255, 0.9);
+  color: #1e3a8a;
+  box-shadow: 0 8px 22px rgba(29, 78, 216, 0.14);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__mode-pill:hover {
+  border-color: #1d4ed8;
+  background: #eef6ff;
+  color: #1d4ed8;
+  box-shadow: 0 0 18px rgba(29, 78, 216, 0.22);
+}
+
+/* Left-Half Floating Frosted Sapphire-Obsidian / Pearl-Porcelain Login Console */
+.skin-split-auth__console {
+  position: relative;
+  z-index: 10;
+  width: min(414px, 88vw);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-left: clamp(3vw, 6.2vw, 112px);
+  padding: 28px 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.skin-split-auth__console-body {
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+
+.skin-split-auth__slot {
+  width: 100%;
+  filter:
+    drop-shadow(0 28px 66px rgba(0, 0, 0, 0.74))
+    drop-shadow(0 0 38px rgba(255, 184, 28, 0.22));
+  animation: ry-card-glow-breathe 4.8s ease-in-out infinite alternate;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot {
+  filter:
+    drop-shadow(0 24px 56px rgba(29, 78, 216, 0.14))
+    drop-shadow(0 0 28px rgba(245, 158, 11, 0.18));
+  animation: ry-card-glow-breathe-light 4.8s ease-in-out infinite alternate;
+}
+
+/* Frosted Glass Login Card (NSurface: --n-border-color, zero rectangular box-shadow!) */
+.skin-split-auth__slot .auth-card {
+  position: relative;
+  background:
+    radial-gradient(ellipse 90% 52% at 50% 0%, rgba(255, 184, 28, 0.18), transparent 64%),
+    linear-gradient(165deg, rgba(16, 26, 54, 0.84) 0%, rgba(9, 14, 30, 0.92) 100%);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  --n-border-color: rgba(255, 184, 28, 0.42);
+  padding: 34px 30px 26px;
+}
+
+.skin-split-auth__slot .auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--ry-rainbow-beam);
+  background-size: 200% 100%;
+  animation: ry-flow-x 3.2s linear infinite;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-card {
+  background:
+    radial-gradient(ellipse 90% 52% at 50% 0%, rgba(56, 189, 248, 0.16), transparent 64%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 247, 255, 0.94) 100%);
+  --n-border-color: rgba(29, 78, 216, 0.34);
+}
+
+/* Exclusive Ryujinmaru Helmet Crest + Spinning Dragon Circle + Flowing Gold-Azure Title inside Card */
+.skin-split-auth__slot .auth-card__title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-bottom: 24px;
+  padding: 4px 6px 16px;
+}
+
+.skin-split-auth__slot .auth-card__title::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.72), rgba(255, 184, 28, 0.94), rgba(34, 211, 238, 0.78), transparent);
+  background-size: 220% 100%;
+  animation: ry-flow-x 3.6s linear infinite;
+}
+
+.skin-split-auth__slot .auth-card__title .n-brand {
+  position: relative;
+  flex: none;
+  min-width: 58px;
+  min-height: 58px;
+  background: skin-asset("ryujin-auth-crest.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 14px rgba(255, 184, 28, 0.56)) drop-shadow(0 4px 12px rgba(34, 211, 238, 0.36));
+  animation: ry-crest-breathe 3.4s ease-in-out infinite;
+}
+
+.skin-split-auth__slot .auth-card__title .n-brand::before {
+  content: '';
+  position: absolute;
+  inset: -11px;
+  background: skin-asset("dragon-circle.svg") center / contain no-repeat;
+  opacity: 0.52;
+  pointer-events: none;
+  animation: ry-spin-cw 22s linear infinite;
+}
+
+.skin-split-auth__slot .auth-card__title .n-brand > * {
+  display: none;
+}
+
+.skin-split-auth__slot .auth-card__title > span:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  text-align: left;
+}
+
+.skin-split-auth__slot .auth-card__title > span:last-child::before {
+  content: '魔神英雄传 · 龙神丸';
+  font-size: 19px;
+  font-weight: 860;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  background: linear-gradient(90deg, #ffffff 0%, #ffe680 32%, #ffb81c 56%, #22d3ee 84%, #ffffff 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ry-flow-x 5s linear infinite;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-card__title > span:last-child::before {
+  background: linear-gradient(90deg, #0f1d3a 0%, #1d4ed8 38%, #d97706 72%, #dc2626 92%, #0f1d3a 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skin-split-auth__slot .auth-card__title > span:last-child::after {
+  content: 'TORYUKEN // RYUJINMARU';
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  color: #7dd3fc;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-card__title > span:last-child::after {
+  color: #1d4ed8;
+}
+
+.skin-split-auth__slot .auth-label {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(210, 228, 248, 0.88);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-label {
+  color: #3b527a;
+}
+
+.skin-split-auth__slot .auth-form .n-input {
+  background: rgba(255, 255, 255, 0.055);
+  --n-border-color: rgba(56, 189, 248, 0.34);
+}
+
+.skin-split-auth__slot .auth-form .n-input:focus-within {
+  background: rgba(255, 184, 28, 0.08);
+  --n-border-color: #ffb81c;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-input {
+  background: rgba(255, 255, 255, 0.94);
+  --n-border-color: rgba(29, 78, 216, 0.3);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-input:focus-within {
+  background: #ffffff;
+  --n-border-color: #1d4ed8;
+}
+
+.skin-split-auth__slot .auth-form .n-btn--primary {
+  margin-top: 20px;
+  font-weight: 820;
+  letter-spacing: 0.12em;
+}
+
+.skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary) {
+  margin-top: 8px;
+  background: transparent;
+  --n-border-color: transparent;
+  color: rgba(198, 216, 242, 0.82);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary):hover {
+  background: rgba(255, 184, 28, 0.14);
+  color: #ffe680;
+  --n-border-color: rgba(255, 184, 28, 0.34);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary) {
+  color: #334e80;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary):hover {
+  background: rgba(29, 78, 216, 0.08);
+  color: #1d4ed8;
+  --n-border-color: rgba(29, 78, 216, 0.26);
+}
+
+/* Mobile Responsive Full-Bleed Split Login: Ryujinmaru Centered Above Frosted Glass Card */
+@media (max-width: 960px) {
+  .skin-split-auth::after,
+  .skin-split-auth__visual::before,
+  .skin-split-auth__visual::after,
+  .skin-split-auth__gyro {
+    display: none;
+  }
+
+  .skin-split-auth__art {
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 54vh;
+    object-fit: cover;
+    object-position: 82% 24%;
+    animation: none;
+  }
+
+  .skin-split-auth[data-auth-mode='light'] .skin-split-auth__art {
+    object-position: 80% 24%;
+  }
+
+  .skin-split-auth__art-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 11, 22, 0.12) 0%,
+      transparent 28%,
+      rgba(7, 11, 22, 0.72) 47%,
+      #070b16 55%,
+      #070b16 100%
+    );
+  }
+
+  .skin-split-auth[data-auth-mode='light'] .skin-split-auth__art-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(244, 249, 255, 0.06) 0%,
+      transparent 28%,
+      rgba(244, 249, 255, 0.72) 47%,
+      #f4f9ff 55%,
+      #f4f9ff 100%
+    );
+  }
+
+  .skin-split-auth__hud {
+    bottom: -24px;
+    width: 3840px;
+    height: 260px;
+    opacity: 0.76;
+  }
+
+  .skin-split-auth__visual-top {
+    top: 14px;
+    right: 14px;
+  }
+
+  .skin-split-auth__console {
+    width: min(400px, 92vw);
+    margin: 0 auto;
+    padding: 332px 0 28px;
+    justify-content: flex-end;
+  }
+
+  .skin-split-auth__slot .auth-card {
+    padding: 24px 20px 20px;
+  }
+
+  .skin-split-auth__slot .auth-card__title {
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 2px 2px 14px;
+  }
+
+  .skin-split-auth__slot .auth-card__title .n-brand {
+    min-width: 46px;
+    min-height: 46px;
+  }
+
+  .skin-split-auth__slot .auth-card__title > span:last-child::before {
+    font-size: 16.5px;
+    white-space: nowrap;
+  }
+
+  .skin-split-auth__slot .auth-card__title > span:last-child::after {
+    font-size: 8.8px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- 5. VFX 3: PERSISTENT SOUKAIZAN HUD BAR & RYUJINMARU COMMAND SIDEBAR ---------- */
+.skin-hud-bar {
+  position: relative;
+  border-bottom: 1px solid rgba(255, 184, 28, 0.28);
+  background: linear-gradient(90deg, rgba(255, 184, 28, 0.14), rgba(11, 18, 38, 0.94) 26%, rgba(11, 18, 38, 0.94) 74%, rgba(34, 211, 238, 0.14));
+  backdrop-filter: blur(16px) saturate(155%);
+  -webkit-backdrop-filter: blur(16px) saturate(155%);
+  overflow: hidden;
+}
+
+.skin-hud-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: var(--ry-rainbow-beam);
+  background-size: 200% 100%;
+  box-shadow: 0 0 12px rgba(255, 184, 28, 0.56);
+  opacity: 0.96;
+  animation: ry-flow-x 2.6s linear infinite;
+}
+
+:root[data-theme='light'] .skin-hud-bar {
+  background: linear-gradient(90deg, rgba(29, 78, 216, 0.12), rgba(255, 255, 255, 0.94) 26%, rgba(255, 255, 255, 0.94) 74%, rgba(245, 158, 11, 0.12));
+  border-bottom-color: rgba(29, 78, 216, 0.22);
+}
+
+.skin-hud-bar__left {
+  font-weight: 740;
+  color: var(--text);
+}
+
+.skin-hud-bar__pulse {
+  width: 7px;
+  height: 7px;
+  background: #ffb81c;
+  box-shadow: 0 0 10px #ffb81c;
+  animation: ry-sonar-dot 2s ease-out infinite;
+}
+
+:root[data-theme='light'] .skin-hud-bar__pulse {
+  background: #dc2626;
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.65);
+}
+
+.skin-hud-bar__wave i:nth-child(1) { background: #ef4444; }
+.skin-hud-bar__wave i:nth-child(2) { background: #ffb81c; }
+.skin-hud-bar__wave i:nth-child(3) { background: #10b981; }
+.skin-hud-bar__wave i:nth-child(4) { background: #22d3ee; }
+
+.skin-hud-bar__clock {
+  font-weight: 740;
+  padding: 2px 8px;
+  border-radius: 7px;
+  corner-shape: superellipse(1.5);
+  background: rgba(255, 184, 28, 0.14);
+  border: 1px solid rgba(255, 184, 28, 0.42);
+  color: #fff2b2;
+}
+
+:root[data-theme='light'] .skin-hud-bar__clock {
+  background: rgba(29, 78, 216, 0.1);
+  border-color: rgba(29, 78, 216, 0.3);
+  color: #1e3a8a;
+}
+
+.skin-hud-bar__toggle {
+  border-radius: 9px;
+  corner-shape: superellipse(1.5);
+  border-color: rgba(255, 184, 28, 0.46);
+  background: rgba(255, 184, 28, 0.14);
+  color: #ffe680;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.skin-hud-bar__toggle:hover {
+  transform: rotate(18deg) scale(1.06);
+  border-color: #ffe680;
+  box-shadow: 0 0 14px rgba(255, 184, 28, 0.42);
+}
+
+:root[data-theme='light'] .skin-hud-bar__toggle {
+  border-color: rgba(29, 78, 216, 0.34);
+  background: rgba(56, 189, 248, 0.14);
+  color: #1d4ed8;
+}
+
+/* Soukaizan Dragon Command Sidebar */
+.side {
+  background-color: rgba(10, 16, 34, 0.96);
+  background-image:
+    linear-gradient(180deg, rgba(255, 184, 28, 0.12) 0%, transparent 28%, transparent 74%, rgba(34, 211, 238, 0.1) 100%),
+    skin-asset("dragon-scale-bg.svg");
+  background-size: auto, 114px 114px;
+  border-right: 1px solid rgba(56, 189, 248, 0.24);
+}
+
+:root[data-theme='light'] .side {
+  background-color: rgba(244, 249, 255, 0.97);
+  background-image:
+    linear-gradient(180deg, rgba(29, 78, 216, 0.1) 0%, transparent 28%, transparent 74%, rgba(245, 158, 11, 0.08) 100%),
+    skin-asset("dragon-scale-bg.svg");
+  border-right: 1px solid rgba(29, 78, 216, 0.2);
+}
+
+.side__brand {
+  padding-bottom: var(--sp-3);
+}
+
+.side__name {
+  font-weight: 820;
+  letter-spacing: -0.01em;
+}
+
+.side__version {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  corner-shape: superellipse(1.5);
+  background: rgba(255, 184, 28, 0.16);
+  border: 1px solid rgba(255, 184, 28, 0.42);
+  color: #ffe680;
+}
+
+:root[data-theme='light'] .side__version {
+  background: rgba(29, 78, 216, 0.1);
+  border-color: rgba(29, 78, 216, 0.28);
+  color: #1d4ed8;
+}
+
+/* Sidebar Header: Ryujinmaru Guardian Identity Card */
+.skin-side-head {
+  position: relative;
+  gap: 7px;
+  border-radius: 18px;
+  corner-shape: superellipse(1.6);
+  padding: 8px 9px;
+  border: 1px solid rgba(255, 184, 28, 0.44);
+  background:
+    radial-gradient(circle at 12% 50%, rgba(255, 184, 28, 0.24), transparent 62%),
+    linear-gradient(135deg, rgba(22, 34, 68, 0.96), rgba(11, 18, 38, 0.98));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+}
+
+.skin-side-head::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: var(--ry-rainbow-beam);
+  background-size: 220% 100%;
+  animation: ry-flow-x 3.2s linear infinite;
+}
+
+.skin-side-head::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--ry-slash-sheen);
+  transform: translateX(-140%);
+  animation: ry-auto-sheen 6.2s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .skin-side-head {
+  background:
+    radial-gradient(circle at 12% 50%, rgba(56, 189, 248, 0.18), transparent 64%),
+    linear-gradient(135deg, #ffffff, #ebf4ff);
+  border-color: rgba(29, 78, 216, 0.34);
+  box-shadow: 0 8px 22px rgba(29, 78, 216, 0.1);
+}
+
+.skin-side-head__art {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  corner-shape: superellipse(1.5);
+  padding: 1px;
+  object-fit: contain;
+  border: 1.5px solid rgba(255, 184, 28, 0.78);
+  background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.28), #0b1226 78%);
+  box-shadow: 0 0 16px rgba(255, 184, 28, 0.46);
+  animation: ry-crest-breathe 3.4s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .skin-side-head__art {
+  border-color: rgba(217, 119, 6, 0.72);
+  background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.24), #ffffff 78%);
+  box-shadow: 0 0 14px rgba(29, 78, 216, 0.26);
+}
+
+.skin-side-head__art img {
+  object-fit: contain;
+}
+
+.skin-side-head__row {
+  gap: 4px;
+}
+
+.skin-side-head__title {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.skin-side-head__sub {
+  font-size: 10px;
+}
+
+.skin-side-head__badge {
+  flex: none;
+  border-radius: 999px;
+  font-size: 8.5px;
+  padding: 1px 5px;
+  background: rgba(255, 184, 28, 0.18);
+  border-color: rgba(255, 184, 28, 0.64);
+  color: #fff2b2;
+}
+
+:root[data-theme='light'] .skin-side-head__badge {
+  background: rgba(29, 78, 216, 0.12);
+  border-color: rgba(29, 78, 216, 0.44);
+  color: #1d4ed8;
+}
+
+.skin-side-head__mode {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  corner-shape: superellipse(1.5);
+  border-color: rgba(255, 184, 28, 0.44);
+  background: rgba(255, 184, 28, 0.14);
+  color: var(--text);
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+:root[data-theme='light'] .skin-side-head__mode {
+  border-color: rgba(29, 78, 216, 0.34);
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.skin-side-head__mode:hover {
+  transform: rotate(18deg) scale(1.06);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Sidebar Navigation Items (Native NSurface SVG Squircle Border!) */
+.side__group-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 720;
+  letter-spacing: 0.1em;
+  color: #ffb81c;
+}
+
+.side__group-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 184, 28, 0.52), rgba(34, 211, 238, 0.3), transparent);
+}
+
+:root[data-theme='light'] .side__group-label {
+  color: #1d4ed8;
+}
+
+:root[data-theme='light'] .side__group-label::after {
+  background: linear-gradient(90deg, rgba(29, 78, 216, 0.38), rgba(217, 119, 6, 0.26), transparent);
+}
+
+.side__item {
+  position: relative;
+  --n-border-color: transparent;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.side__item:hover {
+  background: linear-gradient(90deg, rgba(255, 184, 28, 0.16), rgba(34, 211, 238, 0.08));
+  --n-border-color: rgba(255, 184, 28, 0.44);
+  transform: translateX(2px);
+}
+
+:root[data-theme='light'] .side__item:hover {
+  background: linear-gradient(90deg, rgba(29, 78, 216, 0.12), rgba(245, 158, 11, 0.08));
+  --n-border-color: rgba(29, 78, 216, 0.36);
+}
+
+.side__item.is-active {
+  background: linear-gradient(90deg, rgba(255, 184, 28, 0.22), rgba(34, 211, 238, 0.16) 72%, rgba(239, 68, 68, 0.1));
+  color: #ffffff;
+  font-weight: 740;
+  --n-border-color: rgba(255, 184, 28, 0.82);
+}
+
+:root[data-theme='light'] .side__item.is-active {
+  background: linear-gradient(90deg, rgba(29, 78, 216, 0.16), rgba(56, 189, 248, 0.14) 72%, rgba(245, 158, 11, 0.12));
+  color: #1e3a8a;
+  --n-border-color: rgba(29, 78, 216, 0.64);
+}
+
+.side__item.is-active::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  bottom: 8px;
+  width: 3.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ef4444, #ffb81c, #10b981, #22d3ee, #ef4444);
+  background-size: 100% 240%;
+  box-shadow: 0 0 14px rgba(255, 184, 28, 0.9), 0 0 22px rgba(34, 211, 238, 0.62);
+  animation: ry-flow-y 2s linear infinite;
+}
+
+.side__item.is-active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--ry-slash-sheen);
+  opacity: 0.36;
+  transform: translateX(-140%);
+  animation: ry-auto-sheen 6s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .side__item.is-active::before {
+  box-shadow: 0 0 10px rgba(29, 78, 216, 0.48);
+}
+
+.side__item.is-active svg {
+  color: #ffb81c;
+  filter: drop-shadow(0 0 6px rgba(255, 184, 28, 0.72));
+}
+
+:root[data-theme='light'] .side__item.is-active svg {
+  color: #1d4ed8;
+  filter: none;
+}
+
+/* Sidebar Footer: Toryuken Dragon Soul Gauge */
+.skin-side-foot {
+  position: relative;
+  border-radius: 16px;
+  corner-shape: superellipse(1.6);
+  padding: 10px 11px;
+  border: 1px solid rgba(255, 184, 28, 0.44);
+  background: linear-gradient(135deg, rgba(255, 184, 28, 0.16), rgba(14, 22, 46, 0.96) 56%);
+  overflow: hidden;
+}
+
+:root[data-theme='light'] .skin-side-foot {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(255, 255, 255, 0.96) 58%);
+  border-color: rgba(29, 78, 216, 0.32);
+}
+
+.skin-side-foot__val {
+  color: #ffe680;
+  font-size: 11.5px;
+  text-shadow: 0 0 10px rgba(255, 184, 28, 0.56);
+}
+
+:root[data-theme='light'] .skin-side-foot__val {
+  color: #1d4ed8;
+  text-shadow: none;
+}
+
+.skin-side-foot__bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+}
+
+.skin-side-foot__bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ef4444 0%, #ffb81c 28%, #10b981 52%, #22d3ee 76%, #a855f7 100%);
+  background-size: 200% 100%;
+  box-shadow: 0 0 14px rgba(255, 184, 28, 0.68);
+  animation: ry-flow-x 2s linear infinite;
+}
+
+.skin-side-foot__code {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+}
+
+.side__user {
+  border-top-color: rgba(255, 184, 28, 0.24);
+}
+
+:root[data-theme='light'] .side__user {
+  border-top-color: rgba(29, 78, 216, 0.22);
+}
+
+.side__me .n-avatar {
+  box-shadow: 0 0 0 2px rgba(255, 184, 28, 0.8), 0 0 14px rgba(34, 211, 238, 0.5);
+}
+
+:root[data-theme='light'] .side__me .n-avatar {
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.58), 0 0 12px rgba(245, 158, 11, 0.36);
+}
+
+.side__logout {
+  border-radius: 10px;
+  corner-shape: superellipse(1.5);
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.side__logout:hover {
+  background: rgba(239, 68, 68, 0.16);
+  color: #f87171;
+}
+
+/* Viewport Flanks: Ultrawide 7-Realm Dragon Scale Rails (>=1760px) */
+@media (min-width: 1400px) and (max-width: 1759px) {
+  .skin-flanks {
+    display: none;
+  }
+}
+
+.skin-flanks__rail {
+  width: 68px;
+}
+
+.skin-flanks__wing {
+  filter: drop-shadow(0 0 14px rgba(255, 184, 28, 0.44));
+}
+
+:root[data-theme='light'] .skin-flanks__wing {
+  filter: drop-shadow(0 0 10px rgba(29, 78, 216, 0.28));
+}
+
+.skin-flanks__rail--left .skin-flanks__pulse {
+  background: #ffb81c;
+  box-shadow: 0 0 14px #ffb81c, 0 0 28px rgba(255, 184, 28, 0.62);
+}
+
+.skin-flanks__rail--right .skin-flanks__pulse {
+  background: #22d3ee;
+  box-shadow: 0 0 14px #22d3ee, 0 0 28px rgba(34, 211, 238, 0.62);
+}
+
+/* ---------- 6. VFX 4: HOME DRAGON COMMAND DECK (8-LAYER TORYUKEN THUNDER REACTOR) ---------- */
+.skin-home-deck {
+  border-radius: 28px;
+  corner-shape: superellipse(1.6);
+  border: 1px solid rgba(255, 184, 28, 0.44);
+  background:
+    radial-gradient(ellipse 68% 72% at 6% 4%, rgba(255, 184, 28, 0.2), transparent 58%),
+    radial-gradient(ellipse 52% 60% at 46% 100%, rgba(34, 211, 238, 0.16), transparent 60%),
+    linear-gradient(135deg, rgba(18, 28, 56, 0.96), rgba(9, 14, 30, 0.98)),
+    skin-asset("dragon-scale-bg.svg");
+  background-size: auto, auto, auto, 136px 136px;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.6),
+    0 0 42px rgba(255, 184, 28, 0.14),
+    inset 0 1px 0 rgba(255, 242, 194, 0.16);
+}
+
+.skin-home-deck::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 4;
+  background: var(--ry-armor-bar);
+  opacity: 0.96;
+  animation: ry-stripe-scroll 9s linear infinite;
+}
+
+.skin-home-deck[data-mode='light'] {
+  border-color: rgba(29, 78, 216, 0.3);
+  background:
+    radial-gradient(ellipse 68% 72% at 6% 4%, rgba(56, 189, 248, 0.16), transparent 58%),
+    radial-gradient(ellipse 52% 60% at 46% 100%, rgba(245, 158, 11, 0.13), transparent 60%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.97), rgba(238, 246, 255, 0.98)),
+    skin-asset("dragon-scale-bg.svg");
+  box-shadow:
+    0 22px 54px rgba(29, 78, 216, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.skin-home-deck__inner {
+  padding: 24px 22px 22px;
+}
+
+.skin-home-deck__crest {
+  position: relative;
+  overflow: visible;
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  border-color: rgba(255, 184, 28, 0.82);
+  background: radial-gradient(circle at 50% 45%, rgba(34, 211, 238, 0.32), rgba(11, 18, 38, 0.96));
+  box-shadow: 0 0 28px rgba(255, 184, 28, 0.56), 0 0 46px rgba(34, 211, 238, 0.3);
+  animation: ry-crest-breathe 2.8s ease-in-out infinite;
+}
+
+.skin-home-deck__crest::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 230, 128, 0.8);
+  pointer-events: none;
+  animation: ry-spin-cw 11s linear infinite;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__crest {
+  border-color: rgba(29, 78, 216, 0.56);
+  background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.24), #ffffff);
+  box-shadow: 0 0 22px rgba(29, 78, 216, 0.28), 0 0 36px rgba(245, 158, 11, 0.2);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__crest::before {
+  border-color: rgba(217, 119, 6, 0.72);
+}
+
+.skin-home-deck__crest img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.skin-home-deck__kicker {
+  color: #38bdf8;
+  letter-spacing: 0.18em;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__kicker {
+  color: #1d4ed8;
+}
+
+.skin-home-deck__title {
+  font-weight: 850;
+  background: linear-gradient(90deg, #ffffff 0%, #ffe680 30%, #ffb81c 56%, #22d3ee 84%, #ffffff 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ry-flow-x 5.4s linear infinite;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__title {
+  background: linear-gradient(90deg, #0f1d3a 0%, #1d4ed8 38%, #d97706 68%, #dc2626 88%, #0f1d3a 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skin-home-deck__unit {
+  border-color: rgba(34, 211, 238, 0.56);
+  background: rgba(34, 211, 238, 0.16);
+  color: #a5f3fc;
+  font-weight: 720;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__unit {
+  border-color: rgba(29, 78, 216, 0.4);
+  background: rgba(56, 189, 248, 0.16);
+  color: #1e3a8a;
+}
+
+.skin-home-deck__live-pill {
+  border-color: rgba(255, 184, 28, 0.66);
+  background: rgba(255, 184, 28, 0.16);
+  color: #fff2b2;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__live-pill {
+  border-color: rgba(217, 119, 6, 0.5);
+  background: rgba(254, 243, 199, 0.92);
+  color: #92400e;
+}
+
+.skin-home-deck__eq i:nth-child(odd) { background: #ffb81c; }
+.skin-home-deck__eq i:nth-child(2n) { background: #22d3ee; }
+.skin-home-deck__eq i:nth-child(4) { background: #ef4444; }
+
+/* 4-Channel Ryujinmaru Technique Telemetry Pods with Staggered Toryuken Blade-Slash Sheen */
+.skin-pod {
+  border-radius: 20px;
+  corner-shape: superellipse(1.6);
+  border: 1px solid color-mix(in srgb, var(--pod-accent) 44%, rgba(56, 189, 248, 0.24));
+  background:
+    radial-gradient(ellipse 84% 92% at 96% 8%, color-mix(in srgb, var(--pod-accent) 28%, transparent), transparent 64%),
+    rgba(15, 24, 50, 0.92);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 240ms ease;
+}
+
+.skin-home-deck[data-mode='light'] .skin-pod {
+  border-color: color-mix(in srgb, var(--pod-accent) 34%, rgba(29, 78, 216, 0.18));
+  background:
+    radial-gradient(ellipse 84% 92% at 96% 8%, color-mix(in srgb, var(--pod-accent) 14%, transparent), transparent 64%),
+    rgba(255, 255, 255, 0.96);
+}
+
+.skin-pod:hover {
+  transform: translateY(-4px) scale(1.016);
+  border-color: var(--pod-accent);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.54),
+    0 0 24px color-mix(in srgb, var(--pod-accent) 38%, transparent);
+}
+
+.skin-home-deck[data-mode='light'] .skin-pod:hover {
+  box-shadow:
+    0 14px 32px color-mix(in srgb, var(--pod-accent) 22%, transparent),
+    0 0 22px color-mix(in srgb, var(--pod-accent) 24%, transparent);
+}
+
+.skin-pod::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: var(--pod-accent);
+  box-shadow: 0 0 12px var(--pod-accent);
+  opacity: 0.94;
+  animation: ry-diamond-pulse 1.9s ease-in-out infinite;
+}
+
+.skin-pod::after {
+  background: var(--ry-slash-sheen);
+  opacity: 0.52;
+  transform: translateX(-140%);
+  animation: ry-auto-sheen 6.4s ease-in-out infinite;
+}
+
+.skin-pod--mem::before { animation-delay: 0.4s; }
+.skin-pod--stream::before { animation-delay: 0.8s; }
+.skin-pod--disk::before { animation-delay: 1.2s; }
+.skin-pod--mem::after { animation-delay: 1.6s; }
+.skin-pod--stream::after { animation-delay: 3.2s; }
+.skin-pod--disk::after { animation-delay: 4.8s; }
+
+/* 4 Dragon Technique Channels: Toryuken Gold / Flame Dragon Red / Thunder Cyan / Magatama Jade */
+.skin-pod--cpu { --pod-accent: #ffb81c; }
+.skin-pod--mem { --pod-accent: #fb7185; }
+.skin-pod--stream { --pod-accent: #22d3ee; }
+.skin-pod--disk { --pod-accent: #34d399; }
+
+.skin-home-deck[data-mode='light'] .skin-pod--cpu { --pod-accent: #d97706; }
+.skin-home-deck[data-mode='light'] .skin-pod--mem { --pod-accent: #dc2626; }
+.skin-home-deck[data-mode='light'] .skin-pod--stream { --pod-accent: #0284c7; }
+.skin-home-deck[data-mode='light'] .skin-pod--disk { --pod-accent: #059669; }
+
+.skin-pod__bar > i {
+  background: linear-gradient(90deg, var(--pod-accent), #fff7cc, var(--pod-accent));
+  background-size: 220% 100%;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--pod-accent) 70%, transparent);
+  animation: ry-flow-x 2.2s linear infinite;
+}
+
+.skin-home-deck__act {
+  corner-shape: superellipse(1.6);
+  border-color: rgba(56, 189, 248, 0.36);
+  background: rgba(20, 32, 66, 0.92);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__act {
+  border-color: rgba(29, 78, 216, 0.28);
+  background: #ffffff;
+}
+
+.skin-home-deck__act--primary {
+  background: linear-gradient(135deg, #ffe680 0%, #ffb81c 52%, #ef4444 136%);
+  color: #160a00;
+  box-shadow: 0 8px 24px rgba(255, 184, 28, 0.38);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__act--primary {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 56%, #d97706 135%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(29, 78, 216, 0.28);
+}
+
+.skin-home-deck__badge {
+  corner-shape: superellipse(1.5);
+  border-color: rgba(255, 184, 28, 0.5);
+  background: rgba(255, 184, 28, 0.14);
+  color: #fff0b8;
+}
+
+.skin-home-deck__badge:nth-child(2n) {
+  border-color: rgba(34, 211, 238, 0.5);
+  background: rgba(34, 211, 238, 0.14);
+  color: #a5f3fc;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__badge {
+  border-color: rgba(29, 78, 216, 0.36);
+  background: rgba(224, 242, 254, 0.85);
+  color: #1e3a8a;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__badge:nth-child(2n) {
+  border-color: rgba(217, 119, 6, 0.38);
+  background: rgba(254, 243, 199, 0.88);
+  color: #92400e;
+}
+
+/* HomeDeck Right Stage — 8-Layer Golden Dragon & Toryuken Reactor (100% Uncropped Horns & Sword!) */
+.skin-home-deck .skin-home-deck__visual {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 364px;
+  margin: -10px 6px -22px 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+/* Layer 0: Breathing Golden Dragon Thunder & Rainbow Aura */
+.skin-home-deck .skin-home-deck__visual::before {
+  content: '';
+  position: absolute;
+  inset: -48px -32px -12px -68px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 66% 70% at 52% 48%, rgba(255, 230, 128, 0.44) 0%, rgba(255, 184, 28, 0.36) 32%, rgba(34, 211, 238, 0.24) 56%, transparent 74%),
+    radial-gradient(circle at 44% 34%, rgba(239, 68, 68, 0.26) 0%, transparent 48%),
+    radial-gradient(circle at 66% 64%, rgba(16, 185, 129, 0.22) 0%, transparent 52%);
+  animation: ry-aura-pulse 3.4s ease-in-out infinite alternate;
+}
+
+/* Layer 3: Expanding Concentric Toryuken Shockwave Ring */
+.skin-home-deck .skin-home-deck__visual::after {
+  content: '';
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 264px;
+  height: 264px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 184, 28, 0.84);
+  box-shadow:
+    0 0 24px rgba(255, 184, 28, 0.72),
+    inset 0 0 22px rgba(34, 211, 238, 0.52);
+  transform: translate(-50%, -50%) scale(0.55);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  animation: ry-shockwave-ring 3.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__visual::before {
+  background:
+    radial-gradient(ellipse 66% 70% at 52% 48%, rgba(255, 230, 128, 0.44) 0%, rgba(56, 189, 248, 0.28) 36%, rgba(29, 78, 216, 0.18) 58%, transparent 76%),
+    radial-gradient(circle at 44% 34%, rgba(245, 158, 11, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 66% 64%, rgba(16, 185, 129, 0.16) 0%, transparent 52%);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__visual::after {
+  border-color: rgba(29, 78, 216, 0.52);
+  box-shadow:
+    0 0 20px rgba(245, 158, 11, 0.46),
+    inset 0 0 18px rgba(56, 189, 248, 0.34);
+}
+
+/* Layer 1: Continuous 360° Rotating Toryuken Thunder Sunburst & Rainbow-Gold Conic Rays */
+.skin-home-deck .skin-home-deck__veil {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  inset: auto;
+  width: 460px;
+  height: 460px;
+  margin-top: -230px;
+  margin-left: -230px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    skin-asset("dragon-sunburst.svg") center / 440px 440px no-repeat,
+    conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(255, 184, 28, 0.42) 0deg,
+      transparent 36deg,
+      rgba(34, 211, 238, 0.34) 90deg,
+      transparent 130deg,
+      rgba(239, 68, 68, 0.3) 184deg,
+      transparent 228deg,
+      rgba(16, 185, 129, 0.3) 276deg,
+      transparent 320deg,
+      rgba(255, 184, 28, 0.42) 360deg
+    );
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 30%, rgba(0, 0, 0, 0.52) 56%, transparent 74%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 30%, rgba(0, 0, 0, 0.52) 56%, transparent 74%);
+  opacity: 0.96;
+  animation: ry-sunburst-spin 16s linear infinite;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__veil {
+  background:
+    skin-asset("dragon-sunburst.svg") center / 440px 440px no-repeat,
+    conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(245, 158, 11, 0.28) 0deg,
+      transparent 38deg,
+      rgba(2, 132, 199, 0.26) 92deg,
+      transparent 136deg,
+      rgba(220, 38, 38, 0.2) 190deg,
+      transparent 236deg,
+      rgba(16, 185, 129, 0.22) 282deg,
+      transparent 324deg,
+      rgba(245, 158, 11, 0.28) 360deg
+    );
+  opacity: 0.86;
+}
+
+.skin-home-deck .skin-home-deck__hud {
+  display: none;
+}
+
+/* Layer 2: Counter-Rotating Luminous Golden Dragon 7-Realm Magic Circle */
+.skin-home-deck .skin-home-deck__radar {
+  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  width: 372px;
+  height: 372px;
+  z-index: 1;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 24px rgba(255, 184, 28, 0.74)) drop-shadow(0 0 14px rgba(34, 211, 238, 0.56));
+  animation: skin-deck-spin 14s linear infinite;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__radar {
+  opacity: 0.72;
+  filter: drop-shadow(0 0 14px rgba(29, 78, 216, 0.34)) drop-shadow(0 0 10px rgba(245, 158, 11, 0.44));
+}
+
+/* Layer 4: Feathered Golden-Cyan Dragon Lightning Scan Curtain */
+.skin-home-deck .skin-home-deck__scan {
+  display: block;
+  position: absolute;
+  inset: -24% -8%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 40%, rgba(255, 242, 178, 0.44) 49%, rgba(34, 211, 238, 0.34) 52.5%, rgba(239, 68, 68, 0.22) 55%, transparent 62%);
+  -webkit-mask-image: radial-gradient(ellipse 66% 70% at 52% 52%, #000 32%, transparent 74%);
+  mask-image: radial-gradient(ellipse 66% 70% at 52% 52%, #000 32%, transparent 74%);
+  animation: ry-feathered-scan 3.2s ease-in-out infinite;
+}
+
+/* Layer 5: Multi-Speed Rising Dragon Sparks & Thunder Motes */
+.skin-home-deck .skin-home-deck__sparks {
+  z-index: 3;
+}
+
+.skin-home-deck .skin-home-deck__sparks i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: #ffe680;
+  box-shadow: 0 0 14px #ffb81c, 0 0 26px rgba(239, 68, 68, 0.88);
+  animation: ry-sparkle-rise 3s linear infinite;
+}
+
+.skin-home-deck .skin-home-deck__sparks i:nth-child(2n) {
+  width: 8px;
+  height: 8px;
+  background: #22d3ee;
+  box-shadow: 0 0 14px #22d3ee, 0 0 24px rgba(59, 130, 246, 0.82);
+  animation-duration: 3.5s;
+}
+
+.skin-home-deck .skin-home-deck__sparks i:nth-child(3n) {
+  width: 7px;
+  height: 7px;
+  background: #34d399;
+  box-shadow: 0 0 14px #10b981, 0 0 24px rgba(16, 185, 129, 0.82);
+  animation-duration: 2.7s;
+}
+
+/* Layer 6: 100% Uncropped Dual-Mode Half-Body Ryujinmaru Cutouts Anchored Flush to Bottom */
+.skin-home-deck .skin-home-deck__art {
+  position: relative;
+  inset: auto;
+  z-index: 2;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 410px;
+  margin: 0 auto;
+  padding: 0;
+  object-fit: contain;
+  object-position: center bottom;
+  filter:
+    drop-shadow(0 14px 28px rgba(4, 8, 20, 0.88))
+    drop-shadow(0 0 30px rgba(255, 184, 28, 0.5))
+    drop-shadow(0 0 54px rgba(34, 211, 238, 0.38));
+  transform-origin: center bottom;
+  animation: ry-cutout-breathe 3.6s ease-in-out infinite alternate;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__art {
+  max-height: 408px;
+  filter:
+    drop-shadow(0 12px 24px rgba(15, 29, 58, 0.26))
+    drop-shadow(0 0 24px rgba(56, 189, 248, 0.34));
+  animation: ry-cutout-float 3.8s ease-in-out infinite alternate;
+}
+
+.skin-home-deck .skin-home-deck__visual-foot {
+  left: 6px;
+  right: 6px;
+  bottom: 14px;
+  z-index: 4;
+}
+
+.skin-home-deck .skin-home-deck__lock,
+.skin-home-deck .skin-home-deck__ver {
+  corner-shape: superellipse(1.5);
+  border-color: rgba(255, 184, 28, 0.48);
+  background: rgba(11, 18, 38, 0.84);
+  color: #fff2cc;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.44);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__lock,
+.skin-home-deck[data-mode='light'] .skin-home-deck__ver {
+  border-color: rgba(29, 78, 216, 0.32);
+  background: rgba(255, 255, 255, 0.92);
+  color: #1e3a8a;
+  box-shadow: 0 8px 18px rgba(29, 78, 216, 0.12);
+}
+
+.skin-home-deck .skin-home-deck__lock i {
+  background: #ffb81c;
+  box-shadow: 0 0 10px #ffb81c;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__lock i {
+  background: #1d4ed8;
+  box-shadow: 0 0 8px rgba(29, 78, 216, 0.56);
+}
+
+.skin-home-deck__seam {
+  background: var(--ry-rainbow-beam);
+  background-size: 220% 100%;
+  box-shadow: 0 0 16px rgba(255, 184, 28, 0.62), 0 0 28px rgba(34, 211, 238, 0.44);
+  animation: ry-flow-x 2.4s linear infinite;
+}
+
+/* ---------- 7. VFX 5: DRAGON THUNDER & SEVEN-REALM GARLAND SPOTLIGHT CAROUSEL ---------- */
+.home-spotlight {
+  position: relative;
+  border: 0;
+}
+
+.home-spotlight__art {
+  background: #0a1228;
+}
+
+.home-spotlight__art img {
+  animation: ry-hero-breathe 11s ease-in-out infinite alternate;
+}
+
+.home-spotlight__shade {
+  background:
+    linear-gradient(90deg, rgba(7, 11, 24, 0.92) 0%, rgba(14, 22, 46, 0.56) 54%, transparent 100%),
+    linear-gradient(0deg, rgba(7, 11, 24, 0.9) 0%, transparent 72%);
+}
+
+/* Top Hanging Seven-Realm Rainbow Jewel & Dragon Horn Garland */
+.home-spotlight__lights {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 58px;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.94;
+  filter: drop-shadow(0 2px 10px rgba(255, 184, 28, 0.58));
+  animation: ry-garland-shimmer 4.4s ease-in-out infinite alternate;
+}
+
+.home-spotlight__title {
+  color: #ffffff;
+  text-shadow: 0 4px 22px rgba(4, 8, 20, 0.68);
+}
+
+.home-spotlight h1 {
+  font-size: clamp(26px, 3.5vw, 48px);
+}
+
+.home-spotlight__meta {
+  color: #dbeafe;
+}
+
+.home-spotlight__synopsis {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: rgba(244, 248, 255, 0.9);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 58ch;
+}
+
+.home-spotlight__logo {
+  filter: drop-shadow(0 0 12px rgba(255, 184, 28, 0.32)) drop-shadow(0 4px 14px rgba(0, 0, 0, 0.68));
+}
+
+.home-spotlight__ornament {
+  right: 22px;
+  bottom: 66px;
+  width: min(24%, 228px);
+  opacity: 0.96;
+  filter: drop-shadow(0 0 18px rgba(255, 184, 28, 0.74)) drop-shadow(0 0 28px rgba(34, 211, 238, 0.44));
+  animation: ry-reticle-pulse 4s ease-in-out infinite alternate;
+}
+
+/* Fluttering Golden Dragon Scale Sparks (motion: "snow") */
+.home-spotlight__snow span {
+  opacity: 0.96;
+  animation: ry-spark-drift 6.8s linear var(--flake-delay) infinite;
+}
+
+.home-spotlight__snow img {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 0 12px rgba(255, 184, 28, 0.92)) drop-shadow(0 0 8px rgba(34, 211, 238, 0.78));
+}
+
+.home-spotlight__open {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #d97706 0%, #ffb81c 28%, #ffe680 50%, #ffb81c 72%, #ef4444 100%);
+  background-size: 200% 100%;
+  color: #160a00;
+  border: 0;
+  box-shadow: none;
+  font-weight: 820;
+  letter-spacing: 0.04em;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+  animation: ry-flow-x 3.8s linear infinite;
+}
+
+.home-spotlight__open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ry-slash-sheen);
+  transform: translateX(-140%);
+  animation: ry-auto-sheen 3.4s ease-in-out infinite;
+  transition: transform 420ms ease;
+}
+
+.home-spotlight__open:hover,
+.home-spotlight__open:active {
+  border: 0;
+  box-shadow: none;
+}
+
+.home-spotlight__open:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.08);
+}
+
+.home-spotlight__open:hover::after {
+  animation: none;
+  transform: translateX(140%);
+}
+
+.home-spotlight__switch {
+  background: rgba(11, 18, 38, 0.76);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  --n-border-color: rgba(255, 184, 28, 0.56);
+}
+
+.home-spotlight__dot::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(219, 234, 254, 0.52);
+  transition: width 220ms ease, background 220ms ease, box-shadow 220ms ease;
+}
+
+.home-spotlight__dot[aria-current]::before {
+  width: 22px;
+  background: linear-gradient(90deg, #ffb81c, #22d3ee);
+  box-shadow: 0 0 10px #ffb81c;
+}
+
+/* ---------- 8. SHELVES, TORYUKEN BLADE-SLASH CARD HOVER EFFECTS & BADGES ---------- */
+.n-shelf__head {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.n-shelf__title {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 780;
+  letter-spacing: -0.01em;
+}
+
+.n-shelf__title img {
+  width: 1.36em;
+  height: 1.36em;
+  margin-inline-end: 0.45em;
+  vertical-align: -0.22em;
+  filter: drop-shadow(0 0 12px rgba(255, 184, 28, 0.74));
+  animation: ry-crest-breathe 3.4s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .n-shelf__title img {
+  filter: drop-shadow(0 0 8px rgba(29, 78, 216, 0.44));
+}
+
+.n-shelf__title::after {
+  content: '';
+  flex: 1;
+  min-width: 24px;
+  height: 2px;
+  margin-left: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 184, 28, 0.84), rgba(34, 211, 238, 0.62) 44%, rgba(239, 68, 68, 0.36) 74%, transparent 100%);
+  background-size: 200% 100%;
+  animation: ry-flow-x 4.2s linear infinite;
+}
+
+:root[data-theme='light'] .n-shelf__title::after {
+  background: linear-gradient(90deg, rgba(29, 78, 216, 0.56), rgba(245, 158, 11, 0.44) 44%, rgba(16, 185, 129, 0.28) 74%, transparent 100%);
+}
+
+.n-shelf__all {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 184, 28, 0.42);
+  background: rgba(255, 184, 28, 0.12);
+  color: #fff2b2;
+  font-size: 12px;
+  font-weight: 660;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.n-shelf__all:hover {
+  border-color: #ffb81c;
+  background: rgba(255, 184, 28, 0.24);
+  color: #ffffff;
+}
+
+:root[data-theme='light'] .n-shelf__all {
+  border-color: rgba(29, 78, 216, 0.32);
+  background: rgba(56, 189, 248, 0.12);
+  color: #1e3a8a;
+}
+
+:root[data-theme='light'] .n-shelf__all:hover {
+  border-color: #1d4ed8;
+  background: rgba(29, 78, 216, 0.16);
+  color: #1e3a8a;
+}
+
+.n-shelf__nav {
+  background: rgba(14, 22, 46, 0.92);
+  color: #ffe680;
+  --n-border-color: rgba(255, 184, 28, 0.56);
+}
+
+:root[data-theme='light'] .n-shelf__nav {
+  background: rgba(255, 255, 255, 0.94);
+  color: #1d4ed8;
+  --n-border-color: rgba(29, 78, 216, 0.38);
+}
+
+/* Media Item Cards: Native Squircle Drop-Shadow + Toryuken Diagonal Sword-Slash Sheen! */
+.n-card-item {
+  transition: filter 220ms ease;
+}
+
+.n-card-item__img {
+  position: relative;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.n-card-item__img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--ry-slash-sheen);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-140%);
+}
+
+@media (hover: hover) {
+  .n-card-item:hover {
+    filter: drop-shadow(0 18px 34px rgba(255, 184, 28, 0.46)) drop-shadow(0 0 22px rgba(34, 211, 238, 0.38));
+  }
+
+  :root[data-theme='light'] .n-card-item:hover {
+    filter: drop-shadow(0 16px 30px rgba(29, 78, 216, 0.28)) drop-shadow(0 0 18px rgba(245, 158, 11, 0.26));
+  }
+
+  .n-card-item:hover .n-card-item__img {
+    transform: translateY(-7px) scale(1.032);
+  }
+
+  .n-card-item:hover .n-card-item__img::after {
+    visibility: visible;
+    animation: ry-card-hover-slash 580ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .n-card-item:hover .n-card-item__title {
+    color: var(--accent);
+  }
+}
+
+.n-card-item__img > .n-card-item__cover-badge {
+  inset: 6px 6px auto auto;
+  width: 36px;
+  height: 36px;
+  opacity: 0.96;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.56)) drop-shadow(0 0 8px rgba(255, 184, 28, 0.54));
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), filter 260ms ease;
+}
+
+.n-card-item:hover .n-card-item__img > .n-card-item__cover-badge {
+  transform: scale(1.18) rotate(14deg);
+  filter: drop-shadow(0 0 14px rgba(255, 184, 28, 0.88));
+}
+
+.n-card-item__badge,
+.n-card-item__count {
+  background: linear-gradient(135deg, #ffe680, #ffb81c);
+  color: #160a00;
+  font-weight: 780;
+}
+
+.n-card-item__badge {
+  box-shadow: 0 2px 10px rgba(255, 184, 28, 0.48);
+}
+
+:root[data-theme='light'] .n-card-item__badge,
+:root[data-theme='light'] .n-card-item__count {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+}
+
+.n-card-item__progress {
+  height: 4.5px;
+  border-radius: 999px;
+  background: rgba(11, 18, 38, 0.78);
+}
+
+.n-card-item__progress > span {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ef4444 0%, #ffb81c 28%, #10b981 52%, #22d3ee 76%, #a855f7 100%);
+  background-size: 200% 100%;
+  box-shadow: 0 0 14px rgba(255, 184, 28, 0.84), 0 0 18px rgba(34, 211, 238, 0.56);
+  animation: ry-flow-x 2s linear infinite;
+}
+
+/* Continuing Badge: Pulsing Dragon Jade & Gold Spark */
+.n-continuing-badge::before {
+  content: '✦';
+  font-size: 10px;
+  line-height: 1;
+  color: #ffb81c;
+  text-shadow: 0 0 8px #ffb81c;
+  animation: ry-star-pulse 2s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .n-continuing-badge::before {
+  color: #d97706;
+  text-shadow: none;
+}
+
+.n-media-badge,
+.n-card-item__rating,
+.n-card-item__resume-type {
+  corner-shape: superellipse(1.5);
+}
+
+/* Detail Rating Pill */
+.item--media-badges .item__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  corner-shape: superellipse(1.5);
+  background: rgba(255, 184, 28, 0.2);
+  border: 1px solid rgba(255, 184, 28, 0.62);
+  color: #fff2b2;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+:root[data-theme='light'] .item--media-badges .item__rating {
+  background: rgba(254, 243, 199, 0.95);
+  border-color: rgba(217, 119, 6, 0.48);
+  color: #92400e;
+}
+
+/* ---------- 9. HOME STATS VAULT & GRAND GOLDEN DRAGON WINGS FOOTER ---------- */
+.hstats-wrap {
+  padding-top: var(--sp-2);
+}
+
+.hstats-deck__head {
+  padding: 5px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 184, 28, 0.4);
+  background: rgba(14, 22, 46, 0.88);
+}
+
+:root[data-theme='light'] .hstats-deck__head {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(29, 78, 216, 0.28);
+}
+
+.hstats-deck__code {
+  color: #ffe680;
+}
+
+:root[data-theme='light'] .hstats-deck__code {
+  color: #1d4ed8;
+}
+
+.hstats-deck__tags i {
+  border-radius: 999px;
+  padding: 2px 8px;
+  border-color: rgba(34, 211, 238, 0.46);
+  background: rgba(34, 211, 238, 0.14);
+  color: #a5f3fc;
+}
+
+:root[data-theme='light'] .hstats-deck__tags i {
+  border-color: rgba(29, 78, 216, 0.3);
+  background: rgba(224, 242, 254, 0.9);
+  color: #1e3a8a;
+}
+
+.hstats {
+  gap: 14px;
+}
+
+.hstats__tile {
+  width: 128px;
+  height: 84px;
+  gap: 2px;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(255, 184, 28, 0.22), transparent 64%),
+    rgba(16, 26, 54, 0.94);
+  --n-border-color: rgba(255, 184, 28, 0.48);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease;
+}
+
+.hstats__btn:nth-child(2) .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(34, 211, 238, 0.22), transparent 64%),
+    rgba(16, 26, 54, 0.94);
+  --n-border-color: rgba(34, 211, 238, 0.48);
+}
+
+.hstats__btn:nth-child(3) .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(16, 185, 129, 0.22), transparent 64%),
+    rgba(16, 26, 54, 0.94);
+  --n-border-color: rgba(52, 211, 153, 0.48);
+}
+
+:root[data-theme='light'] .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(245, 158, 11, 0.16), transparent 64%),
+    #ffffff;
+  --n-border-color: rgba(217, 119, 6, 0.36);
+}
+
+:root[data-theme='light'] .hstats__btn:nth-child(2) .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(56, 189, 248, 0.16), transparent 64%),
+    #ffffff;
+  --n-border-color: rgba(2, 132, 199, 0.36);
+}
+
+:root[data-theme='light'] .hstats__btn:nth-child(3) .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(16, 185, 129, 0.16), transparent 64%),
+    #ffffff;
+  --n-border-color: rgba(5, 150, 105, 0.36);
+}
+
+.hstats__btn:hover .hstats__tile {
+  transform: translateY(-6px) scale(1.04);
+  filter: drop-shadow(0 12px 24px rgba(255, 184, 28, 0.34));
+}
+
+.hstats__tile img {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 2px;
+  filter: drop-shadow(0 0 10px rgba(255, 184, 28, 0.56));
+  animation: ry-crest-breathe 3.4s ease-in-out infinite;
+}
+
+.hstats__btn:nth-child(1) .hstats__tile strong { color: #ffe680; }
+.hstats__btn:nth-child(2) .hstats__tile strong { color: #7dd3fc; }
+.hstats__btn:nth-child(3) .hstats__tile strong { color: #6ee7b7; }
+
+:root[data-theme='light'] .hstats__btn:nth-child(1) .hstats__tile strong { color: #d97706; }
+:root[data-theme='light'] .hstats__btn:nth-child(2) .hstats__tile strong { color: #0284c7; }
+:root[data-theme='light'] .hstats__btn:nth-child(3) .hstats__tile strong { color: #059669; }
+
+.skin-footer {
+  margin-top: var(--sp-6);
+  padding: 6px 0 var(--sp-3);
+}
+
+.skin-footer img {
+  height: 70px;
+  filter: drop-shadow(0 0 18px rgba(255, 184, 28, 0.54)) drop-shadow(0 0 28px rgba(34, 211, 238, 0.3));
+  animation: ry-crest-breathe 4.2s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .skin-footer img {
+  filter: drop-shadow(0 4px 12px rgba(29, 78, 216, 0.24));
+}
+
+/* ---------- 10. VFX 6: GLOBAL BUTTONS, 360° DRAGON MAGATAMA ROTATING SWITCH & INPUTS ---------- */
+.n-btn--primary {
+  background-size: 200% 100%;
+  animation: ry-flow-x 4s linear infinite;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+}
+
+.n-btn--primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 8px 20px rgba(255, 184, 28, 0.46)) brightness(1.06);
+}
+
+.n-btn--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--ry-slash-sheen);
+  transform: translateX(-140%);
+  animation: ry-auto-sheen 4s ease-in-out infinite;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.n-btn--primary:hover:not(:disabled)::after {
+  animation: none;
+  transform: translateX(140%);
+}
+
+/* Signature 360° Rotating 1988 Anime Golden Five-Pointed Star (★) Toggle Switch */
+.n-switch {
+  background: linear-gradient(135deg, #162348, #243668);
+  --n-border-color: rgba(255, 184, 28, 0.46);
+}
+
+:root[data-theme='light'] .n-switch {
+  background: #dbeafe;
+  --n-border-color: rgba(29, 78, 216, 0.36);
+}
+
+.n-switch.is-on {
+  background: linear-gradient(90deg, #ef4444 0%, #ffb81c 28%, #10b981 52%, #22d3ee 76%, #a855f7 100%);
+  background-size: 200% 100%;
+  animation: ry-flow-x 2.6s linear infinite;
+}
+
+:root[data-theme='light'] .n-switch.is-on {
+  background: linear-gradient(90deg, #1d4ed8 0%, #38bdf8 30%, #f59e0b 56%, #ef4444 82%, #1d4ed8 100%);
+  background-size: 200% 100%;
+  animation: ry-flow-x 2.8s linear infinite;
+}
+
+.n-switch__knob {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 38% 34%, #1e3262, #0d1633);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), background 240ms ease, box-shadow 240ms ease;
+}
+
+:root[data-theme='light'] .n-switch__knob {
+  background: radial-gradient(circle at 38% 34%, #ffffff, #e0eeff);
+}
+
+.n-switch__knob::after {
+  content: '';
+  width: 86%;
+  height: 86%;
+  background: skin-asset("switch-star-knob.svg") center / contain no-repeat;
+  opacity: 0.54;
+  filter: saturate(0.22) brightness(1.06);
+  transition: opacity 260ms ease, filter 260ms ease, transform 260ms ease;
+}
+
+.n-switch.is-on .n-switch__knob {
+  background: radial-gradient(circle at 50% 45%, #1d3573, #0b132b);
+  transform: translateX(calc(var(--sw-w) - var(--sw-h))) rotate(360deg);
+  box-shadow: 0 0 18px rgba(255, 184, 28, 0.94), 0 0 10px rgba(34, 211, 238, 0.84);
+}
+
+:root[data-theme='light'] .n-switch.is-on .n-switch__knob {
+  background: radial-gradient(circle at 50% 45%, #fffef7, #fef3c7);
+  box-shadow: 0 2px 12px rgba(29, 78, 216, 0.42), 0 0 14px rgba(245, 158, 11, 0.56);
+}
+
+.n-switch.is-on .n-switch__knob::after {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(255, 214, 48, 0.92));
+  animation: ry-spin-cw 8s linear infinite;
+}
+
+/* Inputs & Search Box */
+.n-input,
+.search__box {
+  background: rgba(16, 25, 50, 0.92);
+  --n-border-color: rgba(56, 189, 248, 0.34);
+}
+
+:root[data-theme='light'] .n-input,
+:root[data-theme='light'] .search__box {
+  background: #ffffff;
+  --n-border-color: rgba(29, 78, 216, 0.28);
+}
+
+.n-input:focus-within,
+.search__box:focus-within {
+  --n-border-color: #ffb81c;
+  background: rgba(22, 34, 68, 0.96);
+}
+
+:root[data-theme='light'] .n-input:focus-within,
+:root[data-theme='light'] .search__box:focus-within {
+  --n-border-color: #1d4ed8;
+  background: #ffffff;
+}
+
+.n-input__el,
+.search__input {
+  caret-color: var(--accent);
+}
+
+.search__chip {
+  background: rgba(255, 184, 28, 0.14);
+  --n-border-color: rgba(255, 184, 28, 0.34);
+  color: var(--text);
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+:root[data-theme='light'] .search__chip {
+  background: rgba(56, 189, 248, 0.14);
+  --n-border-color: rgba(29, 78, 216, 0.3);
+}
+
+.search__chip:hover {
+  background: rgba(255, 184, 28, 0.22);
+  transform: translateY(-1px);
+}
+
+.search__function {
+  corner-shape: superellipse(1.6);
+  border-color: rgba(56, 189, 248, 0.3);
+  background: rgba(16, 25, 50, 0.86);
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.search__function:hover {
+  border-color: var(--accent);
+  background: rgba(24, 38, 76, 0.96);
+  transform: translateY(-1px);
+}
+
+:root[data-theme='light'] .search__function {
+  background: #ffffff;
+  border-color: rgba(29, 78, 216, 0.24);
+}
+
+:root[data-theme='light'] .search__function:hover {
+  background: #eef6ff;
+}
+
+/* ---------- 11. ITEM DETAIL CINEMA & FRAMELESS LIBRARY TOOLBAR ---------- */
+.n-btn.item-back,
+.n-btn.lib__back {
+  background: var(--ry-back-bg);
+  color: var(--ry-back-color);
+  --n-border-color: var(--ry-back-border);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.36));
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+}
+
+:root[data-theme='light'] .n-btn.item-back,
+:root[data-theme='light'] .n-btn.lib__back {
+  filter: drop-shadow(0 6px 14px rgba(15, 29, 58, 0.14));
+}
+
+.n-btn.item-back:hover:not(:disabled),
+.n-btn.lib__back:hover:not(:disabled) {
+  background: var(--ry-back-hover-bg);
+  color: var(--ry-back-hover-color);
+  --n-border-color: var(--ry-back-hover-border);
+}
+
+.item__backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 4px, rgba(34, 211, 238, 0.03) 4px 5px),
+    radial-gradient(ellipse 80% 50% at 80% 10%, rgba(255, 184, 28, 0.16), transparent 62%);
+}
+
+.item__poster {
+  box-shadow: none;
+}
+
+.mi__ver {
+  corner-shape: superellipse(1.6);
+  border-color: rgba(56, 189, 248, 0.34);
+  background: rgba(16, 26, 54, 0.9);
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+:root[data-theme='light'] .mi__ver {
+  background: #ffffff;
+  border-color: rgba(29, 78, 216, 0.26);
+}
+
+.mi__ver:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 184, 28, 0.62);
+}
+
+.mi__ver.is-active {
+  border-color: #ffb81c;
+  box-shadow: 0 0 0 1px #ffb81c inset, 0 0 18px rgba(255, 184, 28, 0.26);
+  background: linear-gradient(135deg, rgba(255, 184, 28, 0.18), rgba(34, 211, 238, 0.14));
+}
+
+:root[data-theme='light'] .mi__ver.is-active {
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 1px #1d4ed8 inset, 0 8px 20px rgba(29, 78, 216, 0.14);
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.78), rgba(254, 243, 199, 0.66));
+}
+
+.n-person__img {
+  box-shadow: 0 0 0 2px rgba(255, 184, 28, 0.42);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.n-person:hover .n-person__img {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 2.5px #ffb81c, 0 0 16px rgba(34, 211, 238, 0.48);
+}
+
+:root[data-theme='light'] .n-person__img {
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.32);
+}
+
+:root[data-theme='light'] .n-person:hover .n-person__img {
+  box-shadow: 0 0 0 2.5px #1d4ed8, 0 6px 16px rgba(29, 78, 216, 0.26);
+}
+
+/* Clean Frameless Sticky Library Toolbar */
+.lib__bar {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.lib__select-bar {
+  background: rgba(16, 26, 54, 0.94);
+  --n-border-color: rgba(255, 184, 28, 0.58);
+}
+
+:root[data-theme='light'] .lib__select-bar {
+  background: rgba(255, 255, 255, 0.95);
+  --n-border-color: rgba(29, 78, 216, 0.48);
+}
+
+.lib__check.is-checked {
+  background: linear-gradient(135deg, #ffe680, #ffb81c);
+  border-color: #fffbeb;
+  color: #160a00;
+  box-shadow: 0 0 14px rgba(255, 184, 28, 0.58);
+}
+
+/* ---------- 12. DASHBOARD HERO, DRAGON THUNDER OSCILLOSCOPE, RYUJIN POND EMPTY STATE & DIALOGS ---------- */
+.skin-dash-hero {
+  border-radius: 26px;
+  corner-shape: superellipse(1.6);
+  min-height: 234px;
+  border: 1px solid rgba(255, 184, 28, 0.48);
+  background: #0d1633;
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.56);
+}
+
+.skin-dash-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 3;
+  background: var(--ry-armor-bar);
+  animation: ry-stripe-scroll 9.5s linear infinite;
+}
+
+.skin-dash-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  z-index: 3;
+  background: var(--ry-rainbow-beam);
+  background-size: 220% 100%;
+  box-shadow: 0 0 14px rgba(255, 184, 28, 0.62);
+  animation: ry-flow-x 2.8s linear infinite;
+}
+
+.skin-dash-hero[data-hero-mode='light'] {
+  background: #eef6ff;
+  border-color: rgba(29, 78, 216, 0.32);
+  box-shadow: 0 18px 44px rgba(29, 78, 216, 0.12);
+}
+
+.skin-dash-hero__art img {
+  object-position: 78% 42%;
+  animation: none;
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__art img {
+  object-position: 74% 24%;
+}
+
+.skin-dash-hero__scrim {
+  background: linear-gradient(90deg, rgba(10, 16, 36, 0.96) 0%, rgba(16, 26, 54, 0.88) 38%, rgba(16, 26, 54, 0.28) 64%, transparent 100%);
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__scrim {
+  background: linear-gradient(90deg, rgba(244, 249, 255, 0.96) 0%, rgba(244, 249, 255, 0.84) 36%, rgba(244, 249, 255, 0.18) 56%, transparent 80%);
+}
+
+.skin-dash-hero__kicker {
+  color: #ffb81c;
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__kicker {
+  color: #1d4ed8;
+}
+
+.skin-dash-hero__badge {
+  border-radius: 999px;
+  border-color: rgba(255, 184, 28, 0.54);
+  background: rgba(255, 184, 28, 0.16);
+  color: #fff2b2;
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__badge {
+  border-color: rgba(29, 78, 216, 0.36);
+  background: rgba(224, 242, 254, 0.88);
+  color: #1e3a8a;
+}
+
+.skin-dash-hero__orbit span:first-child {
+  border-color: rgba(255, 184, 28, 0.46);
+}
+
+.skin-dash-hero__orbit span:last-child {
+  border-color: transparent rgba(34, 211, 238, 0.56) transparent rgba(239, 68, 68, 0.48);
+}
+
+.skin-dash-hero__sparks i {
+  width: 5px;
+  height: 5px;
+  border-radius: 1.5px;
+  background: #ffe680;
+  box-shadow: 0 0 10px #ffb81c;
+}
+
+/* Admin Cards & Stat Pods */
+.n-card {
+  position: relative;
+  background:
+    radial-gradient(ellipse 70% 45% at 100% 0%, rgba(255, 184, 28, 0.1), transparent 60%),
+    rgba(16, 26, 54, 0.94);
+  --n-border-color: rgba(56, 189, 248, 0.28);
+}
+
+:root[data-theme='light'] .n-card {
+  background:
+    radial-gradient(ellipse 70% 45% at 100% 0%, rgba(56, 189, 248, 0.09), transparent 60%),
+    rgba(255, 255, 255, 0.96);
+  --n-border-color: rgba(29, 78, 216, 0.22);
+}
+
+.adm-stat {
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 70% at 100% 0%, rgba(255, 184, 28, 0.12), transparent 62%),
+    rgba(18, 29, 60, 0.95);
+  --n-border-color: rgba(255, 184, 28, 0.34);
+  transition: transform 200ms ease, background 200ms ease;
+}
+
+.adm-stat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3.5px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #ffe680, #ffb81c, #ef4444, #ffe680);
+  background-size: 100% 240%;
+  box-shadow: 0 0 10px rgba(255, 184, 28, 0.56);
+  animation: ry-flow-y 2.6s linear infinite;
+}
+
+.adm-stat:nth-child(2n)::before {
+  background: linear-gradient(180deg, #a5f3fc, #22d3ee, #10b981, #a5f3fc);
+  background-size: 100% 240%;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.56);
+}
+
+:root[data-theme='light'] .adm-stat {
+  background: rgba(255, 255, 255, 0.96);
+  --n-border-color: rgba(29, 78, 216, 0.24);
+}
+
+.adm-stat-link:hover .adm-stat,
+.adm-stat:hover {
+  --n-border-color: rgba(255, 184, 28, 0.74);
+  transform: translateY(-2px);
+}
+
+:root[data-theme='light'] .adm-stat-link:hover .adm-stat,
+:root[data-theme='light'] .adm-stat:hover {
+  --n-border-color: rgba(29, 78, 216, 0.58);
+}
+
+.adm-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+}
+
+.adm-bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ef4444, #ffb81c, #22d3ee);
+  box-shadow: 0 0 10px rgba(255, 184, 28, 0.56);
+}
+
+/* Dragon Thunder Memory Oscilloscope */
+.memchart__grid {
+  border-top-style: dashed;
+  border-top-color: rgba(255, 184, 28, 0.26);
+}
+
+.memchart__area {
+  fill: rgba(255, 184, 28, 0.16);
+}
+
+.memchart__rss {
+  stroke: #ffb81c;
+  stroke-width: 2.8;
+  filter: drop-shadow(0 0 10px rgba(255, 184, 28, 0.94)) drop-shadow(0 0 20px rgba(34, 211, 238, 0.62));
+  animation: ry-osc-pulse 2.1s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .memchart__grid {
+  border-top-color: rgba(29, 78, 216, 0.22);
+}
+
+:root[data-theme='light'] .memchart__area {
+  fill: rgba(29, 78, 216, 0.12);
+}
+
+:root[data-theme='light'] .memchart__rss {
+  stroke: #1d4ed8;
+  filter: drop-shadow(0 0 6px rgba(29, 78, 216, 0.36));
+  animation: none;
+}
+
+.memchart__limit {
+  stroke: #ef4444;
+}
+
+.memchart__tip {
+  background: rgba(11, 18, 38, 0.96);
+  --n-border-color: rgba(255, 184, 28, 0.6);
+}
+
+:root[data-theme='light'] .memchart__tip {
+  background: rgba(255, 255, 255, 0.96);
+  --n-border-color: rgba(29, 78, 216, 0.44);
+}
+
+/* Empty State: Clay Ryujinmaru with Glowing Jade Magatama by Ryujin Pond */
+.skin-empty {
+  position: relative;
+  border-radius: 24px;
+  corner-shape: superellipse(1.6);
+  border: 1.5px dashed rgba(255, 184, 28, 0.48);
+  background:
+    radial-gradient(ellipse 65% 60% at 50% 42%, rgba(16, 185, 129, 0.16), transparent 68%),
+    rgba(16, 26, 54, 0.84);
+  overflow: hidden;
+  gap: 12px;
+}
+
+:root[data-theme='light'] .skin-empty {
+  background:
+    radial-gradient(ellipse 65% 60% at 50% 42%, rgba(56, 189, 248, 0.12), transparent 68%),
+    rgba(255, 255, 255, 0.92);
+  border-color: rgba(29, 78, 216, 0.38);
+}
+
+.skin-empty__art {
+  width: min(378px, 78vw);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 18px;
+  corner-shape: superellipse(1.6);
+  border: 1.5px solid rgba(255, 184, 28, 0.56);
+  opacity: 0.98;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(16, 185, 129, 0.26);
+  animation: ry-empty-float 5.2s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .skin-empty__art {
+  border-color: rgba(29, 78, 216, 0.42);
+  box-shadow: 0 14px 34px rgba(29, 78, 216, 0.16);
+}
+
+.skin-empty__title {
+  color: #ffe680;
+  letter-spacing: 0.12em;
+  font-size: 14px;
+}
+
+:root[data-theme='light'] .skin-empty__title {
+  color: #1d4ed8;
+}
+
+/* Dialogs, Spinners, Badges & Store Rows */
+.n-dialog {
+  background: rgba(5, 9, 22, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+:root[data-theme='light'] .n-dialog {
+  background: rgba(15, 29, 58, 0.52);
+}
+
+.n-dialog__panel {
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(255, 184, 28, 0.18), transparent 64%),
+    rgba(16, 26, 54, 0.97);
+  --n-border-color: rgba(255, 184, 28, 0.48);
+}
+
+.n-dialog__panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--ry-rainbow-beam);
+}
+
+:root[data-theme='light'] .n-dialog__panel {
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(56, 189, 248, 0.12), transparent 64%),
+    #ffffff;
+  --n-border-color: rgba(29, 78, 216, 0.36);
+}
+
+.n-spinner {
+  color: var(--accent);
+  filter: drop-shadow(0 0 8px rgba(255, 184, 28, 0.62));
+}
+
+.n-badge--accent {
+  background: rgba(255, 184, 28, 0.18);
+  color: #fff2b2;
+}
+
+:root[data-theme='light'] .n-badge--accent {
+  background: rgba(29, 78, 216, 0.12);
+  color: #1d4ed8;
+}
+
+.skin-feature,
+.skin-list__row,
+.skin-list__empty {
+  --n-border-color: rgba(255, 184, 28, 0.36);
+}
+
+:root[data-theme='light'] .skin-feature,
+:root[data-theme='light'] .skin-list__row,
+:root[data-theme='light'] .skin-list__empty {
+  --n-border-color: rgba(29, 78, 216, 0.28);
+}
+
+/* ---------- 13. MOBILE TABBAR & RESPONSIVE POLISH ---------- */
+@media (max-width: 900px) {
+  .tabbar {
+    border-radius: 22px 22px 0 0;
+    corner-shape: superellipse(1.6);
+    background: rgba(11, 18, 38, 0.95);
+    border-top: 1px solid rgba(255, 184, 28, 0.38);
+    box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.52);
+  }
+
+  :root[data-theme='light'] .tabbar {
+    background: rgba(250, 253, 255, 0.95);
+    border-top-color: rgba(29, 78, 216, 0.24);
+    box-shadow: 0 -8px 24px rgba(29, 78, 216, 0.1);
+  }
+
+  .tabbar__item {
+    position: relative;
+  }
+
+  .tabbar__item.is-active {
+    color: #ffb81c;
+  }
+
+  :root[data-theme='light'] .tabbar__item.is-active {
+    color: #1d4ed8;
+  }
+
+  .tabbar__item.is-active::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 22%;
+    right: 22%;
+    height: 2.5px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, #ef4444, #ffb81c, #22d3ee);
+    box-shadow: 0 0 10px rgba(255, 184, 28, 0.68);
+  }
+
+  .lib__bar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .lib__sort {
+    min-width: 118px;
+    flex: 1 1 124px;
+    max-width: none;
+  }
+
+  .home-spotlight__ornament {
+    width: 136px;
+    right: 10px;
+    bottom: 58px;
+    opacity: 0.66;
+  }
+}
+
+@media (max-width: 1080px) {
+  .skin-home-deck .skin-home-deck__visual {
+    margin: 0;
+    min-height: 262px;
+  }
+
+  .skin-home-deck .skin-home-deck__visual::before {
+    inset: -24px -16px -8px -16px;
+  }
+
+  .skin-home-deck .skin-home-deck__veil {
+    top: 50%;
+    left: 50%;
+    inset: auto;
+    width: 310px;
+    height: 310px;
+    margin-top: -155px;
+    margin-left: -155px;
+    background-size: 296px 296px, auto;
+    background-position: center, center;
+  }
+
+  .skin-home-deck .skin-home-deck__visual::after {
+    width: 210px;
+    height: 210px;
+  }
+
+  .skin-home-deck .skin-home-deck__art {
+    max-height: 282px;
+  }
+
+  .skin-home-deck .skin-home-deck__radar {
+    width: 230px;
+    height: 230px;
+  }
+}
+
+@media (max-width: 640px) {
+  .skin-hud-bar {
+    padding: 6px 12px;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .skin-hud-bar__left {
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .skin-home-deck__inner {
+    gap: 14px;
+    padding: 16px 14px 16px;
+  }
+
+  .skin-home-deck .skin-home-deck__visual {
+    order: -1;
+    margin: -4px 0 2px;
+    min-height: 248px;
+    border-bottom: 1.5px solid rgba(255, 184, 28, 0.34);
+  }
+
+  .skin-home-deck[data-mode='light'] .skin-home-deck__visual {
+    border-bottom-color: rgba(29, 78, 216, 0.24);
+  }
+
+  .skin-home-deck .skin-home-deck__art {
+    max-height: 266px;
+  }
+
+  .skin-home-deck .skin-home-deck__radar {
+    width: 216px;
+    height: 216px;
+  }
+
+  .skin-home-deck .skin-home-deck__visual-foot {
+    bottom: 4px;
+  }
+
+  .skin-pod {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  .skin-boot__reticle {
+    width: 184px;
+    height: 184px;
+  }
+
+  .skin-boot__emblem {
+    width: 152px;
+    height: 152px;
+  }
+
+  .skin-boot__code {
+    font-size: 11px;
+    padding: 6px 14px;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* ---------- 14. KEYFRAMES & REDUCED MOTION ACCESSIBILITY ---------- */
+@keyframes ry-spin-cw {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ry-spin-ccw {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes ry-flow-x {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes ry-flow-y {
+  0% { background-position: 50% 0%; }
+  100% { background-position: 50% 240%; }
+}
+
+@keyframes ry-stripe-scroll {
+  0% { background-position: 0 0; }
+  100% { background-position: 220.62px 0; }
+}
+
+@keyframes ry-ambient-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.78; }
+  100% { transform: translate3d(-2%, 2.5%, 0) scale(1.08); opacity: 1; }
+}
+
+@keyframes ry-thunder-stream {
+  0% { transform: translateY(-46px); }
+  100% { transform: translateY(46px); }
+}
+
+@keyframes ry-core-flare {
+  0% { opacity: 0.62; }
+  100% { opacity: 1; }
+}
+
+@keyframes ry-seal-surge {
+  0% { transform: scale(0.96); }
+  100% { transform: scale(1.04); }
+}
+
+@keyframes ry-magic-orbit-a {
+  0% { transform: rotateX(62deg) rotateY(-16deg) rotateZ(0deg); }
+  100% { transform: rotateX(62deg) rotateY(-16deg) rotateZ(360deg); }
+}
+
+@keyframes ry-magic-orbit-b {
+  0% { transform: rotateX(56deg) rotateY(22deg) rotateZ(0deg); }
+  100% { transform: rotateX(56deg) rotateY(22deg) rotateZ(360deg); }
+}
+
+@keyframes ry-seal-flash {
+  0% {
+    transform: scale(0.97);
+    filter: drop-shadow(0 0 18px rgba(255, 184, 28, 0.74)) drop-shadow(0 0 34px rgba(34, 211, 238, 0.48));
+  }
+  100% {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 32px rgba(255, 240, 178, 0.96)) drop-shadow(0 0 56px rgba(34, 211, 238, 0.8));
+  }
+}
+
+@keyframes ry-crest-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes ry-star-pulse {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50% { opacity: 0.6; transform: scale(1.28) rotate(36deg); }
+}
+
+@keyframes ry-sonar-dot {
+  0% { box-shadow: 0 0 0 0 rgba(255, 184, 28, 0.78); transform: scale(1); }
+  70% { box-shadow: 0 0 0 8px rgba(255, 184, 28, 0); transform: scale(1.12); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 184, 28, 0); transform: scale(1); }
+}
+
+@keyframes ry-scan-vertical {
+  0% { transform: translateY(-42%); opacity: 0; }
+  20%, 80% { opacity: 0.9; }
+  100% { transform: translateY(42%); opacity: 0; }
+}
+
+@keyframes ry-feathered-scan {
+  0% { transform: translateY(-56%); opacity: 0; }
+  18%, 82% { opacity: 0.9; }
+  100% { transform: translateY(56%); opacity: 0; }
+}
+
+@keyframes ry-aura-pulse {
+  0% { transform: scale(0.95); opacity: 0.78; }
+  100% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes ry-cutout-float {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.022); }
+}
+
+@keyframes ry-cutout-breathe {
+  0% {
+    transform: scale(1);
+    filter:
+      drop-shadow(0 14px 26px rgba(4, 8, 20, 0.84))
+      drop-shadow(0 0 24px rgba(255, 184, 28, 0.38))
+      drop-shadow(0 0 38px rgba(34, 211, 238, 0.28));
+  }
+  100% {
+    transform: scale(1.024);
+    filter:
+      drop-shadow(0 16px 30px rgba(4, 8, 20, 0.92))
+      drop-shadow(0 0 36px rgba(255, 184, 28, 0.66))
+      drop-shadow(0 0 58px rgba(34, 211, 238, 0.48));
+  }
+}
+
+@keyframes ry-canopy-shimmer {
+  0% { opacity: 0.88; }
+  100% { opacity: 1; }
+}
+
+@keyframes ry-beam-breathe {
+  0% { opacity: 0.72; }
+  100% { opacity: 1; }
+}
+
+@keyframes ry-breeze-drift {
+  0% { transform: translate3d(-10px, -6px, 0); }
+  50% { transform: translate3d(8px, 6px, 0); }
+  100% { transform: translate3d(14px, -4px, 0); }
+}
+
+@keyframes ry-sparkle-rise {
+  0% { transform: translateY(0) rotate(45deg) scale(0.6); opacity: 0; }
+  20% { opacity: 0.95; }
+  80% { opacity: 0.72; }
+  100% { transform: translateY(-320px) rotate(225deg) scale(1.15); opacity: 0; }
+}
+
+@keyframes ry-spark-drift {
+  0% { transform: translate(0, 0) rotate(0deg) scale(0.84); opacity: 0; }
+  14% { opacity: 0.95; }
+  50% { transform: translate(34px, 240px) rotate(130deg) scale(1.08); }
+  85% { opacity: 0.78; }
+  100% { transform: translate(56px, 490px) rotate(260deg) scale(0.92); opacity: 0; }
+}
+
+@keyframes ry-garland-shimmer {
+  0% { opacity: 0.84; filter: drop-shadow(0 2px 8px rgba(255, 184, 28, 0.44)); }
+  100% { opacity: 1; filter: drop-shadow(0 2px 14px rgba(34, 211, 238, 0.7)); }
+}
+
+@keyframes ry-diamond-pulse {
+  0%, 100% { transform: rotate(45deg) scale(1); opacity: 0.68; }
+  50% { transform: rotate(45deg) scale(1.4); opacity: 1; }
+}
+
+@keyframes ry-reticle-pulse {
+  0% { transform: scale(0.96) rotate(-4deg); opacity: 0.78; }
+  100% { transform: scale(1.05) rotate(6deg); opacity: 0.98; }
+}
+
+@keyframes ry-auto-sheen {
+  0%, 74% { transform: translateX(-140%); }
+  100% { transform: translateX(140%); }
+}
+
+@keyframes ry-card-hover-slash {
+  0% { opacity: 0; transform: translateX(-140%); }
+  18% { opacity: 0.92; }
+  82% { opacity: 0.92; }
+  100% { opacity: 0; transform: translateX(140%); }
+}
+
+@keyframes ry-osc-pulse {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(255, 184, 28, 0.68)); }
+  50% { filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.98)); }
+}
+
+@keyframes ry-hero-breathe {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.055); }
+}
+
+@keyframes ry-empty-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes ry-eclipse-aura {
+  0% { transform: translate(-50%, -50%) scale(0.94); opacity: 0.72; }
+  100% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.96; }
+}
+
+@keyframes ry-wave-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-1280px); }
+}
+
+@keyframes ry-sunburst-spin {
+  0% { transform: rotate(0deg) scale(0.98); opacity: 0.86; }
+  50% { transform: rotate(180deg) scale(1.05); opacity: 1; }
+  100% { transform: rotate(360deg) scale(0.98); opacity: 0.86; }
+}
+
+@keyframes ry-shockwave-ring {
+  0% { transform: translate(-50%, -50%) scale(0.48); opacity: 0.86; }
+  70% { opacity: 0.34; }
+  100% { transform: translate(-50%, -50%) scale(1.42); opacity: 0; }
+}
+
+@keyframes ry-card-glow-breathe {
+  0% {
+    filter:
+      drop-shadow(0 26px 60px rgba(0, 0, 0, 0.7))
+      drop-shadow(0 0 24px rgba(255, 184, 28, 0.18));
+  }
+  100% {
+    filter:
+      drop-shadow(0 30px 70px rgba(0, 0, 0, 0.78))
+      drop-shadow(0 0 42px rgba(34, 211, 238, 0.32));
+  }
+}
+
+@keyframes ry-card-glow-breathe-light {
+  0% {
+    filter:
+      drop-shadow(0 22px 48px rgba(29, 78, 216, 0.13))
+      drop-shadow(0 0 20px rgba(245, 158, 11, 0.14));
+  }
+  100% {
+    filter:
+      drop-shadow(0 26px 58px rgba(29, 78, 216, 0.19))
+      drop-shadow(0 0 34px rgba(56, 189, 248, 0.24));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell::before,
+  .shell::after,
+  .skin-boot__curtain::before,
+  .skin-boot__curtain::after,
+  .skin-boot__reticle,
+  .skin-boot__reticle::before,
+  .skin-boot__reticle::after,
+  .skin-boot__ring--outer,
+  .skin-boot__ring--inner,
+  .skin-boot__emblem,
+  .skin-boot__bar > i,
+  .skin-split-auth__orb--a,
+  .skin-split-auth__visual::before,
+  .skin-split-auth__visual::after,
+  .skin-split-auth__gyro,
+  .skin-split-auth__hud,
+  .skin-split-auth__art,
+  .skin-split-auth__sparks i,
+  .skin-split-auth__slot,
+  .skin-split-auth__slot .auth-card::before,
+  .skin-split-auth__slot .auth-card__title::after,
+  .skin-split-auth__slot .auth-card__title .n-brand,
+  .skin-split-auth__slot .auth-card__title .n-brand::before,
+  .skin-split-auth__slot .auth-card__title > span:last-child::before,
+  .skin-hud-bar::after,
+  .skin-hud-bar__pulse,
+  .skin-side-head::before,
+  .skin-side-head::after,
+  .skin-side-head__art,
+  .side__item.is-active::before,
+  .side__item.is-active::after,
+  .skin-side-foot__bar > i,
+  .skin-home-deck::before,
+  .skin-home-deck__crest,
+  .skin-home-deck__crest::before,
+  .skin-home-deck__title,
+  .skin-home-deck__seam,
+  .skin-pod::before,
+  .skin-pod::after,
+  .skin-pod__bar > i,
+  .skin-home-deck .skin-home-deck__visual::before,
+  .skin-home-deck .skin-home-deck__visual::after,
+  .skin-home-deck .skin-home-deck__veil,
+  .skin-home-deck .skin-home-deck__radar,
+  .skin-home-deck .skin-home-deck__scan,
+  .skin-home-deck .skin-home-deck__sparks i,
+  .skin-home-deck .skin-home-deck__art,
+  .home-spotlight__art img,
+  .home-spotlight__lights,
+  .home-spotlight__ornament,
+  .home-spotlight__snow span,
+  .home-spotlight__open,
+  .home-spotlight__open::after,
+  .n-shelf__title img,
+  .n-shelf__title::after,
+  .n-card-item__progress > span,
+  .n-continuing-badge::before,
+  .hstats__tile img,
+  .skin-footer img,
+  .n-btn--primary,
+  .n-btn--primary::after,
+  .n-switch.is-on,
+  .n-switch.is-on .n-switch__knob::after,
+  .skin-dash-hero::before,
+  .skin-dash-hero::after,
+  .skin-dash-hero__art img,
+  .adm-stat::before,
+  .memchart__rss,
+  .skin-empty__art {
+    animation: none !important;
+  }
+}

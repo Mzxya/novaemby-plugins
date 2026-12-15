@@ -1,0 +1,216 @@
+{
+  "id": "ryujinmaru-dragon",
+  "name": "魔神英雄传 · 龙神丸 Ryujinmaru",
+  "version": "1.0.0",
+  "protocol": 3,
+  "minServerVersion": "0.17.90",
+  "author": "NovaEmby",
+  "description": "《魔神英雄传》龙神丸协议 3 全槽位旗舰动效主题：还原创界山神龙双扉与 3D 七界金龙法阵「必杀！登龙剑！」揭幕、双模 2.6K 剧场级登龙雷夜 × 创界虹桥白昼全景登录（祥云虹玉天幕 + 无缝七色虹流束 + 龙冠徽章玻璃舱）、精抠双态半身龙神丸 × 八层登龙剑雷阵反应炉首页主控、七玉流苏与黄金龙鳞火花焦点轮播、登龙斩光卡片、360° 动漫金五角星旋转开关、龙神池黏土龙神丸空态与创界山七色彩虹媒体规格徽章，支持明暗双模与个人主题色。",
+  "colorScheme": "dark",
+  "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
+  "dark": {
+    "background": "#070B16",
+    "elevated": "#0D1426",
+    "surface": "#131C35",
+    "mutedSurface": "#1B2748",
+    "raisedSurface": "#24345E",
+    "text": "#F4F8FF",
+    "secondary": "#C6D8F2",
+    "muted": "#7D99C2",
+    "line": "#263B6B",
+    "accent": "#FFB81C",
+    "onAccent": "#140B00",
+    "glow": "#22D3EE"
+  },
+  "light": {
+    "background": "#F5F9FF",
+    "elevated": "#EBF3FE",
+    "surface": "#FFFFFF",
+    "mutedSurface": "#E2EEFC",
+    "raisedSurface": "#D2E4FA",
+    "text": "#0F1D3A",
+    "secondary": "#3B527A",
+    "muted": "#6B84AD",
+    "line": "#C5DAFA",
+    "accent": "#1D4ED8",
+    "onAccent": "#FFFFFF",
+    "glow": "#D97706"
+  },
+  "layout": {
+    "navigation": "sidebar",
+    "home": "spotlight",
+    "libraries": "shelves",
+    "detail": "cinema",
+    "typography": "system",
+    "width": 1560,
+    "rhythm": 4,
+    "radius": 20
+  },
+  "design": {
+    "homeOrder": ["libraries", "resume", "nextUp", "latest", "stats"],
+    "carousel": 5,
+    "focusSource": "mixed",
+    "heroLayout": "overlay",
+    "heroAlign": "left",
+    "heroPosition": "center",
+    "heroHeight": 380,
+    "heroStyle": "tactical",
+    "heroLogoPriority": true,
+    "heroOverview": true,
+    "heroAdaptiveTone": false,
+    "heroMobilePoster": true,
+    "detailStyle": "tactical",
+    "adminSectionLabel": "创界山 · 龙神中枢",
+    "motion": "snow",
+    "search": true,
+    "resumeMeta": true,
+    "libraryTitle": false,
+    "cardsPerRow": {
+      "libraries": 5,
+      "resume": 4,
+      "latest": 7
+    },
+    "cardRatios": {
+      "libraries": "wide",
+      "resume": "wide",
+      "latest": "poster"
+    },
+    "assets": {
+      "preview": "preview.webp",
+      "wataruLogo": "wataru-logo.png",
+      "ryuMark": "ryu-mark.png",
+      "heroFallback": "ryujin-login-dark.jpg",
+      "decoration": "spotlight-dragon-garland.svg",
+      "heroDecoration": "dragon-lock-reticle.svg",
+      "snowflake": "dragon-spark.svg",
+      "sectionIcon": "section-dragon-horn.svg",
+      "libraryBadge": "library-magatama-seal.svg",
+      "moviesIcon": "icon-movies-sword.svg",
+      "seriesIcon": "icon-series-soukaizan.svg",
+      "episodesIcon": "icon-episodes-magatama.svg",
+      "footerDecoration": "footer-dragon-wings.svg",
+      "crestDragon": "crest-dragon-magatama.svg",
+      "authCrest": "ryujin-auth-crest.svg",
+      "bootSeal": "boot-dragon-seal.svg",
+      "bootGateLeft": "boot-gate-left.svg",
+      "bootGateRight": "boot-gate-right.svg",
+      "dragonCircle": "dragon-circle.svg",
+      "dragonSunburst": "dragon-sunburst.svg",
+      "dragonScaleBg": "dragon-scale-bg.svg",
+      "authCanopy": "auth-dragon-canopy.svg",
+      "authSparks": "auth-cloud-sparks.svg",
+      "authWaves": "auth-rainbow-waves.svg",
+      "cutoutDark": "ryujin-cutout-dark.png",
+      "cutoutLight": "ryujin-cutout-light.png",
+      "loginDark": "ryujin-login-dark.jpg",
+      "loginLight": "ryujin-login-light.jpg",
+      "ryujinEmpty": "ryujin-empty.jpg",
+      "flankLeft": "flank-dragon-left.svg",
+      "flankRight": "flank-dragon-right.svg",
+      "switchStar": "switch-star-knob.svg"
+    },
+    "slots": {
+      "bootSplash": {
+        "enabled": true,
+        "durationMs": 1900,
+        "brandCode": "HISSATSU ✦ 必杀！登龙剑 ✦ RYUJINMARU",
+        "bootLines": [
+          "龙神池勾玉共鸣 ... 黄金神龙之魂苏醒 [SOUKAIZAN GATE]",
+          "战部渡 ✦ 救世主链路同步 ... 魔神龙神丸召唤启动",
+          "登龙剑 (TORYUKEN) · 龙牙拳 · 炎龙拳 ... 出力 100%",
+          "必杀！登龙剑！—— 创界山七色彩虹殿堂已开启"
+        ],
+        "beamReveal": true,
+        "emblemAsset": "bootSeal"
+      },
+      "authLayout": {
+        "style": "split",
+        "topHeading": "TORYUKEN // RYUJINMARU",
+        "topCoords": "SOUKAIZAN · SEVEN REALMS · 007",
+        "portraitAsset": "loginDark",
+        "portraitLightAsset": "loginLight",
+        "overlayAsset": "authWaves",
+        "emblemAsset": "crestDragon",
+        "radarAsset": "authSparks",
+        "portraitTitle": "MASHIN HERO WATARU",
+        "portraitUnit": "RYUJINMARU",
+        "portraitBadge": "DRAGON 100%",
+        "portraitCode": "TORYUKEN // GOLDEN DRAGON SOUL",
+        "formTitle": "SOUKAIZAN DRAGON TERMINAL",
+        "formSubtitle": "感应龙神池勾玉共鸣 · 召唤龙神丸步入创界山七彩典藏影音殿堂",
+        "radarTitle": "SOUKAIZAN MAGIC CIRCLE",
+        "telemetryItems": [
+          "魔神:龙神丸 RYUJINMARU",
+          "救世主:战部渡 WATARU",
+          "必杀:登龙剑 TORYUKEN",
+          "圣域:创界山七层界 7/7"
+        ],
+        "footerDockText": "NOVAEMBY × MASHIN HERO WATARU // RYUJINMARU · TORYUKEN",
+        "showThemeToggle": true
+      },
+      "hudTop": {
+        "enabled": true,
+        "leftLabel": "RYUJINMARU // SAVIOR",
+        "centerText": "SOUKAIZAN SEVEN REALMS · TORYUKEN RESONANCE · おもしろカッコいいぜ",
+        "rightLabel": "DRAGON SOUL 100%"
+      },
+      "sidebarHeader": {
+        "enabled": true,
+        "emblemAsset": "ryuMark",
+        "title": "龙神丸",
+        "subtitle": "创界山救世主 · 魔神",
+        "statusBadge": "DRAGON",
+        "showThemeToggle": true
+      },
+      "sidebarFooter": {
+        "enabled": true,
+        "label": "登龙剑龙魂共鸣",
+        "value": "100% MAX",
+        "progress": 100,
+        "code": "必杀 ✦ 登龙剑 TORYUKEN"
+      },
+      "homeDeck": {
+        "enabled": true,
+        "replaceSpotlight": false,
+        "darkAsset": "cutoutDark",
+        "lightAsset": "cutoutLight",
+        "emblemAsset": "ryuMark",
+        "radarAsset": "dragonCircle",
+        "kicker": "MASHIN HERO WATARU // SOUKAIZAN GUARDIAN",
+        "title": "魔神英雄传 · 龙神丸",
+        "subtitle": "金龙之魂与登龙剑雷霆全功率觉醒，实时洞察核心算力、内存熔炉、直链串流与七层创界山影音典藏，支持登龙雷夜与创界圣昼双模切换。",
+        "unitCode": "SAVIOR · MASHIN",
+        "statusBadge": "TORYUKEN",
+        "badges": ["登龙剑", "龙牙拳", "炎龙拳", "七层创界山"],
+        "showTelemetry": true
+      },
+      "dashboardHero": {
+        "enabled": true,
+        "darkAsset": "loginDark",
+        "lightAsset": "loginLight",
+        "kicker": "SOUKAIZAN // DRAGON COMMAND",
+        "title": "创界山 · 龙神丸控制台",
+        "subtitle": "携手战部渡与黄金神龙，全景掌控媒体核心算力、登龙雷电内存示波器、直链并发串流与在线设备矩阵。",
+        "badges": ["TORYUKEN", "GOLDEN DRAGON", "SEVEN REALMS", "DUAL REALM"],
+        "compactOnMobile": true
+      },
+      "statsDeck": {
+        "style": "tactical",
+        "headerCode": "SOUKAIZAN VAULT // RYUJINMARU ARCHIVE",
+        "tags": ["REALM:7/7", "SWORD:TORYUKEN", "SOUKAIZAN"]
+      },
+      "emptyState": {
+        "asset": "ryujinEmpty",
+        "title": "龙神池的黏土龙神丸正等待勾玉唤醒",
+        "caption": "清风拂过创界山的七色云海，当前影库暂未收录可展示的藏品，静待救世主点亮下一段冒险。"
+      },
+      "viewportFlanks": {
+        "enabled": true,
+        "leftAsset": "flankLeft",
+        "rightAsset": "flankRight",
+        "opacity": 0.8
+      }
+    }
+  }
+}
