@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#15181e">
+  <title>观影足迹 · NovaEmby</title>
+  <script src="./theme.js"></script>
+  <script src="./plugin-version.js" defer></script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="journal-page">
+  <a class="skip" id="skip" href="#main">跳到内容</a>
+  <header class="header">
+    <div class="frame header-inner">
+      <a class="brand" href="./"><span class="film-mark" aria-hidden="true"></span><span>观影足迹<small>NovaEmby</small></span></a>
+      <nav class="nav" aria-label="档案导航">
+        <button id="overviewTab" type="button" aria-pressed="true">概况</button>
+        <button id="recordsTab" type="button" aria-pressed="false">时间线</button>
+        <button id="accountTrafficTab" type="button" aria-pressed="false">账号流量</button>
+      </nav>
+      <div class="utilities">
+        <span id="pluginVersion" class="plugin-version" aria-label="当前插件版本">{{PLUGIN_VERSION}}</span>
+        <a id="pluginUpdate" class="plugin-update" href="https://github.com/484198xx/novaemby-reelfootprint/releases/latest" target="_blank" rel="noopener noreferrer" aria-live="polite" hidden></a>
+        <a class="agent-entry" href="./nextemby" aria-label="NextEmby 管理"><span class="agent-entry-name">NextEmby </span>管理</a>
+        <button id="refresh" type="button">刷新</button>
+        <button id="theme" type="button">浅色</button>
+      </div>
+    </div>
+  </header>
+  <main class="frame" id="main" tabindex="-1">
+    <div class="masthead">
+      <div><h1 id="pageTitle" tabindex="-1">观看记录</h1><p id="accountTrafficSource" class="traffic-source muted" hidden>数据来源 · NextEmby 账号汇总</p></div>
+      <div class="scope" id="journalScope">
+        <label class="user-picker"><span class="sr-only">观看用户</span><select id="user"><option value="">全部用户</option></select></label>
+        <div class="segments" id="range" role="group" aria-label="统计时间范围">
+          <button type="button" data-days="7" aria-pressed="false">7 天</button>
+          <button type="button" data-days="30" aria-pressed="true">30 天</button>
+          <button type="button" data-days="90" aria-pressed="false">90 天</button>
+        </div>
+      </div>
+      <time class="traffic-updated muted" id="accountTrafficTime" hidden></time>
+    </div>
+    <div id="loading" class="notice" role="status">正在读取观看记录…</div>
+    <div id="error" class="notice error" role="alert" hidden><p id="errorText"></p><button id="retry" type="button" class="action">重试</button></div>
+    <section id="overview" aria-label="观看概况" hidden>
+      <section class="report" aria-labelledby="statsHeading">
+        <div class="section-title"><h2 id="statsHeading">播放统计</h2><span class="muted" id="dateRange"></span></div>
+        <dl id="stats" class="stats"></dl>
+        <section class="trend" aria-labelledby="trendHeading">
+          <div class="trend-heading">
+            <div class="trend-metric">
+              <h3 id="trendHeading">每日趋势</h3>
+              <div id="chartMetric" class="segments" role="group" aria-label="趋势指标">
+                <button type="button" data-metric="duration" aria-pressed="true">会话时长</button>
+                <button type="button" data-metric="traffic" aria-pressed="false">播放流量</button>
+              </div>
+            </div>
+            <label class="chart-date" id="chartDateControl"><span>选择日期</span><input id="chartDate" type="date"></label>
+            <div class="trend-caption">
+              <p id="chartHint" class="muted">选择日期，查看当天的会话时长和播放次数。</p>
+              <button id="viewAccountTraffic" class="inline-link" type="button" hidden>查看账号用量 <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div class="trend-body">
+            <div class="plot">
+              <div class="chart-scale" id="chartScale" aria-hidden="true"></div>
+              <div class="chart-area">
+                <div id="chart" class="chart" role="group" aria-label="每日会话时长" aria-describedby="chartHint"></div>
+                <canvas id="trafficLine" class="traffic-line" aria-hidden="true" hidden></canvas>
+                <p id="trafficEmpty" class="traffic-empty" hidden>这段时间还没有流量估算</p>
+              </div>
+              <div class="axis" aria-hidden="true"><span id="chartStart"></span><span id="chartMiddle"></span><span id="chartEnd"></span></div>
+            </div>
+            <div class="selected-day" id="selectedDay">
+              <div class="day-summary" aria-live="polite" aria-atomic="true">
+                <p id="dayTitle" class="day-title"></p>
+                <p id="dayDuration" class="day-duration"></p>
+                <p id="daySummary" class="muted"></p>
+              </div>
+              <button id="dayRecords" type="button" class="day-link" disabled>查看当天记录 <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </section>
+      </section>
+      <div class="activity-panels">
+        <section class="live-panel" aria-labelledby="liveHeading">
+          <div class="section-title">
+            <h2 id="liveHeading" tabindex="-1">当前观看</h2>
+            <p id="liveSummary" class="muted" role="status">正在读取播放状态…</p>
+            <button id="liveCollapse" class="live-collapse" type="button" aria-controls="liveContent" aria-expanded="true" hidden>收起</button>
+          </div>
+          <div id="liveContent">
+            <div id="activeRows" class="live-list" hidden></div>
+            <button id="liveToggle" class="expand-live" type="button" aria-controls="liveSessions" aria-haspopup="dialog" hidden><span></span> <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+        <section class="recent-panel" aria-labelledby="recentHeading">
+          <div class="section-title"><h2 id="recentHeading">近期播放</h2><button id="more" type="button" class="inline-link">全部记录 <span aria-hidden="true">→</span></button></div>
+          <div id="recent" class="recent"></div>
+        </section>
+      </div>
+    </section>
+    <section id="records" aria-label="播放时间线" hidden>
+      <div class="records-toolbar">
+        <form id="searchForm" role="search" class="search">
+          <label class="sr-only" for="query">搜索播放记录</label>
+          <input id="query" type="search" maxlength="150" placeholder="片名/用户/设备">
+          <button type="submit" class="action">搜索</button>
+        </form>
+        <button id="filterToggle" type="button" class="action" aria-expanded="false" aria-controls="filters">筛选<span id="filterCount" class="filter-count" hidden></span></button>
+      </div>
+      <form id="filters" class="filters" hidden>
+        <label>类型<select id="kind"><option value="">全部类型</option><option value="Movie">电影</option><option value="Episode">剧集</option><option value="Other">其他</option></select></label>
+        <label>状态<select id="status"><option value="">全部状态</option><option value="completed">已看完</option><option value="stopped">未看完（已结束）</option><option value="playing">播放中</option><option value="paused">已暂停</option><option value="stale">状态待确认</option></select></label>
+        <label>起始日期<input id="from" type="date"></label>
+        <label>结束日期<input id="to" type="date"></label>
+        <div class="filter-actions"><button class="action primary" type="submit">应用</button><button id="clearFilters" class="action" type="button">清除全部筛选</button></div>
+      </form>
+      <div class="record-summary"><p id="total" class="muted" aria-live="polite"></p><div class="record-chips"><button id="dateFilter" class="filter-chip" type="button" hidden></button><button id="itemFilter" class="filter-chip" type="button" hidden></button></div></div>
+      <div id="timeline"></div>
+      <div id="noRecords" class="empty" hidden><h2>没有找到记录</h2><p id="noRecordsHint">新的观看记录会出现在这里。</p><button class="action" id="emptyReset" type="button" hidden>清除筛选</button></div>
+      <nav id="pages" class="pages" aria-label="记录分页" hidden><button class="action" id="previous" type="button">上一页</button><span id="pageNumber"></span><button class="action" id="next" type="button">下一页</button></nav>
+    </section>
+    <section id="accountTraffic" class="report traffic-report" aria-labelledby="pageTitle" hidden>
+      <div class="traffic-toolbar">
+        <div id="trafficPeriod" class="segments" role="group" aria-label="账号流量统计时段">
+          <button type="button" data-period="traf_1d" aria-pressed="true">近 24 小时</button>
+          <button type="button" data-period="traf_30d" aria-pressed="false">近 30 天</button>
+        </div>
+        <label class="search traffic-search"><span class="sr-only">搜索账号</span><input id="trafficQuery" type="search" placeholder="搜索账号" maxlength="150"></label>
+        <label class="traffic-sort"><span class="sr-only">账号排序</span><select id="trafficSort"><option value="usage-desc">用量从高到低</option><option value="usage-asc">用量从低到高</option><option value="name">账号名称</option></select></label>
+      </div>
+      <p id="trafficReadNotice" class="traffic-read muted" role="status" hidden></p>
+      <dl class="traffic-summary">
+        <div><dt>已上报账号合计</dt><dd id="trafficTotal">—</dd></div>
+        <div><dt>有数据的账号</dt><dd id="trafficCoverage">—</dd></div>
+      </dl>
+      <table class="usage-list" aria-label="NextEmby 账号用量">
+        <thead><tr><th scope="col">账号</th><th scope="col" class="usage-comparison">用量对比</th><th scope="col">用量</th></tr></thead>
+        <tbody id="trafficRows"></tbody>
+      </table>
+      <p id="trafficEmptyList" class="traffic-empty-list muted" role="status" hidden></p>
+    </section>
+    <footer class="footer" id="journalFooter">
+      <div>
+        <span id="connection" role="status"></span>
+        <span id="updated"></span>
+        <span class="footer-author">作者
+          <a class="footer-credit" href="https://github.com/484198xx" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false" fill="currentColor">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+            </svg>
+            <span class="sr-only">GitHub · </span><span>aicf</span>
+          </a>
+        </span>
+        <span id="version"></span>
+      </div>
+    </footer>
+  </main>
+  <dialog id="liveSessions" class="live-drawer" aria-labelledby="liveDrawerTitle">
+    <header class="live-drawer-head">
+      <div>
+        <h2 id="liveDrawerTitle">当前观看</h2>
+        <p id="liveDrawerSummary" class="muted"></p>
+      </div>
+      <button id="closeLiveDrawer" type="button" class="live-drawer-close" aria-label="关闭当前观看列表">×</button>
+    </header>
+    <div class="live-drawer-tools">
+      <label class="live-search">
+        <span class="live-search-mark" aria-hidden="true"></span>
+        <span class="sr-only">搜索用户、影片或播放设备</span>
+        <input id="liveSearch" type="search" placeholder="搜索用户、影片或设备" autocomplete="off">
+      </label>
+      <div class="live-filter-row">
+        <label class="live-user-filter">
+          <span class="sr-only">按用户筛选</span>
+          <select id="liveUserFilter" aria-label="按用户筛选"><option value="">全部用户</option></select>
+        </label>
+        <span id="liveResultCount" class="live-result-count"></span>
+      </div>
+    </div>
+    <div id="liveDrawerList" class="live-drawer-list" tabindex="0" aria-label="当前播放会话"></div>
+    <div id="liveDrawerEmpty" class="live-drawer-empty" role="status" hidden>
+      <strong>没有找到匹配的会话</strong>
+      <p>试试其他用户名、影片或设备。</p>
+    </div>
+  </dialog>
+  <dialog id="detail" class="detail" aria-labelledby="detailTitle">
+    <div class="dialog-head"><span>媒体详情</span><button id="closeDetail" class="inline-link" type="button" autofocus>关闭</button></div>
+    <div id="detailContent"><h2 id="detailTitle">媒体详情</h2></div>
+    <div class="detail-actions">
+      <button class="action" id="itemHistory" type="button">查看这部的记录</button>
+      <a class="inline-link" id="openMedia" target="_top" hidden>在媒体库打开 <span aria-hidden="true">↗</span></a>
+    </div>
+  </dialog>
+  <dialog id="trafficProfile" class="detail" aria-labelledby="trafficProfileTitle">
+    <div class="dialog-head"><span>账号档案</span><button id="closeTrafficProfile" class="inline-link" type="button" autofocus>关闭</button></div>
+    <div class="traffic-profile-content">
+      <h2 id="trafficProfileTitle" class="user-identity"></h2>
+      <p id="trafficProfileRemark" class="muted" hidden></p>
+      <dl id="trafficProfileFields" class="detail-fields"></dl>
+    </div>
+  </dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
