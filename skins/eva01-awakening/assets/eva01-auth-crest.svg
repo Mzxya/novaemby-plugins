@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <radialGradient id="coreBg" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#2a1458"/>
+      <stop offset="68%" stop-color="#130b26"/>
+      <stop offset="100%" stop-color="#090514"/>
+    </radialGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6dff5e"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ff7a00"/>
+    </linearGradient>
+    <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff2a55"/>
+      <stop offset="55%" stop-color="#ff7a00"/>
+      <stop offset="100%" stop-color="#ffaa2c"/>
+    </linearGradient>
+    <linearGradient id="helmGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9333ea"/>
+      <stop offset="55%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#4c1d95"/>
+    </linearGradient>
+    <linearGradient id="neonGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#86ff78"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Octagonal NERV / A.T. Field housing -->
+  <polygon points="88.7,64.8 64.8,88.7 31.2,88.7 7.3,64.8 7.3,31.2 31.2,7.3 64.8,7.3 88.7,31.2" fill="url(#coreBg)" stroke="url(#ringGrad)" stroke-width="2.6"/>
+  <polygon points="83.6,62.7 62.7,83.6 33.3,83.6 12.4,62.7 12.4,33.3 33.3,12.4 62.7,12.4 83.6,33.3" stroke="#ff7a00" stroke-width="1" stroke-opacity="0.55" stroke-dasharray="6 4"/>
+
+  <!-- NERV-inspired crimson-amber geometric angular wing crest behind Unit-01 -->
+  <path d="M16 58 L28 46 L23 61 L35 53 L30 68 L42 62 L48 77 L28 73 Z" fill="url(#wingGrad)" fill-opacity="0.88"/>
+  <path d="M80 58 L68 46 L73 61 L61 53 L66 68 L54 62 L48 77 L68 73 Z" fill="url(#wingGrad)" fill-opacity="0.45"/>
+
+  <!-- Twin Unit-01 shoulder pylon fins -->
+  <polygon points="22,22 29,18 32,48 25,52" fill="#18122b" stroke="#6dff5e" stroke-width="1.2"/>
+  <polygon points="23.5,23 27.5,20.5 29,36 25.5,38" fill="url(#neonGreen)"/>
+  <polygon points="74,22 67,18 64,48 71,52" fill="#18122b" stroke="#6dff5e" stroke-width="1.2"/>
+  <polygon points="72.5,23 68.5,20.5 67,36 70.5,38" fill="url(#neonGreen)"/>
+
+  <!-- Unit-01 central forehead blade horn -->
+  <polygon points="48,9 51.5,30 48,33 44.5,30" fill="url(#helmGrad)" stroke="#c084fc" stroke-width="0.9"/>
+  <polygon points="46.2,23 49.8,23 50.4,27 45.6,27" fill="url(#neonGreen)"/>
+
+  <!-- Unit-01 angular helmet & crown -->
+  <polygon points="48,26 62,34 65,48 58,56 48,59 38,56 31,48 34,34" fill="url(#helmGrad)" stroke="#1b1033" stroke-width="1.4"/>
+  <polygon points="48,29 58,36 55,44 48,47 41,44 38,36" fill="#7c3aed"/>
+
+  <!-- Cheek green vents & orange collar -->
+  <polygon points="31,47 38,50 36,56 30,53" fill="url(#neonGreen)"/>
+  <polygon points="65,47 58,50 60,56 66,53" fill="url(#neonGreen)"/>
+  <polygon points="36,64 48,72 60,64 56,58 48,63 40,58" fill="#ff7a00"/>
+
+  <!-- Piercing glowing Unit-01 triangular eyes -->
+  <polygon points="36,43 45,45.5 43.5,48.5 36.5,46.8" fill="#eaffd0" stroke="#4ade43" stroke-width="0.8"/>
+  <polygon points="60,43 51,45.5 52.5,48.5 59.5,46.8" fill="#eaffd0" stroke="#4ade43" stroke-width="0.8"/>
+
+  <!-- Silver-grey articulated jaw & neon-green chin tip -->
+  <polygon points="41,53 48,56 55,53 53,63 48,68 43,63" fill="#cbd5e1" stroke="#1e1b4b" stroke-width="1.1"/>
+  <polygon points="45.5,63 50.5,63 48,69.5" fill="url(#neonGreen)"/>
+
+  <!-- 4 precision corner optical lock ticks -->
+  <line x1="48" y1="2" x2="48" y2="7" stroke="#6dff5e" stroke-width="1.8"/>
+  <line x1="48" y1="89" x2="48" y2="94" stroke="#ff7a00" stroke-width="1.8"/>
+  <line x1="2" y1="48" x2="7" y2="48" stroke="#a855f7" stroke-width="1.8"/>
+  <line x1="89" y1="48" x2="94" y2="48" stroke="#a855f7" stroke-width="1.8"/>
+</svg>

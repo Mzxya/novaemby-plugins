@@ -1,7 +1,7 @@
 {
   "id": "eva01-awakening",
   "name": "EVA-01 · 初号机觉醒",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "protocol": 3,
   "author": "NERV Visual Lab",
   "description": "原创 EVA 初号机协议 3 主题：紫绿暴走夜战与中央教条白瓷发射台双模切换，配备插入栓启动揭幕、三栏驾驶舱登录、MAGI 遥测主控、A.T. 力场粒子焦点与全站战术交互控件。",
@@ -66,11 +66,6 @@
     "search": true,
     "resumeMeta": true,
     "libraryTitle": false,
-    "cardsPerRow": {
-      "libraries": 4,
-      "resume": 4,
-      "latest": 6
-    },
     "cardRatios": {
       "libraries": "wide",
       "resume": "wide",
@@ -88,7 +83,9 @@
       "episodesIcon": "stat-episodes.svg",
       "footerDecoration": "footer-caution-seal.svg",
       "crest": "eva01-crest.svg",
+      "authCrest": "eva01-auth-crest.svg",
       "radar": "at-field-radar.svg",
+      "atBurst": "at-field-burst.svg",
       "berserkDark": "eva01-berserk-dark.jpg",
       "hangarLight": "eva01-hangar-light.jpg",
       "loginCutoutDark": "eva01-login-dark.png",
