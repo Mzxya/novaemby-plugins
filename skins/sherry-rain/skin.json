@@ -1,0 +1,231 @@
+{
+  "id": "sherry-rain",
+  "name": "灰原哀 · 雨色解药",
+  "version": "1.0.0",
+  "protocol": 3,
+  "minServerVersion": "0.17.90",
+  "author": "Rain Lab",
+  "description": "从米花町的雨夜到实验室的晨光。灰原哀双景手记，红白胶囊、雨痕与分子光谱。",
+  "colorScheme": "dark",
+  "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
+  "dark": {
+    "background": "#071219",
+    "elevated": "#0C1D25",
+    "surface": "#10232C",
+    "mutedSurface": "#142B35",
+    "raisedSurface": "#1B3741",
+    "text": "#EDF9F8",
+    "secondary": "#B0C9CF",
+    "muted": "#8AA8B2",
+    "line": "#26434D",
+    "accent": "#63E6D2",
+    "onAccent": "#04252B",
+    "glow": "#248B91"
+  },
+  "light": {
+    "background": "#F1F7F7",
+    "elevated": "#FFFFFF",
+    "surface": "#F9FDFD",
+    "mutedSurface": "#E2EEEE",
+    "raisedSurface": "#D1E4E6",
+    "text": "#102F3A",
+    "secondary": "#375866",
+    "muted": "#526D78",
+    "line": "#BCD3D8",
+    "accent": "#006E70",
+    "onAccent": "#FFFFFF",
+    "glow": "#6AC7C0"
+  },
+  "layout": {
+    "navigation": "sidebar",
+    "home": "spotlight",
+    "libraries": "grid",
+    "detail": "cinema",
+    "typography": "system",
+    "width": 1600,
+    "rhythm": 4,
+    "radius": 16
+  },
+  "design": {
+    "homeOrder": [
+      "resume",
+      "libraries",
+      "nextUp",
+      "latest",
+      "stats"
+    ],
+    "navigation": [
+      "home",
+      "libraries",
+      "favorites",
+      "search"
+    ],
+    "search": true,
+    "carousel": 4,
+    "focusSource": "mixed",
+    "heroAlign": "left",
+    "heroPosition": "center",
+    "heroHeight": 370,
+    "heroStyle": "editorial",
+    "heroLayout": "overlay",
+    "heroLogoPriority": true,
+    "heroOverview": true,
+    "heroAdaptiveTone": true,
+    "heroMobilePoster": true,
+    "heroEmbedded": false,
+    "detailStyle": "editorial",
+    "adminSectionLabel": "实验室管理",
+    "motion": "fade",
+    "resumeMeta": true,
+    "libraryTitle": true,
+    "cardsPerRow": {
+      "resume": 4,
+      "libraries": 4,
+      "latest": 6
+    },
+    "cardRatios": {
+      "resume": "wide",
+      "libraries": "cinema",
+      "latest": "poster"
+    },
+    "assets": {
+      "preview": "cover.webp",
+      "heroFallback": "nocturne.webp",
+      "blueHour": "sunrise.webp",
+      "umbrella": "umbrella.webp",
+      "brandMark": "brand-mark.svg",
+      "sectionIcon": "section-icon.svg",
+      "avatarDecoration": "avatar-decoration.svg",
+      "libraryBadge": "library-badge.svg",
+      "dial": "dial.svg",
+      "bonds": "bonds.svg",
+      "decoration": "decoration.svg",
+      "heroDecoration": "hero-decoration.svg",
+      "topbarLeft": "topbar-left.svg",
+      "topbarRight": "topbar-right.svg",
+      "moviesIcon": "movies-icon.svg",
+      "seriesIcon": "series-icon.svg",
+      "episodesIcon": "episodes-icon.svg",
+      "flankLeft": "flank-left.svg",
+      "flankRight": "flank-right.svg",
+      "footerDecoration": "footer-decoration.svg",
+      "background": "background.svg",
+      "emptyLab": "empty-lab.svg",
+      "snowflake": "spark.svg",
+      "rain": "rain.svg",
+      "signature": "signature.svg"
+    },
+    "slots": {
+      "bootSplash": {
+        "enabled": true,
+        "durationMs": 1840,
+        "beamReveal": true,
+        "emblemAsset": "brandMark",
+        "brandCode": "SHERRY   /   APTX 4869",
+        "bootLines": [
+          "读取实验手记",
+          "比对分子序列",
+          "雨声接入，放映开始"
+        ]
+      },
+      "authLayout": {
+        "style": "split",
+        "topHeading": "AGASA   /   PRIVATE LAB",
+        "topCoords": "BEIKA   •   2-22",
+        "portraitAsset": "umbrella",
+        "portraitLightAsset": "blueHour",
+        "emblemAsset": "brandMark",
+        "overlayAsset": "heroDecoration",
+        "radarAsset": "dial",
+        "portraitBadge": "FILE  4869",
+        "portraitTitle": "雨色解药",
+        "portraitUnit": "灰原哀",
+        "portraitCode": "AI HAIBARA    /    SHERRY",
+        "formTitle": "实验室入口",
+        "formSubtitle": "AGASA   /   PRIVATE ARCHIVE",
+        "telemetryItems": [
+          "代号  SHERRY",
+          "样本  APTX 4869",
+          "地点  米花町"
+        ],
+        "footerDockText": "米花町二丁目   /   阿笠博士宅",
+        "showThemeToggle": true
+      },
+      "hudTop": {
+        "enabled": true,
+        "leftLabel": "BEIKA  /  TOKYO",
+        "centerText": "阿笠博士地下实验室",
+        "rightLabel": "LAB  02"
+      },
+      "sidebarHeader": {
+        "enabled": true,
+        "emblemAsset": "brandMark",
+        "title": "雨色解药",
+        "subtitle": "SHERRY  /  4869",
+        "statusBadge": "LAB",
+        "showThemeToggle": true
+      },
+      "sidebarFooter": {
+        "enabled": true,
+        "label": "解药试验",
+        "value": "48.69%",
+        "progress": 49,
+        "code": "APTX   /   TRIAL  07"
+      },
+      "homeDeck": {
+        "enabled": true,
+        "replaceSpotlight": true,
+        "darkAsset": "heroFallback",
+        "lightAsset": "blueHour",
+        "overlayAsset": "heroDecoration",
+        "radarAsset": "dial",
+        "emblemAsset": "brandMark",
+        "kicker": "AI HAIBARA",
+        "title": "灰原哀",
+        "subtitle": "雨会停的。在那之前，先看完这部电影吧。",
+        "unitCode": "APTX 4869",
+        "statusBadge": "SHERRY",
+        "badges": [
+          "宫野志保",
+          "少年侦探团",
+          "米花町"
+        ],
+        "showTelemetry": true
+      },
+      "dashboardHero": {
+        "enabled": true,
+        "darkAsset": "heroFallback",
+        "lightAsset": "blueHour",
+        "kicker": "AGASA   /   SYSTEMS",
+        "title": "地下实验室",
+        "subtitle": "米花町 · 观测记录",
+        "badges": [
+          "SHERRY",
+          "APTX 4869",
+          "LAB 02"
+        ],
+        "compactOnMobile": true
+      },
+      "statsDeck": {
+        "style": "tactical",
+        "headerCode": "样本档案   /   ARCHIVE",
+        "tags": [
+          "BEIKA",
+          "4869"
+        ]
+      },
+      "emptyState": {
+        "asset": "emptyLab",
+        "title": "试管里还没有样本",
+        "caption": "这里暂时没有内容，去媒体库里找找线索吧。"
+      },
+      "viewportFlanks": {
+        "enabled": true,
+        "leftAsset": "flankLeft",
+        "rightAsset": "flankRight",
+        "opacity": 0.32
+      }
+    }
+  }
+}
