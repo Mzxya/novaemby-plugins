@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 760">
+  <defs>
+    <linearGradient id="flGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD04D" stop-opacity="0"/>
+      <stop offset="16%" stop-color="#FF85B3"/>
+      <stop offset="50%" stop-color="#FFE58F"/>
+      <stop offset="84%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#FFD04D" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="flPetal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0F6"/>
+      <stop offset="100%" stop-color="#FF6EA4"/>
+    </linearGradient>
+  </defs>
+  <!-- Vertical Star Wand Rail -->
+  <line x1="60" y1="26" x2="60" y2="734" stroke="url(#flGold)" stroke-width="1.8"/>
+  <line x1="48" y1="90" x2="48" y2="670" stroke="#FBCFE8" stroke-width="0.9" stroke-dasharray="6 8" opacity="0.48"/>
+  <line x1="52.0" y1="110" x2="60.0" y2="110" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="130" x2="60.0" y2="130" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="150" x2="60.0" y2="150" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="170" x2="60.0" y2="170" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="190" x2="60.0" y2="190" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="210" x2="60.0" y2="210" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="230" x2="60.0" y2="230" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="250" x2="60.0" y2="250" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="270" x2="60.0" y2="270" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="290" x2="60.0" y2="290" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="310" x2="60.0" y2="310" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="330" x2="60.0" y2="330" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="350" x2="60.0" y2="350" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="370" x2="60.0" y2="370" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="390" x2="60.0" y2="390" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="410" x2="60.0" y2="410" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="430" x2="60.0" y2="430" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="450" x2="60.0" y2="450" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="470" x2="60.0" y2="470" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="490" x2="60.0" y2="490" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="510" x2="60.0" y2="510" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="530" x2="60.0" y2="530" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="550" x2="60.0" y2="550" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="570" x2="60.0" y2="570" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="590" x2="60.0" y2="590" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="610" x2="60.0" y2="610" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="630" x2="60.0" y2="630" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/><line x1="52.0" y1="650" x2="60.0" y2="650" stroke="#FFD04D" stroke-width="1.1" opacity="0.48"/>
+  <!-- Top Star Medallion -->
+  <circle cx="60" cy="82" r="24" fill="rgba(255,92,151,0.12)" stroke="#FFD04D" stroke-width="1.8"/>
+  <polygon points="60.00,64.00 64.41,75.93 77.12,76.44 67.13,84.32 70.58,96.56 60.00,89.50 49.42,96.56 52.87,84.32 42.88,76.44 55.59,75.93" fill="#FFE58F" stroke="#FFF8DC" stroke-width="1"/>
+  <!-- Center Floating Miniature Sakura Card Outline -->
+  <rect x="38" y="330" width="44" height="100" rx="10" fill="rgba(255,92,151,0.08)" stroke="url(#flGold)" stroke-width="1.6"/>
+  <rect x="44" y="338" width="32" height="84" rx="6" fill="none" stroke="#FFE58F" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/>
+  <polygon points="60.00,368.00 62.94,375.95 71.41,376.29 64.76,381.55 67.05,389.71 60.00,385.00 52.95,389.71 55.24,381.55 48.59,376.29 57.06,375.95" fill="#FF85B3" stroke="#FFE58F" stroke-width="0.9"/>
+  <!-- Bottom Crescent & Blossom -->
+  <circle cx="60" cy="678" r="22" fill="rgba(125,211,252,0.1)" stroke="#7DD3FC" stroke-width="1.5"/>
+  <path d="M 64.20,666.96 A 12.00,12.00 0 1,0 64.20,689.04 A 9.12,9.12 0 1,1 64.20,666.96 Z" fill="#FFE58F" stroke="#D97706" stroke-width="0.90" transform="rotate(15.0 60.00 678.00)"/>
+  <g opacity="0.82">
+    <path d="M 0,0 C -5.04,-3.92 -6.16,-10.92 -1.96,-13.72 L 0,-11.48 L 1.96,-13.72 C 6.16,-10.92 5.04,-3.92 0,0 Z" transform="translate(60.00,210.00) rotate(15.0)" fill="url(#flPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -5.04,-3.92 -6.16,-10.92 -1.96,-13.72 L 0,-11.48 L 1.96,-13.72 C 6.16,-10.92 5.04,-3.92 0,0 Z" transform="translate(60.00,210.00) rotate(87.0)" fill="url(#flPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -5.04,-3.92 -6.16,-10.92 -1.96,-13.72 L 0,-11.48 L 1.96,-13.72 C 6.16,-10.92 5.04,-3.92 0,0 Z" transform="translate(60.00,210.00) rotate(159.0)" fill="url(#flPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -5.04,-3.92 -6.16,-10.92 -1.96,-13.72 L 0,-11.48 L 1.96,-13.72 C 6.16,-10.92 5.04,-3.92 0,0 Z" transform="translate(60.00,210.00) rotate(231.0)" fill="url(#flPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -5.04,-3.92 -6.16,-10.92 -1.96,-13.72 L 0,-11.48 L 1.96,-13.72 C 6.16,-10.92 5.04,-3.92 0,0 Z" transform="translate(60.00,210.00) rotate(303.0)" fill="url(#flPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <line x1="60.00" y1="210.00" x2="62.47" y2="213.05" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="62.47" cy="213.05" r="1.05" fill="#FFE58F"/>
+    <line x1="60.00" y1="210.00" x2="57.87" y2="213.29" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="57.87" cy="213.29" r="1.05" fill="#FFE58F"/>
+    <line x1="60.00" y1="210.00" x2="56.21" y2="208.99" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="56.21" cy="208.99" r="1.05" fill="#FFE58F"/>
+    <line x1="60.00" y1="210.00" x2="59.79" y2="206.09" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="59.79" cy="206.09" r="1.05" fill="#FFE58F"/>
+    <line x1="60.00" y1="210.00" x2="63.66" y2="208.60" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="63.66" cy="208.60" r="1.05" fill="#FFE58F"/>
+    <circle cx="60.00" cy="210.00" r="1.96" fill="#FFE58F"/>
+  </g>
+  <g opacity="0.82">
+    <path d="M 0,0 C -5.04,-3.92 -6.16,-10.92 -1.96,-13.72 L 0,-11.48 L 1.96,-13.72 C 6.16,-10.92 5.04,-3.92 0,0 Z" transform="translate(60.00,550.00) rotate(-15.0)" fill="url(#flPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -5.04,-3.92 -6.16,-10.92 -1.96,-13.72 L 0,-11.48 L 1.96,-13.72 C 6.16,-10.92 5.04,-3.92 0,0 Z" transform="translate(60.00,550.00) rotate(57.0)" fill="url(#flPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -5.04,-3.92 -6.16,-10.92 -1.96,-13.72 L 0,-11.48 L 1.96,-13.72 C 6.16,-10.92 5.04,-3.92 0,0 Z" transform="translate(60.00,550.00) rotate(129.0)" fill="url(#flPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -5.04,-3.92 -6.16,-10.92 -1.96,-13.72 L 0,-11.48 L 1.96,-13.72 C 6.16,-10.92 5.04,-3.92 0,0 Z" transform="translate(60.00,550.00) rotate(201.0)" fill="url(#flPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -5.04,-3.92 -6.16,-10.92 -1.96,-13.72 L 0,-11.48 L 1.96,-13.72 C 6.16,-10.92 5.04,-3.92 0,0 Z" transform="translate(60.00,550.00) rotate(273.0)" fill="url(#flPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <line x1="60.00" y1="550.00" x2="63.66" y2="551.40" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="63.66" cy="551.40" r="1.05" fill="#FFE58F"/>
+    <line x1="60.00" y1="550.00" x2="59.79" y2="553.91" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="59.79" cy="553.91" r="1.05" fill="#FFE58F"/>
+    <line x1="60.00" y1="550.00" x2="56.21" y2="551.01" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="56.21" cy="551.01" r="1.05" fill="#FFE58F"/>
+    <line x1="60.00" y1="550.00" x2="57.87" y2="546.71" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="57.87" cy="546.71" r="1.05" fill="#FFE58F"/>
+    <line x1="60.00" y1="550.00" x2="62.47" y2="546.95" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="62.47" cy="546.95" r="1.05" fill="#FFE58F"/>
+    <circle cx="60.00" cy="550.00" r="1.96" fill="#FFE58F"/>
+  </g>
+  <polygon points="60.00,270.00 61.56,276.44 68.00,278.00 61.56,279.56 60.00,286.00 58.44,279.56 52.00,278.00 58.44,276.44" fill="#FFE58F" opacity="0.86"/>
+  <polygon points="60.00,474.00 61.56,480.44 68.00,482.00 61.56,483.56 60.00,490.00 58.44,483.56 52.00,482.00 58.44,480.44" fill="#FBCFE8" opacity="0.86"/>
+</svg>

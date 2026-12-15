@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260">
+  <defs>
+    <radialGradient id="bootGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#FF6BA3" stop-opacity="0.45"/>
+      <stop offset="78%" stop-color="#FFD04D" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FF5C97" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBE0"/>
+      <stop offset="46%" stop-color="#FFD04D"/>
+      <stop offset="100%" stop-color="#C8790A"/>
+    </linearGradient>
+    <linearGradient id="bWing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#FFF0F6"/>
+      <stop offset="100%" stop-color="#FBCFE8"/>
+    </linearGradient>
+    <linearGradient id="petalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FF7AA8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="130" cy="130" r="126" fill="url(#bootGlow)"/>
+  <circle cx="130" cy="130" r="112" fill="none" stroke="url(#bGold)" stroke-width="2.2" opacity="0.9"/>
+  <circle cx="130" cy="130" r="94" fill="none" stroke="#FBCFE8" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.8"/>
+  <line x1="226.0" y1="130.0" x2="238.0" y2="130.0" stroke="#FFE58F" stroke-width="1.8" opacity="0.88"/><line x1="227.6" y1="156.1" x2="234.3" y2="158.0" stroke="#FFE58F" stroke-width="1" opacity="0.88"/><line x1="213.1" y1="178.0" x2="223.5" y2="184.0" stroke="#FFE58F" stroke-width="1.8" opacity="0.88"/><line x1="201.4" y1="201.4" x2="206.4" y2="206.4" stroke="#FFE58F" stroke-width="1" opacity="0.88"/><line x1="178.0" y1="213.1" x2="184.0" y2="223.5" stroke="#FFE58F" stroke-width="1.8" opacity="0.88"/><line x1="156.1" y1="227.6" x2="158.0" y2="234.3" stroke="#FFE58F" stroke-width="1" opacity="0.88"/><line x1="130.0" y1="226.0" x2="130.0" y2="238.0" stroke="#FFE58F" stroke-width="1.8" opacity="0.88"/><line x1="103.9" y1="227.6" x2="102.0" y2="234.3" stroke="#FFE58F" stroke-width="1" opacity="0.88"/><line x1="82.0" y1="213.1" x2="76.0" y2="223.5" stroke="#FFE58F" stroke-width="1.8" opacity="0.88"/><line x1="58.6" y1="201.4" x2="53.6" y2="206.4" stroke="#FFE58F" stroke-width="1" opacity="0.88"/><line x1="46.9" y1="178.0" x2="36.5" y2="184.0" stroke="#FFE58F" stroke-width="1.8" opacity="0.88"/><line x1="32.4" y1="156.1" x2="25.7" y2="158.0" stroke="#FFE58F" stroke-width="1" opacity="0.88"/><line x1="34.0" y1="130.0" x2="22.0" y2="130.0" stroke="#FFE58F" stroke-width="1.8" opacity="0.88"/><line x1="32.4" y1="103.9" x2="25.7" y2="102.0" stroke="#FFE58F" stroke-width="1" opacity="0.88"/><line x1="46.9" y1="82.0" x2="36.5" y2="76.0" stroke="#FFE58F" stroke-width="1.8" opacity="0.88"/><line x1="58.6" y1="58.6" x2="53.6" y2="53.6" stroke="#FFE58F" stroke-width="1" opacity="0.88"/><line x1="82.0" y1="46.9" x2="76.0" y2="36.5" stroke="#FFE58F" stroke-width="1.8" opacity="0.88"/><line x1="103.9" y1="32.4" x2="102.0" y2="25.7" stroke="#FFE58F" stroke-width="1" opacity="0.88"/><line x1="130.0" y1="34.0" x2="130.0" y2="22.0" stroke="#FFE58F" stroke-width="1.8" opacity="0.88"/><line x1="156.1" y1="32.4" x2="158.0" y2="25.7" stroke="#FFE58F" stroke-width="1" opacity="0.88"/><line x1="178.0" y1="46.9" x2="184.0" y2="36.5" stroke="#FFE58F" stroke-width="1.8" opacity="0.88"/><line x1="201.4" y1="58.6" x2="206.4" y2="53.6" stroke="#FFE58F" stroke-width="1" opacity="0.88"/><line x1="213.1" y1="82.0" x2="223.5" y2="76.0" stroke="#FFE58F" stroke-width="1.8" opacity="0.88"/><line x1="227.6" y1="103.9" x2="234.3" y2="102.0" stroke="#FFE58F" stroke-width="1" opacity="0.88"/>
+  <!-- Grand Feathered Angel Wings -->
+  <path d="M 86.00,137.28 C 70.96,135.40 52.16,140.10 44.64,148.56 C 59.68,152.32 74.72,146.68 86.00,141.04 Z" fill="url(#bWing)" stroke="#D48806" stroke-width="1.80" stroke-linejoin="round"/>
+  <path d="M 84.12,133.52 C 65.32,126.94 40.88,127.88 27.72,136.34 C 44.64,144.80 63.44,142.92 80.36,139.16 Z" fill="url(#bWing)" stroke="#D48806" stroke-width="1.80" stroke-linejoin="round"/>
+  <path d="M 82.24,128.82 C 63.44,114.72 33.36,110.96 14.56,120.36 C 31.48,133.52 52.16,135.40 74.72,135.40 Z" fill="url(#bWing)" stroke="#D48806" stroke-width="1.80" stroke-linejoin="round"/>
+  <path d="M 86.00,126.00 C 69.08,105.32 35.24,94.04 5.16,101.56 C 20.20,118.48 40.88,124.12 65.32,129.76 Z" fill="url(#bWing)" stroke="#D48806" stroke-width="1.80" stroke-linejoin="round"/>
+  <path d="M 174.00,137.28 C 189.04,135.40 207.84,140.10 215.36,148.56 C 200.32,152.32 185.28,146.68 174.00,141.04 Z" fill="url(#bWing)" stroke="#D48806" stroke-width="1.80" stroke-linejoin="round"/>
+  <path d="M 175.88,133.52 C 194.68,126.94 219.12,127.88 232.28,136.34 C 215.36,144.80 196.56,142.92 179.64,139.16 Z" fill="url(#bWing)" stroke="#D48806" stroke-width="1.80" stroke-linejoin="round"/>
+  <path d="M 177.76,128.82 C 196.56,114.72 226.64,110.96 245.44,120.36 C 228.52,133.52 207.84,135.40 185.28,135.40 Z" fill="url(#bWing)" stroke="#D48806" stroke-width="1.80" stroke-linejoin="round"/>
+  <path d="M 174.00,126.00 C 190.92,105.32 224.76,94.04 254.84,101.56 C 239.80,118.48 219.12,124.12 194.68,129.76 Z" fill="url(#bWing)" stroke="#D48806" stroke-width="1.80" stroke-linejoin="round"/>
+  <!-- Outer 10-Point Star Ring -->
+  <polygon points="130.00,56.00 147.92,74.84 173.50,70.13 176.92,95.91 200.38,107.13 188.00,130.00 200.38,152.87 176.92,164.09 173.50,189.87 147.92,185.16 130.00,204.00 112.08,185.16 86.50,189.87 83.08,164.09 59.62,152.87 72.00,130.00 59.62,107.13 83.08,95.91 86.50,70.13 112.08,74.84" fill="url(#bGold)" stroke="#FFF9E0" stroke-width="1.5"/>
+  <circle cx="130" cy="130" r="60" fill="#2A0F2E" stroke="url(#bGold)" stroke-width="6"/>
+  <circle cx="130" cy="130" r="51" fill="rgba(255,92,151,0.2)" stroke="#FFE699" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <!-- Center Jewel Star -->
+  <polygon points="130.00,82.00 141.76,113.82 175.65,115.17 149.02,136.18 158.21,168.83 130.00,150.00 101.79,168.83 110.98,136.18 84.35,115.17 118.24,113.82" fill="url(#bGold)" stroke="#FFF9E0" stroke-width="2"/>
+  <polygon points="130.00,130.00 120.01,116.25 130.00,89.00" fill="#FFF2F8" opacity="0.88"/>
+  <polygon points="130.00,130.00 130.00,89.00 139.99,116.25" fill="#E12D6B" opacity="0.88"/>
+  <polygon points="130.00,130.00 139.99,116.25 168.99,117.33" fill="#FFF2F8" opacity="0.88"/>
+  <polygon points="130.00,130.00 168.99,117.33 146.17,135.25" fill="#E12D6B" opacity="0.88"/>
+  <polygon points="130.00,130.00 146.17,135.25 154.10,163.17" fill="#FFF2F8" opacity="0.88"/>
+  <polygon points="130.00,130.00 154.10,163.17 130.00,147.00" fill="#E12D6B" opacity="0.88"/>
+  <polygon points="130.00,130.00 130.00,147.00 105.90,163.17" fill="#FFF2F8" opacity="0.88"/>
+  <polygon points="130.00,130.00 105.90,163.17 113.83,135.25" fill="#E12D6B" opacity="0.88"/>
+  <polygon points="130.00,130.00 113.83,135.25 91.01,117.33" fill="#FFF2F8" opacity="0.88"/>
+  <polygon points="130.00,130.00 91.01,117.33 120.01,116.25" fill="#E12D6B" opacity="0.88"/>
+  <circle cx="130" cy="130" r="10" fill="#FFFFFF" stroke="#FFD04D" stroke-width="2.4"/>
+  <circle cx="130" cy="130" r="4.5" fill="#FF4D8D"/>
+  <!-- Sun Top & Crescent Moon Bottom -->
+  <circle cx="130" cy="26" r="11" fill="url(#bGold)" stroke="#FFF8DC" stroke-width="1.4"/>
+  <polygon points="130.00,9.00 134.21,15.84 142.02,13.98 140.16,21.79 147.00,26.00 140.16,30.21 142.02,38.02 134.21,36.16 130.00,43.00 125.79,36.16 117.98,38.02 119.84,30.21 113.00,26.00 119.84,21.79 117.98,13.98 125.79,15.84" fill="none" stroke="#FFE58F" stroke-width="1.4"/>
+  <path d="M 134.55,220.04 A 13.00,13.00 0 1,0 134.55,243.96 A 9.88,9.88 0 1,1 134.55,220.04 Z" fill="#FFE899" stroke="#D97706" stroke-width="1.20" transform="rotate(-20.0 130.00 232.00)"/>
+  <!-- Corner Sakura Blossoms -->
+  <g opacity="1.0">
+    <path d="M 0,0 C -5.40,-4.20 -6.60,-11.70 -2.10,-14.70 L 0,-12.30 L 2.10,-14.70 C 6.60,-11.70 5.40,-4.20 0,0 Z" transform="translate(46.00,56.00) rotate(18.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -5.40,-4.20 -6.60,-11.70 -2.10,-14.70 L 0,-12.30 L 2.10,-14.70 C 6.60,-11.70 5.40,-4.20 0,0 Z" transform="translate(46.00,56.00) rotate(90.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -5.40,-4.20 -6.60,-11.70 -2.10,-14.70 L 0,-12.30 L 2.10,-14.70 C 6.60,-11.70 5.40,-4.20 0,0 Z" transform="translate(46.00,56.00) rotate(162.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -5.40,-4.20 -6.60,-11.70 -2.10,-14.70 L 0,-12.30 L 2.10,-14.70 C 6.60,-11.70 5.40,-4.20 0,0 Z" transform="translate(46.00,56.00) rotate(234.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -5.40,-4.20 -6.60,-11.70 -2.10,-14.70 L 0,-12.30 L 2.10,-14.70 C 6.60,-11.70 5.40,-4.20 0,0 Z" transform="translate(46.00,56.00) rotate(306.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <line x1="46.00" y1="56.00" x2="48.47" y2="59.40" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="48.47" cy="59.40" r="1.12" fill="#FFD04D"/>
+    <line x1="46.00" y1="56.00" x2="43.53" y2="59.40" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="43.53" cy="59.40" r="1.12" fill="#FFD04D"/>
+    <line x1="46.00" y1="56.00" x2="42.01" y2="54.70" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="42.01" cy="54.70" r="1.12" fill="#FFD04D"/>
+    <line x1="46.00" y1="56.00" x2="46.00" y2="51.80" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="46.00" cy="51.80" r="1.12" fill="#FFD04D"/>
+    <line x1="46.00" y1="56.00" x2="49.99" y2="54.70" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="49.99" cy="54.70" r="1.12" fill="#FFD04D"/>
+    <circle cx="46.00" cy="56.00" r="2.10" fill="#FFD04D"/>
+  </g>
+  <g opacity="1.0">
+    <path d="M 0,0 C -5.40,-4.20 -6.60,-11.70 -2.10,-14.70 L 0,-12.30 L 2.10,-14.70 C 6.60,-11.70 5.40,-4.20 0,0 Z" transform="translate(214.00,56.00) rotate(-18.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -5.40,-4.20 -6.60,-11.70 -2.10,-14.70 L 0,-12.30 L 2.10,-14.70 C 6.60,-11.70 5.40,-4.20 0,0 Z" transform="translate(214.00,56.00) rotate(54.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -5.40,-4.20 -6.60,-11.70 -2.10,-14.70 L 0,-12.30 L 2.10,-14.70 C 6.60,-11.70 5.40,-4.20 0,0 Z" transform="translate(214.00,56.00) rotate(126.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -5.40,-4.20 -6.60,-11.70 -2.10,-14.70 L 0,-12.30 L 2.10,-14.70 C 6.60,-11.70 5.40,-4.20 0,0 Z" transform="translate(214.00,56.00) rotate(198.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -5.40,-4.20 -6.60,-11.70 -2.10,-14.70 L 0,-12.30 L 2.10,-14.70 C 6.60,-11.70 5.40,-4.20 0,0 Z" transform="translate(214.00,56.00) rotate(270.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <line x1="214.00" y1="56.00" x2="217.99" y2="57.30" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="217.99" cy="57.30" r="1.12" fill="#FFD04D"/>
+    <line x1="214.00" y1="56.00" x2="214.00" y2="60.20" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="214.00" cy="60.20" r="1.12" fill="#FFD04D"/>
+    <line x1="214.00" y1="56.00" x2="210.01" y2="57.30" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="210.01" cy="57.30" r="1.12" fill="#FFD04D"/>
+    <line x1="214.00" y1="56.00" x2="211.53" y2="52.60" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="211.53" cy="52.60" r="1.12" fill="#FFD04D"/>
+    <line x1="214.00" y1="56.00" x2="216.47" y2="52.60" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="216.47" cy="52.60" r="1.12" fill="#FFD04D"/>
+    <circle cx="214.00" cy="56.00" r="2.10" fill="#FFD04D"/>
+  </g>
+  <g opacity="1.0">
+    <path d="M 0,0 C -4.68,-3.64 -5.72,-10.14 -1.82,-12.74 L 0,-10.66 L 1.82,-12.74 C 5.72,-10.14 4.68,-3.64 0,0 Z" transform="translate(48.00,204.00) rotate(-12.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -4.68,-3.64 -5.72,-10.14 -1.82,-12.74 L 0,-10.66 L 1.82,-12.74 C 5.72,-10.14 4.68,-3.64 0,0 Z" transform="translate(48.00,204.00) rotate(60.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -4.68,-3.64 -5.72,-10.14 -1.82,-12.74 L 0,-10.66 L 1.82,-12.74 C 5.72,-10.14 4.68,-3.64 0,0 Z" transform="translate(48.00,204.00) rotate(132.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -4.68,-3.64 -5.72,-10.14 -1.82,-12.74 L 0,-10.66 L 1.82,-12.74 C 5.72,-10.14 4.68,-3.64 0,0 Z" transform="translate(48.00,204.00) rotate(204.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -4.68,-3.64 -5.72,-10.14 -1.82,-12.74 L 0,-10.66 L 1.82,-12.74 C 5.72,-10.14 4.68,-3.64 0,0 Z" transform="translate(48.00,204.00) rotate(276.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <line x1="48.00" y1="204.00" x2="51.33" y2="205.48" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="51.33" cy="205.48" r="0.97" fill="#FFD04D"/>
+    <line x1="48.00" y1="204.00" x2="47.62" y2="207.62" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="47.62" cy="207.62" r="0.97" fill="#FFD04D"/>
+    <line x1="48.00" y1="204.00" x2="44.44" y2="204.76" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="44.44" cy="204.76" r="0.97" fill="#FFD04D"/>
+    <line x1="48.00" y1="204.00" x2="46.18" y2="200.85" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="46.18" cy="200.85" r="0.97" fill="#FFD04D"/>
+    <line x1="48.00" y1="204.00" x2="50.44" y2="201.29" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="50.44" cy="201.29" r="0.97" fill="#FFD04D"/>
+    <circle cx="48.00" cy="204.00" r="1.82" fill="#FFD04D"/>
+  </g>
+  <g opacity="1.0">
+    <path d="M 0,0 C -4.68,-3.64 -5.72,-10.14 -1.82,-12.74 L 0,-10.66 L 1.82,-12.74 C 5.72,-10.14 4.68,-3.64 0,0 Z" transform="translate(212.00,204.00) rotate(12.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -4.68,-3.64 -5.72,-10.14 -1.82,-12.74 L 0,-10.66 L 1.82,-12.74 C 5.72,-10.14 4.68,-3.64 0,0 Z" transform="translate(212.00,204.00) rotate(84.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -4.68,-3.64 -5.72,-10.14 -1.82,-12.74 L 0,-10.66 L 1.82,-12.74 C 5.72,-10.14 4.68,-3.64 0,0 Z" transform="translate(212.00,204.00) rotate(156.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -4.68,-3.64 -5.72,-10.14 -1.82,-12.74 L 0,-10.66 L 1.82,-12.74 C 5.72,-10.14 4.68,-3.64 0,0 Z" transform="translate(212.00,204.00) rotate(228.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -4.68,-3.64 -5.72,-10.14 -1.82,-12.74 L 0,-10.66 L 1.82,-12.74 C 5.72,-10.14 4.68,-3.64 0,0 Z" transform="translate(212.00,204.00) rotate(300.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <line x1="212.00" y1="204.00" x2="214.44" y2="206.71" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="214.44" cy="206.71" r="0.97" fill="#FFD04D"/>
+    <line x1="212.00" y1="204.00" x2="210.18" y2="207.15" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="210.18" cy="207.15" r="0.97" fill="#FFD04D"/>
+    <line x1="212.00" y1="204.00" x2="208.44" y2="203.24" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="208.44" cy="203.24" r="0.97" fill="#FFD04D"/>
+    <line x1="212.00" y1="204.00" x2="211.62" y2="200.38" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="211.62" cy="200.38" r="0.97" fill="#FFD04D"/>
+    <line x1="212.00" y1="204.00" x2="215.33" y2="202.52" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="215.33" cy="202.52" r="0.97" fill="#FFD04D"/>
+    <circle cx="212.00" cy="204.00" r="1.82" fill="#FFD04D"/>
+  </g>
+  <polygon points="130.00,55.00 131.41,60.59 137.00,62.00 131.41,63.41 130.00,69.00 128.59,63.41 123.00,62.00 128.59,60.59" fill="#FFFFFF" opacity="0.92"/>
+  <polygon points="64.00,123.00 65.41,128.59 71.00,130.00 65.41,131.41 64.00,137.00 62.59,131.41 57.00,130.00 62.59,128.59" fill="#FFF7CC" opacity="0.92"/>
+  <polygon points="196.00,123.00 197.41,128.59 203.00,130.00 197.41,131.41 196.00,137.00 194.59,131.41 189.00,130.00 194.59,128.59" fill="#FFF7CC" opacity="0.92"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bkCover" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5C97"/>
+      <stop offset="55%" stop-color="#E11D63"/>
+      <stop offset="100%" stop-color="#881347"/>
+    </linearGradient>
+    <linearGradient id="bkGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8CC"/>
+      <stop offset="55%" stop-color="#FFD04D"/>
+      <stop offset="100%" stop-color="#C8790A"/>
+    </linearGradient>
+  </defs>
+  <!-- Book Pages Edge -->
+  <rect x="15" y="10" width="38" height="46" rx="5" fill="#FFF7E6" stroke="#D97706" stroke-width="1.6"/>
+  <!-- Front Ornate Crimson-Rose Cover -->
+  <rect x="11" y="7" width="38" height="47" rx="5" fill="url(#bkCover)" stroke="url(#bkGold)" stroke-width="2.4"/>
+  <!-- Spine Accent -->
+  <line x1="17" y1="8" x2="17" y2="53" stroke="url(#bkGold)" stroke-width="1.8"/>
+  <!-- Corner Filigree -->
+  <rect x="20" y="12" width="24" height="37" rx="2.5" fill="none" stroke="#FFE58F" stroke-width="1.1"/>
+  <!-- Golden Sun Crest on Clow Book -->
+  <polygon points="32.00,19.00 34.49,23.99 39.78,22.22 38.01,27.51 43.00,30.00 38.01,32.49 39.78,37.78 34.49,36.01 32.00,41.00 29.51,36.01 24.22,37.78 25.99,32.49 21.00,30.00 25.99,27.51 24.22,22.22 29.51,23.99" fill="url(#bkGold)"/>
+  <circle cx="32" cy="30" r="6" fill="#FFF4C2" stroke="#D97706" stroke-width="1"/>
+  <!-- Golden Clasp -->
+  <rect x="46" y="26" width="8" height="9" rx="2.5" fill="url(#bkGold)" stroke="#FFF8DC" stroke-width="1"/>
+</svg>

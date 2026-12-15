@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="wGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9D6"/>
+      <stop offset="50%" stop-color="#FFD04D"/>
+      <stop offset="100%" stop-color="#C8790A"/>
+    </linearGradient>
+    <linearGradient id="wRod" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF99C2"/>
+      <stop offset="100%" stop-color="#E12D6B"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(34 32 32)">
+    <!-- Pink Staff -->
+    <rect x="29" y="34" width="6" height="27" rx="3" fill="url(#wRod)" stroke="url(#wGold)" stroke-width="1.2"/>
+    <circle cx="32" cy="35" r="4.2" fill="#FF4D8D" stroke="url(#wGold)" stroke-width="1.6"/>
+    <!-- Twin Mini Wings -->
+    <path d="M 19,22 C 9,15 5,11 4,18 C 5,25 12,28 20,27 Z" fill="#FFFFFF" stroke="#E5A93B" stroke-width="1.2"/>
+    <path d="M 45,22 C 55,15 59,11 60,18 C 59,25 52,28 44,27 Z" fill="#FFFFFF" stroke="#E5A93B" stroke-width="1.2"/>
+    <!-- Golden Crown Ring + Pink Crystal Star -->
+    <polygon points="32.00,5.00 36.78,9.45 43.31,9.69 43.55,16.22 48.00,21.00 43.55,25.78 43.31,32.31 36.78,32.55 32.00,37.00 27.22,32.55 20.69,32.31 20.45,25.78 16.00,21.00 20.45,16.22 20.69,9.69 27.22,9.45" fill="url(#wGold)"/>
+    <circle cx="32" cy="21" r="12.5" fill="#2A0F2E" stroke="url(#wGold)" stroke-width="2.8"/>
+    <polygon points="32.00,11.00 34.59,17.44 41.51,17.91 36.18,22.36 37.88,29.09 32.00,25.40 26.12,29.09 27.82,22.36 22.49,17.91 29.41,17.44" fill="#FF7AA8" stroke="#FFF9E0" stroke-width="1"/>
+    <circle cx="32" cy="21" r="2.2" fill="#FFFFFF"/>
+  </g>
+</svg>

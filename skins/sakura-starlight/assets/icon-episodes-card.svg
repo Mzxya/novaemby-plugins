@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="cFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5F9"/>
+      <stop offset="55%" stop-color="#FF9CC2"/>
+      <stop offset="100%" stop-color="#E12D6B"/>
+    </linearGradient>
+    <linearGradient id="cGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8CC"/>
+      <stop offset="50%" stop-color="#FFD04D"/>
+      <stop offset="100%" stop-color="#C8790A"/>
+    </linearGradient>
+  </defs>
+  <!-- Background Second Card -->
+  <rect x="20" y="9" width="30" height="44" rx="4" transform="rotate(11 35 31)" fill="#38BDF8" fill-opacity="0.28" stroke="#7DD3FC" stroke-width="1.5"/>
+  <!-- Foreground Sakura Card -->
+  <g transform="rotate(-7 30 33)">
+    <rect x="14" y="9" width="32" height="46" rx="4.5" fill="url(#cFace)" stroke="url(#cGold)" stroke-width="2.2"/>
+    <rect x="18" y="13" width="24" height="38" rx="2.5" fill="none" stroke="#FFF8DC" stroke-width="1"/>
+    <circle cx="30" cy="32" r="9.5" fill="rgba(42,12,38,0.28)" stroke="url(#cGold)" stroke-width="1.4"/>
+    <polygon points="30.00,23.80 32.06,29.17 37.80,29.47 33.33,33.08 34.82,38.63 30.00,35.50 25.18,38.63 26.67,33.08 22.20,29.47 27.94,29.17" fill="#FFF8DC" stroke="#FFD04D" stroke-width="0.7"/>
+  </g>
+  <polygon points="52.00,9.00 53.13,13.87 58.00,15.00 53.13,16.13 52.00,21.00 50.87,16.13 46.00,15.00 50.87,13.87" fill="#FFE58F" opacity="0.92"/>
+  <polygon points="11.00,45.00 11.99,49.01 16.00,50.00 11.99,50.99 11.00,55.00 10.01,50.99 6.00,50.00 10.01,49.01" fill="#FBCFE8" opacity="0.92"/>
+</svg>

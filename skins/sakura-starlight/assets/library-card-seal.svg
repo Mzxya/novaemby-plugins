@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <defs>
+    <linearGradient id="lcBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0F6"/>
+      <stop offset="50%" stop-color="#FF7AA8"/>
+      <stop offset="100%" stop-color="#B81D5A"/>
+    </linearGradient>
+    <linearGradient id="lcGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9D6"/>
+      <stop offset="50%" stop-color="#FFD04D"/>
+      <stop offset="100%" stop-color="#C8790A"/>
+    </linearGradient>
+  </defs>
+  <!-- Mini Sakura Card Frame -->
+  <rect x="13" y="5" width="46" height="62" rx="7" fill="url(#lcBg)" stroke="url(#lcGold)" stroke-width="3"/>
+  <rect x="18" y="10" width="36" height="52" rx="4" fill="none" stroke="#FFF6CC" stroke-width="1" stroke-dasharray="3 2"/>
+  <circle cx="36" cy="36" r="14" fill="rgba(36,10,32,0.34)" stroke="url(#lcGold)" stroke-width="1.8"/>
+  <polygon points="36.00,24.00 38.94,31.95 47.41,32.29 40.76,37.55 43.05,45.71 36.00,41.00 28.95,45.71 31.24,37.55 24.59,32.29 33.06,31.95" fill="#FFF8DC" stroke="#FFD04D" stroke-width="0.8"/>
+  <path d="M 37.40,13.32 A 4.00,4.00 0 1,0 37.40,20.68 A 3.04,3.04 0 1,1 37.40,13.32 Z" fill="#FFF5CC" stroke="#D97706" stroke-width="0.50"/>
+  <polygon points="36.00,50.50 36.92,54.08 40.50,55.00 36.92,55.92 36.00,59.50 35.08,55.92 31.50,55.00 35.08,54.08" fill="#FFF5CC" opacity="0.92"/>
+</svg>

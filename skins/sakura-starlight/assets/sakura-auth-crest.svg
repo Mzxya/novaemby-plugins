@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <defs>
+    <radialGradient id="authHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD56B" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#FF5C97" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FF5C97" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldR" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9D6"/>
+      <stop offset="45%" stop-color="#FFD04D"/>
+      <stop offset="100%" stop-color="#C97A0C"/>
+    </linearGradient>
+    <linearGradient id="wingW" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#FFF1F7"/>
+      <stop offset="100%" stop-color="#FBCFE8"/>
+    </linearGradient>
+    <linearGradient id="petalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0F6"/>
+      <stop offset="100%" stop-color="#FF7AA8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="90" cy="90" r="84" fill="url(#authHalo)"/>
+  <circle cx="90" cy="90" r="66" fill="none" stroke="url(#goldR)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.8"/>
+  <path d="M 56.00,93.44 C 46.08,92.20 33.68,95.30 28.72,100.88 C 38.64,103.36 48.56,99.64 56.00,95.92 Z" fill="url(#wingW)" stroke="#D98A1A" stroke-width="1.50" stroke-linejoin="round"/>
+  <path d="M 54.76,90.96 C 42.36,86.62 26.24,87.24 17.56,92.82 C 28.72,98.40 41.12,97.16 52.28,94.68 Z" fill="url(#wingW)" stroke="#D98A1A" stroke-width="1.50" stroke-linejoin="round"/>
+  <path d="M 53.52,87.86 C 41.12,78.56 21.28,76.08 8.88,82.28 C 20.04,90.96 33.68,92.20 48.56,92.20 Z" fill="url(#wingW)" stroke="#D98A1A" stroke-width="1.50" stroke-linejoin="round"/>
+  <path d="M 56.00,86.00 C 44.84,72.36 22.52,64.92 2.68,69.88 C 12.60,81.04 26.24,84.76 42.36,88.48 Z" fill="url(#wingW)" stroke="#D98A1A" stroke-width="1.50" stroke-linejoin="round"/>
+  <path d="M 124.00,93.44 C 133.92,92.20 146.32,95.30 151.28,100.88 C 141.36,103.36 131.44,99.64 124.00,95.92 Z" fill="url(#wingW)" stroke="#D98A1A" stroke-width="1.50" stroke-linejoin="round"/>
+  <path d="M 125.24,90.96 C 137.64,86.62 153.76,87.24 162.44,92.82 C 151.28,98.40 138.88,97.16 127.72,94.68 Z" fill="url(#wingW)" stroke="#D98A1A" stroke-width="1.50" stroke-linejoin="round"/>
+  <path d="M 126.48,87.86 C 138.88,78.56 158.72,76.08 171.12,82.28 C 159.96,90.96 146.32,92.20 131.44,92.20 Z" fill="url(#wingW)" stroke="#D98A1A" stroke-width="1.50" stroke-linejoin="round"/>
+  <path d="M 124.00,86.00 C 135.16,72.36 157.48,64.92 177.32,69.88 C 167.40,81.04 153.76,84.76 137.64,88.48 Z" fill="url(#wingW)" stroke="#D98A1A" stroke-width="1.50" stroke-linejoin="round"/>
+  <!-- Star Wand Golden Crown Spikes -->
+  <polygon points="90.00,38.00 105.69,52.12 126.77,53.23 127.88,74.31 142.00,90.00 127.88,105.69 126.77,126.77 105.69,127.88 90.00,142.00 74.31,127.88 53.23,126.77 52.12,105.69 38.00,90.00 52.12,74.31 53.23,53.23 74.31,52.12" fill="url(#goldR)" stroke="#FFF7CC" stroke-width="1.2"/>
+  <circle cx="90" cy="90" r="42" fill="#2A1130" stroke="url(#goldR)" stroke-width="5.5"/>
+  <circle cx="90" cy="90" r="35" fill="rgba(255,92,151,0.22)" stroke="#FFF6CC" stroke-width="1.2"/>
+  <!-- Inner Faceted Pink Star Gem -->
+  <polygon points="90.00,58.00 97.94,79.08 120.43,80.11 102.84,94.17 108.81,115.89 90.00,103.50 71.19,115.89 77.16,94.17 59.57,80.11 82.06,79.08" fill="url(#goldR)" stroke="#FFF9E0" stroke-width="1.6"/>
+  <polygon points="90.00,90.00 83.24,80.70 90.00,63.00" fill="#FFF2F8" opacity="0.88"/>
+  <polygon points="90.00,90.00 90.00,63.00 96.76,80.70" fill="#E12D6B" opacity="0.88"/>
+  <polygon points="90.00,90.00 96.76,80.70 115.68,81.66" fill="#FFF2F8" opacity="0.88"/>
+  <polygon points="90.00,90.00 115.68,81.66 100.94,93.55" fill="#E12D6B" opacity="0.88"/>
+  <polygon points="90.00,90.00 100.94,93.55 105.87,111.84" fill="#FFF2F8" opacity="0.88"/>
+  <polygon points="90.00,90.00 105.87,111.84 90.00,101.50" fill="#E12D6B" opacity="0.88"/>
+  <polygon points="90.00,90.00 90.00,101.50 74.13,111.84" fill="#FFF2F8" opacity="0.88"/>
+  <polygon points="90.00,90.00 74.13,111.84 79.06,93.55" fill="#E12D6B" opacity="0.88"/>
+  <polygon points="90.00,90.00 79.06,93.55 64.32,81.66" fill="#FFF2F8" opacity="0.88"/>
+  <polygon points="90.00,90.00 64.32,81.66 83.24,80.70" fill="#E12D6B" opacity="0.88"/>
+  <circle cx="90" cy="90" r="6.5" fill="#FFFFFF" stroke="#FFD04D" stroke-width="1.6"/>
+  <!-- Wand Ruby Collar -->
+  <rect x="83" y="131" width="14" height="10" rx="4" fill="url(#goldR)" stroke="#FFF6CC" stroke-width="1"/>
+  <circle cx="90" cy="144" r="6" fill="#FF4D8D" stroke="url(#goldR)" stroke-width="2"/>
+  <rect x="86" y="150" width="8" height="20" rx="4" fill="#FF7AA8" stroke="url(#goldR)" stroke-width="1.4"/>
+  <!-- Decorative Sakura Blossoms & Sparkles -->
+  <g opacity="1.0">
+    <path d="M 0,0 C -4.68,-3.64 -5.72,-10.14 -1.82,-12.74 L 0,-10.66 L 1.82,-12.74 C 5.72,-10.14 4.68,-3.64 0,0 Z" transform="translate(90.00,24.00) rotate(0.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -4.68,-3.64 -5.72,-10.14 -1.82,-12.74 L 0,-10.66 L 1.82,-12.74 C 5.72,-10.14 4.68,-3.64 0,0 Z" transform="translate(90.00,24.00) rotate(72.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -4.68,-3.64 -5.72,-10.14 -1.82,-12.74 L 0,-10.66 L 1.82,-12.74 C 5.72,-10.14 4.68,-3.64 0,0 Z" transform="translate(90.00,24.00) rotate(144.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -4.68,-3.64 -5.72,-10.14 -1.82,-12.74 L 0,-10.66 L 1.82,-12.74 C 5.72,-10.14 4.68,-3.64 0,0 Z" transform="translate(90.00,24.00) rotate(216.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M 0,0 C -4.68,-3.64 -5.72,-10.14 -1.82,-12.74 L 0,-10.66 L 1.82,-12.74 C 5.72,-10.14 4.68,-3.64 0,0 Z" transform="translate(90.00,24.00) rotate(288.0)" fill="url(#petalGrad)" stroke="#E12D6B" stroke-width="0.9" stroke-linejoin="round"/>
+    <line x1="90.00" y1="24.00" x2="92.94" y2="26.14" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="92.94" cy="26.14" r="0.97" fill="#FFD04D"/>
+    <line x1="90.00" y1="24.00" x2="88.88" y2="27.46" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="88.88" cy="27.46" r="0.97" fill="#FFD04D"/>
+    <line x1="90.00" y1="24.00" x2="86.36" y2="24.00" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="86.36" cy="24.00" r="0.97" fill="#FFD04D"/>
+    <line x1="90.00" y1="24.00" x2="88.88" y2="20.54" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="88.88" cy="20.54" r="0.97" fill="#FFD04D"/>
+    <line x1="90.00" y1="24.00" x2="92.94" y2="21.86" stroke="#FFD04D" stroke-width="0.72"/>
+    <circle cx="92.94" cy="21.86" r="0.97" fill="#FFD04D"/>
+    <circle cx="90.00" cy="24.00" r="1.82" fill="#FFD04D"/>
+  </g>
+  <polygon points="34.00,34.00 35.56,40.44 42.00,42.00 35.56,43.56 34.00,50.00 32.44,43.56 26.00,42.00 32.44,40.44" fill="#FFF7CC" opacity="0.92"/>
+  <polygon points="146.00,34.00 147.56,40.44 154.00,42.00 147.56,43.56 146.00,50.00 144.44,43.56 138.00,42.00 144.44,40.44" fill="#FFF7CC" opacity="0.92"/>
+  <polygon points="42.00,137.50 43.27,142.73 48.50,144.00 43.27,145.27 42.00,150.50 40.73,145.27 35.50,144.00 40.73,142.73" fill="#F9A8D4" opacity="0.92"/>
+  <polygon points="138.00,137.50 139.27,142.73 144.50,144.00 139.27,145.27 138.00,150.50 136.73,145.27 131.50,144.00 136.73,142.73" fill="#F9A8D4" opacity="0.92"/>
+</svg>

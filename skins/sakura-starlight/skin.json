@@ -1,0 +1,213 @@
+{
+  "id": "sakura-starlight",
+  "name": "魔卡少女樱 · 星之契约 Sakura",
+  "version": "1.0.0",
+  "protocol": 3,
+  "minServerVersion": "0.17.90",
+  "author": "NovaEmby",
+  "description": "《魔卡少女樱》木之本樱协议 3 全槽位旗舰动效主题：还原「封印解除」库洛魔法书双扉与 3D 星之魔法阵揭幕、3.2K 超清友枝春樱白昼 × 东京塔星夜双模全景登录（CLAMP 樱花星月天幕垂饰 + 飘舞樱瓣星屑 + 无缝星光缎带）、精抠双态半身小樱立绘 × 八层星之魔法阵首页遥测主控、星月悬垂流苏与樱吹雪焦点轮播、库洛牌全息折光卡片、360° 星之封印旋转开关、小可草莓蛋糕空态与七色库洛牌元素媒体规格徽章，支持白昼春樱与暗夜星梦一键切换及个人主题色。",
+  "colorScheme": "light",
+  "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
+  "light": {
+    "background": "#FFF7FA",
+    "elevated": "#FFF0F5",
+    "surface": "#FFFFFF",
+    "mutedSurface": "#FCE7F0",
+    "raisedSurface": "#F9D5E5",
+    "text": "#2B1424",
+    "secondary": "#6E3E5B",
+    "muted": "#9E6D8A",
+    "line": "#F2C9DC",
+    "accent": "#E12D6B",
+    "onAccent": "#FFFFFF",
+    "glow": "#E5A93B"
+  },
+  "dark": {
+    "background": "#0B0714",
+    "elevated": "#130D22",
+    "surface": "#1A122E",
+    "mutedSurface": "#241A3E",
+    "raisedSurface": "#312352",
+    "text": "#FFF6FA",
+    "secondary": "#E3C7DA",
+    "muted": "#A585A0",
+    "line": "#3E2A5C",
+    "accent": "#FF5C97",
+    "onAccent": "#1E0614",
+    "glow": "#FFD56B"
+  },
+  "layout": {
+    "navigation": "sidebar",
+    "home": "spotlight",
+    "libraries": "shelves",
+    "detail": "cinema",
+    "typography": "system",
+    "width": 1560,
+    "rhythm": 4,
+    "radius": 20
+  },
+  "design": {
+    "homeOrder": ["libraries", "resume", "nextUp", "latest", "stats"],
+    "carousel": 5,
+    "focusSource": "mixed",
+    "heroLayout": "overlay",
+    "heroAlign": "left",
+    "heroPosition": "center",
+    "heroHeight": 380,
+    "heroStyle": "tactical",
+    "heroLogoPriority": true,
+    "heroOverview": true,
+    "heroAdaptiveTone": false,
+    "heroMobilePoster": true,
+    "detailStyle": "tactical",
+    "adminSectionLabel": "星之魔导书 · 友枝中枢",
+    "motion": "snow",
+    "search": true,
+    "resumeMeta": true,
+    "libraryTitle": false,
+    "cardsPerRow": {
+      "libraries": 5,
+      "resume": 4,
+      "latest": 7
+    },
+    "cardRatios": {
+      "libraries": "wide",
+      "resume": "wide",
+      "latest": "poster"
+    },
+    "assets": {
+      "preview": "preview.webp",
+      "heroFallback": "sakura-login-dark.jpg",
+      "decoration": "spotlight-star-garland.svg",
+      "heroDecoration": "sakura-lock-reticle.svg",
+      "snowflake": "sakura-petal.svg",
+      "sectionIcon": "section-star-wing.svg",
+      "libraryBadge": "library-card-seal.svg",
+      "moviesIcon": "icon-movies-book.svg",
+      "seriesIcon": "icon-series-wand.svg",
+      "episodesIcon": "icon-episodes-card.svg",
+      "footerDecoration": "footer-star-wings.svg",
+      "crestStar": "crest-star-seal.svg",
+      "authCrest": "sakura-auth-crest.svg",
+      "bootSeal": "boot-star-seal.svg",
+      "bootGateLeft": "boot-gate-left.svg",
+      "bootGateRight": "boot-gate-right.svg",
+      "magicCircle": "magic-circle-sakura.svg",
+      "starBurst": "sakura-starburst.svg",
+      "constellationBg": "sakura-constellation-bg.svg",
+      "authRibbons": "auth-magic-ribbons.svg",
+      "authCanopy": "auth-sakura-canopy.svg",
+      "authPetals": "auth-sakura-petals.svg",
+      "cutoutLight": "sakura-cutout-light.png",
+      "cutoutDark": "sakura-cutout-dark.png",
+      "loginLight": "sakura-login-light.jpg",
+      "loginDark": "sakura-login-dark.jpg",
+      "keroEmpty": "kero-empty.jpg",
+      "flankLeft": "flank-sakura-left.svg",
+      "flankRight": "flank-sakura-right.svg"
+    },
+    "slots": {
+      "bootSplash": {
+        "enabled": true,
+        "durationMs": 1900,
+        "brandCode": "RELEASE ✦ 封印解除 ✦ STARLIGHT CONTRACT",
+        "bootLines": [
+          "隐藏着星星力量的钥匙啊 · 在我面前显示你真正的力量",
+          "跟你定下约定的小樱命令你 ... 封印解除 [RELEASE!]",
+          "STAR WAND & SAKURA CARDS ... 魔力共鸣 100%",
+          "友枝町星之影库 · 一切绝对没问题 (絶対だいじょうぶだよ)"
+        ],
+        "beamReveal": true,
+        "emblemAsset": "bootSeal"
+      },
+      "authLayout": {
+        "style": "split",
+        "topHeading": "STARLIGHT CONTRACT // SAKURA",
+        "topCoords": "TOMOEDA · MAGIC GATE · 053",
+        "portraitAsset": "loginDark",
+        "portraitLightAsset": "loginLight",
+        "overlayAsset": "authRibbons",
+        "emblemAsset": "crestStar",
+        "radarAsset": "authPetals",
+        "portraitTitle": "STAR CARDMASTER",
+        "portraitUnit": "KINOMOTO SAKURA",
+        "portraitBadge": "SEAL 100%",
+        "portraitCode": "STAR WAND // CLOW & SAKURA CARDS",
+        "formTitle": "TOMOEDA STARLIGHT TERMINAL",
+        "formSubtitle": "感应星之杖魔力契约 · 步入友枝町樱花典藏影音中枢",
+        "radarTitle": "STAR MAGIC CIRCLE",
+        "telemetryItems": [
+          "契约:星之杖 STAR WAND",
+          "守护:可鲁贝洛斯 · 月",
+          "牌库:库洛牌 · 小樱牌 53/53",
+          "咒语:绝对没问题 RELEASE"
+        ],
+        "footerDockText": "NOVAEMBY × CARDCAPTOR SAKURA // STARLIGHT CONTRACT",
+        "showThemeToggle": true
+      },
+      "hudTop": {
+        "enabled": true,
+        "leftLabel": "SAKURA // STAR CARDMASTER",
+        "centerText": "TOMOEDA MAGIC ARCHIVE · STAR WAND RESONANCE · 絶対だいじょうぶだよ",
+        "rightLabel": "MAGIC SYNC 100%"
+      },
+      "sidebarHeader": {
+        "enabled": true,
+        "emblemAsset": "crestStar",
+        "title": "木之本樱",
+        "subtitle": "星之契约 · 魔卡少女",
+        "statusBadge": "STAR",
+        "showThemeToggle": true
+      },
+      "sidebarFooter": {
+        "enabled": true,
+        "label": "星之杖魔力共鸣",
+        "value": "100% SEAL",
+        "progress": 100,
+        "code": "绝对没问题 ✦ STAR WAND"
+      },
+      "homeDeck": {
+        "enabled": true,
+        "replaceSpotlight": false,
+        "darkAsset": "cutoutDark",
+        "lightAsset": "cutoutLight",
+        "emblemAsset": "crestStar",
+        "radarAsset": "magicCircle",
+        "kicker": "CARDCAPTOR SAKURA // STARLIGHT CONTRACT",
+        "title": "魔卡少女樱 · 星之契约",
+        "subtitle": "以星之杖与库洛魔法阵守护友枝影音殿堂，实时洞悉核心魔力、内存星环、直链串流与典藏卡片库，支持友枝春樱白昼与星梦暗夜一键流转。",
+        "unitCode": "STAR · MAGIC",
+        "statusBadge": "RELEASE",
+        "badges": ["THE STAR", "THE FLOWER", "THE FLIGHT", "THE DREAM"],
+        "showTelemetry": true
+      },
+      "dashboardHero": {
+        "enabled": true,
+        "darkAsset": "loginDark",
+        "lightAsset": "loginLight",
+        "kicker": "TOMOEDA // STARLIGHT COMMAND",
+        "title": "星之魔导书 · 友枝控制台",
+        "subtitle": "在可鲁贝洛斯与月的守护下，全景掌控媒体核心算力、星光内存示波器、直链并发串流与在线设备矩阵。",
+        "badges": ["STAR WAND", "MAGIC CIRCLE", "DUAL REALM", "53 CARDS"],
+        "compactOnMobile": true
+      },
+      "statsDeck": {
+        "style": "tactical",
+        "headerCode": "SAKURA VAULT // CLOW & STAR ARCHIVE",
+        "tags": ["CARDS:53/53", "WAND:STAR", "TOMOEDA"]
+      },
+      "emptyState": {
+        "asset": "keroEmpty",
+        "title": "小可正在友枝町的樱花窗边打盹寻卡",
+        "caption": "微风拂过星星与樱花瓣，当前魔法书页暂未封印可展示的媒体藏品。"
+      },
+      "viewportFlanks": {
+        "enabled": true,
+        "leftAsset": "flankLeft",
+        "rightAsset": "flankRight",
+        "opacity": 0.78
+      }
+    }
+  }
+}

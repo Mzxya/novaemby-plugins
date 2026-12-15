@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 72" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="garGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFE58F" stop-opacity="0.2"/>
+      <stop offset="20%" stop-color="#FFD04D"/>
+      <stop offset="50%" stop-color="#FF85B3"/>
+      <stop offset="80%" stop-color="#FFD04D"/>
+      <stop offset="100%" stop-color="#FFE58F" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="garPetal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0F6"/>
+      <stop offset="100%" stop-color="#FF6EA4"/>
+    </linearGradient>
+  </defs>
+  <path d="M 0,2 Q 100,38 200,2" fill="none" stroke="url(#garGold)" stroke-width="1.6" opacity="0.82"/><path d="M 0,2 Q 100,24 200,2" fill="none" stroke="#FBCFE8" stroke-width="0.9" stroke-dasharray="4 6" opacity="0.64"/><path d="M 200,2 Q 300,38 400,2" fill="none" stroke="url(#garGold)" stroke-width="1.6" opacity="0.82"/><path d="M 200,2 Q 300,24 400,2" fill="none" stroke="#FBCFE8" stroke-width="0.9" stroke-dasharray="4 6" opacity="0.64"/><path d="M 400,2 Q 500,38 600,2" fill="none" stroke="url(#garGold)" stroke-width="1.6" opacity="0.82"/><path d="M 400,2 Q 500,24 600,2" fill="none" stroke="#FBCFE8" stroke-width="0.9" stroke-dasharray="4 6" opacity="0.64"/><path d="M 600,2 Q 700,38 800,2" fill="none" stroke="url(#garGold)" stroke-width="1.6" opacity="0.82"/><path d="M 600,2 Q 700,24 800,2" fill="none" stroke="#FBCFE8" stroke-width="0.9" stroke-dasharray="4 6" opacity="0.64"/><path d="M 800,2 Q 900,38 1000,2" fill="none" stroke="url(#garGold)" stroke-width="1.6" opacity="0.82"/><path d="M 800,2 Q 900,24 1000,2" fill="none" stroke="#FBCFE8" stroke-width="0.9" stroke-dasharray="4 6" opacity="0.64"/><path d="M 1000,2 Q 1100,38 1200,2" fill="none" stroke="url(#garGold)" stroke-width="1.6" opacity="0.82"/><path d="M 1000,2 Q 1100,24 1200,2" fill="none" stroke="#FBCFE8" stroke-width="0.9" stroke-dasharray="4 6" opacity="0.64"/>
+  <line x1="100" y1="20" x2="100" y2="40" stroke="#FFE58F" stroke-width="1.1" opacity="0.82"/><polygon points="100.00,37.00 102.82,44.12 110.46,44.60 104.57,49.48 106.47,56.90 100.00,52.80 93.53,56.90 95.43,49.48 89.54,44.60 97.18,44.12" fill="#FFE58F" stroke="#FFFFFF" stroke-width="0.9"/><line x1="300" y1="20" x2="300" y2="40" stroke="#FFE58F" stroke-width="1.1" opacity="0.82"/><path d="M 303.15,38.72 A 9.00,9.00 0 1,0 303.15,55.28 A 6.84,6.84 0 1,1 303.15,38.72 Z" fill="#FFF2B2" stroke="#D97706" stroke-width="0.90" transform="rotate(15.0 300.00 47.00)"/><g opacity="0.9">
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(200.00,14.00) rotate(18.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(200.00,14.00) rotate(90.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(200.00,14.00) rotate(162.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(200.00,14.00) rotate(234.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(200.00,14.00) rotate(306.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <line x1="200.00" y1="14.00" x2="201.65" y2="16.27" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="201.65" cy="16.27" r="0.80" fill="#FFE58F"/>
+    <line x1="200.00" y1="14.00" x2="198.35" y2="16.27" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="198.35" cy="16.27" r="0.80" fill="#FFE58F"/>
+    <line x1="200.00" y1="14.00" x2="197.34" y2="13.13" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="197.34" cy="13.13" r="0.80" fill="#FFE58F"/>
+    <line x1="200.00" y1="14.00" x2="200.00" y2="11.20" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="200.00" cy="11.20" r="0.80" fill="#FFE58F"/>
+    <line x1="200.00" y1="14.00" x2="202.66" y2="13.13" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="202.66" cy="13.13" r="0.80" fill="#FFE58F"/>
+    <circle cx="200.00" cy="14.00" r="1.40" fill="#FFE58F"/>
+  </g><polygon points="250.00,20.50 251.06,24.94 255.50,26.00 251.06,27.06 250.00,31.50 248.94,27.06 244.50,26.00 248.94,24.94" fill="#FFFFFF" opacity="0.85"/><polygon points="350.00,20.50 351.06,24.94 355.50,26.00 351.06,27.06 350.00,31.50 348.94,27.06 344.50,26.00 348.94,24.94" fill="#FFE58F" opacity="0.85"/><line x1="500" y1="20" x2="500" y2="40" stroke="#FFE58F" stroke-width="1.1" opacity="0.82"/><polygon points="500.00,37.00 502.82,44.12 510.46,44.60 504.57,49.48 506.47,56.90 500.00,52.80 493.53,56.90 495.43,49.48 489.54,44.60 497.18,44.12" fill="#FFE58F" stroke="#FFFFFF" stroke-width="0.9"/><g opacity="0.9">
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(400.00,14.00) rotate(36.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(400.00,14.00) rotate(108.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(400.00,14.00) rotate(180.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(400.00,14.00) rotate(252.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(400.00,14.00) rotate(324.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <line x1="400.00" y1="14.00" x2="400.87" y2="16.66" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="400.87" cy="16.66" r="0.80" fill="#FFE58F"/>
+    <line x1="400.00" y1="14.00" x2="397.73" y2="15.65" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="397.73" cy="15.65" r="0.80" fill="#FFE58F"/>
+    <line x1="400.00" y1="14.00" x2="397.73" y2="12.35" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="397.73" cy="12.35" r="0.80" fill="#FFE58F"/>
+    <line x1="400.00" y1="14.00" x2="400.87" y2="11.34" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="400.87" cy="11.34" r="0.80" fill="#FFE58F"/>
+    <line x1="400.00" y1="14.00" x2="402.80" y2="14.00" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="402.80" cy="14.00" r="0.80" fill="#FFE58F"/>
+    <circle cx="400.00" cy="14.00" r="1.40" fill="#FFE58F"/>
+  </g><polygon points="450.00,20.50 451.06,24.94 455.50,26.00 451.06,27.06 450.00,31.50 448.94,27.06 444.50,26.00 448.94,24.94" fill="#FFFFFF" opacity="0.85"/><polygon points="550.00,20.50 551.06,24.94 555.50,26.00 551.06,27.06 550.00,31.50 548.94,27.06 544.50,26.00 548.94,24.94" fill="#FFE58F" opacity="0.85"/><line x1="700" y1="20" x2="700" y2="40" stroke="#FFE58F" stroke-width="1.1" opacity="0.82"/><path d="M 703.15,38.72 A 9.00,9.00 0 1,0 703.15,55.28 A 6.84,6.84 0 1,1 703.15,38.72 Z" fill="#FFF2B2" stroke="#D97706" stroke-width="0.90" transform="rotate(15.0 700.00 47.00)"/><g opacity="0.9">
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(600.00,14.00) rotate(54.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(600.00,14.00) rotate(126.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(600.00,14.00) rotate(198.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(600.00,14.00) rotate(270.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(600.00,14.00) rotate(342.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <line x1="600.00" y1="14.00" x2="600.00" y2="16.80" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="600.00" cy="16.80" r="0.80" fill="#FFE58F"/>
+    <line x1="600.00" y1="14.00" x2="597.34" y2="14.87" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="597.34" cy="14.87" r="0.80" fill="#FFE58F"/>
+    <line x1="600.00" y1="14.00" x2="598.35" y2="11.73" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="598.35" cy="11.73" r="0.80" fill="#FFE58F"/>
+    <line x1="600.00" y1="14.00" x2="601.65" y2="11.73" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="601.65" cy="11.73" r="0.80" fill="#FFE58F"/>
+    <line x1="600.00" y1="14.00" x2="602.66" y2="14.87" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="602.66" cy="14.87" r="0.80" fill="#FFE58F"/>
+    <circle cx="600.00" cy="14.00" r="1.40" fill="#FFE58F"/>
+  </g><polygon points="650.00,20.50 651.06,24.94 655.50,26.00 651.06,27.06 650.00,31.50 648.94,27.06 644.50,26.00 648.94,24.94" fill="#FFFFFF" opacity="0.85"/><polygon points="750.00,20.50 751.06,24.94 755.50,26.00 751.06,27.06 750.00,31.50 748.94,27.06 744.50,26.00 748.94,24.94" fill="#FFE58F" opacity="0.85"/><line x1="900" y1="20" x2="900" y2="40" stroke="#FFE58F" stroke-width="1.1" opacity="0.82"/><polygon points="900.00,37.00 902.82,44.12 910.46,44.60 904.57,49.48 906.47,56.90 900.00,52.80 893.53,56.90 895.43,49.48 889.54,44.60 897.18,44.12" fill="#FFE58F" stroke="#FFFFFF" stroke-width="0.9"/><g opacity="0.9">
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(800.00,14.00) rotate(72.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(800.00,14.00) rotate(144.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(800.00,14.00) rotate(216.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(800.00,14.00) rotate(288.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(800.00,14.00) rotate(360.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <line x1="800.00" y1="14.00" x2="799.13" y2="16.66" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="799.13" cy="16.66" r="0.80" fill="#FFE58F"/>
+    <line x1="800.00" y1="14.00" x2="797.20" y2="14.00" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="797.20" cy="14.00" r="0.80" fill="#FFE58F"/>
+    <line x1="800.00" y1="14.00" x2="799.13" y2="11.34" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="799.13" cy="11.34" r="0.80" fill="#FFE58F"/>
+    <line x1="800.00" y1="14.00" x2="802.27" y2="12.35" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="802.27" cy="12.35" r="0.80" fill="#FFE58F"/>
+    <line x1="800.00" y1="14.00" x2="802.27" y2="15.65" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="802.27" cy="15.65" r="0.80" fill="#FFE58F"/>
+    <circle cx="800.00" cy="14.00" r="1.40" fill="#FFE58F"/>
+  </g><polygon points="850.00,20.50 851.06,24.94 855.50,26.00 851.06,27.06 850.00,31.50 848.94,27.06 844.50,26.00 848.94,24.94" fill="#FFFFFF" opacity="0.85"/><polygon points="950.00,20.50 951.06,24.94 955.50,26.00 951.06,27.06 950.00,31.50 948.94,27.06 944.50,26.00 948.94,24.94" fill="#FFE58F" opacity="0.85"/><line x1="1100" y1="20" x2="1100" y2="40" stroke="#FFE58F" stroke-width="1.1" opacity="0.82"/><path d="M 1103.15,38.72 A 9.00,9.00 0 1,0 1103.15,55.28 A 6.84,6.84 0 1,1 1103.15,38.72 Z" fill="#FFF2B2" stroke="#D97706" stroke-width="0.90" transform="rotate(15.0 1100.00 47.00)"/><g opacity="0.9">
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(1000.00,14.00) rotate(90.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(1000.00,14.00) rotate(162.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(1000.00,14.00) rotate(234.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(1000.00,14.00) rotate(306.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(1000.00,14.00) rotate(378.0)" fill="url(#garPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <line x1="1000.00" y1="14.00" x2="998.35" y2="16.27" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="998.35" cy="16.27" r="0.80" fill="#FFE58F"/>
+    <line x1="1000.00" y1="14.00" x2="997.34" y2="13.13" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="997.34" cy="13.13" r="0.80" fill="#FFE58F"/>
+    <line x1="1000.00" y1="14.00" x2="1000.00" y2="11.20" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="1000.00" cy="11.20" r="0.80" fill="#FFE58F"/>
+    <line x1="1000.00" y1="14.00" x2="1002.66" y2="13.13" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="1002.66" cy="13.13" r="0.80" fill="#FFE58F"/>
+    <line x1="1000.00" y1="14.00" x2="1001.65" y2="16.27" stroke="#FFE58F" stroke-width="0.60"/>
+    <circle cx="1001.65" cy="16.27" r="0.80" fill="#FFE58F"/>
+    <circle cx="1000.00" cy="14.00" r="1.40" fill="#FFE58F"/>
+  </g><polygon points="1050.00,20.50 1051.06,24.94 1055.50,26.00 1051.06,27.06 1050.00,31.50 1048.94,27.06 1044.50,26.00 1048.94,24.94" fill="#FFFFFF" opacity="0.85"/><polygon points="1150.00,20.50 1151.06,24.94 1155.50,26.00 1151.06,27.06 1150.00,31.50 1148.94,27.06 1144.50,26.00 1148.94,24.94" fill="#FFE58F" opacity="0.85"/>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260">
+  <defs>
+    <linearGradient id="retGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8D6"/>
+      <stop offset="50%" stop-color="#FFD04D"/>
+      <stop offset="100%" stop-color="#FF7AA8"/>
+    </linearGradient>
+    <linearGradient id="retPetal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FF7AA8"/>
+    </linearGradient>
+  </defs>
+  <!-- Corner Magic Brackets -->
+  <path d="M 38,68 L 38,38 L 68,38" fill="none" stroke="url(#retGold)" stroke-width="2.2" stroke-linecap="round" opacity="0.78"/>
+  <path d="M 192,38 L 222,38 L 222,68" fill="none" stroke="url(#retGold)" stroke-width="2.2" stroke-linecap="round" opacity="0.78"/>
+  <path d="M 38,192 L 38,222 L 68,222" fill="none" stroke="url(#retGold)" stroke-width="2.2" stroke-linecap="round" opacity="0.78"/>
+  <path d="M 222,192 L 222,222 L 192,222" fill="none" stroke="url(#retGold)" stroke-width="2.2" stroke-linecap="round" opacity="0.78"/>
+  <!-- Miniature Star Magic Circle -->
+  <circle cx="130" cy="122" r="76" fill="rgba(22,10,34,0.22)" stroke="url(#retGold)" stroke-width="2" opacity="0.88"/>
+  <circle cx="130" cy="122" r="64" fill="none" stroke="#FBCFE8" stroke-width="1.1" stroke-dasharray="5 4" opacity="0.76"/>
+  <polygon points="130.00,64.00 144.11,102.58 185.16,104.08 152.83,129.42 164.09,168.92 130.00,146.00 95.91,168.92 107.17,129.42 74.84,104.08 115.89,102.58" fill="rgba(255,208,77,0.12)" stroke="url(#retGold)" stroke-width="1.8"/>
+  <polygon points="130.00,156.00 121.77,133.33 97.66,132.51 116.69,117.67 110.02,94.49 130.00,108.00 149.98,94.49 143.31,117.67 162.34,132.51 138.23,133.33" fill="none" stroke="#7DD3FC" stroke-width="1.2" opacity="0.75"/>
+  <circle cx="130" cy="122" r="12" fill="rgba(255,92,151,0.34)" stroke="#FFE58F" stroke-width="1.8"/>
+  <polygon points="130.00,114.00 131.56,120.44 138.00,122.00 131.56,123.56 130.00,130.00 128.44,123.56 122.00,122.00 128.44,120.44" fill="#FFFFFF" opacity="0.96"/>
+  <path d="M 132.80,38.64 A 8.00,8.00 0 1,0 132.80,53.36 A 6.08,6.08 0 1,1 132.80,38.64 Z" fill="#FFE58F" stroke="#D97706" stroke-width="0.80"/>
+  <g opacity="1.0">
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(58.00,122.00) rotate(0.0)" fill="url(#retPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(58.00,122.00) rotate(72.0)" fill="url(#retPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(58.00,122.00) rotate(144.0)" fill="url(#retPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(58.00,122.00) rotate(216.0)" fill="url(#retPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(58.00,122.00) rotate(288.0)" fill="url(#retPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <line x1="58.00" y1="122.00" x2="60.27" y2="123.65" stroke="#FFD04D" stroke-width="0.60"/>
+    <circle cx="60.27" cy="123.65" r="0.80" fill="#FFD04D"/>
+    <line x1="58.00" y1="122.00" x2="57.13" y2="124.66" stroke="#FFD04D" stroke-width="0.60"/>
+    <circle cx="57.13" cy="124.66" r="0.80" fill="#FFD04D"/>
+    <line x1="58.00" y1="122.00" x2="55.20" y2="122.00" stroke="#FFD04D" stroke-width="0.60"/>
+    <circle cx="55.20" cy="122.00" r="0.80" fill="#FFD04D"/>
+    <line x1="58.00" y1="122.00" x2="57.13" y2="119.34" stroke="#FFD04D" stroke-width="0.60"/>
+    <circle cx="57.13" cy="119.34" r="0.80" fill="#FFD04D"/>
+    <line x1="58.00" y1="122.00" x2="60.27" y2="120.35" stroke="#FFD04D" stroke-width="0.60"/>
+    <circle cx="60.27" cy="120.35" r="0.80" fill="#FFD04D"/>
+    <circle cx="58.00" cy="122.00" r="1.40" fill="#FFD04D"/>
+  </g>
+  <g opacity="1.0">
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(202.00,122.00) rotate(0.0)" fill="url(#retPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(202.00,122.00) rotate(72.0)" fill="url(#retPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(202.00,122.00) rotate(144.0)" fill="url(#retPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(202.00,122.00) rotate(216.0)" fill="url(#retPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 0,0 C -3.60,-2.80 -4.40,-7.80 -1.40,-9.80 L 0,-8.20 L 1.40,-9.80 C 4.40,-7.80 3.60,-2.80 0,0 Z" transform="translate(202.00,122.00) rotate(288.0)" fill="url(#retPetal)" stroke="#E12D6B" stroke-width="0.7" stroke-linejoin="round"/>
+    <line x1="202.00" y1="122.00" x2="204.27" y2="123.65" stroke="#FFD04D" stroke-width="0.60"/>
+    <circle cx="204.27" cy="123.65" r="0.80" fill="#FFD04D"/>
+    <line x1="202.00" y1="122.00" x2="201.13" y2="124.66" stroke="#FFD04D" stroke-width="0.60"/>
+    <circle cx="201.13" cy="124.66" r="0.80" fill="#FFD04D"/>
+    <line x1="202.00" y1="122.00" x2="199.20" y2="122.00" stroke="#FFD04D" stroke-width="0.60"/>
+    <circle cx="199.20" cy="122.00" r="0.80" fill="#FFD04D"/>
+    <line x1="202.00" y1="122.00" x2="201.13" y2="119.34" stroke="#FFD04D" stroke-width="0.60"/>
+    <circle cx="201.13" cy="119.34" r="0.80" fill="#FFD04D"/>
+    <line x1="202.00" y1="122.00" x2="204.27" y2="120.35" stroke="#FFD04D" stroke-width="0.60"/>
+    <circle cx="204.27" cy="120.35" r="0.80" fill="#FFD04D"/>
+    <circle cx="202.00" cy="122.00" r="1.40" fill="#FFD04D"/>
+  </g>
+  <text x="130" y="214" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="2.4" fill="#FFE899" opacity="0.92">STAR SEAL LOCK</text>
+  <text x="130" y="230" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" letter-spacing="2" fill="#FBCFE8" opacity="0.8">TOMOEDA // CLOW 053</text>
+</svg>

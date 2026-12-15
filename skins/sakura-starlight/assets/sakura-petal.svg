@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="petFill" cx="42%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="46%" stop-color="#FFC2DC"/>
+      <stop offset="86%" stop-color="#FF6EA4"/>
+      <stop offset="100%" stop-color="#E12D6B"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(32,32) rotate(-26)">
+    <path d="M 0,24 C -16,12 -22,-10 -9,-25 L 0,-17 L 9,-25 C 22,-10 16,12 0,24 Z"
+          fill="url(#petFill)" stroke="#FFF5F9" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M 0,20 C -2,6 -2,-4 0,-13" fill="none" stroke="#FFE58F" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>
+    <circle cx="-4" cy="-6" r="2.2" fill="#FFFFFF" opacity="0.72"/>
+  </g>
+</svg>
