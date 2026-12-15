@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="cardFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(32,32) rotate(-14)">
+    <rect x="-18" y="-25" width="36" height="50" rx="5" fill="url(#cardFace)" stroke="#38BDF8" stroke-width="1.8"/>
+    <rect x="-14" y="-21" width="28" height="42" rx="3" fill="none" stroke="#93C5FD" stroke-width="0.9"/>
+    <path d="M 0.00,-9.50 C 1.89,-5.51 9.66,-0.89 9.03,4.15 C 8.40,8.14 2.73,8.14 1.26,5.41 L 3.36,11.08 L -3.36,11.08 L -1.26,5.41 C -2.73,8.14 -8.40,8.14 -9.03,4.15 C -9.66,-0.89 -1.89,-5.51 0.00,-9.50 Z" fill="#1E3A8A" stroke="#38BDF8" stroke-width="0.8"/>
+    <text x="-11" y="-12" text-anchor="start" font-family="Georgia, serif" font-size="8.5" font-weight="700" fill="#1D4ED8">A</text>
+    <text x="11" y="19" text-anchor="end" font-family="Georgia, serif" font-size="8.5" font-weight="700" fill="#1D4ED8">A</text>
+    <polygon points="11.00,-18.20 11.71,-14.71 15.20,-14.00 11.71,-13.29 11.00,-9.80 10.29,-13.29 6.80,-14.00 10.29,-14.71" fill="#F5D061"/>
+  </g>
+</svg>

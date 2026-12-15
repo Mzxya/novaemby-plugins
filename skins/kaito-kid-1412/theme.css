@@ -1,0 +1,3808 @@
+/* ==========================================================================
+   怪盗基德 · 月光魔术师 Detective Conan · Kaito Kid 1412 (kaito-kid-1412)
+   NovaEmby Web Skin Protocol v3 — Full-Slot Flagship VFX & Motion Theme
+   Dark Default: 月下魔术师 · 1412 预告之夜 | Light Mode: 白昼魔术舞台 · 纯白礼服
+   ========================================================================== */
+
+/* ---------- 1. CORE PALETTE & 0.17.90 GLOBAL CONTROL TOKENS (DARK DEFAULT: 1412 HEIST NIGHT) ---------- */
+:root {
+  --kd-sapphire: #38bdf8;
+  --kd-sapphire-hi: #bae6fd;
+  --kd-royal: #2563eb;
+  --kd-crimson: #f43f5e;
+  --kd-crimson-hi: #fda4af;
+  --kd-gold: #f5d061;
+  --kd-gold-hi: #fef08a;
+  --kd-silver: #e2e8f0;
+  --kd-emerald: #34d399;
+  --kd-violet: #a78bfa;
+
+  --kd-edge: rgba(56, 189, 248, 0.28);
+  --kd-edge-strong: rgba(245, 208, 97, 0.56);
+  --kd-crimson-edge: rgba(244, 63, 94, 0.42);
+  --kd-gold-edge: rgba(245, 208, 97, 0.42);
+
+  /* Magician Silk & Four-Suit Stage Ribbon Bar */
+  --kd-ribbon-bar: repeating-linear-gradient(
+    -45deg,
+    rgba(248, 250, 252, 0.94) 0 8px,
+    rgba(56, 189, 248, 0.92) 8px 14px,
+    rgba(10, 18, 40, 0.96) 14px 20px,
+    rgba(244, 63, 94, 0.88) 20px 25px,
+    rgba(245, 208, 97, 0.92) 25px 30px
+  );
+  --kd-beam: linear-gradient(
+    90deg,
+    transparent 0%,
+    #38bdf8 18%,
+    #ffffff 44%,
+    #f5d061 56%,
+    #f43f5e 82%,
+    transparent 100%
+  );
+  --kd-card-sheen: linear-gradient(
+    118deg,
+    transparent 16%,
+    rgba(255, 255, 255, 0.78) 27%,
+    transparent 33%,
+    rgba(186, 230, 253, 0.62) 44%,
+    rgba(245, 208, 97, 0.56) 50%,
+    rgba(253, 164, 175, 0.46) 56%,
+    transparent 64%
+  );
+
+  /* Global 0.17.90 Button Tokens (Dark Default: Midnight Sapphire & Silk White) */
+  --btn-font: var(--font);
+  --btn-font-weight: 700;
+  --btn-letter-spacing: 0.03em;
+  --btn-backdrop: blur(12px) saturate(160%);
+  --btn-focus-border: #38bdf8;
+
+  --btn-primary-bg: linear-gradient(90deg, #1d4ed8 0%, #38bdf8 30%, #e0f2fe 50%, #f5d061 72%, #1d4ed8 100%);
+  --btn-primary-color: #041022;
+  --btn-primary-border: rgba(224, 242, 254, 0.85);
+  --btn-primary-hover-bg: linear-gradient(90deg, #2563eb 0%, #7dd3fc 30%, #ffffff 50%, #fef08a 72%, #2563eb 100%);
+  --btn-primary-hover-color: #030b18;
+  --btn-primary-hover-border: #ffffff;
+  --btn-primary-hover-opacity: 1;
+
+  --btn-secondary-bg: linear-gradient(180deg, rgba(22, 36, 72, 0.92), rgba(11, 19, 42, 0.96));
+  --btn-secondary-color: #f4f8ff;
+  --btn-secondary-border: rgba(56, 189, 248, 0.38);
+  --btn-secondary-hover-bg: linear-gradient(180deg, rgba(32, 52, 102, 0.96), rgba(16, 28, 60, 0.98));
+  --btn-secondary-hover-color: #fef08a;
+  --btn-secondary-hover-border: rgba(245, 208, 97, 0.72);
+
+  --btn-ghost-bg: transparent;
+  --btn-ghost-color: #c7d9f8;
+  --btn-ghost-border: transparent;
+  --btn-ghost-hover-bg: rgba(56, 189, 248, 0.14);
+  --btn-ghost-hover-color: #ffffff;
+  --btn-ghost-hover-border: rgba(56, 189, 248, 0.36);
+
+  --btn-danger-bg: rgba(244, 63, 94, 0.18);
+  --btn-danger-color: #fda4af;
+  --btn-danger-border: rgba(244, 63, 94, 0.54);
+  --btn-danger-hover-bg: linear-gradient(135deg, #f43f5e, #be123c);
+  --btn-danger-hover-color: #ffffff;
+  --btn-danger-hover-border: rgba(255, 228, 230, 0.85);
+
+  /* Segmented & Select Tokens */
+  --seg-bg: rgba(10, 17, 36, 0.94);
+  --seg-border: rgba(56, 189, 248, 0.32);
+  --seg-item-color: #9ab3db;
+  --seg-item-hover-color: #f4f8ff;
+  --seg-active-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(245, 208, 97, 0.18));
+  --seg-active-color: #ffffff;
+  --seg-active-border: rgba(56, 189, 248, 0.72);
+
+  --select-bg: rgba(14, 24, 50, 0.94);
+  --select-border: rgba(56, 189, 248, 0.34);
+  --select-hover-border: rgba(245, 208, 97, 0.66);
+  --select-focus-border: #38bdf8;
+
+  /* Continuing Badge Tokens (Moonlight Spade 1412) */
+  --continuing-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(244, 63, 94, 0.2));
+  --continuing-color: #f0f9ff;
+  --continuing-border: rgba(56, 189, 248, 0.68);
+  --continuing-font: var(--font-mono);
+  --continuing-font-size: 10.5px;
+  --continuing-font-weight: 760;
+  --continuing-letter-spacing: 0.06em;
+  --continuing-padding: 3px 8px 3px 7px;
+  --continuing-gap: 5px;
+
+  /* 7-Channel Pandora Jewel & Card-Suit Media Spec Badges (Dark Default) */
+  --media-badge-radius: 7px;
+  --media-badge-padding: 3px 8px;
+  --media-badge-font: var(--font-mono);
+  --media-badge-font-size: 11px;
+  --media-badge-font-weight: 760;
+  --media-badge-letter-spacing: 0.045em;
+  --media-badge-backdrop: blur(10px) saturate(160%);
+
+  /* 4K / Res -> Monocle Clover Gold */
+  --media-badge-res-bg: rgba(245, 208, 97, 0.2);
+  --media-badge-res-color: #fef08a;
+  --media-badge-res-border: rgba(245, 208, 97, 0.64);
+
+  /* HDR -> Crimson Rose Tie */
+  --media-badge-hdr-bg: rgba(244, 63, 94, 0.22);
+  --media-badge-hdr-color: #fecdd3;
+  --media-badge-hdr-border: rgba(244, 63, 94, 0.64);
+
+  /* Dolby Vision -> Pandora Sapphire-Amethyst Prism */
+  --media-badge-dv-bg: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(56, 189, 248, 0.24));
+  --media-badge-dv-color: #e0e7ff;
+  --media-badge-dv-border: rgba(165, 180, 252, 0.66);
+
+  /* HEVC / AV1 -> Moonlight Sapphire */
+  --media-badge-codec-bg: rgba(56, 189, 248, 0.2);
+  --media-badge-codec-color: #bae6fd;
+  --media-badge-codec-border: rgba(56, 189, 248, 0.62);
+
+  /* Atmos / Audio -> Ruby Wax Seal */
+  --media-badge-audio-bg: rgba(225, 29, 72, 0.22);
+  --media-badge-audio-color: #fda4af;
+  --media-badge-audio-border: rgba(251, 113, 133, 0.58);
+
+  /* MKV / Container -> Sterling Tuxedo Silver */
+  --media-badge-container-bg: rgba(226, 232, 240, 0.18);
+  --media-badge-container-color: #f1f5f9;
+  --media-badge-container-border: rgba(203, 213, 225, 0.52);
+
+  /* Multi-Version -> Four-Leaf Clover Emerald */
+  --media-badge-versions-bg: rgba(52, 211, 153, 0.2);
+  --media-badge-versions-color: #a7f3d0;
+  --media-badge-versions-border: rgba(52, 211, 153, 0.56);
+
+  /* Poster Overlay Media Badges (High-Contrast Midnight Velvet Glass) */
+  --media-badge-poster-padding: 2px 6px;
+  --media-badge-poster-radius: 6px;
+  --media-badge-poster-font-size: 9.5px;
+  --media-badge-poster-font-weight: 780;
+  --media-badge-poster-backdrop: blur(10px) saturate(165%);
+  --media-badge-poster-bg: rgba(6, 12, 28, 0.86);
+  --media-badge-poster-color: #f4f8ff;
+  --media-badge-poster-border: rgba(56, 189, 248, 0.6);
+  --media-badge-poster-res-bg: rgba(34, 24, 6, 0.9);
+  --media-badge-poster-res-color: #fef08a;
+  --media-badge-poster-res-border: rgba(245, 208, 97, 0.82);
+  --media-badge-poster-hdr-bg: rgba(48, 10, 22, 0.9);
+  --media-badge-poster-hdr-color: #fecdd3;
+  --media-badge-poster-hdr-border: rgba(244, 63, 94, 0.8);
+  --media-badge-poster-dv-bg: rgba(18, 18, 52, 0.9);
+  --media-badge-poster-dv-color: #e0e7ff;
+  --media-badge-poster-dv-border: rgba(165, 180, 252, 0.8);
+  --media-badge-poster-codec-bg: rgba(6, 26, 46, 0.9);
+  --media-badge-poster-codec-color: #bae6fd;
+  --media-badge-poster-codec-border: rgba(56, 189, 248, 0.78);
+
+  --media-badge-rating-bg: rgba(8, 16, 36, 0.9);
+  --media-badge-rating-color: #fef08a;
+  --media-badge-rating-border: rgba(245, 208, 97, 0.84);
+  --media-badge-rating-star: #f5d061;
+  --detail-rating-color: #f5d061;
+}
+
+/* ---------- LIGHT MODE: DAYLIGHT ILLUSION STAGE (白昼魔术舞台 · 纯白礼服) ---------- */
+:root[data-theme='light'] {
+  --kd-sapphire: #1d4ed8;
+  --kd-sapphire-hi: #3b82f6;
+  --kd-royal: #1e3a8a;
+  --kd-crimson: #e11d48;
+  --kd-crimson-hi: #f43f5e;
+  --kd-gold: #c2850c;
+  --kd-gold-hi: #e5a91a;
+  --kd-silver: #475569;
+  --kd-emerald: #059669;
+  --kd-violet: #6366f1;
+
+  --kd-edge: rgba(29, 78, 216, 0.24);
+  --kd-edge-strong: rgba(29, 78, 216, 0.56);
+  --kd-crimson-edge: rgba(225, 29, 72, 0.36);
+  --kd-gold-edge: rgba(194, 133, 12, 0.38);
+
+  --kd-ribbon-bar: repeating-linear-gradient(
+    -45deg,
+    rgba(29, 78, 216, 0.9) 0 8px,
+    rgba(56, 189, 248, 0.88) 8px 14px,
+    rgba(255, 255, 255, 0.96) 14px 20px,
+    rgba(225, 29, 72, 0.86) 20px 25px,
+    rgba(234, 179, 8, 0.9) 25px 30px
+  );
+
+  --btn-focus-border: #1d4ed8;
+  --btn-primary-bg: linear-gradient(90deg, #1e3a8a 0%, #2563eb 30%, #0ea5e9 50%, #2563eb 72%, #1e3a8a 100%);
+  --btn-primary-color: #ffffff;
+  --btn-primary-border: rgba(191, 219, 254, 0.9);
+  --btn-primary-hover-bg: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 30%, #38bdf8 50%, #3b82f6 72%, #1d4ed8 100%);
+  --btn-primary-hover-color: #ffffff;
+  --btn-primary-hover-border: #ffffff;
+  --btn-primary-hover-opacity: 1;
+
+  --btn-secondary-bg: linear-gradient(180deg, #ffffff 0%, #eef5ff 100%);
+  --btn-secondary-color: #0d1b36;
+  --btn-secondary-border: rgba(29, 78, 216, 0.28);
+  --btn-secondary-hover-bg: linear-gradient(180deg, #ffffff 0%, #dbeafe 100%);
+  --btn-secondary-hover-color: #1d4ed8;
+  --btn-secondary-hover-border: rgba(29, 78, 216, 0.58);
+
+  --btn-ghost-color: #334e7b;
+  --btn-ghost-hover-bg: rgba(29, 78, 216, 0.09);
+  --btn-ghost-hover-color: #1d4ed8;
+  --btn-ghost-hover-border: rgba(29, 78, 216, 0.24);
+
+  --btn-danger-bg: rgba(225, 29, 72, 0.1);
+  --btn-danger-color: #be123c;
+  --btn-danger-border: rgba(225, 29, 72, 0.36);
+  --btn-danger-hover-bg: linear-gradient(135deg, #e11d48, #be123c);
+  --btn-danger-hover-color: #ffffff;
+
+  --seg-bg: #e2eeff;
+  --seg-border: rgba(29, 78, 216, 0.24);
+  --seg-item-color: #46608f;
+  --seg-item-hover-color: #0d1b36;
+  --seg-active-bg: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+  --seg-active-color: #1d4ed8;
+  --seg-active-border: rgba(29, 78, 216, 0.5);
+
+  --select-bg: #ffffff;
+  --select-border: rgba(29, 78, 216, 0.28);
+  --select-hover-border: rgba(29, 78, 216, 0.56);
+  --select-focus-border: #1d4ed8;
+
+  --continuing-bg: linear-gradient(135deg, rgba(219, 234, 254, 0.96), rgba(255, 228, 230, 0.92));
+  --continuing-color: #1e40af;
+  --continuing-border: rgba(29, 78, 216, 0.5);
+
+  /* Light Mode 7-Channel Jewel Media Badges */
+  --media-badge-res-bg: rgba(254, 243, 199, 0.96);
+  --media-badge-res-color: #92400e;
+  --media-badge-res-border: rgba(217, 119, 6, 0.52);
+
+  --media-badge-hdr-bg: rgba(255, 228, 230, 0.96);
+  --media-badge-hdr-color: #be123c;
+  --media-badge-hdr-border: rgba(225, 29, 72, 0.48);
+
+  --media-badge-dv-bg: rgba(224, 231, 255, 0.96);
+  --media-badge-dv-color: #3730a3;
+  --media-badge-dv-border: rgba(99, 102, 241, 0.48);
+
+  --media-badge-codec-bg: rgba(224, 242, 254, 0.96);
+  --media-badge-codec-color: #0369a1;
+  --media-badge-codec-border: rgba(2, 132, 199, 0.48);
+
+  --media-badge-audio-bg: rgba(254, 226, 226, 0.96);
+  --media-badge-audio-color: #9f1239;
+  --media-badge-audio-border: rgba(225, 29, 72, 0.44);
+
+  --media-badge-container-bg: rgba(241, 245, 249, 0.96);
+  --media-badge-container-color: #334155;
+  --media-badge-container-border: rgba(100, 116, 139, 0.42);
+
+  --media-badge-versions-bg: rgba(209, 250, 229, 0.96);
+  --media-badge-versions-color: #065f46;
+  --media-badge-versions-border: rgba(16, 185, 129, 0.46);
+
+  --detail-rating-color: #b45309;
+}
+
+/* ---------- 2. GLOBAL CANVAS, SELECTION & SAPPHIRE-SILVER SCROLLBARS ---------- */
+::selection {
+  background: rgba(56, 189, 248, 0.34);
+  color: #ffffff;
+}
+
+:root[data-theme='light'] ::selection {
+  background: rgba(29, 78, 216, 0.2);
+  color: #0d1b36;
+}
+
+html::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.side__nav::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+html::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track,
+.side__nav::-webkit-scrollbar-track {
+  background: rgba(10, 18, 40, 0.62);
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb,
+.side__nav::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.85) 0%, rgba(245, 208, 97, 0.8) 55%, rgba(244, 63, 94, 0.82) 100%);
+  border: 1px solid rgba(5, 9, 20, 0.65);
+}
+
+html::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover,
+.side__nav::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #7dd3fc 0%, #fef08a 55%, #fb7185 100%);
+}
+
+html::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner,
+.side__nav::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html[data-theme='light']::-webkit-scrollbar-track,
+:root[data-theme='light'] *::-webkit-scrollbar-track,
+:root[data-theme='light'] .side__nav::-webkit-scrollbar-track {
+  background: rgba(29, 78, 216, 0.08);
+}
+
+html[data-theme='light']::-webkit-scrollbar-thumb,
+:root[data-theme='light'] *::-webkit-scrollbar-thumb,
+:root[data-theme='light'] .side__nav::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(29, 78, 216, 0.7) 0%, rgba(14, 165, 233, 0.68) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+}
+
+html[data-theme='light']::-webkit-scrollbar-thumb:hover,
+:root[data-theme='light'] *::-webkit-scrollbar-thumb:hover,
+:root[data-theme='light'] .side__nav::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #1d4ed8 0%, #e11d48 100%);
+}
+
+.n-shelf__track::-webkit-scrollbar,
+.n-seg::-webkit-scrollbar,
+.logs-tabs::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.side__nav {
+  padding-right: 4px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  body,
+  .side__nav,
+  .n-dialog__body {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(56, 189, 248, 0.72) rgba(10, 18, 40, 0.56);
+  }
+
+  html[data-theme='light'],
+  :root[data-theme='light'] body,
+  :root[data-theme='light'] .side__nav,
+  :root[data-theme='light'] .n-dialog__body {
+    scrollbar-color: rgba(29, 78, 216, 0.52) rgba(29, 78, 216, 0.08);
+  }
+}
+
+/* Global Shell Canvas with Playing-Card Suit Lattice & Sweeping Moonlight Aurora */
+.shell {
+  position: relative;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 72% 48% at 86% -6%, rgba(56, 189, 248, 0.24), transparent 62%),
+    radial-gradient(ellipse 54% 38% at 14% 12%, rgba(37, 99, 235, 0.18), transparent 58%),
+    radial-gradient(ellipse 46% 36% at 92% 94%, rgba(244, 63, 94, 0.14), transparent 58%),
+    skin-asset("kid-suit-pattern.svg");
+  background-size: auto, auto, auto, 148px 148px;
+  background-attachment: fixed;
+}
+
+.shell::before {
+  content: '';
+  position: fixed;
+  inset: -14% -12%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 80% 18%, rgba(56, 189, 248, 0.18), transparent 44%),
+    radial-gradient(circle at 18% 76%, rgba(245, 208, 97, 0.1), transparent 44%),
+    radial-gradient(circle at 88% 78%, rgba(244, 63, 94, 0.12), transparent 42%);
+  animation: kd-ambient-drift 13s ease-in-out infinite alternate;
+}
+
+.shell::after {
+  content: '';
+  position: fixed;
+  inset: -38% 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 44%,
+    rgba(186, 230, 253, 0.045) 49.5%,
+    rgba(245, 208, 97, 0.035) 51.5%,
+    transparent 56%
+  );
+  animation: kd-scan-vertical 10.5s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .shell {
+  background-image:
+    radial-gradient(ellipse 72% 46% at 88% -6%, rgba(56, 189, 248, 0.16), transparent 60%),
+    radial-gradient(ellipse 54% 38% at 12% 10%, rgba(29, 78, 216, 0.1), transparent 58%),
+    radial-gradient(ellipse 46% 36% at 90% 94%, rgba(225, 29, 72, 0.08), transparent 58%),
+    skin-asset("kid-suit-pattern.svg");
+  background-size: auto, auto, auto, 152px 152px;
+}
+
+:root[data-theme='light'] .shell::before {
+  background:
+    radial-gradient(circle at 80% 18%, rgba(56, 189, 248, 0.12), transparent 44%),
+    radial-gradient(circle at 18% 76%, rgba(245, 208, 97, 0.09), transparent 44%),
+    radial-gradient(circle at 88% 78%, rgba(225, 29, 72, 0.07), transparent 42%);
+}
+
+.shell--admin > .main {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.1) 0%, transparent 280px);
+}
+
+:root[data-theme='light'] .shell--admin > .main {
+  background: linear-gradient(180deg, rgba(29, 78, 216, 0.08) 0%, transparent 280px);
+}
+
+.page__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page__title::before {
+  content: '';
+  width: 26px;
+  height: 26px;
+  flex: none;
+  background: skin-asset("section-kid-hat.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.62));
+}
+
+:root[data-theme='light'] .page__title::before {
+  filter: drop-shadow(0 2px 6px rgba(29, 78, 216, 0.36));
+}
+
+/* ---------- 3. VFX 1: AUTHENTIC DETECTIVE CONAN RED-BRICK DOUBLE DOOR OPENING & PINNED CALLING CARD ---------- */
+.skin-boot {
+  perspective: 1450px;
+  perspective-origin: 50% 50%;
+  background: transparent;
+  transition: background 300ms ease;
+}
+
+.skin-boot--parting {
+  background: radial-gradient(ellipse 48% 86% at 50% 50%, rgba(224, 242, 254, 0.36) 0%, rgba(56, 189, 248, 0.12) 48%, transparent 74%);
+}
+
+:root[data-theme='light'] .skin-boot {
+  background: transparent;
+}
+
+:root[data-theme='light'] .skin-boot--parting {
+  background: radial-gradient(ellipse 48% 86% at 50% 50%, rgba(255, 255, 255, 0.56) 0%, rgba(186, 230, 253, 0.2) 48%, transparent 74%);
+}
+
+.skin-boot__curtain {
+  width: 50.15%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  will-change: transform, filter;
+  transition: transform 520ms cubic-bezier(0.2, 0.88, 0.28, 1), filter 520ms ease, opacity 480ms ease;
+}
+
+.skin-boot__curtain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(10, 4, 2, 0.36) 0%, transparent 24%, transparent 78%, rgba(8, 3, 2, 0.5) 100%);
+}
+
+.skin-boot__curtain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 46% 62% at 100% 50%, rgba(186, 230, 253, 0.24), rgba(245, 208, 97, 0.12) 40%, transparent 72%);
+  animation: kd-core-flare 1.8s ease-in-out infinite alternate;
+}
+
+.skin-boot__curtain--right::after {
+  background: radial-gradient(ellipse 46% 62% at 0% 50%, rgba(186, 230, 253, 0.24), rgba(245, 208, 97, 0.12) 40%, transparent 72%);
+}
+
+.skin-boot__curtain--left {
+  transform-origin: left center;
+  background-color: #1c0c08;
+  background-image: skin-asset("boot-door-left.jpg");
+  background-size: 100% 100%;
+  background-position: right center;
+  background-repeat: no-repeat;
+  border-right: 2px solid rgba(12, 5, 3, 0.94);
+  box-shadow: inset -18px 0 34px rgba(0, 0, 0, 0.52);
+}
+
+.skin-boot__curtain--right {
+  transform-origin: right center;
+  background-color: #1c0c08;
+  background-image: skin-asset("boot-door-right.jpg");
+  background-size: 100% 100%;
+  background-position: left center;
+  background-repeat: no-repeat;
+  border-left: 2px solid rgba(12, 5, 3, 0.94);
+  box-shadow: inset 18px 0 34px rgba(0, 0, 0, 0.52);
+}
+
+:root[data-theme='light'] .skin-boot__curtain--left,
+:root[data-theme='light'] .skin-boot__curtain--right {
+  filter: brightness(1.12) saturate(1.06);
+}
+
+/* Iconic Detective Conan 3D Double-Door Swing-Open Animation! */
+.skin-boot--parting .skin-boot__curtain--left {
+  transform: rotateY(-82deg) translateX(-14%);
+  filter: brightness(0.62);
+}
+
+.skin-boot--parting .skin-boot__curtain--right {
+  transform: rotateY(82deg) translateX(14%);
+  filter: brightness(0.62);
+}
+
+.skin-boot__beam-line {
+  width: 120px;
+  z-index: 1;
+  background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.22) 22%, rgba(224, 242, 254, 0.68) 44%, rgba(255, 255, 255, 0.96) 50%, rgba(245, 208, 97, 0.6) 56%, rgba(56, 189, 248, 0.22) 78%, transparent 100%);
+  box-shadow: none;
+  filter: blur(6px);
+}
+
+.skin-boot--parting .skin-boot__beam-line {
+  transform: translateX(-50%) scaleY(1) scaleX(2.4);
+}
+
+/* Pure Detective Conan Red-Brick Double Door Opening (Zero Keyhole / Zero Calling Card Overlay!) */
+.skin-boot__core {
+  display: none;
+}
+
+/* ---------- 4. VFX 2: CINEMATIC FULL-BLEED SPLIT LOGIN (MIDNIGHT FULL MOON × DAYLIGHT CRYSTAL CONSERVATORY) ---------- */
+.skin-split-auth {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #050914;
+  background-image:
+    radial-gradient(ellipse 56% 78% at 74% 50%, rgba(56, 189, 248, 0.24) 0%, rgba(37, 99, 235, 0.14) 44%, transparent 72%),
+    radial-gradient(ellipse 46% 42% at 18% 82%, rgba(244, 63, 94, 0.1) 0%, transparent 66%),
+    radial-gradient(ellipse 38% 36% at 12% 18%, rgba(245, 208, 97, 0.08) 0%, transparent 64%);
+}
+
+.skin-split-auth[data-auth-mode='light'] {
+  background-color: #f2f7ff;
+  background-image:
+    radial-gradient(ellipse 56% 78% at 74% 50%, rgba(56, 189, 248, 0.2) 0%, rgba(245, 208, 97, 0.1) 44%, transparent 74%),
+    radial-gradient(ellipse 46% 42% at 16% 82%, rgba(29, 78, 216, 0.08) 0%, transparent 66%),
+    radial-gradient(ellipse 40% 36% at 14% 16%, rgba(225, 29, 72, 0.07) 0%, transparent 64%);
+}
+
+.skin-split-auth__ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.skin-split-auth__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(84px);
+  pointer-events: none;
+}
+
+.skin-split-auth__orb--a {
+  width: 680px;
+  height: 680px;
+  top: 50%;
+  left: 72%;
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.36) 0%, rgba(37, 99, 235, 0.18) 48%, transparent 72%);
+  opacity: 0.84;
+  animation: kd-eclipse-aura 7s ease-in-out infinite alternate;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__orb--a {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(245, 208, 97, 0.14) 50%, transparent 72%);
+  opacity: 0.72;
+}
+
+.skin-split-auth__orb--b {
+  width: 480px;
+  height: 360px;
+  left: 14%;
+  bottom: -140px;
+  right: auto;
+  top: auto;
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.22) 0%, rgba(245, 208, 97, 0.14) 52%, transparent 72%);
+  opacity: 0.62;
+}
+
+.skin-split-auth__ring--outer,
+.skin-split-auth__ring--inner {
+  display: none;
+}
+
+.skin-split-auth__stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.skin-split-auth__visual {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  background: transparent;
+  pointer-events: none;
+  overflow: hidden;
+  display: block;
+}
+
+/* Art-Deco Moonlight Chandelier & Hanging Playing-Card Canopy (Zero Obstruction Over Kid!) */
+.skin-split-auth__visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  background: skin-asset("auth-moon-canopy.svg") center / cover no-repeat;
+  opacity: 0.94;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.44)) drop-shadow(0 0 16px rgba(245, 208, 97, 0.28));
+  animation: kd-canopy-shimmer 5.2s ease-in-out infinite alternate;
+}
+
+/* Sweeping Diagonal Police Searchlight / Conservatory Sunbeam Veil */
+.skin-split-auth__visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  background: linear-gradient(
+    120deg,
+    rgba(186, 230, 253, 0.14) 0%,
+    transparent 24%,
+    rgba(56, 189, 248, 0.1) 42%,
+    transparent 58%
+  );
+  pointer-events: none;
+  z-index: 2;
+  animation: kd-beam-breathe 6.2s ease-in-out infinite alternate;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__visual::before {
+  opacity: 0.88;
+  filter: drop-shadow(0 2px 8px rgba(29, 78, 216, 0.24));
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__visual::after {
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    transparent 28%,
+    rgba(186, 230, 253, 0.16) 44%,
+    transparent 60%
+  );
+}
+
+.skin-split-auth__art-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 9, 20, 0.66) 0%,
+      rgba(5, 9, 20, 0.3) 34%,
+      rgba(5, 9, 20, 0.05) 48%,
+      transparent 56%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 9, 20, 0.14) 0%,
+      transparent 18%,
+      transparent 85%,
+      rgba(5, 9, 20, 0.38) 100%
+    );
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__art-veil {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(242, 247, 255, 0.56) 0%,
+      rgba(242, 247, 255, 0.22) 34%,
+      transparent 50%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 84%,
+      rgba(242, 247, 255, 0.32) 100%
+    );
+}
+
+/* Gently Drifting Playing Cards & White Dove Feathers */
+.skin-split-auth__gyro {
+  position: absolute;
+  inset: -3% -4%;
+  top: -3%;
+  left: -4%;
+  right: auto;
+  width: 108%;
+  height: 106%;
+  max-width: none;
+  object-fit: cover;
+  transform: none;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.45)) drop-shadow(0 0 16px rgba(245, 208, 97, 0.28));
+  -webkit-mask-image: none;
+  mask-image: none;
+  pointer-events: none;
+  z-index: 2;
+  animation: kd-breeze-drift 13s ease-in-out infinite alternate;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__gyro {
+  opacity: 0.86;
+  filter: drop-shadow(0 3px 8px rgba(29, 78, 216, 0.22));
+}
+
+/* Seamlessly Scrolling Multi-Strand Moonlight Silk Cape Ribbons & Card Trails */
+.skin-split-auth__hud {
+  position: absolute;
+  inset: auto auto 1.2vh 0;
+  width: 3840px;
+  max-width: none;
+  height: 215px;
+  object-fit: fill;
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 3;
+  filter:
+    drop-shadow(0 0 14px rgba(56, 189, 248, 0.68))
+    drop-shadow(0 0 24px rgba(244, 63, 94, 0.44));
+  animation: kd-wave-scroll 12s linear infinite;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__hud {
+  opacity: 0.78;
+  filter:
+    drop-shadow(0 0 10px rgba(29, 78, 216, 0.34))
+    saturate(1.18);
+}
+
+/* Full-Bleed 2880x1620 Ultra-Sharp Retina Midnight Moon / Daylight Conservatory Art (Zero Scale Blur!) */
+.skin-split-auth__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 78% center;
+  z-index: 0;
+  pointer-events: none;
+  filter: none;
+  transform: none;
+  animation: none;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__art {
+  object-position: 74% center;
+}
+
+.skin-split-auth__scan {
+  display: none;
+}
+
+/* Rising 4-Point Sapphire, Gold & Crimson Diamond Sparkles */
+.skin-split-auth__sparks {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.skin-split-auth__sparks i {
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  transform: none;
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  background: #e0f2fe;
+  box-shadow: 0 0 14px #38bdf8, 0 0 26px rgba(56, 189, 248, 0.9);
+  animation-duration: 4.8s;
+}
+
+.skin-split-auth__sparks i:nth-child(2n) {
+  background: #fef08a;
+  box-shadow: 0 0 12px #f5d061, 0 0 22px rgba(245, 208, 97, 0.8);
+}
+
+.skin-split-auth__sparks i:nth-child(3n) {
+  background: #fda4af;
+  box-shadow: 0 0 12px #f43f5e, 0 0 22px rgba(244, 63, 94, 0.78);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__sparks i {
+  background: #2563eb;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.56);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__sparks i:nth-child(2n) {
+  background: #d97706;
+  box-shadow: 0 0 10px rgba(217, 119, 6, 0.54);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__sparks i:nth-child(3n) {
+  background: #e11d48;
+  box-shadow: 0 0 10px rgba(225, 29, 72, 0.52);
+}
+
+/* Top-Right Floating Minimalist Theme Switch Pill */
+.skin-split-auth__visual-top {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 30;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+}
+
+.skin-split-auth__pill,
+.skin-split-auth__visual-foot,
+.skin-split-auth__console-bar,
+.skin-split-auth__console-foot,
+.skin-split-auth__crest,
+.skin-split-auth__form-head {
+  display: none;
+}
+
+.skin-split-auth__mode-pill {
+  margin-left: 0;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.54);
+  background: rgba(8, 15, 34, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #e0f2fe;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.44);
+}
+
+.skin-split-auth__mode-pill:hover {
+  border-color: #f5d061;
+  background: rgba(37, 99, 235, 0.34);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.42);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__mode-pill {
+  border-color: rgba(29, 78, 216, 0.38);
+  background: rgba(255, 255, 255, 0.9);
+  color: #1e3a8a;
+  box-shadow: 0 8px 22px rgba(29, 78, 216, 0.14);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__mode-pill:hover {
+  border-color: #1d4ed8;
+  background: #eff6ff;
+  color: #1d4ed8;
+  box-shadow: 0 0 18px rgba(29, 78, 216, 0.24);
+}
+
+/* Left-Half Floating Frosted Sapphire-Velvet / Pure Calling-Card Login Console */
+.skin-split-auth__console {
+  position: relative;
+  z-index: 10;
+  width: min(414px, 88vw);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-left: clamp(3vw, 6.2vw, 112px);
+  padding: 28px 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.skin-split-auth__console-body {
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+
+.skin-split-auth__slot {
+  position: relative;
+  width: 100%;
+  filter:
+    drop-shadow(0 28px 66px rgba(0, 0, 0, 0.74))
+    drop-shadow(0 0 36px rgba(56, 189, 248, 0.26));
+  animation: kd-card-glow-breathe 4.8s ease-in-out infinite alternate;
+}
+
+/* Unclipped Tilted White Kaito Kid Calling Card Pinned to Top-Right Corner of Login Card! */
+.skin-split-auth__slot::after {
+  content: '';
+  position: absolute;
+  top: -26px;
+  right: -24px;
+  width: 82px;
+  height: 88px;
+  background: skin-asset("kid-calling-card.svg") center / contain no-repeat;
+  transform: rotate(11deg);
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.56));
+  pointer-events: none;
+  z-index: 12;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot {
+  filter:
+    drop-shadow(0 24px 56px rgba(29, 78, 216, 0.15))
+    drop-shadow(0 0 28px rgba(56, 189, 248, 0.18));
+  animation: kd-card-glow-breathe-light 4.8s ease-in-out infinite alternate;
+}
+
+/* Frosted Glass Login Card (NSurface: --n-border-color, zero rectangular box-shadow!) */
+.skin-split-auth__slot .auth-card {
+  position: relative;
+  background:
+    radial-gradient(ellipse 90% 52% at 50% 0%, rgba(56, 189, 248, 0.22), transparent 64%),
+    linear-gradient(165deg, rgba(16, 26, 54, 0.84) 0%, rgba(7, 13, 28, 0.92) 100%);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  --n-border-color: rgba(56, 189, 248, 0.44);
+  padding: 34px 30px 26px;
+}
+
+.skin-split-auth__slot .auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #38bdf8, #ffffff, #f5d061, #f43f5e, transparent);
+  background-size: 200% 100%;
+  animation: kd-flow-x 3.4s linear infinite;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-card {
+  background:
+    radial-gradient(ellipse 90% 52% at 50% 0%, rgba(56, 189, 248, 0.16), transparent 64%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.9) 0%, rgba(242, 247, 255, 0.94) 100%);
+  --n-border-color: rgba(29, 78, 216, 0.34);
+}
+
+/* Exclusive Canonical Detective Conan Keyhole × Kaito Kid Mark inside Floating Card */
+.skin-split-auth__slot .auth-card__title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-bottom: 24px;
+  padding: 4px 6px 16px;
+}
+
+.skin-split-auth__slot .auth-card__title::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.8), rgba(245, 208, 97, 0.9), rgba(244, 63, 94, 0.72), transparent);
+  background-size: 220% 100%;
+  animation: kd-flow-x 3.8s linear infinite;
+}
+
+.skin-split-auth__slot .auth-card__title .n-brand {
+  position: relative;
+  flex: none;
+  min-width: 62px;
+  min-height: 62px;
+  background: skin-asset("kid-auth-crest.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.56)) drop-shadow(0 4px 12px rgba(245, 208, 97, 0.36));
+  animation: kd-crest-breathe 3.4s ease-in-out infinite;
+}
+
+.skin-split-auth__slot .auth-card__title .n-brand::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.4px dashed rgba(245, 208, 97, 0.62);
+  opacity: 0.72;
+  pointer-events: none;
+  animation: kd-spin-cw 22s linear infinite;
+}
+
+.skin-split-auth__slot .auth-card__title .n-brand > * {
+  display: none;
+}
+
+.skin-split-auth__slot .auth-card__title > span:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  text-align: left;
+}
+
+.skin-split-auth__slot .auth-card__title > span:last-child::before {
+  content: '怪盗基德 · 月光魔术师';
+  font-size: 19px;
+  font-weight: 850;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 32%, #fef08a 58%, #fda4af 84%, #ffffff 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: kd-flow-x 5.2s linear infinite;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-card__title > span:last-child::before {
+  background: linear-gradient(90deg, #0d1b36 0%, #1d4ed8 38%, #0284c7 66%, #e11d48 88%, #0d1b36 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skin-split-auth__slot .auth-card__title > span:last-child::after {
+  content: 'CASE 1412 // PHANTOM THIEF KID';
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  color: #f5d061;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-card__title > span:last-child::after {
+  color: #1d4ed8;
+}
+
+.skin-split-auth__slot .auth-label {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(199, 217, 248, 0.88);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-label {
+  color: #334e7b;
+}
+
+.skin-split-auth__slot .auth-form .n-input {
+  background: rgba(224, 242, 254, 0.06);
+  --n-border-color: rgba(56, 189, 248, 0.34);
+}
+
+.skin-split-auth__slot .auth-form .n-input:focus-within {
+  background: rgba(56, 189, 248, 0.1);
+  --n-border-color: #f5d061;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-input {
+  background: rgba(255, 255, 255, 0.94);
+  --n-border-color: rgba(29, 78, 216, 0.3);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-input:focus-within {
+  background: #ffffff;
+  --n-border-color: #1d4ed8;
+}
+
+.skin-split-auth__slot .auth-form .n-btn--primary {
+  margin-top: 20px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary) {
+  margin-top: 8px;
+  background: transparent;
+  --n-border-color: transparent;
+  color: rgba(199, 217, 248, 0.82);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary):hover {
+  background: rgba(56, 189, 248, 0.14);
+  color: #fef08a;
+  --n-border-color: rgba(56, 189, 248, 0.34);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary) {
+  color: #46608f;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary):hover {
+  background: rgba(29, 78, 216, 0.08);
+  color: #1d4ed8;
+  --n-border-color: rgba(29, 78, 216, 0.24);
+}
+
+/* Mobile Responsive Full-Bleed Split Login: Kaito Kid Framed Above Frosted Glass Card */
+@media (max-width: 960px) {
+  .skin-split-auth__visual::before,
+  .skin-split-auth__visual::after,
+  .skin-split-auth__gyro {
+    display: none;
+  }
+
+  .skin-split-auth__art {
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 54vh;
+    object-fit: cover;
+    object-position: 74% 8%;
+    animation: none;
+  }
+
+  .skin-split-auth[data-auth-mode='light'] .skin-split-auth__art {
+    object-position: 72% 8%;
+  }
+
+  .skin-split-auth__art-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(5, 9, 20, 0.08) 0%,
+      transparent 28%,
+      rgba(5, 9, 20, 0.74) 47%,
+      #050914 55%,
+      #050914 100%
+    );
+  }
+
+  .skin-split-auth[data-auth-mode='light'] .skin-split-auth__art-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(242, 247, 255, 0.06) 0%,
+      transparent 28%,
+      rgba(242, 247, 255, 0.74) 47%,
+      #f2f7ff 55%,
+      #f2f7ff 100%
+    );
+  }
+
+  .skin-split-auth__hud {
+    bottom: -24px;
+    width: 3840px;
+    height: 260px;
+    opacity: 0.76;
+  }
+
+  .skin-split-auth__visual-top {
+    top: 14px;
+    right: 14px;
+  }
+
+  .skin-split-auth__console {
+    width: min(400px, 92vw);
+    margin: 0 auto;
+    padding: 332px 0 28px;
+    justify-content: flex-end;
+  }
+
+  .skin-split-auth__slot .auth-card {
+    padding: 24px 20px 20px;
+  }
+
+  .skin-split-auth__slot .auth-card__title {
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 2px 2px 14px;
+  }
+
+  .skin-split-auth__slot .auth-card__title .n-brand {
+    min-width: 46px;
+    min-height: 46px;
+  }
+
+  .skin-split-auth__slot .auth-card__title > span:last-child::before {
+    font-size: 16.5px;
+    white-space: nowrap;
+  }
+
+  .skin-split-auth__slot .auth-card__title > span:last-child::after {
+    font-size: 8.8px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- 5. VFX 3: PERSISTENT MOONLIGHT HUD BAR & PHANTOM GRIMOIRE SIDEBAR ---------- */
+.skin-hud-bar {
+  position: relative;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(9, 15, 34, 0.92) 28%, rgba(9, 15, 34, 0.92) 72%, rgba(244, 63, 94, 0.14));
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  overflow: hidden;
+}
+
+.skin-hud-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: var(--kd-beam);
+  background-size: 200% 100%;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.56);
+  opacity: 0.96;
+  animation: kd-flow-x 2.5s linear infinite;
+}
+
+:root[data-theme='light'] .skin-hud-bar {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(255, 255, 255, 0.94) 28%, rgba(255, 255, 255, 0.94) 72%, rgba(225, 29, 72, 0.1));
+  border-bottom-color: rgba(29, 78, 216, 0.22);
+}
+
+.skin-hud-bar__left {
+  font-weight: 740;
+  color: var(--text);
+}
+
+.skin-hud-bar__pulse {
+  width: 7px;
+  height: 7px;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+  animation: kd-sonar-dot 2s ease-out infinite;
+}
+
+:root[data-theme='light'] .skin-hud-bar__pulse {
+  background: #1d4ed8;
+  box-shadow: 0 0 8px rgba(29, 78, 216, 0.65);
+}
+
+.skin-hud-bar__wave i:nth-child(1) { background: #38bdf8; }
+.skin-hud-bar__wave i:nth-child(2) { background: #f43f5e; }
+.skin-hud-bar__wave i:nth-child(3) { background: #f5d061; }
+.skin-hud-bar__wave i:nth-child(4) { background: #e2e8f0; }
+
+:root[data-theme='light'] .skin-hud-bar__wave i:nth-child(1) { background: #1d4ed8; }
+:root[data-theme='light'] .skin-hud-bar__wave i:nth-child(2) { background: #e11d48; }
+:root[data-theme='light'] .skin-hud-bar__wave i:nth-child(3) { background: #d97706; }
+:root[data-theme='light'] .skin-hud-bar__wave i:nth-child(4) { background: #0284c7; }
+
+.skin-hud-bar__clock {
+  font-weight: 760;
+  padding: 2px 8px;
+  border-radius: 7px;
+  corner-shape: superellipse(1.5);
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: #e0f2fe;
+}
+
+:root[data-theme='light'] .skin-hud-bar__clock {
+  background: rgba(29, 78, 216, 0.09);
+  border-color: rgba(29, 78, 216, 0.3);
+  color: #1e3a8a;
+}
+
+.skin-hud-bar__toggle {
+  border-radius: 9px;
+  corner-shape: superellipse(1.5);
+  border-color: rgba(245, 208, 97, 0.46);
+  background: rgba(56, 189, 248, 0.16);
+  color: #fef08a;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.skin-hud-bar__toggle:hover {
+  transform: rotate(18deg) scale(1.06);
+  border-color: #f5d061;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.42);
+}
+
+:root[data-theme='light'] .skin-hud-bar__toggle {
+  border-color: rgba(29, 78, 216, 0.34);
+  background: rgba(56, 189, 248, 0.14);
+  color: #1d4ed8;
+}
+
+/* Phantom Thief Command Sidebar */
+.side {
+  background-color: rgba(8, 14, 30, 0.96);
+  background-image:
+    linear-gradient(180deg, rgba(56, 189, 248, 0.18) 0%, transparent 28%, transparent 74%, rgba(244, 63, 94, 0.1) 100%),
+    skin-asset("kid-suit-pattern.svg");
+  background-size: auto, 114px 114px;
+  border-right: 1px solid rgba(56, 189, 248, 0.26);
+}
+
+:root[data-theme='light'] .side {
+  background-color: rgba(244, 248, 255, 0.96);
+  background-image:
+    linear-gradient(180deg, rgba(56, 189, 248, 0.13) 0%, transparent 28%, transparent 74%, rgba(225, 29, 72, 0.08) 100%),
+    skin-asset("kid-suit-pattern.svg");
+  border-right: 1px solid rgba(29, 78, 216, 0.2);
+}
+
+.side__brand {
+  padding-bottom: var(--sp-3);
+}
+
+.side__name {
+  font-weight: 820;
+  letter-spacing: -0.01em;
+}
+
+.side__version {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  corner-shape: superellipse(1.5);
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.44);
+  color: #bae6fd;
+}
+
+:root[data-theme='light'] .side__version {
+  background: rgba(29, 78, 216, 0.1);
+  border-color: rgba(29, 78, 216, 0.28);
+  color: #1d4ed8;
+}
+
+/* Sidebar Header: Kaito Kid 1412 Identity Card */
+.skin-side-head {
+  position: relative;
+  gap: 7px;
+  border-radius: 18px;
+  corner-shape: superellipse(1.6);
+  padding: 8px 9px;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background:
+    radial-gradient(circle at 12% 50%, rgba(56, 189, 248, 0.26), transparent 62%),
+    linear-gradient(135deg, rgba(20, 34, 68, 0.96), rgba(10, 18, 40, 0.98));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+}
+
+.skin-side-head::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, #38bdf8, #ffffff, #f5d061, #f43f5e, #38bdf8);
+  background-size: 220% 100%;
+  animation: kd-flow-x 3.4s linear infinite;
+}
+
+.skin-side-head::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--kd-card-sheen);
+  transform: translateX(-140%);
+  animation: kd-auto-sheen 6.4s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .skin-side-head {
+  background:
+    radial-gradient(circle at 12% 50%, rgba(56, 189, 248, 0.16), transparent 64%),
+    linear-gradient(135deg, #ffffff, #edf5ff);
+  border-color: rgba(29, 78, 216, 0.34);
+  box-shadow: 0 8px 22px rgba(29, 78, 216, 0.1);
+}
+
+.skin-side-head__art {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  padding: 2px;
+  border: 1.5px solid rgba(245, 208, 97, 0.8);
+  background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.32), #0a1430 76%);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.46);
+  animation: kd-crest-breathe 3.4s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .skin-side-head__art {
+  border-color: rgba(29, 78, 216, 0.68);
+  background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.24), #ffffff 78%);
+  box-shadow: 0 0 14px rgba(29, 78, 216, 0.26);
+}
+
+.skin-side-head__art img {
+  object-fit: contain;
+}
+
+.skin-side-head__row {
+  gap: 4px;
+}
+
+.skin-side-head__title {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.skin-side-head__sub {
+  font-size: 10px;
+}
+
+.skin-side-head__badge {
+  flex: none;
+  border-radius: 999px;
+  font-size: 8.5px;
+  padding: 1px 6px;
+  background: rgba(245, 208, 97, 0.18);
+  border-color: rgba(245, 208, 97, 0.65);
+  color: #fef08a;
+}
+
+:root[data-theme='light'] .skin-side-head__badge {
+  background: rgba(29, 78, 216, 0.12);
+  border-color: rgba(29, 78, 216, 0.44);
+  color: #1d4ed8;
+}
+
+.skin-side-head__mode {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  corner-shape: superellipse(1.5);
+  border-color: rgba(56, 189, 248, 0.42);
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--text);
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.skin-side-head__mode:hover {
+  transform: rotate(18deg) scale(1.06);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Sidebar Navigation Items (Native NSurface SVG Squircle Border!) */
+.side__group-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #f5d061;
+}
+
+.side__group-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.5), rgba(245, 208, 97, 0.34), transparent);
+}
+
+:root[data-theme='light'] .side__group-label {
+  color: #1d4ed8;
+}
+
+:root[data-theme='light'] .side__group-label::after {
+  background: linear-gradient(90deg, rgba(29, 78, 216, 0.38), rgba(225, 29, 72, 0.24), transparent);
+}
+
+.side__item {
+  position: relative;
+  --n-border-color: transparent;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.side__item:hover {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), rgba(245, 208, 97, 0.08));
+  --n-border-color: rgba(56, 189, 248, 0.46);
+  transform: translateX(2px);
+}
+
+:root[data-theme='light'] .side__item:hover {
+  background: linear-gradient(90deg, rgba(29, 78, 216, 0.12), rgba(56, 189, 248, 0.08));
+  --n-border-color: rgba(29, 78, 216, 0.34);
+}
+
+.side__item.is-active {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.26), rgba(37, 99, 235, 0.22) 72%, rgba(244, 63, 94, 0.12));
+  color: #ffffff;
+  font-weight: 720;
+  --n-border-color: rgba(56, 189, 248, 0.82);
+}
+
+:root[data-theme='light'] .side__item.is-active {
+  background: linear-gradient(90deg, rgba(29, 78, 216, 0.16), rgba(56, 189, 248, 0.14) 72%, rgba(225, 29, 72, 0.08));
+  color: #1e3a8a;
+  --n-border-color: rgba(29, 78, 216, 0.66);
+}
+
+.side__item.is-active::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  bottom: 8px;
+  width: 3.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #38bdf8, #ffffff, #f5d061, #f43f5e, #38bdf8);
+  background-size: 100% 240%;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.92), 0 0 22px rgba(244, 63, 94, 0.56);
+  animation: kd-flow-y 2s linear infinite;
+}
+
+.side__item.is-active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--kd-card-sheen);
+  opacity: 0.42;
+  transform: translateX(-140%);
+  animation: kd-auto-sheen 6s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .side__item.is-active::before {
+  box-shadow: 0 0 10px rgba(29, 78, 216, 0.56);
+}
+
+.side__item.is-active svg {
+  color: #7dd3fc;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.72));
+}
+
+:root[data-theme='light'] .side__item.is-active svg {
+  color: #1d4ed8;
+  filter: none;
+}
+
+/* Sidebar Footer: Resident Miniature Kaito Kid White Calling Card (予告状 · Superellipse!) */
+.skin-side-foot {
+  position: relative;
+  border-radius: 16px;
+  corner-shape: superellipse(1.6);
+  padding: 10px 12px 10px 11px;
+  border: 1.5px solid #d4c39e;
+  background: linear-gradient(152deg, #fffdf8 0%, #f5efe2 72%, #ece3cf 100%);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.36),
+    inset 0 0 0 3px rgba(255, 253, 248, 0.85),
+    inset 0 0 0 4px rgba(30, 58, 138, 0.22);
+  overflow: hidden;
+}
+
+.skin-side-foot::after {
+  content: '';
+  position: absolute;
+  right: 5px;
+  bottom: 2px;
+  width: 34px;
+  height: 34px;
+  background: skin-asset("crest-kid-monocle.svg") center / contain no-repeat;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+:root[data-theme='light'] .skin-side-foot {
+  background: linear-gradient(152deg, #fffdf8 0%, #f7f1e3 100%);
+  border-color: #cbb890;
+  box-shadow:
+    0 8px 20px rgba(29, 78, 216, 0.12),
+    inset 0 0 0 3px rgba(255, 253, 248, 0.9),
+    inset 0 0 0 4px rgba(29, 78, 216, 0.2);
+}
+
+.skin-side-foot__label {
+  font-family: "Songti SC", "Hiragino Mincho ProN", Georgia, serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #0f172a;
+}
+
+.skin-side-foot__val {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #e11d48;
+  color: #fffbeb;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-shadow: none;
+  box-shadow: 0 2px 6px rgba(225, 29, 72, 0.42);
+}
+
+:root[data-theme='light'] .skin-side-foot__val {
+  background: #e11d48;
+  color: #fffbeb;
+  text-shadow: none;
+}
+
+.skin-side-foot__bar {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(30, 58, 138, 0.16);
+}
+
+.skin-side-foot__bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1d4ed8 0%, #38bdf8 34%, #d97706 68%, #e11d48 100%);
+  background-size: 200% 100%;
+  box-shadow: none;
+  animation: kd-flow-x 2.4s linear infinite;
+}
+
+.skin-side-foot__code {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: "Songti SC", "Hiragino Mincho ProN", Georgia, serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #334155;
+}
+
+.side__user {
+  border-top-color: rgba(56, 189, 248, 0.26);
+}
+
+:root[data-theme='light'] .side__user {
+  border-top-color: rgba(29, 78, 216, 0.22);
+}
+
+.side__me .n-avatar {
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.78), 0 0 14px rgba(245, 208, 97, 0.44);
+}
+
+:root[data-theme='light'] .side__me .n-avatar {
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.58), 0 0 12px rgba(56, 189, 248, 0.36);
+}
+
+.side__logout {
+  border-radius: 10px;
+  corner-shape: superellipse(1.6);
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.side__logout:hover {
+  background: rgba(244, 63, 94, 0.16);
+  color: #f43f5e;
+}
+
+/* Viewport Flanks: Ultrawide 1412 Playing-Card & Monocle Filigree Rails (>=1760px) */
+@media (min-width: 1400px) and (max-width: 1759px) {
+  .skin-flanks {
+    display: none;
+  }
+}
+
+.skin-flanks__rail {
+  width: 68px;
+}
+
+.skin-flanks__wing {
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.45));
+}
+
+:root[data-theme='light'] .skin-flanks__wing {
+  filter: drop-shadow(0 0 10px rgba(29, 78, 216, 0.24));
+}
+
+.skin-flanks__rail--left .skin-flanks__pulse {
+  background: #38bdf8;
+  box-shadow: 0 0 14px #38bdf8, 0 0 28px rgba(56, 189, 248, 0.62);
+}
+
+.skin-flanks__rail--right .skin-flanks__pulse {
+  background: #f43f5e;
+  box-shadow: 0 0 14px #f43f5e, 0 0 28px rgba(244, 63, 94, 0.62);
+}
+
+/* ---------- 6. VFX 4: HOME MOONLIGHT COMMAND DECK (8-LAYER SEARCHLIGHT CLOCKWORK STAGE) ---------- */
+.skin-home-deck {
+  border-radius: 28px;
+  corner-shape: superellipse(1.6);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background:
+    radial-gradient(ellipse 68% 72% at 6% 4%, rgba(56, 189, 248, 0.26), transparent 58%),
+    radial-gradient(ellipse 52% 60% at 46% 100%, rgba(244, 63, 94, 0.14), transparent 60%),
+    linear-gradient(135deg, rgba(16, 28, 60, 0.96), rgba(7, 13, 28, 0.98)),
+    skin-asset("kid-suit-pattern.svg");
+  background-size: auto, auto, auto, 136px 136px;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(56, 189, 248, 0.16),
+    inset 0 1px 0 rgba(224, 242, 254, 0.16);
+}
+
+.skin-home-deck::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 4;
+  background: var(--kd-ribbon-bar);
+  opacity: 0.96;
+  animation: kd-stripe-scroll 9s linear infinite;
+}
+
+.skin-home-deck[data-mode='light'] {
+  border-color: rgba(29, 78, 216, 0.3);
+  background:
+    radial-gradient(ellipse 68% 72% at 6% 4%, rgba(56, 189, 248, 0.16), transparent 58%),
+    radial-gradient(ellipse 52% 60% at 46% 100%, rgba(245, 208, 97, 0.12), transparent 60%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.97), rgba(238, 245, 255, 0.98)),
+    skin-asset("kid-suit-pattern.svg");
+  box-shadow:
+    0 22px 54px rgba(29, 78, 216, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.skin-home-deck__inner {
+  padding: 24px 22px 22px;
+}
+
+.skin-home-deck__crest {
+  position: relative;
+  overflow: visible;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  border-color: rgba(245, 208, 97, 0.78);
+  background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.36), rgba(10, 18, 42, 0.96));
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.56), 0 0 46px rgba(245, 208, 97, 0.28);
+  animation: kd-crest-breathe 2.8s ease-in-out infinite;
+}
+
+.skin-home-deck__crest::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(245, 208, 97, 0.78);
+  pointer-events: none;
+  animation: kd-spin-cw 11s linear infinite;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__crest {
+  border-color: rgba(29, 78, 216, 0.56);
+  background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.24), #ffffff);
+  box-shadow: 0 0 22px rgba(29, 78, 216, 0.26), 0 0 36px rgba(56, 189, 248, 0.22);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__crest::before {
+  border-color: rgba(29, 78, 216, 0.68);
+}
+
+.skin-home-deck__crest img {
+  width: 42px;
+  height: 42px;
+}
+
+.skin-home-deck__kicker {
+  color: #7dd3fc;
+  letter-spacing: 0.18em;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__kicker {
+  color: #1d4ed8;
+}
+
+.skin-home-deck__title {
+  font-weight: 840;
+  background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 30%, #fef08a 58%, #fda4af 82%, #ffffff 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: kd-flow-x 5.6s linear infinite;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__title {
+  background: linear-gradient(90deg, #0d1b36 0%, #1d4ed8 36%, #0284c7 66%, #e11d48 88%, #0d1b36 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skin-home-deck__unit {
+  border-color: rgba(56, 189, 248, 0.58);
+  background: rgba(56, 189, 248, 0.18);
+  color: #bae6fd;
+  font-weight: 740;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__unit {
+  border-color: rgba(29, 78, 216, 0.42);
+  background: rgba(219, 234, 254, 0.9);
+  color: #1e40af;
+}
+
+.skin-home-deck__live-pill {
+  border-color: rgba(245, 208, 97, 0.64);
+  background: rgba(245, 208, 97, 0.16);
+  color: #fef08a;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__live-pill {
+  border-color: rgba(225, 29, 72, 0.44);
+  background: rgba(255, 228, 230, 0.92);
+  color: #be123c;
+}
+
+.skin-home-deck__eq i:nth-child(odd) { background: #38bdf8; }
+.skin-home-deck__eq i:nth-child(2n) { background: #f5d061; }
+.skin-home-deck__eq i:nth-child(3n) { background: #f43f5e; }
+
+/* 4-Channel Card-Suit & Pandora Jewel Telemetry Pods with Staggered Holographic Prism Sheen */
+.skin-pod {
+  border-radius: 20px;
+  corner-shape: superellipse(1.6);
+  border: 1px solid color-mix(in srgb, var(--pod-accent) 44%, rgba(56, 189, 248, 0.24));
+  background:
+    radial-gradient(ellipse 84% 92% at 96% 8%, color-mix(in srgb, var(--pod-accent) 26%, transparent), transparent 64%),
+    rgba(13, 22, 46, 0.92);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 240ms ease;
+}
+
+.skin-home-deck[data-mode='light'] .skin-pod {
+  border-color: color-mix(in srgb, var(--pod-accent) 36%, rgba(29, 78, 216, 0.18));
+  background:
+    radial-gradient(ellipse 84% 92% at 96% 8%, color-mix(in srgb, var(--pod-accent) 14%, transparent), transparent 64%),
+    rgba(255, 255, 255, 0.96);
+}
+
+.skin-pod:hover {
+  transform: translateY(-4px) scale(1.016);
+  border-color: var(--pod-accent);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.54),
+    0 0 24px color-mix(in srgb, var(--pod-accent) 40%, transparent);
+}
+
+.skin-home-deck[data-mode='light'] .skin-pod:hover {
+  box-shadow:
+    0 14px 32px color-mix(in srgb, var(--pod-accent) 22%, transparent),
+    0 0 22px color-mix(in srgb, var(--pod-accent) 24%, transparent);
+}
+
+.skin-pod::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: var(--pod-accent);
+  box-shadow: 0 0 12px var(--pod-accent);
+  opacity: 0.94;
+  animation: kd-diamond-pulse 1.9s ease-in-out infinite;
+}
+
+.skin-pod::after {
+  background: var(--kd-card-sheen);
+  opacity: 0.55;
+  transform: translateX(-140%);
+  animation: kd-auto-sheen 6.4s ease-in-out infinite;
+}
+
+.skin-pod--mem::before { animation-delay: 0.4s; }
+.skin-pod--stream::before { animation-delay: 0.8s; }
+.skin-pod--disk::before { animation-delay: 1.2s; }
+.skin-pod--mem::after { animation-delay: 1.6s; }
+.skin-pod--stream::after { animation-delay: 3.2s; }
+.skin-pod--disk::after { animation-delay: 4.8s; }
+
+/* 4 Card-Suit Channels: ♠ Sapphire / ♦ Monocle Gold / ♥ Crimson Rose / ♣ Moonlight Cyan-Silver */
+.skin-pod--cpu,
+.skin-home-deck[data-mode='dark'] .skin-pod--cpu { --pod-accent: #38bdf8; }
+.skin-pod--mem,
+.skin-home-deck[data-mode='dark'] .skin-pod--mem { --pod-accent: #f5d061; }
+.skin-pod--stream,
+.skin-home-deck[data-mode='dark'] .skin-pod--stream { --pod-accent: #f43f5e; }
+.skin-pod--disk,
+.skin-home-deck[data-mode='dark'] .skin-pod--disk { --pod-accent: #a78bfa; }
+
+.skin-home-deck[data-mode='light'] .skin-pod--cpu { --pod-accent: #1d4ed8; }
+.skin-home-deck[data-mode='light'] .skin-pod--mem { --pod-accent: #d97706; }
+.skin-home-deck[data-mode='light'] .skin-pod--stream { --pod-accent: #e11d48; }
+.skin-home-deck[data-mode='light'] .skin-pod--disk { --pod-accent: #0284c7; }
+
+.skin-pod__bar > i {
+  background: linear-gradient(90deg, var(--pod-accent), #ffffff, var(--pod-accent));
+  background-size: 220% 100%;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--pod-accent) 72%, transparent);
+  animation: kd-flow-x 2.2s linear infinite;
+}
+
+.skin-home-deck__act {
+  border-color: rgba(56, 189, 248, 0.36);
+  background: rgba(18, 30, 62, 0.92);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__act {
+  border-color: rgba(29, 78, 216, 0.28);
+  background: #ffffff;
+}
+
+.skin-home-deck__act--primary {
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 54%, #f5d061 136%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(56, 189, 248, 0.38);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__act--primary {
+  background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 54%, #0ea5e9 135%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(29, 78, 216, 0.28);
+}
+
+.skin-home-deck__badge {
+  border-color: rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.14);
+  color: #bae6fd;
+}
+
+.skin-home-deck__badge:nth-child(2n) {
+  border-color: rgba(244, 63, 94, 0.5);
+  background: rgba(244, 63, 94, 0.14);
+  color: #fecdd3;
+}
+
+.skin-home-deck__badge:nth-child(3n) {
+  border-color: rgba(245, 208, 97, 0.52);
+  background: rgba(245, 208, 97, 0.14);
+  color: #fef08a;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__badge {
+  border-color: rgba(29, 78, 216, 0.34);
+  background: rgba(219, 234, 254, 0.85);
+  color: #1e40af;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__badge:nth-child(2n) {
+  border-color: rgba(225, 29, 72, 0.36);
+  background: rgba(255, 228, 230, 0.85);
+  color: #be123c;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__badge:nth-child(3n) {
+  border-color: rgba(217, 119, 6, 0.36);
+  background: rgba(254, 243, 199, 0.85);
+  color: #92400e;
+}
+
+/* HomeDeck Right Stage — Authentic Detective Conan Full Moon + Sweeping Police Searchlights + Beika Clocktower Skyline (Light: Sunlit Crystal Museum Skylight!) */
+.skin-home-deck .skin-home-deck__visual {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 368px;
+  margin: -10px 6px -22px 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+/* Layer 0: Deep Tokyo Night Sky Lunar Atmosphere (Dark) / Bright Crystal Sky Glow (Light) */
+.skin-home-deck .skin-home-deck__visual::before {
+  content: '';
+  position: absolute;
+  inset: -44px -32px -12px -64px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 72% at 52% 42%, rgba(186, 230, 253, 0.36) 0%, rgba(37, 99, 235, 0.28) 42%, rgba(8, 16, 40, 0.14) 68%, transparent 82%),
+    radial-gradient(circle at 66% 78%, rgba(244, 63, 94, 0.14) 0%, transparent 52%);
+  animation: kd-aura-pulse 4.4s ease-in-out infinite alternate;
+}
+
+/* Soft Moonlight Smoke-Bomb Rim Glow Behind Cape Base */
+.skin-home-deck .skin-home-deck__visual::after {
+  content: '';
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 0;
+  height: 112px;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 72% 85% at 50% 100%, rgba(224, 242, 254, 0.32) 0%, rgba(56, 189, 248, 0.14) 48%, transparent 78%);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__visual::before {
+  background:
+    radial-gradient(ellipse 72% 76% at 52% 46%, rgba(186, 230, 253, 0.56) 0%, rgba(56, 189, 248, 0.24) 44%, rgba(254, 240, 138, 0.18) 64%, transparent 80%);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__visual::after {
+  background: radial-gradient(ellipse 72% 85% at 50% 100%, rgba(255, 255, 255, 0.65) 0%, rgba(186, 230, 253, 0.24) 50%, transparent 78%);
+}
+
+/* Layer 1: Exact Login Anime Scenery Clean-Plate (Full Moon + Doves + Cards + Clocktower 100% Inside Stage!) */
+.skin-home-deck .skin-home-deck__veil {
+  display: block;
+  position: absolute;
+  inset: -18px -28px 0 -86px;
+  z-index: 0;
+  pointer-events: none;
+  background-image: skin-asset("kid-home-bg-dark.jpg");
+  background-size: cover;
+  background-position: 54% 42%;
+  background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.56) 14%, #000 32%, #000 94%, rgba(0, 0, 0, 0.86) 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.56) 14%, #000 32%, #000 94%, rgba(0, 0, 0, 0.86) 100%);
+  opacity: 0.96;
+  animation: kd-moon-breathe 7.2s ease-in-out infinite alternate;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__veil {
+  inset: -18px -28px 0 -92px;
+  background-image: skin-asset("kid-login-light.jpg");
+  background-size: 222% auto;
+  background-position: 0% 34%;
+  background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.52) 18%, #000 42%, #000 90%, rgba(0, 0, 0, 0.76) 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.52) 18%, #000 42%, #000 90%, rgba(0, 0, 0, 0.76) 100%);
+  opacity: 0.92;
+  animation: kd-moon-breathe 7.2s ease-in-out infinite alternate;
+}
+
+.skin-home-deck .skin-home-deck__hud,
+.skin-home-deck .skin-home-deck__radar {
+  display: none;
+}
+
+/* Layer 4: Feathered Iridescent Moonlight Prism Sweep */
+.skin-home-deck .skin-home-deck__scan {
+  display: block;
+  position: absolute;
+  inset: -24% -8%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 40%, rgba(224, 242, 254, 0.44) 49%, rgba(56, 189, 248, 0.34) 52.5%, rgba(245, 208, 97, 0.22) 55%, transparent 62%);
+  -webkit-mask-image: radial-gradient(ellipse 66% 70% at 52% 52%, #000 32%, transparent 74%);
+  mask-image: radial-gradient(ellipse 66% 70% at 52% 52%, #000 32%, transparent 74%);
+  animation: kd-feathered-scan 3.2s ease-in-out infinite;
+}
+
+/* Layer 5: Multi-Speed Rising Twinkling Diamond & Card-Suit Sparkles */
+.skin-home-deck .skin-home-deck__sparks {
+  z-index: 3;
+}
+
+.skin-home-deck .skin-home-deck__sparks i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: #e0f2fe;
+  box-shadow: 0 0 14px #38bdf8, 0 0 26px rgba(56, 189, 248, 0.9);
+  animation: kd-sparkle-rise 3s linear infinite;
+}
+
+.skin-home-deck .skin-home-deck__sparks i:nth-child(2n) {
+  width: 8px;
+  height: 8px;
+  background: #fef08a;
+  box-shadow: 0 0 14px #f5d061, 0 0 24px rgba(245, 208, 97, 0.84);
+  animation-duration: 3.6s;
+}
+
+.skin-home-deck .skin-home-deck__sparks i:nth-child(3n) {
+  width: 7px;
+  height: 7px;
+  background: #fda4af;
+  box-shadow: 0 0 14px #f43f5e, 0 0 24px rgba(244, 63, 94, 0.82);
+  animation-duration: 2.7s;
+}
+
+/* Layer 6: 100% Uncropped Dual-Mode Half-Body Kaito Kid Cutouts Flush to Deck Bottom */
+.skin-home-deck .skin-home-deck__art {
+  position: relative;
+  inset: auto;
+  z-index: 2;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 418px;
+  margin: 0 auto;
+  padding: 0;
+  object-fit: contain;
+  object-position: center bottom;
+  filter:
+    drop-shadow(0 14px 28px rgba(3, 6, 18, 0.88))
+    drop-shadow(0 0 28px rgba(56, 189, 248, 0.54))
+    drop-shadow(0 0 52px rgba(224, 242, 254, 0.34));
+  transform-origin: center bottom;
+  animation: kd-cutout-breathe 3.6s ease-in-out infinite alternate;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__art {
+  max-height: 416px;
+  filter:
+    drop-shadow(0 12px 24px rgba(29, 78, 216, 0.24))
+    drop-shadow(0 0 24px rgba(56, 189, 248, 0.34));
+  animation: kd-cutout-float 3.8s ease-in-out infinite alternate;
+}
+
+.skin-home-deck .skin-home-deck__visual-foot {
+  left: 6px;
+  right: 6px;
+  bottom: 14px;
+  z-index: 4;
+}
+
+.skin-home-deck .skin-home-deck__lock,
+.skin-home-deck .skin-home-deck__ver {
+  border-color: rgba(56, 189, 248, 0.46);
+  background: rgba(8, 15, 34, 0.84);
+  color: #e0f2fe;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.44);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__lock,
+.skin-home-deck[data-mode='light'] .skin-home-deck__ver {
+  border-color: rgba(29, 78, 216, 0.32);
+  background: rgba(255, 255, 255, 0.92);
+  color: #1e3a8a;
+  box-shadow: 0 8px 18px rgba(29, 78, 216, 0.12);
+}
+
+.skin-home-deck .skin-home-deck__lock i {
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__lock i {
+  background: #e11d48;
+  box-shadow: 0 0 8px rgba(225, 29, 72, 0.56);
+}
+
+.skin-home-deck__seam {
+  background: var(--kd-beam);
+  background-size: 220% 100%;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.62), 0 0 28px rgba(245, 208, 97, 0.42);
+  animation: kd-flow-x 2.4s linear infinite;
+}
+
+/* ---------- 7. VFX 5: FLYING ACE OF SPADES & MONOCLE LOCK SPOTLIGHT CAROUSEL ---------- */
+.home-spotlight {
+  position: relative;
+  border: 0;
+}
+
+.home-spotlight__art {
+  background: #070e22;
+}
+
+.home-spotlight__art img {
+  animation: kd-hero-breathe 11s ease-in-out infinite alternate;
+}
+
+.home-spotlight__shade {
+  background:
+    linear-gradient(90deg, rgba(5, 10, 24, 0.92) 0%, rgba(12, 22, 48, 0.56) 54%, transparent 100%),
+    linear-gradient(0deg, rgba(5, 9, 20, 0.9) 0%, transparent 72%);
+}
+
+/* Top Hanging Playing-Card & Sapphire Crystal Garland */
+.home-spotlight__lights {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 58px;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.94;
+  filter: drop-shadow(0 2px 10px rgba(56, 189, 248, 0.58));
+  animation: kd-garland-shimmer 4.4s ease-in-out infinite alternate;
+}
+
+.home-spotlight__title {
+  color: #ffffff;
+  text-shadow: 0 4px 22px rgba(4, 10, 26, 0.68);
+}
+
+.home-spotlight h1 {
+  font-size: clamp(26px, 3.5vw, 48px);
+}
+
+.home-spotlight__meta {
+  color: #bae6fd;
+}
+
+.home-spotlight__synopsis {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: rgba(240, 249, 255, 0.9);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 58ch;
+}
+
+.home-spotlight__logo {
+  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.34)) drop-shadow(0 4px 14px rgba(0, 0, 0, 0.68));
+}
+
+.home-spotlight__ornament {
+  right: 22px;
+  bottom: 66px;
+  width: min(20%, 192px);
+  max-height: 58%;
+  opacity: 0.96;
+  filter: drop-shadow(0 14px 28px rgba(4, 9, 24, 0.76)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.38));
+  animation: kd-calling-card-float 4.2s ease-in-out infinite alternate;
+}
+
+/* Spinning & Tumbling Ace of Spades Playing Cards (motion: "snow") */
+.home-spotlight__snow span {
+  opacity: 0.96;
+  animation: kd-card-drift 6.8s linear var(--flake-delay) infinite;
+}
+
+.home-spotlight__snow img {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.9)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.75));
+}
+
+.home-spotlight__open {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #1d4ed8 0%, #38bdf8 28%, #f5d061 52%, #f43f5e 76%, #1d4ed8 100%);
+  background-size: 200% 100%;
+  color: #ffffff;
+  border: 0;
+  box-shadow: none;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 4px rgba(4, 12, 32, 0.42);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+  animation: kd-flow-x 3.8s linear infinite;
+}
+
+.home-spotlight__open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--kd-card-sheen);
+  transform: translateX(-140%);
+  animation: kd-auto-sheen 3.4s ease-in-out infinite;
+  transition: transform 420ms ease;
+}
+
+.home-spotlight__open:hover,
+.home-spotlight__open:active {
+  border: 0;
+  box-shadow: none;
+}
+
+.home-spotlight__open:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.08);
+}
+
+.home-spotlight__open:hover::after {
+  animation: none;
+  transform: translateX(140%);
+}
+
+.home-spotlight__switch {
+  background: rgba(8, 16, 36, 0.74);
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  --n-border-color: rgba(56, 189, 248, 0.56);
+}
+
+.home-spotlight__dot::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(224, 242, 254, 0.52);
+  transition: width 220ms ease, background 220ms ease, box-shadow 220ms ease;
+}
+
+.home-spotlight__dot[aria-current]::before {
+  width: 22px;
+  background: linear-gradient(90deg, #38bdf8, #f5d061);
+  box-shadow: 0 0 10px #38bdf8;
+}
+
+/* ---------- 8. SHELVES, HOLOGRAPHIC PLAYING-CARD HOVER EFFECTS & BADGES ---------- */
+.n-shelf__head {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.n-shelf__title {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 780;
+  letter-spacing: -0.01em;
+}
+
+.n-shelf__title img {
+  width: 1.38em;
+  height: 1.38em;
+  margin-inline-end: 0.45em;
+  vertical-align: -0.22em;
+  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.72));
+  animation: kd-crest-breathe 3.4s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .n-shelf__title img {
+  filter: drop-shadow(0 2px 6px rgba(29, 78, 216, 0.36));
+}
+
+.n-shelf__title::after {
+  content: '';
+  flex: 1;
+  min-width: 24px;
+  height: 2px;
+  margin-left: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.84), rgba(245, 208, 97, 0.64) 44%, rgba(244, 63, 94, 0.42) 74%, transparent 100%);
+  background-size: 200% 100%;
+  animation: kd-flow-x 4.2s linear infinite;
+}
+
+:root[data-theme='light'] .n-shelf__title::after {
+  background: linear-gradient(90deg, rgba(29, 78, 216, 0.56), rgba(14, 165, 233, 0.44) 44%, rgba(225, 29, 72, 0.32) 74%, transparent 100%);
+}
+
+.n-shelf__all {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(56, 189, 248, 0.12);
+  color: #bae6fd;
+  font-size: 12px;
+  font-weight: 660;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.n-shelf__all:hover {
+  border-color: #f5d061;
+  background: rgba(56, 189, 248, 0.24);
+  color: #ffffff;
+}
+
+:root[data-theme='light'] .n-shelf__all {
+  border-color: rgba(29, 78, 216, 0.32);
+  background: rgba(219, 234, 254, 0.72);
+  color: #1e40af;
+}
+
+:root[data-theme='light'] .n-shelf__all:hover {
+  border-color: #1d4ed8;
+  background: rgba(29, 78, 216, 0.16);
+  color: #1e3a8a;
+}
+
+.n-shelf__nav {
+  background: rgba(12, 22, 46, 0.92);
+  color: #bae6fd;
+  --n-border-color: rgba(56, 189, 248, 0.54);
+}
+
+:root[data-theme='light'] .n-shelf__nav {
+  background: rgba(255, 255, 255, 0.94);
+  color: #1d4ed8;
+  --n-border-color: rgba(29, 78, 216, 0.38);
+}
+
+/* Media Item Cards: Native Squircle Drop-Shadow + Holographic Calling-Card Prism Sweep! */
+.n-card-item {
+  transition: filter 220ms ease;
+}
+
+.n-card-item__img {
+  position: relative;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.n-card-item__img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--kd-card-sheen);
+  transform: translateX(-140%);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .n-card-item:hover {
+    filter: drop-shadow(0 18px 34px rgba(56, 189, 248, 0.48)) drop-shadow(0 0 22px rgba(245, 208, 97, 0.34));
+  }
+
+  :root[data-theme='light'] .n-card-item:hover {
+    filter: drop-shadow(0 16px 30px rgba(29, 78, 216, 0.26)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.24));
+  }
+
+  .n-card-item:hover .n-card-item__img {
+    transform: translateY(-7px) scale(1.032);
+  }
+
+  .n-card-item:hover .n-card-item__img::after {
+    transform: translateX(140%);
+  }
+
+  .n-card-item:hover .n-card-item__title {
+    color: var(--accent);
+  }
+}
+
+.n-card-item__img > .n-card-item__cover-badge {
+  inset: 6px 6px auto auto;
+  width: 36px;
+  height: 36px;
+  opacity: 0.96;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.52)) drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), filter 260ms ease;
+}
+
+.n-card-item:hover .n-card-item__img > .n-card-item__cover-badge {
+  transform: scale(1.18) rotate(-12deg);
+  filter: drop-shadow(0 0 14px rgba(244, 63, 94, 0.82));
+}
+
+.n-card-item__badge,
+.n-card-item__count {
+  background: linear-gradient(135deg, #38bdf8, #1d4ed8);
+  color: #ffffff;
+  font-weight: 760;
+}
+
+.n-card-item__badge {
+  box-shadow: 0 2px 10px rgba(56, 189, 248, 0.46);
+}
+
+:root[data-theme='light'] .n-card-item__badge,
+:root[data-theme='light'] .n-card-item__count {
+  background: linear-gradient(135deg, #2563eb, #1e3a8a);
+  color: #ffffff;
+}
+
+.n-card-item__progress {
+  height: 4.5px;
+  border-radius: 999px;
+  background: rgba(8, 15, 34, 0.78);
+}
+
+.n-card-item__progress > span {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1d4ed8 0%, #38bdf8 30%, #ffffff 52%, #f5d061 76%, #f43f5e 100%);
+  background-size: 200% 100%;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.86), 0 0 18px rgba(245, 208, 97, 0.5);
+  animation: kd-flow-x 2s linear infinite;
+}
+
+/* Continuing Badge: Pulsing Moonlight Spade ♠ */
+.n-continuing-badge::before {
+  content: '♠';
+  font-size: 10px;
+  line-height: 1;
+  color: #38bdf8;
+  text-shadow: 0 0 8px #38bdf8;
+  animation: kd-suit-pulse 2s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .n-continuing-badge::before {
+  color: #1d4ed8;
+  text-shadow: none;
+}
+
+.n-media-badge,
+.n-card-item__rating,
+.n-card-item__resume-type {
+  corner-shape: superellipse(1.5);
+}
+
+/* Detail Rating Pill */
+.item--media-badges .item__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  corner-shape: superellipse(1.5);
+  background: rgba(245, 208, 97, 0.18);
+  border: 1px solid rgba(245, 208, 97, 0.6);
+  color: #fef08a;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+:root[data-theme='light'] .item--media-badges .item__rating {
+  background: rgba(254, 243, 199, 0.94);
+  border-color: rgba(217, 119, 6, 0.48);
+  color: #92400e;
+}
+
+/* ---------- 9. HOME STATS VAULT & GRAND HANG-GLIDER WINGS FOOTER ---------- */
+.hstats-wrap {
+  padding-top: var(--sp-2);
+}
+
+.hstats-deck__head {
+  padding: 5px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  background: rgba(12, 20, 44, 0.88);
+}
+
+:root[data-theme='light'] .hstats-deck__head {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(29, 78, 216, 0.28);
+}
+
+.hstats-deck__code {
+  color: #bae6fd;
+}
+
+:root[data-theme='light'] .hstats-deck__code {
+  color: #1e3a8a;
+}
+
+.hstats-deck__tags i {
+  border-radius: 999px;
+  padding: 2px 8px;
+  border-color: rgba(245, 208, 97, 0.44);
+  background: rgba(245, 208, 97, 0.14);
+  color: #fef08a;
+}
+
+:root[data-theme='light'] .hstats-deck__tags i {
+  border-color: rgba(29, 78, 216, 0.3);
+  background: rgba(219, 234, 254, 0.9);
+  color: #1e40af;
+}
+
+.hstats {
+  gap: 14px;
+}
+
+.hstats__tile {
+  width: 128px;
+  height: 84px;
+  gap: 2px;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(56, 189, 248, 0.22), transparent 64%),
+    rgba(14, 24, 52, 0.94);
+  --n-border-color: rgba(56, 189, 248, 0.48);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease;
+}
+
+.hstats__btn:nth-child(2) .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(244, 63, 94, 0.2), transparent 64%),
+    rgba(14, 24, 52, 0.94);
+  --n-border-color: rgba(244, 63, 94, 0.48);
+}
+
+.hstats__btn:nth-child(3) .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(245, 208, 97, 0.2), transparent 64%),
+    rgba(14, 24, 52, 0.94);
+  --n-border-color: rgba(245, 208, 97, 0.48);
+}
+
+:root[data-theme='light'] .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(56, 189, 248, 0.16), transparent 64%),
+    #ffffff;
+  --n-border-color: rgba(29, 78, 216, 0.32);
+}
+
+:root[data-theme='light'] .hstats__btn:nth-child(2) .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(225, 29, 72, 0.14), transparent 64%),
+    #ffffff;
+  --n-border-color: rgba(225, 29, 72, 0.34);
+}
+
+:root[data-theme='light'] .hstats__btn:nth-child(3) .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(217, 119, 6, 0.16), transparent 64%),
+    #ffffff;
+  --n-border-color: rgba(217, 119, 6, 0.36);
+}
+
+.hstats__btn:hover .hstats__tile {
+  transform: translateY(-6px) scale(1.04);
+  filter: drop-shadow(0 12px 24px rgba(56, 189, 248, 0.34));
+}
+
+.hstats__tile img {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 2px;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
+  animation: kd-crest-breathe 3.4s ease-in-out infinite;
+}
+
+.hstats__btn:nth-child(1) .hstats__tile strong { color: #7dd3fc; }
+.hstats__btn:nth-child(2) .hstats__tile strong { color: #fda4af; }
+.hstats__btn:nth-child(3) .hstats__tile strong { color: #fef08a; }
+
+:root[data-theme='light'] .hstats__btn:nth-child(1) .hstats__tile strong { color: #1d4ed8; }
+:root[data-theme='light'] .hstats__btn:nth-child(2) .hstats__tile strong { color: #e11d48; }
+:root[data-theme='light'] .hstats__btn:nth-child(3) .hstats__tile strong { color: #b45309; }
+
+.skin-footer {
+  margin-top: var(--sp-6);
+  padding: 6px 0 var(--sp-3);
+}
+
+.skin-footer img {
+  height: 70px;
+  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.56)) drop-shadow(0 0 28px rgba(245, 208, 97, 0.28));
+  animation: kd-crest-breathe 4.2s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .skin-footer img {
+  filter: drop-shadow(0 4px 12px rgba(29, 78, 216, 0.28));
+}
+
+/* ---------- 10. VFX 6: GLOBAL BUTTONS, 360° MONOCLE & TOP-HAT SWITCH & INPUTS ---------- */
+.n-btn--primary {
+  background-size: 200% 100%;
+  animation: kd-flow-x 4s linear infinite;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+}
+
+.n-btn--primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 8px 20px rgba(56, 189, 248, 0.44)) brightness(1.06);
+}
+
+.n-btn--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--kd-card-sheen);
+  transform: translateX(-140%);
+  animation: kd-auto-sheen 4s ease-in-out infinite;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.n-btn--primary:hover:not(:disabled)::after {
+  animation: none;
+  transform: translateX(140%);
+}
+
+/* Signature 360° Rotating Kaito Kid Monocle & Top-Hat Toggle Switch */
+.n-switch {
+  background: linear-gradient(135deg, #162448, #24386c);
+  --n-border-color: rgba(56, 189, 248, 0.46);
+}
+
+:root[data-theme='light'] .n-switch {
+  background: #d7e6fb;
+  --n-border-color: rgba(29, 78, 216, 0.36);
+}
+
+.n-switch.is-on {
+  background: linear-gradient(90deg, #1d4ed8 0%, #38bdf8 34%, #f5d061 56%, #f43f5e 78%, #1d4ed8 100%);
+  background-size: 200% 100%;
+  animation: kd-flow-x 2.6s linear infinite;
+}
+
+:root[data-theme='light'] .n-switch.is-on {
+  background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 32%, #0ea5e9 54%, #e11d48 78%, #1e3a8a 100%);
+  background-size: 200% 100%;
+  animation: kd-flow-x 2.8s linear infinite;
+}
+
+.n-switch__knob {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 38% 34%, #ffffff, #dbeafe);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), background 240ms ease, box-shadow 240ms ease;
+}
+
+.n-switch__knob::after {
+  content: '';
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+  background: skin-asset("crest-kid-monocle.svg") center / contain no-repeat;
+  opacity: 0.48;
+  filter: grayscale(0.75);
+  transition: opacity 260ms ease, filter 260ms ease;
+}
+
+.n-switch.is-on .n-switch__knob {
+  background: #0a1430;
+  transform: translateX(calc(var(--sw-w) - var(--sw-h))) rotate(360deg);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.92), 0 0 10px rgba(245, 208, 97, 0.84);
+}
+
+:root[data-theme='light'] .n-switch.is-on .n-switch__knob {
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(29, 78, 216, 0.44), 0 0 14px rgba(56, 189, 248, 0.48);
+}
+
+.n-switch.is-on .n-switch__knob::after {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.8));
+  animation: kd-spin-cw 8s linear infinite;
+}
+
+/* Inputs & Search Box */
+.n-input,
+.search__box {
+  background: rgba(13, 22, 46, 0.92);
+  --n-border-color: rgba(56, 189, 248, 0.34);
+}
+
+:root[data-theme='light'] .n-input,
+:root[data-theme='light'] .search__box {
+  background: #ffffff;
+  --n-border-color: rgba(29, 78, 216, 0.28);
+}
+
+.n-input:focus-within,
+.search__box:focus-within {
+  --n-border-color: #f5d061;
+  background: rgba(18, 30, 62, 0.96);
+}
+
+:root[data-theme='light'] .n-input:focus-within,
+:root[data-theme='light'] .search__box:focus-within {
+  --n-border-color: #1d4ed8;
+  background: #ffffff;
+}
+
+.n-input__el,
+.search__input {
+  caret-color: var(--accent);
+}
+
+.search__chip {
+  background: rgba(56, 189, 248, 0.14);
+  --n-border-color: rgba(56, 189, 248, 0.34);
+  color: var(--text);
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.search__chip:hover {
+  background: rgba(56, 189, 248, 0.24);
+  transform: translateY(-1px);
+}
+
+.search__function {
+  border-color: rgba(56, 189, 248, 0.3);
+  background: rgba(14, 24, 52, 0.86);
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.search__function:hover {
+  border-color: var(--accent);
+  background: rgba(22, 36, 74, 0.96);
+  transform: translateY(-1px);
+}
+
+:root[data-theme='light'] .search__function {
+  background: #ffffff;
+  border-color: rgba(29, 78, 216, 0.24);
+}
+
+:root[data-theme='light'] .search__function:hover {
+  background: #eef5ff;
+}
+
+/* ---------- 11. ITEM DETAIL CINEMA & FRAMELESS LIBRARY TOOLBAR ---------- */
+.item-back,
+.lib__back {
+  background: rgba(9, 16, 36, 0.86);
+  color: #f4f8ff;
+  --n-border-color: rgba(56, 189, 248, 0.56);
+  backdrop-filter: blur(14px) saturate(165%);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+}
+
+.item-back:hover:not(:disabled),
+.lib__back:hover:not(:disabled) {
+  background: rgba(20, 36, 76, 0.96);
+  color: #fef08a;
+  --n-border-color: #f5d061;
+}
+
+:root[data-theme='light'] .item-back,
+:root[data-theme='light'] .lib__back {
+  background: rgba(255, 255, 255, 0.92);
+  color: #1e3a8a;
+  --n-border-color: rgba(29, 78, 216, 0.4);
+}
+
+:root[data-theme='light'] .item-back:hover:not(:disabled),
+:root[data-theme='light'] .lib__back:hover:not(:disabled) {
+  background: #eff6ff;
+  color: #1d4ed8;
+  --n-border-color: #1d4ed8;
+}
+
+.item__backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 4px, rgba(56, 189, 248, 0.03) 4px 5px),
+    radial-gradient(ellipse 80% 50% at 80% 10%, rgba(56, 189, 248, 0.16), transparent 62%);
+}
+
+.item__poster {
+  box-shadow: none;
+}
+
+.mi__ver {
+  border-color: rgba(56, 189, 248, 0.32);
+  background: rgba(14, 24, 52, 0.88);
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+:root[data-theme='light'] .mi__ver {
+  background: #ffffff;
+  border-color: rgba(29, 78, 216, 0.26);
+}
+
+.mi__ver:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.64);
+}
+
+.mi__ver.is-active {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px #38bdf8 inset, 0 0 18px rgba(56, 189, 248, 0.24);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(245, 208, 97, 0.12));
+}
+
+:root[data-theme='light'] .mi__ver.is-active {
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 1px #1d4ed8 inset, 0 8px 20px rgba(29, 78, 216, 0.14);
+  background: linear-gradient(135deg, rgba(219, 234, 254, 0.72), rgba(224, 242, 254, 0.68));
+}
+
+.n-person__img {
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.42);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.n-person:hover .n-person__img {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 2.5px #f5d061, 0 0 16px rgba(56, 189, 248, 0.5);
+}
+
+:root[data-theme='light'] .n-person__img {
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.32);
+}
+
+:root[data-theme='light'] .n-person:hover .n-person__img {
+  box-shadow: 0 0 0 2.5px #1d4ed8, 0 6px 16px rgba(29, 78, 216, 0.26);
+}
+
+/* Clean Frameless Sticky Library Toolbar */
+.lib__bar {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.lib__select-bar {
+  background: rgba(14, 24, 52, 0.94);
+  --n-border-color: rgba(56, 189, 248, 0.58);
+}
+
+:root[data-theme='light'] .lib__select-bar {
+  background: rgba(255, 255, 255, 0.95);
+  --n-border-color: rgba(29, 78, 216, 0.48);
+}
+
+.lib__check.is-checked {
+  background: linear-gradient(135deg, #38bdf8, #1d4ed8);
+  border-color: #ffffff;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.58);
+}
+
+/* ---------- 12. DASHBOARD HERO, SAPPHIRE OSCILLOSCOPE, CALLING-CARD EMPTY STATE & DIALOGS ---------- */
+.skin-dash-hero {
+  border-radius: 26px;
+  corner-shape: superellipse(1.6);
+  min-height: 238px;
+  border: 1px solid rgba(56, 189, 248, 0.46);
+  background: #0a142e;
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.56);
+}
+
+.skin-dash-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 3;
+  background: var(--kd-ribbon-bar);
+  animation: kd-stripe-scroll 9.5s linear infinite;
+}
+
+.skin-dash-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  z-index: 3;
+  background: var(--kd-beam);
+  background-size: 220% 100%;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.62);
+  animation: kd-flow-x 2.8s linear infinite;
+}
+
+.skin-dash-hero[data-hero-mode='light'] {
+  background: #eef5ff;
+  border-color: rgba(29, 78, 216, 0.34);
+  box-shadow: 0 18px 44px rgba(29, 78, 216, 0.14);
+}
+
+.skin-dash-hero__art img {
+  object-position: 78% 12%;
+  animation: none;
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__art img {
+  object-position: 74% 12%;
+}
+
+.skin-dash-hero__scrim {
+  background: linear-gradient(90deg, rgba(7, 13, 30, 0.96) 0%, rgba(12, 22, 48, 0.88) 38%, rgba(12, 22, 48, 0.3) 64%, transparent 100%);
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__scrim {
+  background: linear-gradient(90deg, rgba(245, 249, 255, 0.96) 0%, rgba(245, 249, 255, 0.84) 36%, rgba(245, 249, 255, 0.2) 58%, transparent 82%);
+}
+
+.skin-dash-hero__kicker {
+  color: #f5d061;
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__kicker {
+  color: #1d4ed8;
+}
+
+.skin-dash-hero__badge {
+  border-radius: 999px;
+  border-color: rgba(56, 189, 248, 0.54);
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__badge {
+  border-color: rgba(29, 78, 216, 0.36);
+  background: rgba(219, 234, 254, 0.88);
+  color: #1e40af;
+}
+
+.skin-dash-hero__orbit span:first-child {
+  border-color: rgba(56, 189, 248, 0.46);
+}
+
+.skin-dash-hero__orbit span:last-child {
+  border-color: transparent rgba(245, 208, 97, 0.54) transparent rgba(244, 63, 94, 0.48);
+}
+
+.skin-dash-hero__sparks i {
+  width: 5px;
+  height: 5px;
+  border-radius: 1.5px;
+  background: #e0f2fe;
+  box-shadow: 0 0 10px #38bdf8;
+}
+
+/* Admin Cards & Stat Pods */
+.n-card {
+  position: relative;
+  background:
+    radial-gradient(ellipse 70% 45% at 100% 0%, rgba(56, 189, 248, 0.12), transparent 60%),
+    rgba(15, 25, 52, 0.94);
+  --n-border-color: rgba(56, 189, 248, 0.28);
+}
+
+:root[data-theme='light'] .n-card {
+  background:
+    radial-gradient(ellipse 70% 45% at 100% 0%, rgba(56, 189, 248, 0.08), transparent 60%),
+    rgba(255, 255, 255, 0.96);
+  --n-border-color: rgba(29, 78, 216, 0.22);
+}
+
+.adm-stat {
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 70% at 100% 0%, rgba(56, 189, 248, 0.14), transparent 62%),
+    rgba(16, 28, 58, 0.95);
+  --n-border-color: rgba(56, 189, 248, 0.34);
+  transition: transform 200ms ease, background 200ms ease;
+}
+
+.adm-stat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3.5px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #7dd3fc, #38bdf8, #f5d061, #7dd3fc);
+  background-size: 100% 240%;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.56);
+  animation: kd-flow-y 2.6s linear infinite;
+}
+
+.adm-stat:nth-child(2n)::before {
+  background: linear-gradient(180deg, #fda4af, #f43f5e, #f5d061, #fda4af);
+  background-size: 100% 240%;
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.52);
+}
+
+:root[data-theme='light'] .adm-stat {
+  background: rgba(255, 255, 255, 0.96);
+  --n-border-color: rgba(29, 78, 216, 0.24);
+}
+
+.adm-stat-link:hover .adm-stat,
+.adm-stat:hover {
+  --n-border-color: rgba(245, 208, 97, 0.72);
+  transform: translateY(-2px);
+}
+
+:root[data-theme='light'] .adm-stat-link:hover .adm-stat,
+:root[data-theme='light'] .adm-stat:hover {
+  --n-border-color: rgba(29, 78, 216, 0.58);
+}
+
+.adm-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+}
+
+.adm-bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1d4ed8, #38bdf8, #f5d061);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.56);
+}
+
+/* Sapphire-Moonlight Memory Oscilloscope */
+.memchart__grid {
+  border-top-style: dashed;
+  border-top-color: rgba(56, 189, 248, 0.26);
+}
+
+.memchart__area {
+  fill: rgba(56, 189, 248, 0.18);
+}
+
+.memchart__rss {
+  stroke: #38bdf8;
+  stroke-width: 2.8;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.94)) drop-shadow(0 0 20px rgba(245, 208, 97, 0.48));
+  animation: kd-osc-pulse 2.1s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .memchart__grid {
+  border-top-color: rgba(29, 78, 216, 0.22);
+}
+
+:root[data-theme='light'] .memchart__area {
+  fill: rgba(29, 78, 216, 0.12);
+}
+
+:root[data-theme='light'] .memchart__rss {
+  stroke: #1d4ed8;
+  filter: drop-shadow(0 0 6px rgba(29, 78, 216, 0.36));
+  animation: none;
+}
+
+.memchart__limit {
+  stroke: #f43f5e;
+}
+
+.memchart__tip {
+  background: rgba(10, 18, 40, 0.96);
+  --n-border-color: rgba(56, 189, 248, 0.58);
+}
+
+:root[data-theme='light'] .memchart__tip {
+  background: rgba(255, 255, 255, 0.96);
+  --n-border-color: rgba(29, 78, 216, 0.44);
+}
+
+/* Empty State: Museum Glass Case with Heist Notice, Crimson Rose & White Dove */
+.skin-empty {
+  position: relative;
+  border-radius: 24px;
+  corner-shape: superellipse(1.6);
+  border: 1.5px dashed rgba(56, 189, 248, 0.48);
+  background:
+    radial-gradient(ellipse 65% 60% at 50% 42%, rgba(56, 189, 248, 0.16), transparent 68%),
+    rgba(13, 22, 46, 0.86);
+  overflow: hidden;
+  gap: 12px;
+}
+
+:root[data-theme='light'] .skin-empty {
+  background:
+    radial-gradient(ellipse 65% 60% at 50% 42%, rgba(56, 189, 248, 0.12), transparent 68%),
+    rgba(255, 255, 255, 0.94);
+  border-color: rgba(29, 78, 216, 0.38);
+}
+
+.skin-empty__art {
+  width: min(382px, 78vw);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 18px;
+  corner-shape: superellipse(1.6);
+  border: 1.5px solid rgba(56, 189, 248, 0.56);
+  opacity: 0.98;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(56, 189, 248, 0.26);
+  animation: kd-empty-float 5.2s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .skin-empty__art {
+  border-color: rgba(29, 78, 216, 0.42);
+  box-shadow: 0 14px 34px rgba(29, 78, 216, 0.16);
+}
+
+.skin-empty__title {
+  color: #fef08a;
+  letter-spacing: 0.12em;
+  font-size: 14px;
+}
+
+:root[data-theme='light'] .skin-empty__title {
+  color: #1e3a8a;
+}
+
+/* Dialogs, Spinners, Badges & Store Rows */
+.n-dialog {
+  background: rgba(4, 8, 20, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+:root[data-theme='light'] .n-dialog {
+  background: rgba(13, 27, 54, 0.5);
+}
+
+.n-dialog__panel {
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(56, 189, 248, 0.2), transparent 64%),
+    rgba(14, 24, 52, 0.97);
+  --n-border-color: rgba(56, 189, 248, 0.5);
+}
+
+.n-dialog__panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #38bdf8, #ffffff, #f5d061, #f43f5e);
+}
+
+:root[data-theme='light'] .n-dialog__panel {
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(56, 189, 248, 0.12), transparent 64%),
+    #ffffff;
+  --n-border-color: rgba(29, 78, 216, 0.36);
+}
+
+.n-spinner {
+  color: var(--accent);
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.6));
+}
+
+.n-badge--accent {
+  background: rgba(56, 189, 248, 0.18);
+  color: #bae6fd;
+}
+
+:root[data-theme='light'] .n-badge--accent {
+  background: rgba(29, 78, 216, 0.12);
+  color: #1d4ed8;
+}
+
+.skin-feature,
+.skin-list__row,
+.skin-list__empty {
+  --n-border-color: rgba(56, 189, 248, 0.36);
+}
+
+:root[data-theme='light'] .skin-feature,
+:root[data-theme='light'] .skin-list__row,
+:root[data-theme='light'] .skin-list__empty {
+  --n-border-color: rgba(29, 78, 216, 0.28);
+}
+
+/* ---------- 13. MOBILE TABBAR & RESPONSIVE POLISH ---------- */
+@media (max-width: 900px) {
+  .tabbar {
+    border-radius: 22px 22px 0 0;
+    corner-shape: superellipse(1.6);
+    background: rgba(9, 16, 36, 0.94);
+    border-top: 1px solid rgba(56, 189, 248, 0.36);
+    box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.5);
+  }
+
+  :root[data-theme='light'] .tabbar {
+    background: rgba(248, 251, 255, 0.94);
+    border-top-color: rgba(29, 78, 216, 0.24);
+    box-shadow: 0 -8px 24px rgba(29, 78, 216, 0.1);
+  }
+
+  .tabbar__item {
+    position: relative;
+  }
+
+  .tabbar__item.is-active {
+    color: #38bdf8;
+  }
+
+  :root[data-theme='light'] .tabbar__item.is-active {
+    color: #1d4ed8;
+  }
+
+  .tabbar__item.is-active::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 22%;
+    right: 22%;
+    height: 2.5px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, #38bdf8, #f5d061, #f43f5e);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.68);
+  }
+
+  .lib__bar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .lib__sort {
+    min-width: 118px;
+    flex: 1 1 124px;
+    max-width: none;
+  }
+
+  .home-spotlight__ornament {
+    width: 136px;
+    right: 10px;
+    bottom: 58px;
+    opacity: 0.62;
+  }
+}
+
+@media (max-width: 1080px) {
+  .skin-home-deck .skin-home-deck__visual {
+    margin: 0;
+    min-height: 264px;
+  }
+
+  .skin-home-deck .skin-home-deck__visual::before {
+    inset: -24px -16px -8px -16px;
+  }
+
+  .skin-home-deck .skin-home-deck__veil {
+    inset: -12px -14px 0 -14px;
+    width: auto;
+    height: auto;
+    margin: 0;
+    background-size: cover;
+    background-position: center 40%;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 82%, rgba(0, 0, 0, 0.78) 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 82%, rgba(0, 0, 0, 0.78) 100%);
+  }
+
+  .skin-home-deck[data-mode='light'] .skin-home-deck__veil {
+    inset: -12px -14px 0 -14px;
+    background-size: 222% auto;
+    background-position: 0% 34%;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 78%, rgba(0, 0, 0, 0.76) 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 78%, rgba(0, 0, 0, 0.76) 100%);
+  }
+
+  .skin-home-deck .skin-home-deck__visual::after {
+    width: 210px;
+    height: 210px;
+  }
+
+  .skin-home-deck .skin-home-deck__art {
+    max-height: 282px;
+  }
+
+  .skin-home-deck .skin-home-deck__radar {
+    width: 234px;
+    height: 234px;
+  }
+}
+
+@media (max-width: 640px) {
+  .skin-hud-bar {
+    padding: 6px 12px;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .skin-hud-bar__left {
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .skin-home-deck__inner {
+    gap: 14px;
+    padding: 16px 14px 16px;
+  }
+
+  .skin-home-deck .skin-home-deck__visual {
+    order: -1;
+    margin: -4px 0 2px;
+    min-height: 252px;
+    border-bottom: 1.5px solid rgba(56, 189, 248, 0.34);
+  }
+
+  .skin-home-deck[data-mode='light'] .skin-home-deck__visual {
+    border-bottom-color: rgba(29, 78, 216, 0.24);
+  }
+
+  .skin-home-deck .skin-home-deck__art {
+    max-height: 268px;
+  }
+
+  .skin-home-deck .skin-home-deck__radar {
+    width: 218px;
+    height: 218px;
+  }
+
+  .skin-home-deck .skin-home-deck__visual-foot {
+    bottom: 4px;
+  }
+
+  .skin-pod {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  .skin-boot__reticle {
+    width: 184px;
+    height: 184px;
+  }
+
+  .skin-boot__emblem {
+    width: 158px;
+    height: 158px;
+  }
+
+  .skin-boot__code {
+    font-size: 11px;
+    padding: 6px 14px;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* ---------- 14. KEYFRAMES & REDUCED MOTION ACCESSIBILITY ---------- */
+@keyframes kd-spin-cw {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes kd-spin-ccw {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes kd-flow-x {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes kd-flow-y {
+  0% { background-position: 50% 0%; }
+  100% { background-position: 50% 240%; }
+}
+
+@keyframes kd-stripe-scroll {
+  0% { background-position: 0 0; }
+  100% { background-position: 254.56px 0; }
+}
+
+@keyframes kd-ambient-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.78; }
+  100% { transform: translate3d(-2%, 2.5%, 0) scale(1.08); opacity: 1; }
+}
+
+@keyframes kd-spotlight-stream {
+  0% { transform: translateY(-46px); }
+  100% { transform: translateY(46px); }
+}
+
+@keyframes kd-core-flare {
+  0% { opacity: 0.62; }
+  100% { opacity: 1; }
+}
+
+@keyframes kd-seal-surge {
+  0% { transform: scale(0.96); }
+  100% { transform: scale(1.04); }
+}
+
+@keyframes kd-clock-orbit-a {
+  0% { transform: rotateX(62deg) rotateY(-16deg) rotateZ(0deg); }
+  100% { transform: rotateX(62deg) rotateY(-16deg) rotateZ(360deg); }
+}
+
+@keyframes kd-clock-orbit-b {
+  0% { transform: rotateX(56deg) rotateY(22deg) rotateZ(0deg); }
+  100% { transform: rotateX(56deg) rotateY(22deg) rotateZ(360deg); }
+}
+
+@keyframes kd-seal-flash {
+  0% {
+    transform: scale(0.97);
+    filter: drop-shadow(0 0 18px rgba(186, 230, 253, 0.76)) drop-shadow(0 0 34px rgba(56, 189, 248, 0.5));
+  }
+  100% {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 32px rgba(255, 255, 255, 0.96)) drop-shadow(0 0 56px rgba(56, 189, 248, 0.84));
+  }
+}
+
+@keyframes kd-crest-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes kd-suit-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.62; transform: scale(1.26); }
+}
+
+@keyframes kd-sonar-dot {
+  0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.78); transform: scale(1); }
+  70% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); transform: scale(1.12); }
+  100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); transform: scale(1); }
+}
+
+@keyframes kd-scan-vertical {
+  0% { transform: translateY(-42%); opacity: 0; }
+  20%, 80% { opacity: 0.9; }
+  100% { transform: translateY(42%); opacity: 0; }
+}
+
+@keyframes kd-feathered-scan {
+  0% { transform: translateY(-56%); opacity: 0; }
+  18%, 82% { opacity: 0.9; }
+  100% { transform: translateY(56%); opacity: 0; }
+}
+
+@keyframes kd-aura-pulse {
+  0% { transform: scale(0.95); opacity: 0.78; }
+  100% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes kd-cutout-float {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.022); }
+}
+
+@keyframes kd-cutout-breathe {
+  0% {
+    transform: scale(1);
+    filter:
+      drop-shadow(0 14px 26px rgba(3, 6, 18, 0.84))
+      drop-shadow(0 0 24px rgba(56, 189, 248, 0.42))
+      drop-shadow(0 0 40px rgba(224, 242, 254, 0.28));
+  }
+  100% {
+    transform: scale(1.024);
+    filter:
+      drop-shadow(0 16px 30px rgba(3, 6, 18, 0.92))
+      drop-shadow(0 0 36px rgba(56, 189, 248, 0.68))
+      drop-shadow(0 0 58px rgba(245, 208, 97, 0.36));
+  }
+}
+
+@keyframes kd-canopy-shimmer {
+  0% { opacity: 0.88; }
+  100% { opacity: 1; }
+}
+
+@keyframes kd-beam-breathe {
+  0% { opacity: 0.72; }
+  100% { opacity: 1; }
+}
+
+@keyframes kd-breeze-drift {
+  0% { transform: translate3d(-10px, -6px, 0); }
+  50% { transform: translate3d(8px, 6px, 0); }
+  100% { transform: translate3d(14px, -4px, 0); }
+}
+
+@keyframes kd-sparkle-rise {
+  0% { transform: translateY(0) rotate(45deg) scale(0.6); opacity: 0; }
+  20% { opacity: 0.95; }
+  80% { opacity: 0.72; }
+  100% { transform: translateY(-320px) rotate(225deg) scale(1.15); opacity: 0; }
+}
+
+@keyframes kd-card-drift {
+  0% { transform: translate(0, 0) rotate(0deg) scale(0.84); opacity: 0; }
+  14% { opacity: 0.96; }
+  50% { transform: translate(42px, 240px) rotate(170deg) scale(1.06); }
+  85% { opacity: 0.78; }
+  100% { transform: translate(74px, 490px) rotate(340deg) scale(0.92); opacity: 0; }
+}
+
+@keyframes kd-garland-shimmer {
+  0% { opacity: 0.84; filter: drop-shadow(0 2px 8px rgba(56, 189, 248, 0.44)); }
+  100% { opacity: 1; filter: drop-shadow(0 2px 14px rgba(245, 208, 97, 0.68)); }
+}
+
+@keyframes kd-diamond-pulse {
+  0%, 100% { transform: rotate(45deg) scale(1); opacity: 0.68; }
+  50% { transform: rotate(45deg) scale(1.4); opacity: 1; }
+}
+
+@keyframes kd-reticle-pulse {
+  0% { transform: scale(0.96) rotate(-4deg); opacity: 0.78; }
+  100% { transform: scale(1.05) rotate(6deg); opacity: 0.98; }
+}
+
+@keyframes kd-auto-sheen {
+  0%, 74% { transform: translateX(-140%); }
+  100% { transform: translateX(140%); }
+}
+
+@keyframes kd-osc-pulse {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.68)); }
+  50% { filter: drop-shadow(0 0 14px rgba(245, 208, 97, 0.96)); }
+}
+
+@keyframes kd-hero-breathe {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.055); }
+}
+
+@keyframes kd-empty-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes kd-eclipse-aura {
+  0% { transform: translate(-50%, -50%) scale(0.94); opacity: 0.72; }
+  100% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.96; }
+}
+
+@keyframes kd-wave-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-1280px); }
+}
+
+@keyframes kd-searchlight-sweep {
+  0% { transform: rotate(-9deg) scale(1.02); opacity: 0.84; }
+  50% { transform: rotate(2deg) scale(1.06); opacity: 1; }
+  100% { transform: rotate(10deg) scale(1.02); opacity: 0.86; }
+}
+
+@keyframes kd-moon-breathe {
+  0% { transform: scale(0.985); opacity: 0.92; }
+  100% { transform: scale(1.025); opacity: 1; }
+}
+
+@keyframes kd-calling-card-float {
+  0% { transform: translateY(0) rotate(-2deg); opacity: 0.94; }
+  100% { transform: translateY(-8px) rotate(3deg); opacity: 1; }
+}
+
+@keyframes kd-starburst-spin {
+  0% { transform: rotate(0deg) scale(0.98); opacity: 0.86; }
+  50% { transform: rotate(180deg) scale(1.05); opacity: 1; }
+  100% { transform: rotate(360deg) scale(0.98); opacity: 0.86; }
+}
+
+@keyframes kd-shockwave-ring {
+  0% { transform: translate(-50%, -50%) scale(0.48); opacity: 0.84; }
+  70% { opacity: 0.34; }
+  100% { transform: translate(-50%, -50%) scale(1.42); opacity: 0; }
+}
+
+@keyframes kd-card-glow-breathe {
+  0% {
+    filter:
+      drop-shadow(0 26px 60px rgba(0, 0, 0, 0.7))
+      drop-shadow(0 0 24px rgba(56, 189, 248, 0.2));
+  }
+  100% {
+    filter:
+      drop-shadow(0 30px 70px rgba(0, 0, 0, 0.78))
+      drop-shadow(0 0 42px rgba(245, 208, 97, 0.3));
+  }
+}
+
+@keyframes kd-card-glow-breathe-light {
+  0% {
+    filter:
+      drop-shadow(0 22px 48px rgba(29, 78, 216, 0.13))
+      drop-shadow(0 0 20px rgba(56, 189, 248, 0.14));
+  }
+  100% {
+    filter:
+      drop-shadow(0 26px 58px rgba(29, 78, 216, 0.19))
+      drop-shadow(0 0 34px rgba(56, 189, 248, 0.26));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell::before,
+  .shell::after,
+  .skin-boot__curtain::before,
+  .skin-boot__curtain::after,
+  .skin-boot__reticle,
+  .skin-boot__reticle::before,
+  .skin-boot__reticle::after,
+  .skin-boot__ring--outer,
+  .skin-boot__ring--inner,
+  .skin-boot__emblem,
+  .skin-boot__bar > i,
+  .skin-split-auth__orb--a,
+  .skin-split-auth__visual::before,
+  .skin-split-auth__visual::after,
+  .skin-split-auth__gyro,
+  .skin-split-auth__hud,
+  .skin-split-auth__art,
+  .skin-split-auth__sparks i,
+  .skin-split-auth__slot,
+  .skin-split-auth__slot .auth-card::before,
+  .skin-split-auth__slot .auth-card__title::after,
+  .skin-split-auth__slot .auth-card__title .n-brand,
+  .skin-split-auth__slot .auth-card__title .n-brand::before,
+  .skin-split-auth__slot .auth-card__title > span:last-child::before,
+  .skin-hud-bar::after,
+  .skin-hud-bar__pulse,
+  .skin-side-head::before,
+  .skin-side-head::after,
+  .skin-side-head__art,
+  .side__item.is-active::before,
+  .side__item.is-active::after,
+  .skin-side-foot__bar > i,
+  .skin-home-deck::before,
+  .skin-home-deck__crest,
+  .skin-home-deck__crest::before,
+  .skin-home-deck__title,
+  .skin-home-deck__seam,
+  .skin-pod::before,
+  .skin-pod::after,
+  .skin-pod__bar > i,
+  .skin-home-deck .skin-home-deck__visual::before,
+  .skin-home-deck .skin-home-deck__visual::after,
+  .skin-home-deck .skin-home-deck__veil,
+  .skin-home-deck .skin-home-deck__radar,
+  .skin-home-deck .skin-home-deck__scan,
+  .skin-home-deck .skin-home-deck__sparks i,
+  .skin-home-deck .skin-home-deck__art,
+  .home-spotlight__art img,
+  .home-spotlight__lights,
+  .home-spotlight__ornament,
+  .home-spotlight__snow span,
+  .home-spotlight__open,
+  .home-spotlight__open::after,
+  .n-shelf__title img,
+  .n-shelf__title::after,
+  .n-card-item__progress > span,
+  .n-continuing-badge::before,
+  .hstats__tile img,
+  .skin-footer img,
+  .n-btn--primary,
+  .n-btn--primary::after,
+  .n-switch.is-on,
+  .n-switch.is-on .n-switch__knob::after,
+  .skin-dash-hero::before,
+  .skin-dash-hero::after,
+  .skin-dash-hero__art img,
+  .adm-stat::before,
+  .memchart__rss,
+  .skin-empty__art {
+    animation: none !important;
+  }
+}

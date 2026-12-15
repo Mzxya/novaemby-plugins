@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88">
+  <defs>
+    <linearGradient id="callCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#EFE9DA"/>
+    </linearGradient>
+    <radialGradient id="waxSeal" cx="38%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="55%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(44,44) rotate(8)">
+    <rect x="-28" y="-35" width="56" height="70" rx="6" fill="url(#callCard)" stroke="#38BDF8" stroke-width="1.8"/>
+    <rect x="-23" y="-30" width="46" height="60" rx="4" fill="none" stroke="#1E3A8A" stroke-width="0.9" opacity="0.45"/>
+    <text x="0" y="-17" text-anchor="middle" font-family="Songti SC, Hiragino Mincho ProN, serif" font-size="9.5" font-weight="800" letter-spacing="1.6" fill="#0F172A">予告状</text>
+    <line x1="-17" y1="-13" x2="17" y2="-13" stroke="#1E3A8A" stroke-width="0.8" opacity="0.5"/>
+    <g transform="translate(-4.00,11.00) rotate(-7.0) scale(0.450)">
+    <!-- Subtle White Collar & Red Tie Hint Below Chin (Canonical Kid Mark Variation) -->
+    <path d="M -11,26 L 0,32 L 11,26 L 7,35 L -7,35 Z" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="0,28 3.6,34 0,38 -3.6,34" fill="#E11D48" stroke="#0F172A" stroke-width="1.1" stroke-linejoin="round"/>
+    <!-- Clean Minimalist Round Chibi Face Contour -->
+    <path d="M -21,-3 C -23,13 -14,28 0,28.5 C 14,28 23,13 21,-3 Z" fill="#FFFDF8" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Canonical Spiky Hair Tufts Peeking Under Hat Brim -->
+    <path d="M -22,-3 L -28,3 L -21,6 M -20,-4 L -15,3 L -10,-3 M 12,-3 L 17,4 L 22,-2 M 21,-2 L 28,4 L 21,8" fill="none" stroke="#0F172A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Canonical Monocle on Kid's Right Eye (Viewer's Left!) -->
+    <circle cx="-8.5" cy="9.5" r="8.2" fill="rgba(56,189,248,0.34)" stroke="#0F172A" stroke-width="2.4"/>
+    <!-- Monocle Specular Gleam -->
+    <path d="M -12.8,7.2 L -8.6,3.8 L -6.0,5.4 L -10.8,9.8 Z" fill="#FFFFFF" opacity="0.88"/>
+    <!-- Pupil peeking smartly behind monocle -->
+    <circle cx="-7.5" cy="10.2" r="2.2" fill="#0F172A"/>
+    <!-- Dangling Monocle Chain & Iconic Triangle/Clover Tassel -->
+    <path d="M -16.8,11.0 Q -25.5,21.5 -21.5,33.0" fill="none" stroke="#B45309" stroke-width="2.1" stroke-linecap="round"/>
+    <polygon points="-21.5,32.5 -26.0,40.5 -17.0,40.5" fill="#B45309" stroke="#0F172A" stroke-width="1.3" stroke-linejoin="round"/>
+    <!-- Cheeky Confident Left Eye (Viewer's Right) & Slanted Brow -->
+    <path d="M 4.5,4.2 Q 10.5,1.2 16.0,4.5" fill="none" stroke="#0F172A" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M 5.5,10.0 Q 10.5,5.8 15.2,9.8" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="10.4" cy="10.6" r="2.1" fill="#0F172A"/>
+    <!-- Gosho Aoyama's Iconic Mischievous Kid Smirk (ニヤリ) -->
+    <path d="M -5.5,19.5 Q 3.5,24.8 12.2,17.2" fill="none" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M 11.2,16.5 L 13.6,18.2" fill="none" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Iconic Tall White Silk Top Hat Crown (Slightly Flared Top!) -->
+    <path d="M -25,-42 L 25,-42 L 20,-4 L -20,-4 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Top Hat Silk Sheen Highlight -->
+    <path d="M -13,-39 L -5,-39 L -7,-13 L -14,-13 Z" fill="#E0F2FE" opacity="0.62"/>
+    <!-- Royal Blue Hatband Ribbon -->
+    <path d="M -20.8,-13.5 L 20.8,-13.5 L 20.0,-4.2 L -20.0,-4.2 Z" fill="#1D4ED8" stroke="#0F172A" stroke-width="2.0" stroke-linejoin="round"/>
+    <!-- Classic Sweeping White Hat Brim -->
+    <path d="M -35,-4.5 C -24,-10.5 24,-10.5 35,-4.5 C 24,2.8 -24,2.8 -35,-4.5 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+    <!-- Crimson Wax Seal -->
+    <circle cx="17" cy="23" r="10.5" fill="url(#waxSeal)" stroke="#FFE4E6" stroke-width="1.2"/>
+    <text x="17" y="26" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="6.8" font-weight="800" fill="#FFFBEB">1412</text>
+  </g>
+</svg>

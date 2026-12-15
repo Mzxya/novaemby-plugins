@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 112">
+  <defs>
+    <linearGradient id="ftWingL" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="ftWingR" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="ftLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#F5D061"/>
+      <stop offset="70%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <line x1="20" y1="56" x2="540" y2="56" stroke="url(#ftLine)" stroke-width="1.3" opacity="0.62"/>
+  <path d="M 244,54 C 206,30 156,16 112,18 C 132,36 156,48 186,52 C 154,50 132,50 120,52 C 142,66 172,74 204,72 C 180,78 162,82 150,84 C 174,94 210,90 246,74 Z" fill="url(#ftWingL)" stroke="#3B82F6" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M 316,54 C 354,30 404,16 448,18 C 428,36 404,48 374,52 C 406,50 428,50 440,52 C 418,66 388,74 356,72 C 380,78 398,82 410,84 C 386,94 350,90 314,74 Z" fill="url(#ftWingR)" stroke="#3B82F6" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="280" cy="56" r="35" fill="#0B132B" stroke="#F5D061" stroke-width="2.4"/>
+  <circle cx="280" cy="56" r="29" fill="none" stroke="#38BDF8" stroke-width="1.0" stroke-dasharray="4 4" opacity="0.82"/>
+  <g transform="translate(281.00,59.00) rotate(-7.0) scale(0.600)">
+    <!-- Subtle White Collar & Red Tie Hint Below Chin (Canonical Kid Mark Variation) -->
+    <path d="M -11,26 L 0,32 L 11,26 L 7,35 L -7,35 Z" fill="#1D4ED8" stroke="#0B132B" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="0,28 3.6,34 0,38 -3.6,34" fill="#E11D48" stroke="#0B132B" stroke-width="1.1" stroke-linejoin="round"/>
+    <!-- Clean Minimalist Round Chibi Face Contour -->
+    <path d="M -21,-3 C -23,13 -14,28 0,28.5 C 14,28 23,13 21,-3 Z" fill="#FFFDF9" stroke="#0B132B" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Canonical Spiky Hair Tufts Peeking Under Hat Brim -->
+    <path d="M -22,-3 L -28,3 L -21,6 M -20,-4 L -15,3 L -10,-3 M 12,-3 L 17,4 L 22,-2 M 21,-2 L 28,4 L 21,8" fill="none" stroke="#0B132B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Canonical Monocle on Kid's Right Eye (Viewer's Left!) -->
+    <circle cx="-8.5" cy="9.5" r="8.2" fill="rgba(56,189,248,0.42)" stroke="#0B132B" stroke-width="2.4"/>
+    <!-- Monocle Specular Gleam -->
+    <path d="M -12.8,7.2 L -8.6,3.8 L -6.0,5.4 L -10.8,9.8 Z" fill="#FFFFFF" opacity="0.88"/>
+    <!-- Pupil peeking smartly behind monocle -->
+    <circle cx="-7.5" cy="10.2" r="2.2" fill="#0B132B"/>
+    <!-- Dangling Monocle Chain & Iconic Triangle/Clover Tassel -->
+    <path d="M -16.8,11.0 Q -25.5,21.5 -21.5,33.0" fill="none" stroke="#F5D061" stroke-width="2.1" stroke-linecap="round"/>
+    <polygon points="-21.5,32.5 -26.0,40.5 -17.0,40.5" fill="#F5D061" stroke="#0B132B" stroke-width="1.3" stroke-linejoin="round"/>
+    <!-- Cheeky Confident Left Eye (Viewer's Right) & Slanted Brow -->
+    <path d="M 4.5,4.2 Q 10.5,1.2 16.0,4.5" fill="none" stroke="#0B132B" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M 5.5,10.0 Q 10.5,5.8 15.2,9.8" fill="none" stroke="#0B132B" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="10.4" cy="10.6" r="2.1" fill="#0B132B"/>
+    <!-- Gosho Aoyama's Iconic Mischievous Kid Smirk (ニヤリ) -->
+    <path d="M -5.5,19.5 Q 3.5,24.8 12.2,17.2" fill="none" stroke="#0B132B" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M 11.2,16.5 L 13.6,18.2" fill="none" stroke="#0B132B" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Iconic Tall White Silk Top Hat Crown (Slightly Flared Top!) -->
+    <path d="M -25,-42 L 25,-42 L 20,-4 L -20,-4 Z" fill="#FFFFFF" stroke="#0B132B" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Top Hat Silk Sheen Highlight -->
+    <path d="M -13,-39 L -5,-39 L -7,-13 L -14,-13 Z" fill="#E0F2FE" opacity="0.62"/>
+    <!-- Royal Blue Hatband Ribbon -->
+    <path d="M -20.8,-13.5 L 20.8,-13.5 L 20.0,-4.2 L -20.0,-4.2 Z" fill="#2563EB" stroke="#0B132B" stroke-width="2.0" stroke-linejoin="round"/>
+    <!-- Classic Sweeping White Hat Brim -->
+    <path d="M -35,-4.5 C -24,-10.5 24,-10.5 35,-4.5 C 24,2.8 -24,2.8 -35,-4.5 Z" fill="#FFFFFF" stroke="#0B132B" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <path d="M 94.00,48.50 C 95.35,51.35 100.90,54.65 100.45,58.25 C 100.00,61.10 95.95,61.10 94.90,59.15 L 96.40,63.20 L 91.60,63.20 L 93.10,59.15 C 92.05,61.10 88.00,61.10 87.55,58.25 C 87.10,54.65 92.65,51.35 94.00,48.50 Z" fill="#0EA5E9"/>
+  <polygon points="466.00,48.50 471.55,56.00 466.00,63.50 460.45,56.00" fill="#E11D48"/>
+  <text x="116" y="42" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="2.4" fill="#0EA5E9" opacity="0.96">CASE 1412</text>
+  <text x="116" y="74" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" letter-spacing="2.0" fill="#D97706" opacity="0.94">MOONLIGHT</text>
+  <text x="444" y="42" text-anchor="start" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="2.4" fill="#0EA5E9" opacity="0.96">KAITO KID</text>
+  <text x="444" y="74" text-anchor="start" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" letter-spacing="2.0" fill="#D97706" opacity="0.94">SHOW TIME</text>
+  <polygon points="280.00,5.50 281.10,10.90 286.50,12.00 281.10,13.10 280.00,18.50 278.90,13.10 273.50,12.00 278.90,10.90" fill="#F5D061"/>
+  <polygon points="280.00,94.50 280.93,99.07 285.50,100.00 280.93,100.93 280.00,105.50 279.07,100.93 274.50,100.00 279.07,99.07" fill="#38BDF8"/>
+</svg>

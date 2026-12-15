@@ -1,0 +1,202 @@
+{
+  "id": "kaito-kid-1412",
+  "name": "怪盗基德 · 月光魔术师 KID 1412",
+  "version": "1.0.0",
+  "protocol": 3,
+  "minServerVersion": "0.17.90",
+  "author": "NovaEmby",
+  "description": "《名侦探柯南》怪盗基德（KID / 1412号 / 怪盗キッド）协议 3 全槽位旗舰动效主题：以「月下魔术师 · 1412 预告之夜（暗色默认）」与「白昼魔术舞台 · 纯白礼服（亮色）」双模蜕变为核心，包含纯粹还原的柯南经典红砖拱门木质双开大门 3D 推开揭幕动画、动漫原版柯南钥匙孔 × 手绘キッドマーク官方徽标、2.8K 满月博物馆 × 晶穹大厅双模全景登录与首页同源实景主控台（零绿边贴底精抠双态半身基德）、登录卡与焦点轮播及侧栏/媒体库/空展柜多处白色「予告状」预告函细节、360° キッドマーク旋转开关与七色潘多拉宝石媒体规格徽章。",
+  "colorScheme": "dark",
+  "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
+  "dark": {
+    "background": "#050914",
+    "elevated": "#0A1124",
+    "surface": "#101A34",
+    "mutedSurface": "#172447",
+    "raisedSurface": "#1F305C",
+    "text": "#F4F8FF",
+    "secondary": "#C7D9F8",
+    "muted": "#859EC7",
+    "line": "#283E72",
+    "accent": "#38BDF8",
+    "onAccent": "#041022",
+    "glow": "#F43F5E"
+  },
+  "light": {
+    "background": "#F5F9FF",
+    "elevated": "#EAF2FD",
+    "surface": "#FFFFFF",
+    "mutedSurface": "#E2EEFC",
+    "raisedSurface": "#D1E3FA",
+    "text": "#0D1B36",
+    "secondary": "#334E7B",
+    "muted": "#647FA8",
+    "line": "#C4D9F4",
+    "accent": "#1D4ED8",
+    "onAccent": "#FFFFFF",
+    "glow": "#E11D48"
+  },
+  "layout": {
+    "navigation": "sidebar",
+    "home": "spotlight",
+    "libraries": "shelves",
+    "detail": "cinema",
+    "typography": "system",
+    "width": 1560,
+    "rhythm": 4,
+    "radius": 20
+  },
+  "design": {
+    "homeOrder": ["libraries", "resume", "nextUp", "latest", "stats"],
+    "carousel": 5,
+    "focusSource": "mixed",
+    "heroLayout": "overlay",
+    "heroAlign": "left",
+    "heroPosition": "top",
+    "heroHeight": 380,
+    "heroStyle": "tactical",
+    "heroLogoPriority": true,
+    "heroOverview": true,
+    "heroAdaptiveTone": false,
+    "heroMobilePoster": true,
+    "detailStyle": "tactical",
+    "adminSectionLabel": "预告函 · 1412 中枢",
+    "motion": "snow",
+    "search": true,
+    "resumeMeta": true,
+    "libraryTitle": false,
+    "cardsPerRow": {
+      "libraries": 5,
+      "resume": 4,
+      "latest": 7
+    },
+    "cardRatios": {
+      "libraries": "wide",
+      "resume": "wide",
+      "latest": "poster"
+    },
+    "assets": {
+      "preview": "preview.webp",
+      "heroFallback": "kid-login-dark.jpg",
+      "decoration": "spotlight-card-garland.svg",
+      "heroDecoration": "kid-calling-card.svg",
+      "snowflake": "kid-flying-card.svg",
+      "sectionIcon": "section-kid-hat.svg",
+      "libraryBadge": "library-card-badge.svg",
+      "moviesIcon": "icon-movies-hat.svg",
+      "seriesIcon": "icon-series-card.svg",
+      "episodesIcon": "icon-episodes-gem.svg",
+      "footerDecoration": "footer-kid-wings.svg",
+      "crestKid": "crest-kid-monocle.svg",
+      "authCrest": "kid-auth-crest.svg",
+      "bootDoorLeft": "boot-door-left.jpg",
+      "bootDoorRight": "boot-door-right.jpg",
+      "suitPattern": "kid-suit-pattern.svg",
+      "authRibbons": "auth-spotlight-ribbons.svg",
+      "authCanopy": "auth-moon-canopy.svg",
+      "authCards": "auth-cards-feathers.svg",
+      "cutoutDark": "kid-cutout-dark.png",
+      "cutoutLight": "kid-cutout-light.png",
+      "loginDark": "kid-login-dark.jpg",
+      "loginLight": "kid-login-light.jpg",
+      "homeBgDark": "kid-home-bg-dark.jpg",
+      "emptyDoves": "kid-empty-doves.jpg",
+      "flankLeft": "flank-kid-left.svg",
+      "flankRight": "flank-kid-right.svg"
+    },
+    "slots": {
+      "bootSplash": {
+        "enabled": true,
+        "durationMs": 1000,
+        "beamReveal": true
+      },
+      "authLayout": {
+        "style": "split",
+        "topHeading": "CASE 1412 // KAITO KID",
+        "topCoords": "BEIKA MUSEUM · FULL MOON · 1412",
+        "portraitAsset": "loginDark",
+        "portraitLightAsset": "loginLight",
+        "overlayAsset": "authRibbons",
+        "emblemAsset": "crestKid",
+        "radarAsset": "authCards",
+        "portraitTitle": "MOONLIGHT MAGICIAN",
+        "portraitUnit": "KAITO KID · 1412",
+        "portraitBadge": "SHOW TIME",
+        "portraitCode": "PHANTOM THIEF // 怪盗キッド",
+        "formTitle": "MOONLIGHT ILLUSION TERMINAL",
+        "formSubtitle": "核验 1412 白色预告函印记 · 步入怪盗基德的月下星光典藏馆",
+        "radarTitle": "BEIKA CLOCKWORK DIAL",
+        "telemetryItems": [
+          "代号:国际罪犯 1412 · KID",
+          "装备:单片眼镜 · 扑克牌枪 · 滑翔翼",
+          "秘宝:潘多拉之泪 BIG JEWEL",
+          "台词:Ladies and Gentlemen, Show Time"
+        ],
+        "footerDockText": "NOVAEMBY × DETECTIVE CONAN // KAITO KID · CASE 1412",
+        "showThemeToggle": true
+      },
+      "hudTop": {
+        "enabled": true,
+        "leftLabel": "KID 1412 // MOONLIGHT PHANTOM",
+        "centerText": "LADIES & GENTLEMEN · IT'S SHOW TIME · 今夜月圆之时，怪盗基德如约而至",
+        "rightLabel": "HEIST NOTICE 1412"
+      },
+      "sidebarHeader": {
+        "enabled": true,
+        "emblemAsset": "crestKid",
+        "title": "怪盗基德",
+        "subtitle": "月光魔术师 · 怪盗キッド",
+        "statusBadge": "1412",
+        "showThemeToggle": true
+      },
+      "sidebarFooter": {
+        "enabled": true,
+        "label": "予告状 · CASE 1412",
+        "value": "KID ♠",
+        "progress": 100,
+        "code": "今夜零時、星光蔵品を拝領す"
+      },
+      "homeDeck": {
+        "enabled": true,
+        "replaceSpotlight": false,
+        "darkAsset": "cutoutDark",
+        "lightAsset": "cutoutLight",
+        "emblemAsset": "crestKid",
+        "kicker": "DETECTIVE CONAN // INTERNATIONAL CRIMINAL 1412",
+        "title": "怪盗基德 · 月光魔术师",
+        "subtitle": "以纯白礼服与单片眼镜穿梭于米花夜空的月下奇术师，实时洞悉核心算力、内存星钟、直链串流与秘宝典藏库，一键切换预告之夜与白昼晶穹舞台。",
+        "unitCode": "KID · 1412",
+        "statusBadge": "SHOW TIME",
+        "badges": ["♠ CASE 1412", "♥ PHANTOM KID", "♦ BIG JEWEL", "♣ SHOW TIME"],
+        "showTelemetry": true
+      },
+      "dashboardHero": {
+        "enabled": true,
+        "darkAsset": "loginDark",
+        "lightAsset": "loginLight",
+        "kicker": "CASE 1412 // PHANTOM COMMAND",
+        "title": "怪盗キッド · 1412 月光控制台",
+        "subtitle": "在银月探照灯与米花钟楼的辉映下，全景掌控媒体算力核心、蓝宝石内存示波器、直链并发串流与在线设备矩阵。",
+        "badges": ["CASE 1412", "PANDORA GEM", "DUAL STAGE", "SHOW TIME"],
+        "compactOnMobile": true
+      },
+      "statsDeck": {
+        "style": "tactical",
+        "headerCode": "KID 1412 VAULT // MOONLIGHT PHANTOM ARCHIVE",
+        "tags": ["CODE:1412", "PANDORA:SYNC", "SHOW TIME"]
+      },
+      "emptyState": {
+        "asset": "emptyDoves",
+        "title": "今夜的宝石已被怪盗基德先行拜领！",
+        "caption": "展柜中只留下一封火漆白色预告函、红玫瑰与振翅白鸽，当前区域暂未收录可展示的媒体藏品。"
+      },
+      "viewportFlanks": {
+        "enabled": true,
+        "leftAsset": "flankLeft",
+        "rightAsset": "flankRight",
+        "opacity": 0.82
+      }
+    }
+  }
+}

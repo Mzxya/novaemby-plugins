@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <defs>
+    <radialGradient id="khBg" cx="50%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#1E40AF"/>
+      <stop offset="56%" stop-color="#0B1533"/>
+      <stop offset="100%" stop-color="#040814"/>
+    </radialGradient>
+    <linearGradient id="khRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="32%" stop-color="#F5D061"/>
+      <stop offset="68%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+  </defs>
+  <!-- Subtle Royal Midnight Medallion Base -->
+  <circle cx="90" cy="90" r="82" fill="url(#khBg)" stroke="url(#khRim)" stroke-width="3.2"/>
+  <circle cx="90" cy="90" r="74" fill="none" stroke="#93C5FD" stroke-width="1.1" stroke-dasharray="5 5" opacity="0.54"/>
+  <!-- 100% Mathematically Symmetrical Authentic Detective Conan Keyhole (名探偵コナン 鍵穴) -->
+  <path d="M 67.92,110.62 A 48.00,48.00 0 1,1 112.08,110.62 L 133.20,160.00 L 46.80,160.00 Z"
+        fill="#071029" stroke="url(#khRim)" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M 71.10,105.51 A 42.00,42.00 0 1,1 108.90,105.51 L 126.96,154.00 L 53.04,154.00 Z"
+        fill="none" stroke="#38BDF8" stroke-width="1.1" opacity="0.55"/>
+  <!-- Soft Luminous Full Moon Glow Behind Kid Mark Inside the Keyhole Aperture -->
+  <circle cx="90" cy="68" r="34" fill="rgba(186,230,253,0.16)"/>
+  <!-- Canonical Kaito Kid Official Mark (キッドマーク) Framed Inside Conan's Keyhole -->
+  <g transform="translate(92.00,74.00) rotate(-7.0) scale(1.020)">
+    <!-- Subtle White Collar & Red Tie Hint Below Chin (Canonical Kid Mark Variation) -->
+    <path d="M -11,26 L 0,32 L 11,26 L 7,35 L -7,35 Z" fill="#1D4ED8" stroke="#0B132B" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="0,28 3.6,34 0,38 -3.6,34" fill="#E11D48" stroke="#0B132B" stroke-width="1.1" stroke-linejoin="round"/>
+    <!-- Clean Minimalist Round Chibi Face Contour -->
+    <path d="M -21,-3 C -23,13 -14,28 0,28.5 C 14,28 23,13 21,-3 Z" fill="#FFFDF9" stroke="#0B132B" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Canonical Spiky Hair Tufts Peeking Under Hat Brim -->
+    <path d="M -22,-3 L -28,3 L -21,6 M -20,-4 L -15,3 L -10,-3 M 12,-3 L 17,4 L 22,-2 M 21,-2 L 28,4 L 21,8" fill="none" stroke="#0B132B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Canonical Monocle on Kid's Right Eye (Viewer's Left!) -->
+    <circle cx="-8.5" cy="9.5" r="8.2" fill="rgba(56,189,248,0.40)" stroke="#0B132B" stroke-width="2.4"/>
+    <!-- Monocle Specular Gleam -->
+    <path d="M -12.8,7.2 L -8.6,3.8 L -6.0,5.4 L -10.8,9.8 Z" fill="#FFFFFF" opacity="0.88"/>
+    <!-- Pupil peeking smartly behind monocle -->
+    <circle cx="-7.5" cy="10.2" r="2.2" fill="#0B132B"/>
+    <!-- Dangling Monocle Chain & Iconic Triangle/Clover Tassel -->
+    <path d="M -16.8,11.0 Q -25.5,21.5 -21.5,33.0" fill="none" stroke="#F5D061" stroke-width="2.1" stroke-linecap="round"/>
+    <polygon points="-21.5,32.5 -26.0,40.5 -17.0,40.5" fill="#F5D061" stroke="#0B132B" stroke-width="1.3" stroke-linejoin="round"/>
+    <!-- Cheeky Confident Left Eye (Viewer's Right) & Slanted Brow -->
+    <path d="M 4.5,4.2 Q 10.5,1.2 16.0,4.5" fill="none" stroke="#0B132B" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M 5.5,10.0 Q 10.5,5.8 15.2,9.8" fill="none" stroke="#0B132B" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="10.4" cy="10.6" r="2.1" fill="#0B132B"/>
+    <!-- Gosho Aoyama's Iconic Mischievous Kid Smirk (ニヤリ) -->
+    <path d="M -5.5,19.5 Q 3.5,24.8 12.2,17.2" fill="none" stroke="#0B132B" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M 11.2,16.5 L 13.6,18.2" fill="none" stroke="#0B132B" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Iconic Tall White Silk Top Hat Crown (Slightly Flared Top!) -->
+    <path d="M -25,-42 L 25,-42 L 20,-4 L -20,-4 Z" fill="#FFFFFF" stroke="#0B132B" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Top Hat Silk Sheen Highlight -->
+    <path d="M -13,-39 L -5,-39 L -7,-13 L -14,-13 Z" fill="#E0F2FE" opacity="0.62"/>
+    <!-- Royal Blue Hatband Ribbon -->
+    <path d="M -20.8,-13.5 L 20.8,-13.5 L 20.0,-4.2 L -20.0,-4.2 Z" fill="#2563EB" stroke="#0B132B" stroke-width="2.0" stroke-linejoin="round"/>
+    <!-- Classic Sweeping White Hat Brim -->
+    <path d="M -35,-4.5 C -24,-10.5 24,-10.5 35,-4.5 C 24,2.8 -24,2.8 -35,-4.5 Z" fill="#FFFFFF" stroke="#0B132B" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <!-- Lower Keyhole Trapezoid Classic KID 1412 Inscription -->
+  <line x1="65" y1="120" x2="115" y2="120" stroke="#F5D061" stroke-width="1.1" opacity="0.72"/>
+  <text x="90" y="137" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" letter-spacing="4" fill="#FFFFFF">KID</text>
+  <text x="90" y="150" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="800" letter-spacing="3.2" fill="#F5D061">1412</text>
+  <polygon points="32.00,39.20 33.15,44.85 38.80,46.00 33.15,47.15 32.00,52.80 30.85,47.15 25.20,46.00 30.85,44.85" fill="#FFFBEB" opacity="0.85"/>
+  <polygon points="148.00,39.80 149.05,44.95 154.20,46.00 149.05,47.05 148.00,52.20 146.95,47.05 141.80,46.00 146.95,44.95" fill="#7DD3FC" opacity="0.85"/>
+</svg>

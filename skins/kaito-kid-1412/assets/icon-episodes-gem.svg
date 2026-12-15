@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="gemOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="35%" stop-color="#38BDF8"/>
+      <stop offset="72%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+    <radialGradient id="gemHeart" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FFE4E6"/>
+      <stop offset="45%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#9F1239"/>
+    </radialGradient>
+  </defs>
+  <polygon points="32,6 52,20 52,44 32,58 12,44 12,20" fill="url(#gemOuter)" stroke="#BAE6FD" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="32,14 44,24 44,40 32,50 20,40 20,24" fill="url(#gemHeart)" stroke="#FFE4E6" stroke-width="1.1"/>
+  <line x1="32" y1="6" x2="32" y2="14" stroke="#FFFFFF" stroke-width="1.1" opacity="0.8"/>
+  <line x1="52" y1="20" x2="44" y2="24" stroke="#BAE6FD" stroke-width="1.1" opacity="0.7"/>
+  <line x1="52" y1="44" x2="44" y2="40" stroke="#BAE6FD" stroke-width="1.1" opacity="0.7"/>
+  <line x1="32" y1="58" x2="32" y2="50" stroke="#BAE6FD" stroke-width="1.1" opacity="0.7"/>
+  <line x1="12" y1="44" x2="20" y2="40" stroke="#BAE6FD" stroke-width="1.1" opacity="0.7"/>
+  <line x1="12" y1="20" x2="20" y2="24" stroke="#FFFFFF" stroke-width="1.1" opacity="0.8"/>
+  <polygon points="23.00,11.80 24.05,16.95 29.20,18.00 24.05,19.05 23.00,24.20 21.95,19.05 16.80,18.00 21.95,16.95" fill="#FFFFFF"/>
+  <polygon points="48.00,6.80 48.88,11.12 53.20,12.00 48.88,12.88 48.00,17.20 47.12,12.88 42.80,12.00 47.12,11.12" fill="#F5D061"/>
+</svg>
