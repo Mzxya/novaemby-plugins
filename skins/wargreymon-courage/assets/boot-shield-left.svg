@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900" width="800" height="900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="btGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF5A1F"/>
+      <stop offset="50%" stop-color="#FFB71B"/>
+      <stop offset="100%" stop-color="#FFF4B8"/>
+    </linearGradient>
+    <radialGradient id="btGlow" cx="100%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#FFB71B" stop-opacity="0.34"/>
+      <stop offset="42%" stop-color="#FF5A1F" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FF5A1F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="800" height="900" fill="url(#btGlow)"/>
+  <g>
+        <line x1="800" y1="450" x2="596.2" y2="-508.6" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="800" y1="450" x2="401.4" y2="-445.3" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="800" y1="450" x2="224.0" y2="-342.8" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="800" y1="450" x2="71.7" y2="-205.7" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="800" y1="450" x2="-48.7" y2="-40.0" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="800" y1="450" x2="-132.0" y2="147.2" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="800" y1="450" x2="-174.6" y2="347.6" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="800" y1="450" x2="-174.6" y2="552.4" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="800" y1="450" x2="-132.0" y2="752.8" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="800" y1="450" x2="-48.7" y2="940.0" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="800" y1="450" x2="71.7" y2="1105.7" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="800" y1="450" x2="224.0" y2="1242.8" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="800" y1="450" x2="401.4" y2="1345.3" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="800" y1="450" x2="596.2" y2="1408.6" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+  </g>
+  <g>
+        <circle cx="800" cy="450" r="180" fill="none" stroke="#FFB71B" stroke-width="2" stroke-dasharray="10 6" opacity="0.72"/>
+    <circle cx="800" cy="450" r="290" fill="none" stroke="#22D3EE" stroke-width="2" stroke-dasharray="14 8" opacity="0.56"/>
+    <circle cx="800" cy="450" r="430" fill="none" stroke="#FF5A1F" stroke-width="2" opacity="0.45"/>
+    <circle cx="800" cy="450" r="590" fill="none" stroke="#FFB71B" stroke-width="2" stroke-dasharray="18 10" opacity="0.34"/>
+    <circle cx="800" cy="450" r="760" fill="none" stroke="#22D3EE" stroke-width="2" stroke-dasharray="8 8" opacity="0.25"/>
+  </g>
+  
+  <path d="M0 120 C240 240 520 340 800 390" fill="none" stroke="url(#btGold)" stroke-width="4" opacity="0.82"/>
+  <path d="M0 780 C240 660 520 560 800 510" fill="none" stroke="url(#btGold)" stroke-width="4" opacity="0.82"/>
+  <path d="M0 290 C280 210 560 470 800 420" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-dasharray="10 6" opacity="0.68"/>
+  <path d="M0 610 C280 690 560 430 800 480" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-dasharray="10 6" opacity="0.68"/>
+  <!-- Brave Shield Left Armor Arc Frame -->
+  <path d="M800 130 C540 160 410 310 410 450 C410 590 540 740 800 770" fill="none" stroke="url(#btGold)" stroke-width="6" opacity="0.48"/>
+  <path d="M800 160 C570 190 455 325 455 450 C455 575 570 710 800 740" fill="none" stroke="#FF5A1F" stroke-width="2" stroke-dasharray="12 8" opacity="0.52"/>
+  <!-- Warp Binary Telemetry Strings -->
+  <text x="150" y="165" font-family="monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#67E8F9" opacity="0.72">01011010 WARP DIGIVOLVE 0110</text>
+  <text x="88" y="295" font-family="monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#FFD166" opacity="0.78">11001010 DIGIVICE // COURAGE</text>
+  <text x="120" y="425" font-family="monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#67E8F9" opacity="0.75">01100001 AGUMON &gt;&gt; WARGREYMON</text>
+  <text x="140" y="555" font-family="monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#FFD166" opacity="0.78">10101100 BRAVE SHIELD LOCKED</text>
+  <text x="105" y="685" font-family="monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#67E8F9" opacity="0.68">00110111 GAIA FORCE IGNITION</text>
+  <text x="175" y="795" font-family="monospace" font-size="13" font-weight="700" letter-spacing="3" fill="#FF8C42" opacity="0.64">11100101 MEGA // VACCINE 001</text>
+  <g>
+        <polygon points="110,204 116,210 110,216 104,210" fill="#FFD166" opacity="0.76"/>
+    <polygon points="260,101 269,110 260,119 251,110" fill="#22D3EE" opacity="0.76"/>
+    <polygon points="350,328 362,340 350,352 338,340" fill="#FF5A1F" opacity="0.76"/>
+    <polygon points="220,484 226,490 220,496 214,490" fill="#FFFFFF" opacity="0.76"/>
+    <polygon points="310,611 319,620 310,629 301,620" fill="#FFD166" opacity="0.76"/>
+    <polygon points="140,718 152,730 140,742 128,730" fill="#22D3EE" opacity="0.76"/>
+    <polygon points="540,214 546,220 540,226 534,220" fill="#FF5A1F" opacity="0.76"/>
+    <polygon points="630,341 639,350 630,359 621,350" fill="#FFFFFF" opacity="0.76"/>
+    <polygon points="590,568 602,580 590,592 578,580" fill="#FFD166" opacity="0.76"/>
+    <polygon points="490,734 496,740 490,746 484,740" fill="#22D3EE" opacity="0.76"/>
+  </g>
+</svg>

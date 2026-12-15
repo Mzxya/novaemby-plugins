@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="lbGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4B8"/>
+      <stop offset="45%" stop-color="#FFB71B"/>
+      <stop offset="100%" stop-color="#EA4C12"/>
+    </linearGradient>
+    <radialGradient id="lbBg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#451908"/>
+      <stop offset="100%" stop-color="#140603"/>
+    </radialGradient>
+  </defs>
+  <!-- Brave Shield Silhouette -->
+  <path d="M32 4 L56 16 L52 44 L32 60 L12 44 L8 16 Z" fill="url(#lbBg)" stroke="url(#lbGold)" stroke-width="3.2"/>
+  <path d="M32 10 L50 19 L47 41 L32 53 L17 41 L14 19 Z" fill="none" stroke="#FF7A1A" stroke-width="1" opacity="0.68"/>
+  <g>
+    <circle cx="32.0" cy="31.0" r="3.7" fill="url(#lbGold)" stroke="none" stroke-width="0"/>
+    <circle cx="32.0" cy="31.0" r="5.8" fill="none" stroke="url(#lbGold)" stroke-width="2.2"/>
+    <path d="M30.6 24.2 Q31.0 18.2 32.0 15.0 Q34.4 18.4 33.4 24.2 Z" fill="url(#lbGold)" stroke="none" stroke-width="0"/>
+    <path d="M36.1 25.4 Q38.8 21.8 41.5 21.5 Q40.5 23.4 37.6 26.9 Z" fill="url(#lbGold)" stroke="none" stroke-width="0"/>
+    <path d="M38.8 29.6 Q44.8 30.0 48.0 31.0 Q44.6 33.4 38.8 32.4 Z" fill="url(#lbGold)" stroke="none" stroke-width="0"/>
+    <path d="M37.6 35.1 Q41.2 37.8 41.5 40.5 Q39.6 39.5 36.1 36.6 Z" fill="url(#lbGold)" stroke="none" stroke-width="0"/>
+    <path d="M33.4 37.8 Q33.0 43.8 32.0 47.0 Q29.6 43.6 30.6 37.8 Z" fill="url(#lbGold)" stroke="none" stroke-width="0"/>
+    <path d="M27.9 36.6 Q25.2 40.2 22.5 40.5 Q23.5 38.6 26.4 35.1 Z" fill="url(#lbGold)" stroke="none" stroke-width="0"/>
+    <path d="M25.2 32.4 Q19.2 32.0 16.0 31.0 Q19.4 28.6 25.2 29.6 Z" fill="url(#lbGold)" stroke="none" stroke-width="0"/>
+    <path d="M26.4 26.9 Q22.8 24.2 22.5 21.5 Q24.4 22.5 27.9 25.4 Z" fill="url(#lbGold)" stroke="none" stroke-width="0"/>
+  </g>
+  <circle cx="32" cy="31" r="2.6" fill="#FFFDF0"/>
+</svg>

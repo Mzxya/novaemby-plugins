@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900" width="800" height="900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="btGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF5A1F"/>
+      <stop offset="50%" stop-color="#FFB71B"/>
+      <stop offset="100%" stop-color="#FFF4B8"/>
+    </linearGradient>
+    <radialGradient id="btGlow" cx="0%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#FFB71B" stop-opacity="0.34"/>
+      <stop offset="42%" stop-color="#FF5A1F" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FF5A1F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="800" height="900" fill="url(#btGlow)"/>
+  <g>
+        <line x1="0" y1="450" x2="203.8" y2="-508.6" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="0" y1="450" x2="398.6" y2="-445.3" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="0" y1="450" x2="576.0" y2="-342.8" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="0" y1="450" x2="728.3" y2="-205.7" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="0" y1="450" x2="848.7" y2="-40.0" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="0" y1="450" x2="932.0" y2="147.2" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="0" y1="450" x2="974.6" y2="347.6" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="0" y1="450" x2="974.6" y2="552.4" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="0" y1="450" x2="932.0" y2="752.8" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="0" y1="450" x2="848.7" y2="940.0" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="0" y1="450" x2="728.3" y2="1105.7" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="0" y1="450" x2="576.0" y2="1242.8" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="0" y1="450" x2="398.6" y2="1345.3" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+    <line x1="0" y1="450" x2="203.8" y2="1408.6" stroke="#22D3EE" stroke-width="1.2" opacity="0.24"/>
+  </g>
+  <g>
+        <circle cx="0" cy="450" r="180" fill="none" stroke="#FFB71B" stroke-width="2" stroke-dasharray="10 6" opacity="0.72"/>
+    <circle cx="0" cy="450" r="290" fill="none" stroke="#22D3EE" stroke-width="2" stroke-dasharray="14 8" opacity="0.56"/>
+    <circle cx="0" cy="450" r="430" fill="none" stroke="#FF5A1F" stroke-width="2" opacity="0.45"/>
+    <circle cx="0" cy="450" r="590" fill="none" stroke="#FFB71B" stroke-width="2" stroke-dasharray="18 10" opacity="0.34"/>
+    <circle cx="0" cy="450" r="760" fill="none" stroke="#22D3EE" stroke-width="2" stroke-dasharray="8 8" opacity="0.25"/>
+  </g>
+  
+  <path d="M800 120 C560 240 280 340 0 390" fill="none" stroke="url(#btGold)" stroke-width="4" opacity="0.82"/>
+  <path d="M800 780 C560 660 280 560 0 510" fill="none" stroke="url(#btGold)" stroke-width="4" opacity="0.82"/>
+  <path d="M800 290 C520 210 240 470 0 420" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-dasharray="10 6" opacity="0.68"/>
+  <path d="M800 610 C520 690 240 430 0 480" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-dasharray="10 6" opacity="0.68"/>
+  <!-- Brave Shield Right Armor Arc Frame -->
+  <path d="M0 130 C260 160 390 310 390 450 C390 590 260 740 0 770" fill="none" stroke="url(#btGold)" stroke-width="6" opacity="0.48"/>
+  <path d="M0 160 C230 190 345 325 345 450 C345 575 230 710 0 740" fill="none" stroke="#FF5A1F" stroke-width="2" stroke-dasharray="12 8" opacity="0.52"/>
+  <!-- Warp Binary Telemetry Strings -->
+  <text x="330" y="165" font-family="monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#67E8F9" opacity="0.72">01011010 WARP DIGIVOLVE 0110</text>
+  <text x="360" y="295" font-family="monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#FFD166" opacity="0.78">11001010 CHROME DIGIZOID</text>
+  <text x="315" y="425" font-family="monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#67E8F9" opacity="0.75">01100001 DRAMON KILLERS READY</text>
+  <text x="345" y="555" font-family="monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#FFD166" opacity="0.78">10101100 CREST OF COURAGE</text>
+  <text x="320" y="685" font-family="monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#67E8F9" opacity="0.68">00110111 GREAT TORNADO SYNC</text>
+  <text x="360" y="795" font-family="monospace" font-size="13" font-weight="700" letter-spacing="3" fill="#FF8C42" opacity="0.64">11100101 ODAIBA // DIGITAL</text>
+  <g>
+        <polygon points="690,204 696,210 690,216 684,210" fill="#FFD166" opacity="0.76"/>
+    <polygon points="540,101 549,110 540,119 531,110" fill="#22D3EE" opacity="0.76"/>
+    <polygon points="450,328 462,340 450,352 438,340" fill="#FF5A1F" opacity="0.76"/>
+    <polygon points="580,484 586,490 580,496 574,490" fill="#FFFFFF" opacity="0.76"/>
+    <polygon points="490,611 499,620 490,629 481,620" fill="#FFD166" opacity="0.76"/>
+    <polygon points="660,718 672,730 660,742 648,730" fill="#22D3EE" opacity="0.76"/>
+    <polygon points="260,214 266,220 260,226 254,220" fill="#FF5A1F" opacity="0.76"/>
+    <polygon points="170,341 179,350 170,359 161,350" fill="#FFFFFF" opacity="0.76"/>
+    <polygon points="210,568 222,580 210,592 198,580" fill="#FFD166" opacity="0.76"/>
+    <polygon points="310,734 316,740 310,746 304,740" fill="#22D3EE" opacity="0.76"/>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="swGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0A6"/>
+      <stop offset="48%" stop-color="#FFB71B"/>
+      <stop offset="100%" stop-color="#FF5A1F"/>
+    </linearGradient>
+    <linearGradient id="swRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5A1F"/>
+      <stop offset="100%" stop-color="#BE123C"/>
+    </linearGradient>
+  </defs>
+  <path d="M4 18 L17 12 L15 24 L2 24 Z" fill="url(#swGold)"/>
+  <path d="M7 27 L16 25 L14 34 L5 32 Z" fill="url(#swRed)"/>
+  <path d="M44 18 L31 12 L33 24 L46 24 Z" fill="url(#swGold)"/>
+  <path d="M41 27 L32 25 L34 34 L43 32 Z" fill="url(#swRed)"/>
+  <circle cx="24" cy="24" r="13" fill="#1A0904" stroke="url(#swGold)" stroke-width="2"/>
+  <g>
+    <circle cx="24.0" cy="24.0" r="2.6" fill="url(#swGold)" stroke="none" stroke-width="0"/>
+    <circle cx="24.0" cy="24.0" r="4.0" fill="none" stroke="url(#swGold)" stroke-width="2.2"/>
+    <path d="M23.0 19.3 Q23.3 14.9 24.0 12.5 Q25.7 15.0 25.0 19.3 Z" fill="url(#swGold)" stroke="none" stroke-width="0"/>
+    <path d="M26.8 20.1 Q28.8 17.5 30.8 17.2 Q30.0 18.6 27.9 21.2 Z" fill="url(#swGold)" stroke="none" stroke-width="0"/>
+    <path d="M28.7 23.0 Q33.1 23.3 35.5 24.0 Q33.0 25.7 28.7 25.0 Z" fill="url(#swGold)" stroke="none" stroke-width="0"/>
+    <path d="M27.9 26.8 Q30.5 28.8 30.8 30.8 Q29.4 30.0 26.8 27.9 Z" fill="url(#swGold)" stroke="none" stroke-width="0"/>
+    <path d="M25.0 28.7 Q24.7 33.1 24.0 35.5 Q22.3 33.0 23.0 28.7 Z" fill="url(#swGold)" stroke="none" stroke-width="0"/>
+    <path d="M21.2 27.9 Q19.2 30.5 17.2 30.8 Q18.0 29.4 20.1 26.8 Z" fill="url(#swGold)" stroke="none" stroke-width="0"/>
+    <path d="M19.3 25.0 Q14.9 24.7 12.5 24.0 Q15.0 22.3 19.3 23.0 Z" fill="url(#swGold)" stroke="none" stroke-width="0"/>
+    <path d="M20.1 21.2 Q17.5 19.2 17.2 17.2 Q18.6 18.0 21.2 20.1 Z" fill="url(#swGold)" stroke="none" stroke-width="0"/>
+  </g>
+</svg>

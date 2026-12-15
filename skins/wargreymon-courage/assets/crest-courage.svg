@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <radialGradient id="cgBg" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#3B1406"/>
+      <stop offset="68%" stop-color="#190804"/>
+      <stop offset="100%" stop-color="#0B0302"/>
+    </radialGradient>
+    <linearGradient id="cgGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4B8"/>
+      <stop offset="32%" stop-color="#FFCA28"/>
+      <stop offset="68%" stop-color="#FF6B1A"/>
+      <stop offset="100%" stop-color="#D92B2B"/>
+    </linearGradient>
+    <linearGradient id="cgRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE88A"/>
+      <stop offset="45%" stop-color="#FFB71B"/>
+      <stop offset="100%" stop-color="#B4430B"/>
+    </linearGradient>
+    <radialGradient id="cgFlare" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE57F" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#FF5A1F" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FF5A1F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="94" fill="url(#cgBg)" stroke="url(#cgRim)" stroke-width="5"/>
+  <circle cx="100" cy="100" r="85" fill="none" stroke="#FF7A1A" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.72"/>
+  <circle cx="100" cy="100" r="78" fill="url(#cgFlare)"/>
+  <polygon points="100,12 106,20 100,26 94,20" fill="#FFE88A"/>
+  <polygon points="100,188 106,180 100,174 94,180" fill="#FFE88A"/>
+  <polygon points="12,100 20,94 26,100 20,106" fill="#FFE88A"/>
+  <polygon points="188,100 180,94 174,100 180,106" fill="#FFE88A"/>
+  <g>
+    <circle cx="100.0" cy="100.0" r="15.5" fill="url(#cgGold)" stroke="#FFF6CC" stroke-width="0.9"/>
+    <circle cx="100.0" cy="100.0" r="24.0" fill="none" stroke="url(#cgGold)" stroke-width="4.0"/>
+    <path d="M94.3 71.8 Q96.0 46.0 100.0 32.0 Q110.0 46.8 105.7 71.8 Z" fill="url(#cgGold)" stroke="#FFF6CC" stroke-width="0.9"/>
+    <path d="M116.9 76.7 Q128.5 61.3 140.4 59.6 Q135.8 67.9 123.3 83.1 Z" fill="url(#cgGold)" stroke="#FFF6CC" stroke-width="0.9"/>
+    <path d="M128.2 94.3 Q154.0 96.0 168.0 100.0 Q153.2 110.0 128.2 105.7 Z" fill="url(#cgGold)" stroke="#FFF6CC" stroke-width="0.9"/>
+    <path d="M123.3 116.9 Q138.7 128.5 140.4 140.4 Q132.1 135.8 116.9 123.3 Z" fill="url(#cgGold)" stroke="#FFF6CC" stroke-width="0.9"/>
+    <path d="M105.7 128.2 Q104.0 154.0 100.0 168.0 Q90.0 153.2 94.3 128.2 Z" fill="url(#cgGold)" stroke="#FFF6CC" stroke-width="0.9"/>
+    <path d="M83.1 123.3 Q71.5 138.7 59.6 140.4 Q64.2 132.1 76.7 116.9 Z" fill="url(#cgGold)" stroke="#FFF6CC" stroke-width="0.9"/>
+    <path d="M71.8 105.7 Q46.0 104.0 32.0 100.0 Q46.8 90.0 71.8 94.3 Z" fill="url(#cgGold)" stroke="#FFF6CC" stroke-width="0.9"/>
+    <path d="M76.7 83.1 Q61.3 71.5 59.6 59.6 Q67.9 64.2 83.1 76.7 Z" fill="url(#cgGold)" stroke="#FFF6CC" stroke-width="0.9"/>
+  </g>
+  <circle cx="100" cy="100" r="9" fill="#FFFBE0"/>
+</svg>

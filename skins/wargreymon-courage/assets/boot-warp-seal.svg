@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <defs>
+    <radialGradient id="bsCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFBE0" stop-opacity="0.95"/>
+      <stop offset="28%" stop-color="#FFCA28" stop-opacity="0.72"/>
+      <stop offset="60%" stop-color="#FF5A1F" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FF5A1F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bsGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5BD"/>
+      <stop offset="38%" stop-color="#FFB71B"/>
+      <stop offset="76%" stop-color="#FF5A1F"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+    <linearGradient id="bsCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="bsBlade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+  </defs>
+  <!-- Blazing Gaia Force Halo -->
+  <circle cx="160" cy="160" r="150" fill="url(#bsCore)"/>
+  <!-- Twin Swept Dramon Killer Wing Blades Left & Right -->
+  <g stroke="#FF9F1C" stroke-width="1.2">
+    <path d="M56 124 L14 96 L48 144 Z" fill="url(#bsBlade)"/>
+    <path d="M52 152 L6 146 L48 168 Z" fill="url(#bsBlade)"/>
+    <path d="M56 180 L18 214 L54 196 Z" fill="url(#bsBlade)"/>
+    <path d="M264 124 L306 96 L272 144 Z" fill="url(#bsBlade)"/>
+    <path d="M268 152 L314 146 L272 168 Z" fill="url(#bsBlade)"/>
+    <path d="M264 180 L302 214 L266 196 Z" fill="url(#bsBlade)"/>
+  </g>
+  <!-- 3D Wireframe Evolution Data Sphere (Classic Digimon Warp Digivolution!) -->
+  <g fill="none" stroke="url(#bsCyan)" stroke-width="1.5" opacity="0.82">
+    <circle cx="160" cy="160" r="112" stroke-dasharray="8 5"/>
+    <ellipse cx="160" cy="160" rx="112" ry="44" transform="rotate(-24 160 160)"/>
+    <ellipse cx="160" cy="160" rx="112" ry="44" transform="rotate(24 160 160)"/>
+    <ellipse cx="160" cy="160" rx="46" ry="112"/>
+  </g>
+  <!-- Chrome Digizoid Digivice Medallion -->
+  <circle cx="160" cy="160" r="88" fill="#180804" stroke="url(#bsGold)" stroke-width="6"/>
+  <circle cx="160" cy="160" r="78" fill="none" stroke="#22D3EE" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.76"/>
+  <!-- Top Digivice Antenna Stub -->
+  <rect x="148" y="54" width="24" height="16" rx="6" fill="url(#bsGold)" stroke="#FFF5BD" stroke-width="1.5"/>
+  <!-- Radiant Crest of Courage Core -->
+  <g>
+    <circle cx="160.0" cy="160.0" r="14.9" fill="url(#bsGold)" stroke="#FFF7CC" stroke-width="1.0"/>
+    <circle cx="160.0" cy="160.0" r="23.0" fill="none" stroke="url(#bsGold)" stroke-width="3.8"/>
+    <path d="M154.5 133.0 Q156.1 107.7 160.0 94.0 Q169.7 108.5 165.5 133.0 Z" fill="url(#bsGold)" stroke="#FFF7CC" stroke-width="1.0"/>
+    <path d="M176.2 137.7 Q187.6 122.5 199.2 120.8 Q194.6 128.9 182.3 143.8 Z" fill="url(#bsGold)" stroke="#FFF7CC" stroke-width="1.0"/>
+    <path d="M187.0 154.5 Q212.3 156.1 226.0 160.0 Q211.5 169.7 187.0 165.5 Z" fill="url(#bsGold)" stroke="#FFF7CC" stroke-width="1.0"/>
+    <path d="M182.3 176.2 Q197.5 187.6 199.2 199.2 Q191.1 194.6 176.2 182.3 Z" fill="url(#bsGold)" stroke="#FFF7CC" stroke-width="1.0"/>
+    <path d="M165.5 187.0 Q163.9 212.3 160.0 226.0 Q150.3 211.5 154.5 187.0 Z" fill="url(#bsGold)" stroke="#FFF7CC" stroke-width="1.0"/>
+    <path d="M143.8 182.3 Q132.4 197.5 120.8 199.2 Q125.4 191.1 137.7 176.2 Z" fill="url(#bsGold)" stroke="#FFF7CC" stroke-width="1.0"/>
+    <path d="M133.0 165.5 Q107.7 163.9 94.0 160.0 Q108.5 150.3 133.0 154.5 Z" fill="url(#bsGold)" stroke="#FFF7CC" stroke-width="1.0"/>
+    <path d="M137.7 143.8 Q122.5 132.4 120.8 120.8 Q128.9 125.4 143.8 137.7 Z" fill="url(#bsGold)" stroke="#FFF7CC" stroke-width="1.0"/>
+  </g>
+  <circle cx="160" cy="160" r="10" fill="#FFFFFF"/>
+</svg>

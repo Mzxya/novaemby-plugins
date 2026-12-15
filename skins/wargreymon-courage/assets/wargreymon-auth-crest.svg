@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <radialGradient id="waBg" cx="50%" cy="42%" r="56%">
+      <stop offset="0%" stop-color="#451908"/>
+      <stop offset="62%" stop-color="#1A0905"/>
+      <stop offset="100%" stop-color="#0A0403"/>
+    </radialGradient>
+    <linearGradient id="waGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4B8"/>
+      <stop offset="40%" stop-color="#FFB71B"/>
+      <stop offset="82%" stop-color="#FF5A1F"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </linearGradient>
+    <linearGradient id="waSilver" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#DDE6F0"/>
+      <stop offset="100%" stop-color="#8B9BB0"/>
+    </linearGradient>
+    <linearGradient id="waMane" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5A1F"/>
+      <stop offset="55%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </linearGradient>
+  </defs>
+  <!-- Octagonal Chrome Digizoid Brave Shield Medallion -->
+  <polygon points="62,10 138,10 190,62 190,138 138,190 62,190 10,138 10,62" fill="url(#waBg)" stroke="url(#waGold)" stroke-width="5"/>
+  <polygon points="66,18 134,18 182,66 182,134 134,182 66,182 18,134 18,66" fill="none" stroke="#FF8C1A" stroke-width="1.4" opacity="0.72"/>
+  <!-- Crossed Silver Dramon Killer Claws Behind Helmet -->
+  <path d="M26 150 L54 114 L64 124 L38 160 Z" fill="url(#waSilver)" opacity="0.88"/>
+  <path d="M174 150 L146 114 L136 124 L162 160 Z" fill="url(#waSilver)" opacity="0.88"/>
+  <!-- Canonical Wild Spiky Crimson Hair Mane Flowing Behind Helmet -->
+  <path d="M58 84 L22 92 L46 106 L20 122 L52 124 L34 142 L68 132 Z" fill="url(#waMane)"/>
+  <path d="M142 84 L178 92 L154 106 L180 122 L148 124 L166 142 L132 132 Z" fill="url(#waMane)"/>
+  <!-- Iconic Curved Side Horns with Gold/Dark Bands -->
+  <path d="M62 82 C40 60 32 40 42 24 C52 42 64 54 76 66 Z" fill="url(#waSilver)" stroke="#334155" stroke-width="1.4"/>
+  <path d="M138 82 C160 60 168 40 158 24 C148 42 136 54 124 66 Z" fill="url(#waSilver)" stroke="#334155" stroke-width="1.4"/>
+  <path d="M46 46 L56 40 L59 46 L49 52 Z" fill="#FFB71B"/>
+  <path d="M154 46 L144 40 L141 46 L151 52 Z" fill="#FFB71B"/>
+  <!-- Canonical Metallic Silver-White WarGreymon Dragon Battle Helmet -->
+  <path d="M60 72 L100 44 L140 72 L146 118 L124 146 L100 156 L76 146 L54 118 Z" fill="url(#waSilver)" stroke="#FFFDF5" stroke-width="1.8"/>
+  <!-- Center Silver Nose Horn -->
+  <path d="M100 30 L110 74 L100 96 L90 74 Z" fill="url(#waSilver)" stroke="#475569" stroke-width="1.4"/>
+  <!-- Helmet Cheek Fang Guards & Dark Gunmetal Inner Visor -->
+  <polygon points="62,100 96,112 96,125 66,119" fill="#180A06"/>
+  <polygon points="138,100 104,112 104,125 134,119" fill="#180A06"/>
+  <!-- Fierce Glowing Emerald-Gold Eyes -->
+  <polygon points="68,105 92,113 88,120 70,114" fill="#4ADE80"/>
+  <polygon points="132,105 108,113 112,120 130,114" fill="#4ADE80"/>
+  <circle cx="81" cy="113" r="2.2" fill="#FFFBEB"/>
+  <circle cx="119" cy="113" r="2.2" fill="#FFFBEB"/>
+  <!-- Golden Collar Armor & Chin Plate -->
+  <polygon points="82,136 100,149 118,136 110,156 100,164 90,156" fill="url(#waGold)" stroke="#FFF0B3" stroke-width="1.2"/>
+  <circle cx="100" cy="175" r="5" fill="#FFB71B"/>
+  <line x1="70" y1="175" x2="90" y2="175" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round"/>
+  <line x1="110" y1="175" x2="130" y2="175" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round"/>
+</svg>

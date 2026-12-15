@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 200" width="280" height="200">
+  <defs>
+    <linearGradient id="dmGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3B0"/>
+      <stop offset="50%" stop-color="#FFB71B"/>
+      <stop offset="100%" stop-color="#FF5A1F"/>
+    </linearGradient>
+  </defs>
+  <!-- Triple Curved Dramon Killer Claw Lock Arcs -->
+  <path d="M132 34 A72 72 0 0 1 246 84" fill="none" stroke="url(#dmGold)" stroke-width="3" stroke-linecap="round" opacity="0.88"/>
+  <path d="M144 46 A60 60 0 0 1 236 90" fill="none" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" opacity="0.78"/>
+  <path d="M156 58 A48 48 0 0 1 224 96" fill="none" stroke="#22D3EE" stroke-width="1.6" stroke-linecap="round" opacity="0.78"/>
+  <!-- Target Crosshair Ring -->
+  <circle cx="188" cy="100" r="52" fill="none" stroke="#FFB71B" stroke-width="1.4" stroke-dasharray="7 5" opacity="0.72"/>
+  <circle cx="188" cy="100" r="32" fill="none" stroke="#22D3EE" stroke-width="1.4" opacity="0.8"/>
+  <line x1="188" y1="34" x2="188" y2="62" stroke="#FFB71B" stroke-width="1.5"/>
+  <line x1="188" y1="138" x2="188" y2="166" stroke="#FFB71B" stroke-width="1.5"/>
+  <line x1="122" y1="100" x2="150" y2="100" stroke="#FFB71B" stroke-width="1.5"/>
+  <line x1="226" y1="100" x2="254" y2="100" stroke="#FFB71B" stroke-width="1.5"/>
+  <!-- Mini Crest of Courage Core -->
+  <g>
+    <circle cx="188.0" cy="100.0" r="4.3" fill="url(#dmGold)" stroke="none" stroke-width="0"/>
+    <circle cx="188.0" cy="100.0" r="6.7" fill="none" stroke="url(#dmGold)" stroke-width="2.2"/>
+    <path d="M186.4 92.1 Q186.9 85.5 188.0 82.0 Q190.7 85.7 189.6 92.1 Z" fill="url(#dmGold)" stroke="none" stroke-width="0"/>
+    <path d="M192.7 93.5 Q195.7 89.5 198.7 89.3 Q197.7 91.3 194.5 95.3 Z" fill="url(#dmGold)" stroke="none" stroke-width="0"/>
+    <path d="M195.9 98.4 Q202.5 98.9 206.0 100.0 Q202.3 102.7 195.9 101.6 Z" fill="url(#dmGold)" stroke="none" stroke-width="0"/>
+    <path d="M194.5 104.7 Q198.5 107.7 198.7 110.7 Q196.7 109.7 192.7 106.5 Z" fill="url(#dmGold)" stroke="none" stroke-width="0"/>
+    <path d="M189.6 107.9 Q189.1 114.5 188.0 118.0 Q185.3 114.3 186.4 107.9 Z" fill="url(#dmGold)" stroke="none" stroke-width="0"/>
+    <path d="M183.3 106.5 Q180.3 110.5 177.3 110.7 Q178.3 108.7 181.5 104.7 Z" fill="url(#dmGold)" stroke="none" stroke-width="0"/>
+    <path d="M180.1 101.6 Q173.5 101.1 170.0 100.0 Q173.7 97.3 180.1 98.4 Z" fill="url(#dmGold)" stroke="none" stroke-width="0"/>
+    <path d="M181.5 95.3 Q177.5 92.3 177.3 89.3 Q179.3 90.3 183.3 93.5 Z" fill="url(#dmGold)" stroke="none" stroke-width="0"/>
+  </g>
+  <!-- Tactical Callout Line & Labels -->
+  <polyline points="122,124 98,148 16,148" fill="none" stroke="url(#dmGold)" stroke-width="1.6" opacity="0.86"/>
+  <circle cx="16" cy="148" r="3.5" fill="#FFB71B"/>
+  <text x="26" y="141" font-family="monospace" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#FFE88A">GAIA FORCE LOCK</text>
+  <text x="26" y="162" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="#67E8F9">WARGREYMON // MEGA</text>
+</svg>

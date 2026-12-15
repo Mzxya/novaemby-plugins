@@ -1,0 +1,211 @@
+{
+  "id": "wargreymon-courage",
+  "name": "战斗暴龙兽 · 勇气烈焰 WarGreymon",
+  "version": "1.0.0",
+  "protocol": 3,
+  "minServerVersion": "0.17.90",
+  "author": "NovaEmby",
+  "description": "数码宝贝《战斗暴龙兽 · 勇气烈焰》协议 3 全槽位旗舰动效主题：还原亚古兽究极进化时空隧道与勇气之盾双翼揭幕、全屏电影级左置毛玻璃登录舱 × 右侧御台场双模盖亚能量炮全景与发光日蚀弧光 × 底部通栏流光谐振能量波、无框精抠双态半身立绘 × 盖亚日冕旋涡首页遥测主控台、飘舞盖亚火星焦点轮播、恐龙克星三爪斜向扫光卡片、360° 勇气徽章旋转开关、亚古兽护目镜空态与全站七色时之数码合金媒体规格徽章。支持「盖亚烈焰（暗色）」与「勇气破晓（亮色）」一键切换与个人主题色。",
+  "colorScheme": "dark",
+  "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
+  "dark": {
+    "background": "#090504",
+    "elevated": "#120A07",
+    "surface": "#1A0F0A",
+    "mutedSurface": "#24150E",
+    "raisedSurface": "#311D14",
+    "text": "#FFF8EE",
+    "secondary": "#E6CEB8",
+    "muted": "#A68972",
+    "line": "#442719",
+    "accent": "#FFB71B",
+    "onAccent": "#1B0900",
+    "glow": "#FF5A1F"
+  },
+  "light": {
+    "background": "#FDF8F0",
+    "elevated": "#F7EEE0",
+    "surface": "#FFFFFF",
+    "mutedSurface": "#F4E6D2",
+    "raisedSurface": "#EBD6B9",
+    "text": "#1E1008",
+    "secondary": "#5A3B28",
+    "muted": "#8B6750",
+    "line": "#E5CBA9",
+    "accent": "#E0480C",
+    "onAccent": "#FFFFFF",
+    "glow": "#D98A00"
+  },
+  "layout": {
+    "navigation": "sidebar",
+    "home": "spotlight",
+    "libraries": "shelves",
+    "detail": "cinema",
+    "typography": "system",
+    "width": 1560,
+    "rhythm": 4,
+    "radius": 18
+  },
+  "design": {
+    "homeOrder": ["libraries", "resume", "nextUp", "latest", "stats"],
+    "carousel": 5,
+    "focusSource": "mixed",
+    "heroLayout": "overlay",
+    "heroAlign": "left",
+    "heroPosition": "center",
+    "heroHeight": 380,
+    "heroStyle": "tactical",
+    "heroLogoPriority": true,
+    "heroOverview": true,
+    "heroAdaptiveTone": false,
+    "heroMobilePoster": true,
+    "detailStyle": "tactical",
+    "adminSectionLabel": "神圣计划 · 勇气中枢",
+    "motion": "snow",
+    "search": true,
+    "resumeMeta": true,
+    "libraryTitle": false,
+    "cardsPerRow": {
+      "libraries": 5,
+      "resume": 4,
+      "latest": 7
+    },
+    "cardRatios": {
+      "libraries": "wide",
+      "resume": "wide",
+      "latest": "poster"
+    },
+    "assets": {
+      "preview": "preview.webp",
+      "heroFallback": "wargreymon-gaia-dark-4k.webp",
+      "heroDecoration": "dramon-reticle.svg",
+      "snowflake": "gaia-ember.svg",
+      "sectionIcon": "section-courage-wing.svg",
+      "libraryBadge": "library-brave-shield.svg",
+      "moviesIcon": "icon-movies-courage.svg",
+      "seriesIcon": "icon-series-shield.svg",
+      "episodesIcon": "icon-episodes-digivice.svg",
+      "footerDecoration": "footer-brave-shield.svg",
+      "crestCourage": "crest-courage.svg",
+      "authCrest": "wargreymon-auth-crest.svg",
+      "bootSeal": "boot-warp-seal.svg",
+      "bootShieldLeft": "boot-shield-left.svg",
+      "bootShieldRight": "boot-shield-right.svg",
+      "digicodeRadar": "digicode-courage-radar.svg",
+      "gaiaBurst": "gaia-corona-burst.svg",
+      "dragonGrid": "dragon-scale-grid.svg",
+      "cutoutDark": "wargreymon-cutout-dark.png",
+      "cutoutLight": "wargreymon-cutout-light.png",
+      "authWaves": "auth-energy-waves.svg",
+      "gaiaDark": "wargreymon-gaia-dark-4k.webp",
+      "gaiaLight": "wargreymon-gaia-light-4k.webp",
+      "dawnLight": "wargreymon-dawn-light.jpg",
+      "agumonEmpty": "agumon-empty.jpg",
+      "flankLeft": "flank-claw-left.svg",
+      "flankRight": "flank-claw-right.svg"
+    },
+    "slots": {
+      "bootSplash": {
+        "enabled": true,
+        "durationMs": 1850,
+        "brandCode": "AGUMON ✦ WARP DIGIVOLVE ✦ WARGREYMON",
+        "bootLines": [
+          "010110 // DIGIVICE RESONANCE ... CREST OF COURAGE IGNITED",
+          "AGUMON WARP DIGIVOLVE TO ... WARGREYMON [究极体 · 疫苗种]",
+          "CHROME DIGIZOID ARMOR & DRAMON KILLERS ... SYNC 100%",
+          "GAIA FORCE CORE CHARGED ... BRAVE SHIELD UNLOCKED"
+        ],
+        "beamReveal": true,
+        "emblemAsset": "bootSeal"
+      },
+      "authLayout": {
+        "style": "split",
+        "topHeading": "CREST OF COURAGE // WARGREYMON",
+        "topCoords": "ODAIBA · DIGITAL GATE · 001",
+        "portraitAsset": "gaiaDark",
+        "portraitLightAsset": "gaiaLight",
+        "overlayAsset": "authWaves",
+        "emblemAsset": "crestCourage",
+        "radarAsset": "digicodeRadar",
+        "portraitTitle": "DRAGON WARRIOR",
+        "portraitUnit": "WARGREYMON",
+        "portraitBadge": "MEGA 100%",
+        "portraitCode": "CHROME DIGIZOID // BRAVE SHIELD",
+        "formTitle": "DIGIVICE COURAGE TERMINAL",
+        "formSubtitle": "感应八神太一的勇气徽章 · 接入战斗暴龙兽究极影音中枢",
+        "radarTitle": "GAIA FORCE RADAR",
+        "telemetryItems": [
+          "属性:疫苗种 VACCINE",
+          "等级:究极体 MEGA",
+          "武装:恐龙克星 · 勇气之盾",
+          "必杀:盖亚能量炮 GAIA FORCE"
+        ],
+        "footerDockText": "NOVAEMBY × DIGIMON ADVENTURE // WARGREYMON · CREST OF COURAGE",
+        "showThemeToggle": true
+      },
+      "hudTop": {
+        "enabled": true,
+        "leftLabel": "WARGREYMON // MEGA",
+        "centerText": "CREST OF COURAGE · CHROME DIGIZOID ARMOR · ODAIBA DIGITAL GATE",
+        "rightLabel": "GAIA FORCE 100%"
+      },
+      "sidebarHeader": {
+        "enabled": true,
+        "emblemAsset": "crestCourage",
+        "title": "战斗暴龙兽",
+        "subtitle": "勇气烈焰 · 究极体",
+        "statusBadge": "MEGA",
+        "showThemeToggle": true
+      },
+      "sidebarFooter": {
+        "enabled": true,
+        "label": "GAIA FORCE 蓄能",
+        "value": "100% MAX",
+        "progress": 100,
+        "code": "勇气之盾 ✦ 恐龙克星"
+      },
+      "homeDeck": {
+        "enabled": true,
+        "replaceSpotlight": false,
+        "darkAsset": "cutoutDark",
+        "lightAsset": "cutoutLight",
+        "emblemAsset": "crestCourage",
+        "radarAsset": "digicodeRadar",
+        "kicker": "DIGIMON ADVENTURE // CREST OF COURAGE",
+        "title": "战斗暴龙兽 · 勇气烈焰",
+        "subtitle": "超合金时之数码合金全功率觉醒，实时洞察核心算力、内存熔炉、直链串流与数码典藏库，支持盖亚烈焰夜战与勇气破晓白昼双模切换。",
+        "unitCode": "MEGA · VACCINE",
+        "statusBadge": "GAIA FORCE",
+        "badges": ["CREST OF COURAGE", "BRAVE SHIELD", "DRAMON KILLERS", "GAIA FORCE"],
+        "showTelemetry": true
+      },
+      "dashboardHero": {
+        "enabled": true,
+        "darkAsset": "gaiaDark",
+        "lightAsset": "dawnLight",
+        "kicker": "DIGIVICE // COURAGE COMMAND",
+        "title": "神圣计划 · 勇气战甲控制台",
+        "subtitle": "以勇气徽章与盖亚能量全景守护媒体核心算力、实时内存示波器、直链并发串流与在线设备矩阵。",
+        "badges": ["CHROME DIGIZOID", "GAIA FORCE", "DUAL REALM", "MEGA LV"],
+        "compactOnMobile": true
+      },
+      "statsDeck": {
+        "style": "tactical",
+        "headerCode": "DIGIVICE VAULT // COURAGE ARCHIVE",
+        "tags": ["STAGE:MEGA", "CREST:COURAGE", "VACCINE"]
+      },
+      "emptyState": {
+        "asset": "agumonEmpty",
+        "title": "亚古兽正在等待勇气徽章的信号",
+        "caption": "微风拂过法易路岛的云端山丘，当前区域暂未收录可展示的媒体藏品。"
+      },
+      "viewportFlanks": {
+        "enabled": true,
+        "leftAsset": "flankLeft",
+        "rightAsset": "flankRight",
+        "opacity": 0.78
+      }
+    }
+  }
+}
