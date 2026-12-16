@@ -1,0 +1,215 @@
+{
+  "id": "sakuragi-slam",
+  "name": "樱木花道 · 湘北10号 Sakuragi",
+  "version": "1.0.0",
+  "protocol": 3,
+  "minServerVersion": "0.17.90",
+  "author": "NovaEmby",
+  "description": "《灌篮高手》湘北篮球队10号「球头樱木花道」协议 3 全槽位旗舰动效主题：还原湘北球馆聚光灯双扉与完整炽燃篮球24秒绝杀光束揭幕、全屏电影级左置毛玻璃登录舱 × 右侧山王终极绝杀仰拍投篮（暗夜聚光灯 × 井上原画白纸泼墨双生对映）+ 像素级实时球衣发光与余烬遮罩 + 通栏无缝热血速度线流光波、无框零绿边双态精抠球头樱木（陵南战白绷带红10暴扣 / 山王战白10左手只是辅助）× 七层湘北决胜反应炉主控台、湘北球馆吊旗与篮板光学锁靶焦点轮播、360° 篮球旋转开关、湘北黄昏体育馆空态与全站灌篮七色媒体规格徽章。",
+  "colorScheme": "dark",
+  "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
+  "dark": {
+    "background": "#0B0607",
+    "elevated": "#130A0C",
+    "surface": "#1B0F11",
+    "mutedSurface": "#261518",
+    "raisedSurface": "#331C20",
+    "text": "#FFF9F2",
+    "secondary": "#E8D4C8",
+    "muted": "#A68D84",
+    "line": "#462429",
+    "accent": "#FF3B44",
+    "onAccent": "#FFF9F2",
+    "glow": "#FFB82E"
+  },
+  "light": {
+    "background": "#FCF9F4",
+    "elevated": "#F5EFE4",
+    "surface": "#FFFFFF",
+    "mutedSurface": "#F2E7D8",
+    "raisedSurface": "#E9D9C4",
+    "text": "#1C1011",
+    "secondary": "#593E3C",
+    "muted": "#876A66",
+    "line": "#E4CBB8",
+    "accent": "#DC2626",
+    "onAccent": "#FFFFFF",
+    "glow": "#0284C7"
+  },
+  "layout": {
+    "navigation": "sidebar",
+    "home": "spotlight",
+    "libraries": "shelves",
+    "detail": "cinema",
+    "typography": "system",
+    "width": 1560,
+    "rhythm": 4,
+    "radius": 20
+  },
+  "design": {
+    "homeOrder": ["libraries", "resume", "nextUp", "latest", "stats"],
+    "carousel": 5,
+    "focusSource": "mixed",
+    "heroLayout": "overlay",
+    "heroAlign": "left",
+    "heroPosition": "top",
+    "heroHeight": 380,
+    "heroStyle": "tactical",
+    "heroLogoPriority": true,
+    "heroOverview": true,
+    "heroAdaptiveTone": false,
+    "heroMobilePoster": true,
+    "detailStyle": "tactical",
+    "adminSectionLabel": "湘北篮球队 · 安西战术板",
+    "motion": "snow",
+    "search": true,
+    "resumeMeta": true,
+    "libraryTitle": false,
+    "cardsPerRow": {
+      "libraries": 5,
+      "resume": 4,
+      "latest": 7
+    },
+    "cardRatios": {
+      "libraries": "wide",
+      "resume": "wide",
+      "latest": "poster"
+    },
+    "assets": {
+      "preview": "preview.webp",
+      "heroFallback": "sakuragi-login-dark.jpg",
+      "decoration": "spotlight-shohoku-garland.svg",
+      "heroDecoration": "rebound-reticle.svg",
+      "snowflake": "slam-spark-mote.svg",
+      "sectionIcon": "section-basketball-flame.svg",
+      "libraryBadge": "library-shohoku-seal.svg",
+      "moviesIcon": "icon-movies-basketball.svg",
+      "seriesIcon": "icon-series-jersey10.svg",
+      "episodesIcon": "icon-episodes-hoop.svg",
+      "footerDecoration": "footer-shohoku-wings.svg",
+      "crestShohoku": "crest-shohoku-10.svg",
+      "authCrest": "sakuragi-auth-crest.svg",
+      "switchBall": "switch-basketball-knob.svg",
+      "bootSeal": "boot-sakuragi-seal.svg",
+      "bootCourtLeft": "boot-court-left.svg",
+      "bootCourtRight": "boot-court-right.svg",
+      "courtRadar": "court-tactical-radar.svg",
+      "slamBurst": "slam-impact-burst.svg",
+      "parquetGrid": "court-parquet-grid.svg",
+      "authWaves": "auth-slam-waves.svg",
+      "cutoutDark": "sakuragi-cutout-dark.png",
+      "cutoutLight": "sakuragi-cutout-light.png",
+      "loginDark": "sakuragi-login-dark.jpg",
+      "loginLight": "sakuragi-login-light.jpg",
+      "dawnBanner": "sakuragi-dawn-banner.jpg",
+      "emptyGym": "sakuragi-empty-gym.jpg",
+      "arcMaskDark": "arc-mask-login-dark.png",
+      "arcMaskLight": "arc-mask-login-light.png",
+      "flankLeft": "flank-shohoku-left.svg",
+      "flankRight": "flank-shohoku-right.svg"
+    },
+    "slots": {
+      "bootSplash": {
+        "enabled": true,
+        "durationMs": 1850,
+        "brandCode": "SHOHOKU #10 ★ HANAMICHI SAKURAGI ★ 天才",
+        "bootLines": [
+          "KANAGAWA INTER-HIGH // SHOHOKU HIGH #10 CHECKING IN",
+          "REBOUND KING PROTOCOL ... 20,000 JUMP SHOTS CALIBRATED",
+          "LEFT HAND IS JUST FOR SUPPORT [左手只是辅助 · 绝杀锁定]",
+          "MY GLORY MOMENT IS RIGHT NOW [而我呢……就是现在了！]"
+        ],
+        "beamReveal": true,
+        "emblemAsset": "bootSeal"
+      },
+      "authLayout": {
+        "style": "split",
+        "topHeading": "SHOHOKU HIGH // #10 SAKURAGI",
+        "topCoords": "KANAGAWA · KAMAKURA · INTER-HIGH",
+        "portraitAsset": "loginDark",
+        "portraitLightAsset": "loginLight",
+        "overlayAsset": "authWaves",
+        "emblemAsset": "crestShohoku",
+        "radarAsset": "courtRadar",
+        "portraitTitle": "REBOUND KING",
+        "portraitUnit": "SAKURAGI · 樱木花道",
+        "portraitBadge": "SHOHOKU #10",
+        "portraitCode": "POWER FORWARD // GENIUS OF SHOHOKU",
+        "formTitle": "SHOHOKU COURT ARCHIVE TERMINAL",
+        "formSubtitle": "感应湘北10号红色战魂 · 踏入灌篮高手热血影音中枢",
+        "radarTitle": "24s SHOT CLOCK RADAR",
+        "telemetryItems": [
+          "球队:湘北高中 SHOHOKU",
+          "号码:#10 大前锋 PF",
+          "称号:篮板王 · 篮坛天才",
+          "绝技:左手只是辅助 · 单手劈扣"
+        ],
+        "footerDockText": "NOVAEMBY × SLAM DUNK // HANAMICHI SAKURAGI · SHOHOKU #10",
+        "showThemeToggle": true
+      },
+      "hudTop": {
+        "enabled": true,
+        "leftLabel": "SHOHOKU #10 // SAKURAGI",
+        "centerText": "KANAGAWA INTER-HIGH · 左手只是辅助 · REBOUND KING & GENIUS POWER FORWARD",
+        "rightLabel": "SCORE 79:78 · 24s"
+      },
+      "sidebarHeader": {
+        "enabled": true,
+        "emblemAsset": "crestShohoku",
+        "title": "樱木花道",
+        "subtitle": "湘北10号 · 篮板王天才",
+        "statusBadge": "#10",
+        "showThemeToggle": true
+      },
+      "sidebarFooter": {
+        "enabled": true,
+        "label": "两万球特训进度",
+        "value": "20,000 MAX",
+        "progress": 100,
+        "code": "左手只是辅助 ★ 称霸全国"
+      },
+      "homeDeck": {
+        "enabled": true,
+        "replaceSpotlight": false,
+        "darkAsset": "cutoutDark",
+        "lightAsset": "cutoutLight",
+        "emblemAsset": "crestShohoku",
+        "radarAsset": "courtRadar",
+        "kicker": "SLAM DUNK // SHOHOKU HIGH POWER FORWARD",
+        "title": "樱木花道 · 湘北10号",
+        "subtitle": "「控制篮板球的人就能控制比赛！」实时掌控核心算力、内存计分板、高速直链串流与湘北影音典藏，一键切换「山王绝杀聚光夜」与「井上原画水墨」双模舞台。",
+        "unitCode": "PF · #10",
+        "statusBadge": "GENIUS",
+        "badges": ["篮板王 REBOUND", "左手只是辅助", "两万球特训", "称霸全国"],
+        "showTelemetry": true
+      },
+      "dashboardHero": {
+        "enabled": true,
+        "darkAsset": "loginDark",
+        "lightAsset": "dawnBanner",
+        "kicker": "SHOHOKU GYM // ANZAI TACTICAL BOARD",
+        "title": "湘北篮球队 · 决胜赛场控制台",
+        "subtitle": "在全国大赛聚光灯与湘南晨光球馆之间，全景监测核心算力负载、赤红内存示波器、并发串流与在线观影阵容。",
+        "badges": ["SHOHOKU #10", "REBOUND KING", "DUAL COURT", "INTER-HIGH"],
+        "compactOnMobile": true
+      },
+      "statsDeck": {
+        "style": "tactical",
+        "headerCode": "SHOHOKU ARCHIVE // INTER-HIGH SCOREBOARD",
+        "tags": ["TEAM:SHOHOKU", "NO:10", "POS:PF"]
+      },
+      "emptyState": {
+        "asset": "emptyGym",
+        "title": "湘北体育馆暂时空无一人",
+        "caption": "斜阳洒在湘北篮球队的木地板与红色10号球衣上，樱木正在加练两万球，当前区域暂未收录可展示的媒体藏品。"
+      },
+      "viewportFlanks": {
+        "enabled": true,
+        "leftAsset": "flankLeft",
+        "rightAsset": "flankRight",
+        "opacity": 0.80
+      }
+    }
+  }
+}

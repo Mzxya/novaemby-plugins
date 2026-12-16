@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 96" width="760" height="96">
+  <defs>
+    <linearGradient id="ftL" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#FF3B44" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#FF3B44" stop-opacity="0.82"/>
+      <stop offset="85%" stop-color="#FFB82E" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#FFF7D6"/>
+    </linearGradient>
+    <linearGradient id="ftR" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#FF3B44" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#FF3B44" stop-opacity="0.82"/>
+      <stop offset="85%" stop-color="#FFB82E" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#FFF7D6"/>
+    </linearGradient>
+    <radialGradient id="ftBall" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFD080"/>
+      <stop offset="45%" stop-color="#FF6B1A"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </radialGradient>
+    <clipPath id="ftClip"><circle cx="380" cy="44" r="24"/></clipPath>
+  </defs>
+  <!-- Symmetrical Shohoku Flame Speed Wings -->
+  <line x1="20" y1="44" x2="320" y2="44" stroke="url(#ftL)" stroke-width="2.2"/>
+  <line x1="740" y1="44" x2="440" y2="44" stroke="url(#ftR)" stroke-width="2.2"/>
+  <path d="M 140,44 L 220,26 L 296,34 L 326,22 L 312,44 L 326,66 L 296,54 L 220,62 Z" fill="url(#ftL)" fill-opacity="0.22" stroke="url(#ftL)" stroke-width="1.5"/>
+  <path d="M 620,44 L 540,26 L 464,34 L 434,22 L 448,44 L 434,66 L 464,54 L 540,62 Z" fill="url(#ftR)" fill-opacity="0.22" stroke="url(#ftR)" stroke-width="1.5"/>
+  <!-- Court Arc Accents -->
+  <path d="M 248,32 Q 280,44 248,56" fill="none" stroke="#FFD166" stroke-width="1.5" stroke-opacity="0.8"/>
+  <path d="M 512,32 Q 480,44 512,56" fill="none" stroke="#FFD166" stroke-width="1.5" stroke-opacity="0.8"/>
+  <!-- Center Shohoku #10 Basketball Crest -->
+  <polygon points="322,44 352,24 380,10 408,24 438,44 408,64 380,78 352,64" fill="#180A0C" stroke="#FFB82E" stroke-width="2"/>
+  <circle cx="380.0" cy="44.0" r="24.0" fill="url(#ftBall)" stroke="#230A0B" stroke-width="1.47"/>
+  <g clip-path="url(#ftClip)">
+  <line x1="356.0" y1="44.0" x2="404.0" y2="44.0" stroke="#230A0B" stroke-width="1.63" stroke-opacity="0.86"/>
+  <line x1="380.0" y1="20.0" x2="380.0" y2="68.0" stroke="#230A0B" stroke-width="1.63" stroke-opacity="0.86"/>
+  <path d="M 365.1,20.0 Q 376.6,44.0 365.1,68.0" fill="none" stroke="#230A0B" stroke-width="1.63" stroke-opacity="0.86"/>
+  <path d="M 394.9,20.0 Q 383.4,44.0 394.9,68.0" fill="none" stroke="#230A0B" stroke-width="1.63" stroke-opacity="0.86"/>
+  <ellipse cx="373.3" cy="36.8" rx="10.1" ry="6.2" transform="rotate(-28 373.3 36.8)" fill="#FFF4D6" fill-opacity="0.28"/>
+  </g>
+  <circle cx="380.0" cy="44.0" r="24.0" fill="none" stroke="#FFD166" stroke-width="1.20" stroke-opacity="0.85"/>
+  <circle cx="380.0" cy="44.0" r="11.0" fill="#18080A" fill-opacity="0.88" stroke="#FFD166" stroke-width="1.40"/>
+  <text x="380.0" y="49.0" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="14.9" font-weight="900" letter-spacing="-1" fill="#FFF7E6">10</text>
+  <path d="M 118.0,36.5 Q 119.80,42.20 125.5,44.0 Q 119.80,45.80 118.0,51.5 Q 116.20,45.80 110.5,44.0 Q 116.20,42.20 118.0,36.5 Z" fill="#FF6B6B" opacity="0.92"/>
+  <path d="M 206.0,35.0 Q 208.16,41.84 215.0,44.0 Q 208.16,46.16 206.0,53.0 Q 203.84,46.16 197.0,44.0 Q 203.84,41.84 206.0,35.0 Z" fill="#FFD166" opacity="0.95"/>
+  <path d="M 554.0,35.0 Q 556.16,41.84 563.0,44.0 Q 556.16,46.16 554.0,53.0 Q 551.84,46.16 545.0,44.0 Q 551.84,41.84 554.0,35.0 Z" fill="#FFD166" opacity="0.95"/>
+  <path d="M 642.0,36.5 Q 643.80,42.20 649.5,44.0 Q 643.80,45.80 642.0,51.5 Q 640.20,45.80 634.5,44.0 Q 640.20,42.20 642.0,36.5 Z" fill="#FF6B6B" opacity="0.92"/>
+  <text x="380" y="92" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" letter-spacing="3.2" fill="#FFE8B6" fill-opacity="0.78">SHOHOKU HIGH BASKETBALL CLUB · #10 HANAMICHI SAKURAGI</text>
+</svg>

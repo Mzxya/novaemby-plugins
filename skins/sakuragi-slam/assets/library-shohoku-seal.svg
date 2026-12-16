@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="lsBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E6242E"/>
+      <stop offset="100%" stop-color="#7F0F16"/>
+    </linearGradient>
+    <linearGradient id="lsGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5D6"/>
+      <stop offset="100%" stop-color="#FFB82E"/>
+    </linearGradient>
+  </defs>
+  <polygon points="32,4 58,18 54,48 32,60 10,48 6,18" fill="url(#lsBg)" stroke="url(#lsGold)" stroke-width="2.6" stroke-linejoin="round"/>
+  <polygon points="32,10 52,21 49,44 32,54 15,44 12,21" fill="none" stroke="#FFF7E6" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="32" y="39" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="22" font-weight="900" fill="#FFF7E6">10</text>
+  <text x="32" y="50" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="6.8" font-weight="800" letter-spacing="1" fill="#FFD166">SHOHOKU</text>
+</svg>

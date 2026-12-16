@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260">
+  <defs>
+    <linearGradient id="rrRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD166"/>
+      <stop offset="50%" stop-color="#FF3B44"/>
+      <stop offset="100%" stop-color="#FF6B1A"/>
+    </linearGradient>
+    <radialGradient id="rrBall" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFD080"/>
+      <stop offset="45%" stop-color="#FF6B1A"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </radialGradient>
+    <clipPath id="rrClip"><circle cx="130" cy="108" r="24"/></clipPath>
+  </defs>
+  <!-- Tactical Corner Brackets -->
+  <path d="M 28,54 L 28,28 L 54,28 M 206,28 L 232,28 L 232,54 M 28,206 L 28,232 L 54,232 M 206,232 L 232,232 L 232,206" fill="none" stroke="#FFB82E" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Glass Backboard & Shooter's Square -->
+  <rect x="52" y="48" width="156" height="106" rx="10" fill="#180A0C" fill-opacity="0.46" stroke="url(#rrRed)" stroke-width="2.4"/>
+  <rect x="96" y="88" width="68" height="52" rx="4" fill="none" stroke="#FF3B44" stroke-width="2.4" stroke-opacity="0.92"/>
+  <!-- Basketball Approaching Rim -->
+  <circle cx="130.0" cy="108.0" r="24.0" fill="url(#rrBall)" stroke="#230A0B" stroke-width="1.47"/>
+  <g clip-path="url(#rrClip)">
+  <line x1="106.0" y1="108.0" x2="154.0" y2="108.0" stroke="#230A0B" stroke-width="1.63" stroke-opacity="0.86"/>
+  <line x1="130.0" y1="84.0" x2="130.0" y2="132.0" stroke="#230A0B" stroke-width="1.63" stroke-opacity="0.86"/>
+  <path d="M 115.1,84.0 Q 126.6,108.0 115.1,132.0" fill="none" stroke="#230A0B" stroke-width="1.63" stroke-opacity="0.86"/>
+  <path d="M 144.9,84.0 Q 133.4,108.0 144.9,132.0" fill="none" stroke="#230A0B" stroke-width="1.63" stroke-opacity="0.86"/>
+  <ellipse cx="123.3" cy="100.8" rx="10.1" ry="6.2" transform="rotate(-28 123.3 100.8)" fill="#FFF4D6" fill-opacity="0.28"/>
+  </g>
+  <circle cx="130.0" cy="108.0" r="24.0" fill="none" stroke="#FFD166" stroke-width="1.20" stroke-opacity="0.85"/>
+  <!-- Steel Rim & Mesh Net -->
+  <ellipse cx="130" cy="144" rx="34" ry="7" fill="none" stroke="#FF5A1F" stroke-width="4.2"/>
+  <path d="M 100,147 L 108,186 M 114,149 L 118,188 M 130,150 L 130,189 M 146,149 L 142,188 M 160,147 L 152,186" fill="none" stroke="#FFF7ED" stroke-width="1.8" stroke-opacity="0.88" stroke-linecap="round"/>
+  <path d="M 102,155 L 122,172 L 108,186 M 120,152 L 144,172 L 130,189 M 158,155 L 138,172 L 152,186 M 140,152 L 116,172 L 130,189" fill="none" stroke="#FFD166" stroke-width="1.2" stroke-opacity="0.68"/>
+  <text x="130" y="216" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="800" letter-spacing="2.2" fill="#FFF3C4">REBOUND KING // #10</text>
+</svg>

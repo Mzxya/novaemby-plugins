@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <radialGradient id="bsGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF4D36" stop-opacity="0.62"/>
+      <stop offset="68%" stop-color="#FFB82E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#E6242E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bsBall" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FFE29E"/>
+      <stop offset="22%" stop-color="#FF8C2A"/>
+      <stop offset="56%" stop-color="#E64B17"/>
+      <stop offset="84%" stop-color="#B01F18"/>
+      <stop offset="100%" stop-color="#5C0B0E"/>
+    </radialGradient>
+    <radialGradient id="bsSpec" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF9E6" stop-opacity="0.46"/>
+      <stop offset="60%" stop-color="#FFD480" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FF8C2A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bsRim" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFE8A8"/>
+      <stop offset="48%" stop-color="#FF7A1F"/>
+      <stop offset="100%" stop-color="#C81E24"/>
+    </linearGradient>
+    <clipPath id="bsClip"><circle cx="120" cy="120" r="90"/></clipPath>
+  </defs>
+  <circle cx="120" cy="120" r="118" fill="url(#bsGlow)"/>
+  <line x1="120.0" y1="18.0" x2="120.0" y2="6.0" stroke="#FFD166" stroke-width="2.6" stroke-linecap="round"/><line x1="147.4" y1="17.6" x2="149.5" y2="9.9" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="173.0" y1="28.2" x2="177.0" y2="21.3" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="195.0" y1="45.0" x2="200.6" y2="39.4" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="211.8" y1="67.0" x2="218.7" y2="63.0" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="222.4" y1="92.6" x2="230.1" y2="90.5" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="222.0" y1="120.0" x2="234.0" y2="120.0" stroke="#FFD166" stroke-width="2.6" stroke-linecap="round"/><line x1="222.4" y1="147.4" x2="230.1" y2="149.5" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="211.8" y1="173.0" x2="218.7" y2="177.0" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="195.0" y1="195.0" x2="200.6" y2="200.6" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="173.0" y1="211.8" x2="177.0" y2="218.7" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="147.4" y1="222.4" x2="149.5" y2="230.1" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="120.0" y1="222.0" x2="120.0" y2="234.0" stroke="#FFD166" stroke-width="2.6" stroke-linecap="round"/><line x1="92.6" y1="222.4" x2="90.5" y2="230.1" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="67.0" y1="211.8" x2="63.0" y2="218.7" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="45.0" y1="195.0" x2="39.4" y2="200.6" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="28.2" y1="173.0" x2="21.3" y2="177.0" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="17.6" y1="147.4" x2="9.9" y2="149.5" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="18.0" y1="120.0" x2="6.0" y2="120.0" stroke="#FFD166" stroke-width="2.6" stroke-linecap="round"/><line x1="17.6" y1="92.6" x2="9.9" y2="90.5" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="28.2" y1="67.0" x2="21.3" y2="63.0" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="45.0" y1="45.0" x2="39.4" y2="39.4" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="67.0" y1="28.2" x2="63.0" y2="21.3" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/><line x1="92.6" y1="17.6" x2="90.5" y2="9.9" stroke="#FF4D54" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Full 3D Classic Slam Dunk Basketball -->
+  <circle cx="120" cy="120" r="92" fill="url(#bsBall)" stroke="url(#bsRim)" stroke-width="3.2"/>
+  <g clip-path="url(#bsClip)">
+    <!-- Soft spherical inner shadow & bounce light -->
+    <circle cx="92" cy="84" r="54" fill="url(#bsSpec)"/>
+    <!-- Subtle warm highlight bevel alongside dark rubber seams -->
+    <line x1="122" y1="24" x2="122" y2="216" stroke="#FFC978" stroke-width="1.4" stroke-opacity="0.34"/>
+    <path d="M 24,122 Q 120,114 216,122" fill="none" stroke="#FFC978" stroke-width="1.4" stroke-opacity="0.30"/>
+    <path d="M 60,40 Q 112,120 60,200" fill="none" stroke="#FFC978" stroke-width="1.4" stroke-opacity="0.28"/>
+    <path d="M 184,40 Q 132,120 184,200" fill="none" stroke="#FFC978" stroke-width="1.4" stroke-opacity="0.24"/>
+    <!-- Authentic Dark Pebbled-Rubber Basketball Seams -->
+    <line x1="120" y1="24" x2="120" y2="216" stroke="#1E090A" stroke-width="4.6" stroke-linecap="round"/>
+    <path d="M 24,120 Q 120,112 216,120" fill="none" stroke="#1E090A" stroke-width="4.6" stroke-linecap="round"/>
+    <path d="M 58,40 Q 110,120 58,200" fill="none" stroke="#1E090A" stroke-width="4.6" stroke-linecap="round"/>
+    <path d="M 182,40 Q 130,120 182,200" fill="none" stroke="#1E090A" stroke-width="4.6" stroke-linecap="round"/>
+    <!-- Top-left specular curved sheen & bottom-right crimson rim reflection -->
+    <path d="M 52,78 A 82,82 0 0 1 114,38" fill="none" stroke="#FFF6DB" stroke-width="3.2" stroke-linecap="round" stroke-opacity="0.52"/>
+    <path d="M 152,196 A 84,84 0 0 0 198,144" fill="none" stroke="#FF6B4A" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.42"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="ijRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF3B44"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </linearGradient>
+  </defs>
+  <!-- Iconic Shohoku #10 Sleeveless Basketball Jersey -->
+  <path d="M 14,6 L 19,6 C 20,12 28,12 29,6 L 34,6 L 38,16 C 35,19 35,23 37,26 L 37,42 L 11,42 L 11,26 C 13,23 13,19 10,16 Z"
+        fill="url(#ijRed)" stroke="#FFD166" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M 18,6 C 20,13 28,13 30,6" fill="none" stroke="#180A0C" stroke-width="2.4"/>
+  <path d="M 18,6 C 20,11 28,11 30,6" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="24" y="33" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="16" font-weight="900" fill="#FFF7E6">10</text>
+</svg>

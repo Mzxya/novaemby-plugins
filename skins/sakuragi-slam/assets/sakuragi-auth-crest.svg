@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <radialGradient id="acGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF3B44" stop-opacity="0.62"/>
+      <stop offset="55%" stop-color="#FF7A1A" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#E6242E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="acShield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E6242E"/>
+      <stop offset="55%" stop-color="#9B111E"/>
+      <stop offset="100%" stop-color="#22090C"/>
+    </linearGradient>
+    <linearGradient id="acGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5D6"/>
+      <stop offset="50%" stop-color="#FFB82E"/>
+      <stop offset="100%" stop-color="#D9480F"/>
+    </linearGradient>
+    <radialGradient id="acBall" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFC266"/>
+      <stop offset="45%" stop-color="#F95D1F"/>
+      <stop offset="100%" stop-color="#A81820"/>
+    </radialGradient>
+    <clipPath id="acClip"><circle cx="80" cy="74" r="34"/></clipPath>
+  </defs>
+  <circle cx="80" cy="80" r="76" fill="url(#acGlow)"/>
+  <!-- Sakuragi Flame Crown Spikes -->
+  <path d="M 38,52 L 50,18 L 65,38 L 80,10 L 95,38 L 110,18 L 122,52 Z" fill="#FF2E38" stroke="#FFD166" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Shohoku Crest Shield -->
+  <path d="M 30,42 L 80,28 L 130,42 L 126,98 C 124,122 104,138 80,148 C 56,138 36,122 34,98 Z" fill="url(#acShield)" stroke="url(#acGold)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 38,48 L 80,36 L 122,48 L 119,95 C 117,115 100,129 80,138 C 60,129 43,115 41,95 Z" fill="none" stroke="#FFF3D6" stroke-width="1.2" stroke-opacity="0.52"/>
+  <!-- Diagonal Shohoku Jersey Trim -->
+  <polygon points="36,104 124,104 121,113 39,113" fill="#180A0C" fill-opacity="0.88"/>
+  <line x1="40" y1="104" x2="120" y2="104" stroke="#FFF7E6" stroke-width="1.4"/>
+  <line x1="42" y1="113" x2="118" y2="113" stroke="#FFD166" stroke-width="1.4"/>
+  <!-- Center Basketball + #10 -->
+  <circle cx="80.0" cy="74.0" r="34.0" fill="url(#acBall)" stroke="#230A0B" stroke-width="2.08"/>
+  <g clip-path="url(#acClip)">
+  <line x1="46.0" y1="74.0" x2="114.0" y2="74.0" stroke="#230A0B" stroke-width="2.31" stroke-opacity="0.86"/>
+  <line x1="80.0" y1="40.0" x2="80.0" y2="108.0" stroke="#230A0B" stroke-width="2.31" stroke-opacity="0.86"/>
+  <path d="M 58.9,40.0 Q 75.2,74.0 58.9,108.0" fill="none" stroke="#230A0B" stroke-width="2.31" stroke-opacity="0.86"/>
+  <path d="M 101.1,40.0 Q 84.8,74.0 101.1,108.0" fill="none" stroke="#230A0B" stroke-width="2.31" stroke-opacity="0.86"/>
+  <ellipse cx="70.5" cy="63.8" rx="14.3" ry="8.8" transform="rotate(-28 70.5 63.8)" fill="#FFF4D6" fill-opacity="0.28"/>
+  </g>
+  <circle cx="80.0" cy="74.0" r="34.0" fill="none" stroke="#FFD166" stroke-width="1.53" stroke-opacity="0.85"/>
+  <circle cx="80.0" cy="74.0" r="15.6" fill="#18080A" fill-opacity="0.88" stroke="#FFD166" stroke-width="1.70"/>
+  <text x="80.0" y="81.1" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="21.1" font-weight="900" letter-spacing="-1" fill="#FFF7E6">10</text>
+  <text x="80" y="131" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="800" letter-spacing="2.2" fill="#FFF3C4">SHOHOKU</text>
+  <path d="M 22.0,57.5 Q 23.56,62.44 28.5,64.0 Q 23.56,65.56 22.0,70.5 Q 20.44,65.56 15.5,64.0 Q 20.44,62.44 22.0,57.5 Z" fill="#FFD166" opacity="0.90"/>
+  <path d="M 138.0,57.5 Q 139.56,62.44 144.5,64.0 Q 139.56,65.56 138.0,70.5 Q 136.44,65.56 131.5,64.0 Q 136.44,62.44 138.0,57.5 Z" fill="#FFD166" opacity="0.90"/>
+</svg>
