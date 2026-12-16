@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="lssFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e11d2e"/>
+      <stop offset="65%" stop-color="#991b1b"/>
+      <stop offset="100%" stop-color="#111a33"/>
+    </linearGradient>
+    <linearGradient id="lssRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#ffc038"/>
+      <stop offset="100%" stop-color="#fff3c4"/>
+    </linearGradient>
+  </defs>
+  <path d="M24 3 L42 10 L40 29 C38 38 31 43 24 46 C17 43 10 38 8 29 L6 10 Z" fill="url(#lssFill)" stroke="url(#lssRim)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="24" y="30" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="900" fill="#ffffff">10</text>
+</svg>

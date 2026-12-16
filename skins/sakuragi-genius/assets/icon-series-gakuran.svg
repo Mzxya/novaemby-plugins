@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="isgCoat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="60%" stop-color="#0b1124"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="isgJersey" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff3342"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+  </defs>
+  <!-- Inner Red #10 Jersey -->
+  <path d="M15 9 L33 9 L35 42 L13 42 Z" fill="url(#isgJersey)" stroke="#fff3c4" stroke-width="1.2"/>
+  <!-- Left & Right Draped Black Gakuran Shoulder Flaps -->
+  <path d="M17 7 L7 14 L5 36 L14 38 L16 18 Z" fill="url(#isgCoat)" stroke="#38bdf8" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M31 7 L41 14 L43 36 L34 38 L32 18 Z" fill="url(#isgCoat)" stroke="#38bdf8" stroke-width="1.3" stroke-linejoin="round"/>
+  <!-- Brass Gakuran Buttons -->
+  <circle cx="13" cy="18" r="1.5" fill="#ffc038"/>
+  <circle cx="12" cy="24" r="1.5" fill="#ffc038"/>
+  <circle cx="35" cy="18" r="1.5" fill="#ffc038"/>
+  <circle cx="36" cy="24" r="1.5" fill="#ffc038"/>
+  <text x="24" y="31" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="900" fill="#ffffff">10</text>
+</svg>

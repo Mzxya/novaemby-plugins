@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <radialGradient id="sbkBall" cx="34%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffd166"/>
+      <stop offset="38%" stop-color="#ff6b1a"/>
+      <stop offset="82%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#6b0f18"/>
+    </radialGradient>
+    <clipPath id="sbkClip"><circle cx="24" cy="24" r="21"/></clipPath>
+  </defs>
+  <circle cx="24" cy="24" r="21" fill="url(#sbkBall)" stroke="#fff3c4" stroke-width="1.6"/>
+  <g clip-path="url(#sbkClip)" fill="none" stroke="#18080c" stroke-width="2.4">
+    <line x1="24" y1="2" x2="24" y2="46"/>
+    <line x1="2" y1="24" x2="46" y2="24"/>
+    <path d="M11 6 C19 16 19 32 11 42"/>
+    <path d="M37 6 C29 16 29 32 37 42"/>
+  </g>
+  <ellipse cx="17" cy="15" rx="6" ry="3.5" transform="rotate(-28 17 15)" fill="#ffffff" fill-opacity="0.35"/>
+</svg>

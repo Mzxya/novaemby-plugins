@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1080" width="960" height="1080" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="bdBeamRed" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff3342" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#ffc038" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="bdBeamBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.65"/>
+      <stop offset="55%" stop-color="#2563eb" stop-opacity="0.40"/>
+      <stop offset="100%" stop-color="#ff3342" stop-opacity="0.65"/>
+    </linearGradient>
+    <radialGradient id="bdStar" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#ffc038"/>
+      <stop offset="100%" stop-color="#ff3342" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g>
+    <line x1="0" y1="40" x2="960" y2="40" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="84" x2="960" y2="84" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="128" x2="960" y2="128" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="172" x2="960" y2="172" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="216" x2="960" y2="216" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="260" x2="960" y2="260" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="304" x2="960" y2="304" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="348" x2="960" y2="348" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="392" x2="960" y2="392" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="436" x2="960" y2="436" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="480" x2="960" y2="480" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="524" x2="960" y2="524" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="568" x2="960" y2="568" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="612" x2="960" y2="612" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="656" x2="960" y2="656" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="700" x2="960" y2="700" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="744" x2="960" y2="744" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="788" x2="960" y2="788" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="832" x2="960" y2="832" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="876" x2="960" y2="876" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="920" x2="960" y2="920" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="964" x2="960" y2="964" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="1008" x2="960" y2="1008" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="1052" x2="960" y2="1052" stroke="#ff3342" stroke-opacity="0.09" stroke-width="1"/>
+  </g>
+  <g fill="none">
+    <rect x="660" y="300" width="300" height="480" stroke="#ff3342" stroke-opacity="0.22" stroke-width="1.6"/>
+    <circle cx="0" cy="540" r="220" stroke="#ffc038" stroke-opacity="0.26" stroke-width="1.6"/>
+    <circle cx="0" cy="540" r="355" stroke="#ff3342" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="10 10"/>
+    <circle cx="0" cy="540" r="495" stroke="#38bdf8" stroke-opacity="0.20" stroke-width="1.4" stroke-dasharray="6 12"/>
+    <circle cx="0" cy="540" r="640" stroke="#ffc038" stroke-opacity="0.12" stroke-width="1.2"/>
+  </g>
+  <g>
+    <rect x="698" y="110" width="220" height="86" rx="14" fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1.2"/>
+    <line x1="724" y1="153" x2="892" y2="153" stroke="#ffc038" stroke-opacity="0.18" stroke-width="1"/>
+    <rect x="698" y="240" width="220" height="86" rx="14" fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1.2"/>
+    <line x1="724" y1="283" x2="892" y2="283" stroke="#ffc038" stroke-opacity="0.18" stroke-width="1"/>
+    <rect x="698" y="480" width="220" height="86" rx="14" fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1.2"/>
+    <line x1="724" y1="523" x2="892" y2="523" stroke="#ffc038" stroke-opacity="0.18" stroke-width="1"/>
+    <rect x="698" y="620" width="220" height="86" rx="14" fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1.2"/>
+    <line x1="724" y1="663" x2="892" y2="663" stroke="#ffc038" stroke-opacity="0.18" stroke-width="1"/>
+    <rect x="698" y="820" width="220" height="86" rx="14" fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1.2"/>
+    <line x1="724" y1="863" x2="892" y2="863" stroke="#ffc038" stroke-opacity="0.18" stroke-width="1"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M0 540 L960 110" stroke="url(#bdBeamRed)" stroke-width="3.2"/>
+    <path d="M0 540 L960 315" stroke="url(#bdBeamBlue)" stroke-width="1.8" stroke-opacity="0.8"/>
+    <path d="M0 540 L960 765" stroke="url(#bdBeamRed)" stroke-width="2.4" stroke-opacity="0.75"/>
+    <path d="M0 540 L960 970" stroke="url(#bdBeamBlue)" stroke-width="2.8" stroke-opacity="0.7"/>
+  </g>
+  <g>
+    <path d="M630 172 L634 181 L643 185 L634 189 L630 198 L626 189 L617 185 L626 181 Z" fill="url(#bdStar)" opacity="0.85"/>
+    <path d="M400 277 L404 286 L413 290 L404 294 L400 303 L396 294 L387 290 L396 286 Z" fill="url(#bdStar)" opacity="0.85"/>
+    <path d="M550 802 L554 811 L563 815 L554 819 L550 828 L546 819 L537 815 L546 811 Z" fill="url(#bdStar)" opacity="0.85"/>
+    <path d="M310 727 L314 736 L323 740 L314 744 L310 753 L306 744 L297 740 L306 736 Z" fill="url(#bdStar)" opacity="0.85"/>
+  </g>
+  <g>
+    <text x="886" y="175" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#ffd9a0" fill-opacity="0.72">HANAMICHI SAKURAGI</text>
+    <text x="886" y="395" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#ffd9a0" fill-opacity="0.72">REBOUND KING PF</text>
+    <text x="886" y="650" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#ffd9a0" fill-opacity="0.72">VS SANNOH FINALS</text>
+    <text x="886" y="885" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#ffd9a0" fill-opacity="0.72">HIGH-FIVE #10 x #11</text>
+  </g>
+</svg>

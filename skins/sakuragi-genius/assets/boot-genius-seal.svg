@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <defs>
+    <radialGradient id="bgsGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffc038" stop-opacity="0.52"/>
+      <stop offset="48%" stop-color="#ff3342" stop-opacity="0.28"/>
+      <stop offset="78%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#070b16" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bgsBall" cx="36%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffbe55"/>
+      <stop offset="28%" stop-color="#ff6b1a"/>
+      <stop offset="68%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#5c0b12"/>
+    </radialGradient>
+    <linearGradient id="bgsRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="48%" stop-color="#ffc038"/>
+      <stop offset="100%" stop-color="#ff3342"/>
+    </linearGradient>
+    <clipPath id="bgsClip">
+      <circle cx="160" cy="160" r="98"/>
+    </clipPath>
+  </defs>
+  <circle cx="160" cy="160" r="154" fill="url(#bgsGlow)"/>
+  <circle cx="160" cy="160" r="126" fill="none" stroke="url(#bgsRing)" stroke-width="2.4" stroke-dasharray="14 8" opacity="0.88"/>
+  <circle cx="160" cy="160" r="113" fill="none" stroke="#ffc038" stroke-width="1.4" opacity="0.65"/>
+  <!-- Main 3D Basketball Sphere (Clean Silhouette) -->
+  <circle cx="160" cy="160" r="98" fill="url(#bgsBall)" stroke="#fff3c4" stroke-width="3.2"/>
+  <g clip-path="url(#bgsClip)" fill="none" stroke="#18080c" stroke-width="5.2" stroke-linecap="round">
+    <line x1="160" y1="58" x2="160" y2="262"/>
+    <line x1="58" y1="160" x2="262" y2="160"/>
+    <path d="M97 70 C138 113 138 207 97 250"/>
+    <path d="M223 70 C182 113 182 207 223 250"/>
+  </g>
+  <!-- Specular highlight & Rim Shine -->
+  <ellipse cx="128" cy="118" rx="34" ry="20" transform="rotate(-28 128 118)" fill="#ffffff" fill-opacity="0.26"/>
+  <circle cx="160" cy="160" r="98" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Twin High-Five Spark Stars (#10 Crimson-Gold & #11 Cobalt-White) -->
+  <path d="M48 110 L52 120 L62 124 L52 128 L48 138 L44 128 L34 124 L44 120 Z" fill="#ffc038"/>
+  <path d="M272 184 L276 194 L286 198 L276 202 L272 212 L268 202 L258 198 L268 194 Z" fill="#38bdf8"/>
+</svg>

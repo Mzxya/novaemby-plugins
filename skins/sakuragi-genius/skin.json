@@ -1,0 +1,216 @@
+{
+  "id": "sakuragi-genius",
+  "name": "樱木花道 · 红发天才 Sakuragi",
+  "version": "1.0.0",
+  "protocol": 3,
+  "minServerVersion": "0.17.90",
+  "author": "NovaEmby",
+  "description": "《灌篮高手》湘北高中10号「未剪球头 · 红发飞机头樱木花道」协议 3 全槽位旗舰动效主题：还原湘北球馆双扉与纯净炽燃篮球24秒光束揭幕、全屏左置毛玻璃登录舱 × 右侧全国大赛战山王「流川枫 #11 × 樱木花道 #10 全身世纪击掌」（暗夜聚光灯 × 井上原画水彩双生同构图）+ 像素级球衣流光遮罩 + 通栏红蓝金无缝速度线波、超大比例无框双态精抠立绘（暗色：披黑学兰持球红10号红发樱木 × 湘北夜间球馆玻璃篮板聚光灯实景 / 亮色：身穿白色10号球衣托球微笑的赤木晴子 × 神奈川晴空穹顶水彩球馆实景）、湘北锦旗与篮板锁靶焦点轮播、360° 篮球旋转开关、镰仓高校前江之电控制台横幅、黄昏球馆空态与灌篮七色媒体规格徽章。",
+  "colorScheme": "dark",
+  "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
+  "dark": {
+    "background": "#070B16",
+    "elevated": "#0C1324",
+    "surface": "#121B32",
+    "mutedSurface": "#1A2644",
+    "raisedSurface": "#23335A",
+    "text": "#FAF8F4",
+    "secondary": "#DCE3F2",
+    "muted": "#8E9BB8",
+    "line": "#2E3D66",
+    "accent": "#FF3342",
+    "onAccent": "#FFFFFF",
+    "glow": "#38BDF8"
+  },
+  "light": {
+    "background": "#FAF7F1",
+    "elevated": "#F3ECE0",
+    "surface": "#FFFFFF",
+    "mutedSurface": "#EDE4D5",
+    "raisedSurface": "#E3D5C0",
+    "text": "#171522",
+    "secondary": "#4A465E",
+    "muted": "#7A748E",
+    "line": "#DACBBA",
+    "accent": "#D92332",
+    "onAccent": "#FFFFFF",
+    "glow": "#0284C7"
+  },
+  "layout": {
+    "navigation": "sidebar",
+    "home": "spotlight",
+    "libraries": "shelves",
+    "detail": "cinema",
+    "typography": "system",
+    "width": 1560,
+    "rhythm": 4,
+    "radius": 20
+  },
+  "design": {
+    "homeOrder": ["libraries", "resume", "nextUp", "latest", "stats"],
+    "carousel": 5,
+    "focusSource": "mixed",
+    "heroLayout": "overlay",
+    "heroAlign": "left",
+    "heroPosition": "top",
+    "heroHeight": 380,
+    "heroStyle": "tactical",
+    "heroLogoPriority": true,
+    "heroOverview": true,
+    "heroAdaptiveTone": false,
+    "heroMobilePoster": true,
+    "detailStyle": "tactical",
+    "adminSectionLabel": "湘北篮球队 · 晴子与安西战术板",
+    "motion": "snow",
+    "search": true,
+    "resumeMeta": true,
+    "libraryTitle": false,
+    "cardsPerRow": {
+      "libraries": 5,
+      "resume": 4,
+      "latest": 7
+    },
+    "cardRatios": {
+      "libraries": "wide",
+      "resume": "wide",
+      "latest": "poster"
+    },
+    "assets": {
+      "preview": "preview.webp",
+      "heroFallback": "login-highfive-dark.jpg",
+      "decoration": "spotlight-pennant-garland.svg",
+      "heroDecoration": "rebound-lock-reticle.svg",
+      "snowflake": "genius-spark-mote.svg",
+      "sectionIcon": "section-genius-ball.svg",
+      "libraryBadge": "library-shohoku-stamp.svg",
+      "moviesIcon": "icon-movies-basketball.svg",
+      "seriesIcon": "icon-series-gakuran.svg",
+      "episodesIcon": "icon-episodes-hoop.svg",
+      "footerDecoration": "footer-genius-wings.svg",
+      "crestGenius": "crest-genius-10.svg",
+      "authCrest": "sakuragi-auth-crest.svg",
+      "switchBall": "switch-basketball-knob.svg",
+      "bootSeal": "boot-genius-seal.svg",
+      "bootDoorLeft": "boot-door-left.svg",
+      "bootDoorRight": "boot-door-right.svg",
+      "courtRadar": "kanagawa-court-radar.svg",
+      "parquetGrid": "court-parquet-grid.svg",
+      "authWaves": "auth-highfive-waves.svg",
+      "cutoutDark": "sakuragi-cutout-dark.png",
+      "cutoutLight": "sakuragi-cutout-light.png",
+      "homeBgDark": "homedeck-bg-dark.jpg",
+      "homeBgLight": "homedeck-bg-light.jpg",
+      "loginDark": "login-highfive-dark.jpg",
+      "loginLight": "login-highfive-light.jpg",
+      "kamakuraBanner": "sakuragi-kamakura-banner.jpg",
+      "emptyGym": "sakuragi-empty-rooftop.jpg",
+      "impactMaskDark": "impact-mask-dark.png",
+      "impactMaskLight": "impact-mask-light.png",
+      "flankLeft": "flank-kanagawa-left.svg",
+      "flankRight": "flank-kanagawa-right.svg"
+    },
+    "slots": {
+      "bootSplash": {
+        "enabled": true,
+        "durationMs": 1850,
+        "brandCode": "SHOHOKU #10 ★ RED-HAIRED GENIUS ★ 樱木花道",
+        "bootLines": [
+          "SHOHOKU HIGH BASKETBALL CLUB // #10 HANAMICHI SAKURAGI",
+          "DO YOU LIKE BASKETBALL? [从赤木晴子之问到红发篮板王觉醒]",
+          "INTER-HIGH FINALS VS SANNOH // #10 × #11 HIGH-FIVE SYNC",
+          "BECAUSE I AM A GENIUS! [因为我是天才！· 称霸全国启动]"
+        ],
+        "beamReveal": true,
+        "emblemAsset": "bootSeal"
+      },
+      "authLayout": {
+        "style": "split",
+        "topHeading": "SHOHOKU #10 × #11 // HIGH-FIVE",
+        "topCoords": "KANAGAWA · INTER-HIGH · VS SANNOH",
+        "portraitAsset": "loginDark",
+        "portraitLightAsset": "loginLight",
+        "overlayAsset": "authWaves",
+        "emblemAsset": "crestGenius",
+        "radarAsset": "courtRadar",
+        "portraitTitle": "INTER-HIGH FINALS",
+        "portraitUnit": "SAKURAGI × RUKAWA",
+        "portraitBadge": "79 : 78 WIN",
+        "portraitCode": "SHOHOKU #10 & #11 // LEGENDARY HIGH-FIVE",
+        "formTitle": "SHOHOKU GENIUS ARCHIVE TERMINAL",
+        "formSubtitle": "感应红发天才与流川枫的世纪击掌 · 步入湘北热血影音主场",
+        "radarTitle": "24s SHOT CLOCK RADAR",
+        "telemetryItems": [
+          "球队:湘北高中 SHOHOKU",
+          "组合:#10 樱木花道 × #11 流川枫",
+          "名场面:战山王世纪击掌 79:78",
+          "宣言:因为我是天才 · 称霸全国"
+        ],
+        "footerDockText": "NOVAEMBY × SLAM DUNK // HANAMICHI SAKURAGI · RED-HAIRED GENIUS",
+        "showThemeToggle": true
+      },
+      "hudTop": {
+        "enabled": true,
+        "leftLabel": "SHOHOKU #10 // RED-HAIRED GENIUS",
+        "centerText": "SHOHOKU #10 · 从晴子之问到山王世纪击掌 · REBOUND KING #10",
+        "rightLabel": "79:78 · #10×#11"
+      },
+      "sidebarHeader": {
+        "enabled": true,
+        "emblemAsset": "crestGenius",
+        "title": "樱木花道",
+        "subtitle": "红发天才 · 湘北10号",
+        "statusBadge": "GENIUS",
+        "showThemeToggle": true
+      },
+      "sidebarFooter": {
+        "enabled": true,
+        "label": "红发天才觉醒度",
+        "value": "100% MAX",
+        "progress": 100,
+        "code": "因为我是天才 ★ 称霸全国"
+      },
+      "homeDeck": {
+        "enabled": true,
+        "replaceSpotlight": false,
+        "darkAsset": "cutoutDark",
+        "lightAsset": "cutoutLight",
+        "emblemAsset": "crestGenius",
+        "radarAsset": "courtRadar",
+        "kicker": "SLAM DUNK // SHOHOKU RED-HAIRED GENIUS",
+        "title": "樱木花道 · 红发天才",
+        "subtitle": "从披着黑学兰的不良少年因晴子一句「你喜欢篮球吗」踏上球场，再至全国大赛与流川枫世纪击掌！实时掌控核心算力、内存计分板与直链串流，一键切换「红发樱木 · 聚光夜馆」与「赤木晴子 · 晴空球馆」双态舞台。",
+        "unitCode": "PF · #10",
+        "statusBadge": "GENIUS",
+        "badges": ["红发飞机头", "赤木晴子 #10", "山王世纪击掌", "称霸全国"],
+        "showTelemetry": true
+      },
+      "dashboardHero": {
+        "enabled": true,
+        "darkAsset": "loginDark",
+        "lightAsset": "kamakuraBanner",
+        "kicker": "SHOHOKU GYM // ANZAI TACTICAL BOARD",
+        "title": "湘北高中 · 红发天才决胜控制台",
+        "subtitle": "在全国大赛山王击掌聚光夜与镰仓高校前江之电晴空海岸之间，全景监测服务器核心算力、赤红心率内存曲线、并发串流与在线设备阵容。",
+        "badges": ["SHOHOKU #10", "HIGH-FIVE", "KAMAKURA DAY", "INTER-HIGH"],
+        "compactOnMobile": true
+      },
+      "statsDeck": {
+        "style": "tactical",
+        "headerCode": "SHOHOKU GENIUS ARCHIVE // SCOREBOARD 79:78",
+        "tags": ["TEAM:SHOHOKU", "NO:10", "DUO:#10×#11"]
+      },
+      "emptyState": {
+        "asset": "emptyGym",
+        "title": "湘北体育馆夕阳静候天才归来",
+        "caption": "金色斜阳洒在黑学兰外套、红色10号球衣、篮球与红黑战靴上，樱木与队友仍在加练，当前区域暂未收录可展示的媒体藏品。"
+      },
+      "viewportFlanks": {
+        "enabled": true,
+        "leftAsset": "flankLeft",
+        "rightAsset": "flankRight",
+        "opacity": 0.82
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" width="240" height="190">
+  <defs>
+    <linearGradient id="rlrRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff3342"/>
+      <stop offset="50%" stop-color="#ffc038"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="rlrBall" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ffc038"/>
+      <stop offset="48%" stop-color="#ff5e1a"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </radialGradient>
+  </defs>
+  <!-- Corner Optical Target Brackets -->
+  <g fill="none" stroke="#ffc038" stroke-width="2.2" stroke-linecap="round">
+    <path d="M12 36 L12 12 L36 12"/>
+    <path d="M204 12 L228 12 L228 36"/>
+    <path d="M12 136 L12 160 L36 160"/>
+    <path d="M204 160 L228 160 L228 136"/>
+  </g>
+  <!-- Glass Backboard -->
+  <rect x="42" y="24" width="156" height="98" rx="8" fill="#0b1428" fill-opacity="0.48" stroke="#38bdf8" stroke-width="2.2"/>
+  <rect x="88" y="64" width="64" height="48" rx="3" fill="none" stroke="#ff3342" stroke-width="2"/>
+  <!-- Basketball Approaching Rim -->
+  <circle cx="120" cy="84" r="19" fill="url(#rlrBall)" stroke="#fff3c4" stroke-width="1.6"/>
+  <path d="M101 84 L139 84 M120 65 L120 103" stroke="#18080c" stroke-width="1.5"/>
+  <!-- Steel Rim & Woven Net -->
+  <line x1="86" y1="108" x2="154" y2="108" stroke="url(#rlrRim)" stroke-width="4" stroke-linecap="round"/>
+  <g fill="none" stroke="#e2e8f0" stroke-opacity="0.82" stroke-width="1.4">
+    <path d="M90 108 L100 144 L140 144 L150 108"/>
+    <path d="M92 110 L118 144 M106 110 L132 144 M120 110 L142 138"/>
+    <path d="M148 110 L122 144 M134 110 L108 144 M120 110 L98 138"/>
+  </g>
+  <text x="120" y="180" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="2.2" fill="#ffc038">REBOUND GENIUS // #10</text>
+</svg>

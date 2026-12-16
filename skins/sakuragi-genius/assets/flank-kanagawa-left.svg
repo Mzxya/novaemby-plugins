@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 720" width="88" height="720">
+  <defs>
+    <linearGradient id="flGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff3342" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#ff3342" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#ffc038" stop-opacity="0.92"/>
+      <stop offset="82%" stop-color="#ff3342" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#ff3342" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <line x1="52" y1="20" x2="52" y2="700" stroke="url(#flGrad)" stroke-width="2"/>
+  <g>
+    <line x1="46" y1="44" x2="58" y2="44" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="68" x2="58" y2="68" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="92" x2="58" y2="92" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="116" x2="58" y2="116" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="140" x2="58" y2="140" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="164" x2="58" y2="164" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="188" x2="58" y2="188" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="212" x2="58" y2="212" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="236" x2="58" y2="236" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="260" x2="58" y2="260" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="284" x2="58" y2="284" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="308" x2="58" y2="308" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="332" x2="58" y2="332" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="356" x2="58" y2="356" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="380" x2="58" y2="380" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="404" x2="58" y2="404" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="428" x2="58" y2="428" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="452" x2="58" y2="452" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="476" x2="58" y2="476" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="500" x2="58" y2="500" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="524" x2="58" y2="524" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="548" x2="58" y2="548" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="572" x2="58" y2="572" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="596" x2="58" y2="596" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="620" x2="58" y2="620" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="644" x2="58" y2="644" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+    <line x1="46" y1="668" x2="58" y2="668" stroke="#ff3342" stroke-opacity="0.34" stroke-width="1"/>
+  </g>
+  <g>
+    <polygon points="52,86 61,95 52,104 43,95" fill="#0b1122" stroke="#ff3342" stroke-width="1.6"/>
+    <circle cx="52" cy="95" r="3" fill="#ffc038"/>
+    <line x1="52" y1="95" x2="32" y2="95" stroke="#ff3342" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="44" y="77" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="8.5" font-weight="700" letter-spacing="1.4" fill="#e2e8f0" fill-opacity="0.84">SHOHOKU</text>
+    <polygon points="52,221 61,230 52,239 43,230" fill="#0b1122" stroke="#ff3342" stroke-width="1.6"/>
+    <circle cx="52" cy="230" r="3" fill="#ffc038"/>
+    <line x1="52" y1="230" x2="32" y2="230" stroke="#ff3342" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="44" y="212" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="8.5" font-weight="700" letter-spacing="1.4" fill="#e2e8f0" fill-opacity="0.84">#10 PF</text>
+    <polygon points="52,356 61,365 52,374 43,365" fill="#0b1122" stroke="#ff3342" stroke-width="1.6"/>
+    <circle cx="52" cy="365" r="3" fill="#ffc038"/>
+    <line x1="52" y1="365" x2="32" y2="365" stroke="#ff3342" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="44" y="347" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="8.5" font-weight="700" letter-spacing="1.4" fill="#e2e8f0" fill-opacity="0.84">KAINAN</text>
+    <polygon points="52,491 61,500 52,509 43,500" fill="#0b1122" stroke="#ff3342" stroke-width="1.6"/>
+    <circle cx="52" cy="500" r="3" fill="#ffc038"/>
+    <line x1="52" y1="500" x2="32" y2="500" stroke="#ff3342" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="44" y="482" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="8.5" font-weight="700" letter-spacing="1.4" fill="#e2e8f0" fill-opacity="0.84">RYONAN</text>
+    <polygon points="52,626 61,635 52,644 43,635" fill="#0b1122" stroke="#ff3342" stroke-width="1.6"/>
+    <circle cx="52" cy="635" r="3" fill="#ffc038"/>
+    <line x1="52" y1="635" x2="32" y2="635" stroke="#ff3342" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="44" y="617" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="8.5" font-weight="700" letter-spacing="1.4" fill="#e2e8f0" fill-opacity="0.84">GENIUS</text>
+  </g>
+</svg>

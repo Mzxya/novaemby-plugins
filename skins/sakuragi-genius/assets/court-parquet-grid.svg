@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <g fill="none" stroke="#ff3342" stroke-opacity="0.065" stroke-width="0.9">
+    <path d="M0 30 L30 0 L60 30 L90 0 L120 30"/>
+    <path d="M0 90 L30 60 L60 90 L90 60 L120 90"/>
+    <path d="M0 60 L30 30 L60 60 L90 30 L120 60" stroke="#38bdf8" stroke-opacity="0.05"/>
+    <path d="M0 120 L30 90 L60 120 L90 90 L120 120" stroke="#38bdf8" stroke-opacity="0.05"/>
+  </g>
+  <g fill="#ffc038" fill-opacity="0.075">
+    <polygon points="30,28 32,30 30,32 28,30"/>
+    <polygon points="90,88 92,90 90,92 88,90"/>
+  </g>
+</svg>

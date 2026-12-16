@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440">
+  <defs>
+    <linearGradient id="kcrRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff3342"/>
+      <stop offset="50%" stop-color="#ffc038"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <g fill="none">
+    <circle cx="220" cy="220" r="206" stroke="url(#kcrRing)" stroke-width="1.6" stroke-dasharray="10 6" opacity="0.86"/>
+    <circle cx="220" cy="220" r="184" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2"/>
+    <circle cx="220" cy="220" r="154" stroke="#ff3342" stroke-opacity="0.52" stroke-width="1.8" stroke-dasharray="28 10 8 10"/>
+    <circle cx="220" cy="220" r="118" stroke="#ffc038" stroke-opacity="0.50" stroke-width="1.4" stroke-dasharray="6 6"/>
+    <circle cx="220" cy="220" r="76" stroke="#38bdf8" stroke-opacity="0.42" stroke-width="1.2"/>
+    <!-- Half-court three-point arcs -->
+    <path d="M84 148 A154 154 0 0 1 356 148" stroke="#ffc038" stroke-opacity="0.65" stroke-width="2"/>
+    <path d="M84 292 A154 154 0 0 0 356 292" stroke="#38bdf8" stroke-opacity="0.58" stroke-width="2"/>
+    <line x1="220" y1="26" x2="220" y2="82" stroke="#ff3342" stroke-opacity="0.55" stroke-width="1.4"/>
+    <line x1="220" y1="358" x2="220" y2="414" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.4"/>
+    <line x1="26" y1="220" x2="82" y2="220" stroke="#ffc038" stroke-opacity="0.55" stroke-width="1.4"/>
+    <line x1="358" y1="220" x2="414" y2="220" stroke="#ffc038" stroke-opacity="0.55" stroke-width="1.4"/>
+  </g>
+  <g>
+    <line x1="220.0" y1="26.0" x2="220.0" y2="8.0" stroke="#ffc038" stroke-width="2.4" stroke-opacity="0.82"/>
+    <line x1="271.8" y1="26.8" x2="274.9" y2="15.2" stroke="#ff3342" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="320.0" y1="46.8" x2="326.0" y2="36.4" stroke="#38bdf8" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="361.4" y1="78.6" x2="369.9" y2="70.1" stroke="#ff3342" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="393.2" y1="120.0" x2="403.6" y2="114.0" stroke="#38bdf8" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="413.2" y1="168.2" x2="424.8" y2="165.1" stroke="#ff3342" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="414.0" y1="220.0" x2="432.0" y2="220.0" stroke="#ffc038" stroke-width="2.4" stroke-opacity="0.82"/>
+    <line x1="413.2" y1="271.8" x2="424.8" y2="274.9" stroke="#ff3342" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="393.2" y1="320.0" x2="403.6" y2="326.0" stroke="#38bdf8" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="361.4" y1="361.4" x2="369.9" y2="369.9" stroke="#ff3342" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="320.0" y1="393.2" x2="326.0" y2="403.6" stroke="#38bdf8" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="271.8" y1="413.2" x2="274.9" y2="424.8" stroke="#ff3342" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="220.0" y1="414.0" x2="220.0" y2="432.0" stroke="#ffc038" stroke-width="2.4" stroke-opacity="0.82"/>
+    <line x1="168.2" y1="413.2" x2="165.1" y2="424.8" stroke="#ff3342" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="120.0" y1="393.2" x2="114.0" y2="403.6" stroke="#38bdf8" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="78.6" y1="361.4" x2="70.1" y2="369.9" stroke="#ff3342" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="46.8" y1="320.0" x2="36.4" y2="326.0" stroke="#38bdf8" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="26.8" y1="271.8" x2="15.2" y2="274.9" stroke="#ff3342" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="26.0" y1="220.0" x2="8.0" y2="220.0" stroke="#ffc038" stroke-width="2.4" stroke-opacity="0.82"/>
+    <line x1="26.8" y1="168.2" x2="15.2" y2="165.1" stroke="#ff3342" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="46.8" y1="120.0" x2="36.4" y2="114.0" stroke="#38bdf8" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="78.6" y1="78.6" x2="70.1" y2="70.1" stroke="#ff3342" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="120.0" y1="46.8" x2="114.0" y2="36.4" stroke="#38bdf8" stroke-width="1.3" stroke-opacity="0.82"/>
+    <line x1="168.2" y1="26.8" x2="165.1" y2="15.2" stroke="#ff3342" stroke-width="1.3" stroke-opacity="0.82"/>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="2" text-anchor="middle">
+    <text x="220" y="54" fill="#ffc038" fill-opacity="0.88">SHOHOKU #10</text>
+    <text x="220" y="394" fill="#38bdf8" fill-opacity="0.88">HIGH-FIVE 79:78</text>
+    <text x="52" y="224" fill="#ff6b72" fill-opacity="0.85">24s</text>
+    <text x="388" y="224" fill="#ffc038" fill-opacity="0.85">PF</text>
+  </g>
+</svg>

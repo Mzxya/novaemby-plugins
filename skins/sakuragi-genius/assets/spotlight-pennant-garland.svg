@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 72" width="1200" height="72" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="spgCord" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff3342"/>
+      <stop offset="35%" stop-color="#ffc038"/>
+      <stop offset="68%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#ff3342"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 8 Q200 26 400 8 T800 8 T1200 8" fill="none" stroke="url(#spgCord)" stroke-width="2.4" opacity="0.92"/>
+  <g>
+    <polygon points="24,8.0 56,8.0 40,42.0" fill="#e11d2e" fill-opacity="0.90" stroke="#ffc038" stroke-width="1.4"/>
+    <text x="40" y="25.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#fff7d6">10</text>
+    <circle cx="40" cy="8.0" r="3.2" fill="#fff3c4"/>
+    <polygon points="104,13.7 136,13.7 120,47.7" fill="#1d4ed8" fill-opacity="0.90" stroke="#7dd3fc" stroke-width="1.4"/>
+    <text x="120" y="30.7" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#fff7d6">11</text>
+    <circle cx="120" cy="13.7" r="3.2" fill="#fff3c4"/>
+    <polygon points="184,16.0 216,16.0 200,50.0" fill="#111a30" fill-opacity="0.90" stroke="#ff3342" stroke-width="1.4"/>
+    <text x="200" y="33.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#fff7d6">★</text>
+    <circle cx="200" cy="16.0" r="3.2" fill="#fff3c4"/>
+    <polygon points="264,13.7 296,13.7 280,47.7" fill="#e11d2e" fill-opacity="0.90" stroke="#ffc038" stroke-width="1.4"/>
+    <text x="280" y="30.7" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#fff7d6">10</text>
+    <circle cx="280" cy="13.7" r="3.2" fill="#fff3c4"/>
+    <polygon points="344,8.0 376,8.0 360,42.0" fill="#1d4ed8" fill-opacity="0.90" stroke="#7dd3fc" stroke-width="1.4"/>
+    <text x="360" y="25.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#fff7d6">11</text>
+    <circle cx="360" cy="8.0" r="3.2" fill="#fff3c4"/>
+    <polygon points="424,8.0 456,8.0 440,42.0" fill="#111a30" fill-opacity="0.90" stroke="#ff3342" stroke-width="1.4"/>
+    <text x="440" y="25.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#fff7d6">★</text>
+    <circle cx="440" cy="8.0" r="3.2" fill="#fff3c4"/>
+    <polygon points="504,13.7 536,13.7 520,47.7" fill="#e11d2e" fill-opacity="0.90" stroke="#ffc038" stroke-width="1.4"/>
+    <text x="520" y="30.7" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#fff7d6">10</text>
+    <circle cx="520" cy="13.7" r="3.2" fill="#fff3c4"/>
+    <polygon points="584,16.0 616,16.0 600,50.0" fill="#1d4ed8" fill-opacity="0.90" stroke="#7dd3fc" stroke-width="1.4"/>
+    <text x="600" y="33.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#fff7d6">11</text>
+    <circle cx="600" cy="16.0" r="3.2" fill="#fff3c4"/>
+    <polygon points="664,13.7 696,13.7 680,47.7" fill="#111a30" fill-opacity="0.90" stroke="#ff3342" stroke-width="1.4"/>
+    <text x="680" y="30.7" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#fff7d6">★</text>
+    <circle cx="680" cy="13.7" r="3.2" fill="#fff3c4"/>
+    <polygon points="744,8.0 776,8.0 760,42.0" fill="#e11d2e" fill-opacity="0.90" stroke="#ffc038" stroke-width="1.4"/>
+    <text x="760" y="25.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#fff7d6">10</text>
+    <circle cx="760" cy="8.0" r="3.2" fill="#fff3c4"/>
+    <polygon points="824,8.0 856,8.0 840,42.0" fill="#1d4ed8" fill-opacity="0.90" stroke="#7dd3fc" stroke-width="1.4"/>
+    <text x="840" y="25.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#fff7d6">11</text>
+    <circle cx="840" cy="8.0" r="3.2" fill="#fff3c4"/>
+    <polygon points="904,13.7 936,13.7 920,47.7" fill="#111a30" fill-opacity="0.90" stroke="#ff3342" stroke-width="1.4"/>
+    <text x="920" y="30.7" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#fff7d6">★</text>
+    <circle cx="920" cy="13.7" r="3.2" fill="#fff3c4"/>
+    <polygon points="984,16.0 1016,16.0 1000,50.0" fill="#e11d2e" fill-opacity="0.90" stroke="#ffc038" stroke-width="1.4"/>
+    <text x="1000" y="33.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#fff7d6">10</text>
+    <circle cx="1000" cy="16.0" r="3.2" fill="#fff3c4"/>
+    <polygon points="1064,13.7 1096,13.7 1080,47.7" fill="#1d4ed8" fill-opacity="0.90" stroke="#7dd3fc" stroke-width="1.4"/>
+    <text x="1080" y="30.7" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#fff7d6">11</text>
+    <circle cx="1080" cy="13.7" r="3.2" fill="#fff3c4"/>
+    <polygon points="1144,8.0 1176,8.0 1160,42.0" fill="#111a30" fill-opacity="0.90" stroke="#ff3342" stroke-width="1.4"/>
+    <text x="1160" y="25.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="800" fill="#fff7d6">★</text>
+    <circle cx="1160" cy="8.0" r="3.2" fill="#fff3c4"/>
+  </g>
+</svg>

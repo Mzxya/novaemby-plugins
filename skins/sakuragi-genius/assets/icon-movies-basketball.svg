@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <radialGradient id="imbBall" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffd166"/>
+      <stop offset="38%" stop-color="#ff6b1a"/>
+      <stop offset="82%" stop-color="#d92332"/>
+      <stop offset="100%" stop-color="#6b0f18"/>
+    </radialGradient>
+    <clipPath id="imbClip"><circle cx="24" cy="24" r="19"/></clipPath>
+  </defs>
+  <circle cx="24" cy="24" r="19" fill="url(#imbBall)" stroke="#fff3c4" stroke-width="1.8"/>
+  <g clip-path="url(#imbClip)" fill="none" stroke="#18080c" stroke-width="2.1">
+    <line x1="24" y1="4" x2="24" y2="44"/>
+    <line x1="4" y1="24" x2="44" y2="24"/>
+    <path d="M12 7 C19 16 19 32 12 41"/>
+    <path d="M36 7 C29 16 29 32 36 41"/>
+  </g>
+</svg>
