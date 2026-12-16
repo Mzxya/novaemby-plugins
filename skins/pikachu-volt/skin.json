@@ -1,7 +1,7 @@
 {
   "id": "pikachu-volt",
   "name": "十万伏特 · Pikachu Volt EX",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "protocol": 3,
   "description": "宝可梦皮卡丘「十万伏特 · Pikachu Volt EX」全槽位动态协议 3 主题：内置全屏精灵球上下弹开十万伏特入场动画、无框扁平动漫精灵球徽章、无框悬浮十万伏特双态皮卡丘立绘、旋转精灵球陀螺仪、精灵球栏目标题与迷你精灵球开关、红晕脉冲「连载中」标签与宝可梦属性彩色媒体规格徽章，支持「雷鸣夜空（暗色）」与「真新镇晴昼（亮色）」双模一键切换。",
   "author": "NovaEmby",
@@ -86,7 +86,11 @@
       "moviesIcon": "icon-movies-ball.svg",
       "seriesIcon": "icon-series-ball.svg",
       "episodesIcon": "icon-episodes-ball.svg",
-      "footerDecoration": "footer-volt-wave.svg"
+      "footerDecoration": "footer-volt-wave.svg",
+      "arcMaskCutoutDark": "arc-mask-cutout-dark.png",
+      "arcMaskCutoutLight": "arc-mask-cutout-light.png",
+      "arcMaskHeroDark": "arc-mask-hero-dark.png",
+      "arcMaskHeroLight": "arc-mask-hero-light.png"
     },
     "slots": {
       "bootSplash": {

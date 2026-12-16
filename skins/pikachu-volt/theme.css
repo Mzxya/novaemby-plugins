@@ -255,9 +255,10 @@
   animation: pk-stage-charge-light 5.4s ease-in-out infinite alternate;
 }
 
-/* 精准聚焦右侧皮卡丘主体（耳朵与闪电尾完整呈现） */
+/* 精准聚焦右侧皮卡丘主体（耳朵与闪电尾完整呈现，与电弧遮罩同频呼吸零偏移） */
 .skin-split-auth__art {
   object-position: 78% 22%;
+  animation: pk-hero-breathe 18s ease-in-out infinite alternate;
 }
 
 :root[data-theme='light'] .skin-split-auth__art {
@@ -283,22 +284,172 @@
   background: linear-gradient(180deg, transparent 40%, rgba(250, 204, 21, 0.26) 49%, rgba(56, 189, 248, 0.22) 51%, transparent 60%);
 }
 
-/* 高压电弧上升粒子（电光金 / 电气颊红 / 等离子青） */
+/* 登录页皮卡丘原画「现有电弧」像素级动态激活层（零新增贴纸，完全贴合原图电弧流动、劈啪闪击与微颤） */
+.skin-split-auth__sparks {
+  z-index: 1;
+  inset: 0;
+  animation: pk-hero-breathe 18s ease-in-out infinite alternate;
+}
+
 .skin-split-auth__sparks i {
-  width: 4.5px;
-  height: 4.5px;
-  background: #ffe135;
-  box-shadow: 0 0 10px #ffe135, 0 0 20px #f59e0b;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  opacity: 1;
+  will-change: background-position, transform, opacity;
+  -webkit-mask-image: skin-asset("arc-mask-hero-dark.png");
+  mask-image: skin-asset("arc-mask-hero-dark.png");
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-position: 78% 22%;
+  mask-position: 78% 22%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
-.skin-split-auth__sparks i:nth-child(3n + 2) {
-  background: #ff3b5c;
-  box-shadow: 0 0 10px #ff3b5c, 0 0 18px #ff3b5c;
+:root[data-theme='light'] .skin-split-auth__sparks i {
+  -webkit-mask-image: skin-asset("arc-mask-hero-light.png");
+  mask-image: skin-asset("arc-mask-hero-light.png");
+  -webkit-mask-position: 76% 24%;
+  mask-position: 76% 24%;
 }
 
-.skin-split-auth__sparks i:nth-child(3n) {
-  background: #38bdf8;
-  box-shadow: 0 0 10px #38bdf8, 0 0 18px #38bdf8;
+/* 1. 窄束高饱和金蓝电流微珠：沿原图电弧内部疾驰，保留原画轮廓与金青色泽不发白 */
+.skin-split-auth__sparks i:nth-child(1) {
+  left: 0;
+  background-color: transparent;
+  background-image: linear-gradient(
+    118deg,
+    transparent 38%,
+    rgba(245, 158, 11, 0.52) 45%,
+    rgba(254, 240, 138, 0.78) 50%,
+    rgba(14, 165, 233, 0.56) 55%,
+    transparent 62%
+  );
+  background-size: 320% 320%;
+  mix-blend-mode: color-dodge;
+  opacity: 0.85;
+  box-shadow: none;
+  animation: pk-current-flow-a 1.55s linear infinite;
+  animation-delay: 0s;
+}
+
+:root[data-theme='light'] .skin-split-auth__sparks i:nth-child(1) {
+  background-image: linear-gradient(
+    118deg,
+    transparent 36%,
+    rgba(245, 158, 11, 0.45) 45%,
+    rgba(254, 240, 138, 0.68) 50%,
+    rgba(250, 204, 21, 0.48) 55%,
+    transparent 64%
+  );
+  mix-blend-mode: normal;
+  opacity: 0.72;
+}
+
+/* 2. 逆向细束等离子蓝金对冲流 */
+.skin-split-auth__sparks i:nth-child(2) {
+  left: 0;
+  background-color: transparent;
+  background-image: linear-gradient(
+    -58deg,
+    transparent 39%,
+    rgba(14, 165, 233, 0.54) 46%,
+    rgba(186, 230, 253, 0.72) 50%,
+    rgba(250, 204, 21, 0.52) 54%,
+    transparent 61%
+  );
+  background-size: 340% 340%;
+  mix-blend-mode: color-dodge;
+  opacity: 0.78;
+  box-shadow: none;
+  animation: pk-current-flow-b 2.05s linear infinite;
+  animation-delay: -0.52s;
+}
+
+:root[data-theme='light'] .skin-split-auth__sparks i:nth-child(2) {
+  background-image: linear-gradient(
+    -58deg,
+    transparent 38%,
+    rgba(251, 191, 36, 0.42) 46%,
+    rgba(255, 251, 235, 0.65) 50%,
+    rgba(245, 158, 11, 0.42) 54%,
+    transparent 62%
+  );
+  mix-blend-mode: normal;
+  opacity: 0.66;
+}
+
+/* 3. 左侧电弧自然金光劈啪微闪 + 1.2px 细微电颤（克制峰值，不发白） */
+.skin-split-auth__sparks i:nth-child(3) {
+  left: 0;
+  clip-path: inset(0 45% 0 0);
+  background-color: transparent;
+  background-image: linear-gradient(135deg, #facc15 0%, #fde047 52%, #38bdf8 100%);
+  mix-blend-mode: color-dodge;
+  box-shadow: none;
+  animation: pk-existing-crackle-l 1.48s linear infinite;
+  animation-delay: -0.2s;
+}
+
+/* 4. 右侧与尾巴电弧自然青金劈啪微闪 + 1.2px 细微电颤 */
+.skin-split-auth__sparks i:nth-child(4) {
+  left: 0;
+  clip-path: inset(0 0 0 54%);
+  background-color: transparent;
+  background-image: linear-gradient(45deg, #0ea5e9 0%, #7dd3fc 48%, #facc15 100%);
+  mix-blend-mode: color-dodge;
+  box-shadow: none;
+  animation: pk-existing-crackle-r 1.78s linear infinite;
+  animation-delay: -0.85s;
+}
+
+/* 5. 天空与尾尖上方原画雷电自然脉动 */
+.skin-split-auth__sparks i:nth-child(5) {
+  left: 0;
+  clip-path: inset(0 0 58% 40%);
+  background-color: transparent;
+  background-image: linear-gradient(180deg, #fde047 0%, #f59e0b 58%, #38bdf8 100%);
+  mix-blend-mode: color-dodge;
+  box-shadow: none;
+  animation: pk-existing-crackle-t 2.1s linear infinite;
+  animation-delay: -1.15s;
+}
+
+/* 6. 轻盈彩色电晕呼吸（低透明饱和金青光晕，彻底杜绝白雾发灰） */
+.skin-split-auth__sparks i:nth-child(6) {
+  left: 0;
+  background-color: transparent;
+  background-image: linear-gradient(120deg, #f59e0b 0%, #0ea5e9 50%, #facc15 100%);
+  mix-blend-mode: screen;
+  box-shadow: none;
+  filter: blur(4px);
+  animation: pk-existing-corona 1.85s ease-in-out infinite;
+  animation-delay: -0.35s;
+}
+
+.skin-split-auth__sparks i:nth-child(7),
+.skin-split-auth__sparks i:nth-child(8) {
+  display: none;
+}
+
+:root[data-theme='light'] .skin-split-auth__sparks i:nth-child(3),
+:root[data-theme='light'] .skin-split-auth__sparks i:nth-child(4),
+:root[data-theme='light'] .skin-split-auth__sparks i:nth-child(5) {
+  background-image: linear-gradient(135deg, #fde047 0%, #f59e0b 62%, #d97706 100%);
+  mix-blend-mode: normal;
+}
+
+:root[data-theme='light'] .skin-split-auth__sparks i:nth-child(6) {
+  background-image: linear-gradient(120deg, #f59e0b 0%, #facc15 50%, #f59e0b 100%);
+  mix-blend-mode: normal;
+  filter: blur(3px);
 }
 
 .skin-split-auth__pill--live i {
@@ -879,9 +1030,24 @@
     radial-gradient(circle at 52% 48%, rgba(250, 204, 21, 0.28) 0%, rgba(245, 158, 11, 0.16) 36%, rgba(56, 189, 248, 0.09) 56%, transparent 74%);
 }
 
-.skin-home-deck .skin-home-deck__hud,
-.skin-home-deck .skin-home-deck__scan {
+.skin-home-deck .skin-home-deck__hud {
   display: none;
+}
+
+/* 伴随电弧闪击的皮卡丘瞬态电晕脉动 */
+.skin-home-deck .skin-home-deck__scan {
+  display: block;
+  z-index: 3;
+  inset: -4px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 46% 52%, rgba(255, 255, 255, 0.24) 0%, rgba(250, 204, 21, 0.16) 28%, rgba(56, 189, 248, 0.10) 48%, transparent 68%);
+  animation: pk-body-volt-pulse 2.4s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__scan {
+  background:
+    radial-gradient(circle at 48% 50%, rgba(250, 204, 21, 0.22) 0%, rgba(56, 189, 248, 0.12) 42%, transparent 66%);
 }
 
 .skin-home-deck .skin-home-deck__radar {
@@ -918,25 +1084,172 @@
     drop-shadow(0 0 22px rgba(250, 204, 21, 0.38));
 }
 
+/* 首页皮卡丘原画「现有电弧」像素级动态激活层（与皮卡丘立绘 0px 精准同频悬浮，零新增外部电弧） */
 .skin-home-deck .skin-home-deck__sparks {
   z-index: 3;
+  inset: -16px -8px -22px -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 38px);
+  animation: pk-pika-float 4.8s ease-in-out infinite alternate;
 }
 
 .skin-home-deck .skin-home-deck__sparks i {
-  width: 4.5px;
-  height: 4.5px;
-  background: #ffe135;
-  box-shadow: 0 0 10px #ffe135, 0 0 18px #f59e0b;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  opacity: 1;
+  will-change: background-position, transform, opacity;
+  -webkit-mask-image: skin-asset("arc-mask-cutout-dark.png");
+  mask-image: skin-asset("arc-mask-cutout-dark.png");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center center;
+  mask-position: center center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
-.skin-home-deck .skin-home-deck__sparks i:nth-child(3n + 2) {
-  background: #ff3b5c;
-  box-shadow: 0 0 10px #ff3b5c;
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__sparks i {
+  -webkit-mask-image: skin-asset("arc-mask-cutout-light.png");
+  mask-image: skin-asset("arc-mask-cutout-light.png");
 }
 
-.skin-home-deck .skin-home-deck__sparks i:nth-child(3n) {
-  background: #38bdf8;
-  box-shadow: 0 0 10px #38bdf8;
+/* 1. 窄束高饱和金蓝电流微珠：保留原画手绘轮廓与金/青本色，绝不发白过曝 */
+.skin-home-deck .skin-home-deck__sparks i:nth-child(1) {
+  left: 0;
+  background-color: transparent;
+  background-image: linear-gradient(
+    114deg,
+    transparent 38%,
+    rgba(245, 158, 11, 0.54) 45%,
+    rgba(254, 240, 138, 0.78) 50%,
+    rgba(14, 165, 233, 0.56) 55%,
+    transparent 62%
+  );
+  background-size: 320% 320%;
+  mix-blend-mode: color-dodge;
+  opacity: 0.85;
+  box-shadow: none;
+  animation: pk-current-flow-a 1.52s linear infinite;
+  animation-delay: 0s;
+}
+
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__sparks i:nth-child(1) {
+  background-image: linear-gradient(
+    114deg,
+    transparent 36%,
+    rgba(245, 158, 11, 0.48) 45%,
+    rgba(254, 240, 138, 0.72) 50%,
+    rgba(250, 204, 21, 0.48) 55%,
+    transparent 64%
+  );
+  mix-blend-mode: normal;
+  opacity: 0.74;
+}
+
+/* 2. 逆向细束等离子蓝金对冲流 */
+.skin-home-deck .skin-home-deck__sparks i:nth-child(2) {
+  left: 0;
+  background-color: transparent;
+  background-image: linear-gradient(
+    -60deg,
+    transparent 39%,
+    rgba(14, 165, 233, 0.56) 46%,
+    rgba(186, 230, 253, 0.74) 50%,
+    rgba(250, 204, 21, 0.52) 54%,
+    transparent 61%
+  );
+  background-size: 340% 340%;
+  mix-blend-mode: color-dodge;
+  opacity: 0.78;
+  box-shadow: none;
+  animation: pk-current-flow-b 1.98s linear infinite;
+  animation-delay: -0.48s;
+}
+
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__sparks i:nth-child(2) {
+  background-image: linear-gradient(
+    -60deg,
+    transparent 38%,
+    rgba(251, 191, 36, 0.44) 46%,
+    rgba(255, 251, 235, 0.68) 50%,
+    rgba(245, 158, 11, 0.44) 54%,
+    transparent 62%
+  );
+  mix-blend-mode: normal;
+  opacity: 0.68;
+}
+
+/* 3. 左颊与左翼现有电弧：克制饱和金光微闪 + 1.2px 细微电颤 */
+.skin-home-deck .skin-home-deck__sparks i:nth-child(3) {
+  left: 0;
+  clip-path: inset(0 54% 0 0);
+  background-color: transparent;
+  background-image: linear-gradient(135deg, #facc15 0%, #fde047 52%, #38bdf8 100%);
+  mix-blend-mode: color-dodge;
+  box-shadow: none;
+  animation: pk-existing-crackle-l 1.44s linear infinite;
+  animation-delay: -0.18s;
+}
+
+/* 4. 右颊与闪电尾现有电弧：克制饱和青金微闪 + 1.2px 细微电颤 */
+.skin-home-deck .skin-home-deck__sparks i:nth-child(4) {
+  left: 0;
+  clip-path: inset(0 0 0 46%);
+  background-color: transparent;
+  background-image: linear-gradient(45deg, #0ea5e9 0%, #7dd3fc 48%, #facc15 100%);
+  mix-blend-mode: color-dodge;
+  box-shadow: none;
+  animation: pk-existing-crackle-r 1.72s linear infinite;
+  animation-delay: -0.78s;
+}
+
+/* 5. 头顶与尾尖上方现有电弧：独立饱和脉冲 */
+.skin-home-deck .skin-home-deck__sparks i:nth-child(5) {
+  left: 0;
+  clip-path: inset(0 0 60% 24%);
+  background-color: transparent;
+  background-image: linear-gradient(180deg, #fde047 0%, #f59e0b 58%, #38bdf8 100%);
+  mix-blend-mode: color-dodge;
+  box-shadow: none;
+  animation: pk-existing-crackle-t 2.02s linear infinite;
+  animation-delay: -1.12s;
+}
+
+/* 6. 沿原图电弧轮廓轻盈外溢的彩色霓虹电晕（低透明饱和金青，绝不发白起雾） */
+.skin-home-deck .skin-home-deck__sparks i:nth-child(6) {
+  left: 0;
+  background-color: transparent;
+  background-image: linear-gradient(125deg, #f59e0b 0%, #0ea5e9 50%, #facc15 100%);
+  mix-blend-mode: screen;
+  box-shadow: none;
+  filter: blur(4px);
+  animation: pk-existing-corona 1.82s ease-in-out infinite;
+  animation-delay: -0.3s;
+}
+
+.skin-home-deck .skin-home-deck__sparks i:nth-child(7),
+.skin-home-deck .skin-home-deck__sparks i:nth-child(8) {
+  display: none;
+}
+
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__sparks i:nth-child(3),
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__sparks i:nth-child(4),
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__sparks i:nth-child(5) {
+  background-image: linear-gradient(135deg, #fde047 0%, #f59e0b 62%, #d97706 100%);
+  mix-blend-mode: normal;
+}
+
+:root[data-theme='light'] .skin-home-deck .skin-home-deck__sparks i:nth-child(6) {
+  background-image: linear-gradient(125deg, #f59e0b 0%, #facc15 50%, #f59e0b 100%);
+  mix-blend-mode: normal;
+  filter: blur(3px);
 }
 
 .skin-home-deck .skin-home-deck__visual-foot {
@@ -1037,6 +1350,120 @@
 
 :root[data-theme='light'] .skin-dash-hero__art img {
   object-position: 76% 45%;
+}
+
+/* 控制台横幅原图「现有电弧」像素级同频激活层（零新增贴纸） */
+.skin-dash-hero__sparks {
+  inset: 0;
+  animation: pk-hero-breathe 20s ease-in-out infinite alternate;
+}
+
+.skin-dash-hero__sparks i {
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  opacity: 1;
+  will-change: background-position, transform, opacity;
+  -webkit-mask-image: skin-asset("arc-mask-hero-dark.png");
+  mask-image: skin-asset("arc-mask-hero-dark.png");
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-position: 78% 42%;
+  mask-position: 78% 42%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+:root[data-theme='light'] .skin-dash-hero__sparks i {
+  -webkit-mask-image: skin-asset("arc-mask-hero-light.png");
+  mask-image: skin-asset("arc-mask-hero-light.png");
+  -webkit-mask-position: 76% 45%;
+  mask-position: 76% 45%;
+}
+
+.skin-dash-hero__sparks i:nth-child(1) {
+  left: 0;
+  background-color: transparent;
+  background-image: linear-gradient(118deg, transparent 38%, rgba(245, 158, 11, 0.52) 45%, rgba(254, 240, 138, 0.78) 50%, rgba(14, 165, 233, 0.56) 55%, transparent 62%);
+  background-size: 320% 320%;
+  mix-blend-mode: color-dodge;
+  opacity: 0.85;
+  box-shadow: none;
+  animation: pk-current-flow-a 1.55s linear infinite;
+  animation-delay: 0s;
+}
+
+.skin-dash-hero__sparks i:nth-child(2) {
+  left: 0;
+  background-color: transparent;
+  background-image: linear-gradient(-58deg, transparent 39%, rgba(14, 165, 233, 0.54) 46%, rgba(186, 230, 253, 0.72) 50%, rgba(250, 204, 21, 0.52) 54%, transparent 61%);
+  background-size: 340% 340%;
+  mix-blend-mode: color-dodge;
+  opacity: 0.78;
+  box-shadow: none;
+  animation: pk-current-flow-b 2.05s linear infinite;
+  animation-delay: -0.52s;
+}
+
+.skin-dash-hero__sparks i:nth-child(3) {
+  left: 0;
+  clip-path: inset(0 30% 0 46%);
+  background-color: transparent;
+  background-image: linear-gradient(135deg, #facc15 0%, #fde047 52%, #38bdf8 100%);
+  mix-blend-mode: color-dodge;
+  box-shadow: none;
+  animation: pk-existing-crackle-l 1.48s linear infinite;
+  animation-delay: -0.22s;
+}
+
+.skin-dash-hero__sparks i:nth-child(4) {
+  left: 0;
+  clip-path: inset(0 0 0 70%);
+  background-color: transparent;
+  background-image: linear-gradient(45deg, #0ea5e9 0%, #7dd3fc 48%, #facc15 100%);
+  mix-blend-mode: color-dodge;
+  box-shadow: none;
+  animation: pk-existing-crackle-r 1.78s linear infinite;
+  animation-delay: -0.82s;
+}
+
+.skin-dash-hero__sparks i:nth-child(5) {
+  left: 0;
+  background-color: transparent;
+  background-image: linear-gradient(120deg, #f59e0b 0%, #0ea5e9 50%, #facc15 100%);
+  mix-blend-mode: screen;
+  box-shadow: none;
+  filter: blur(4px);
+  animation: pk-existing-corona 1.85s ease-in-out infinite;
+  animation-delay: -0.35s;
+}
+
+.skin-dash-hero__sparks i:nth-child(6) {
+  display: none;
+}
+
+:root[data-theme='light'] .skin-dash-hero__sparks i:nth-child(1),
+:root[data-theme='light'] .skin-dash-hero__sparks i:nth-child(3),
+:root[data-theme='light'] .skin-dash-hero__sparks i:nth-child(4) {
+  background-image: linear-gradient(135deg, #fde047 0%, #f59e0b 62%, #d97706 100%);
+  mix-blend-mode: normal;
+}
+
+:root[data-theme='light'] .skin-dash-hero__sparks i:nth-child(2) {
+  background-image: linear-gradient(-58deg, transparent 38%, rgba(251, 191, 36, 0.44) 46%, rgba(255, 251, 235, 0.68) 50%, rgba(245, 158, 11, 0.44) 54%, transparent 62%);
+  mix-blend-mode: normal;
+}
+
+:root[data-theme='light'] .skin-dash-hero__sparks i:nth-child(5) {
+  background-image: linear-gradient(120deg, #f59e0b 0%, #facc15 50%, #f59e0b 100%);
+  mix-blend-mode: normal;
+  filter: blur(3px);
 }
 
 .skin-dash-hero__badge {
@@ -1793,6 +2220,67 @@
   to { opacity: 1; transform: scale(1.06); }
 }
 
+/* 皮卡丘原画「现有电弧」高速电流涌动、分区域高频劈啪闪击与微幅电颤关键帧 */
+@keyframes pk-current-flow-a {
+  0% { background-position: 0% 100%; }
+  100% { background-position: 100% 0%; }
+}
+
+@keyframes pk-current-flow-b {
+  0% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+@keyframes pk-existing-crackle-l {
+  0%, 10% { opacity: 0; transform: translate(0, 0); }
+  13% { opacity: 0.48; transform: translate(-1.2px, 0.8px); }
+  17% { opacity: 0.08; transform: translate(0.9px, -0.6px); }
+  21% { opacity: 0.54; transform: translate(-0.9px, -0.9px); }
+  28%, 54% { opacity: 0; transform: translate(0, 0); }
+  58% { opacity: 0.44; transform: translate(1.1px, 0.7px); }
+  62% { opacity: 0.1; transform: translate(-1px, -0.5px); }
+  66% { opacity: 0.48; transform: translate(0.7px, -0.8px); }
+  74%, 100% { opacity: 0; transform: translate(0, 0); }
+}
+
+@keyframes pk-existing-crackle-r {
+  0%, 24% { opacity: 0; transform: translate(0, 0); }
+  27% { opacity: 0.5; transform: translate(1.2px, -0.8px); }
+  31% { opacity: 0.08; transform: translate(-0.9px, 0.7px); }
+  35% { opacity: 0.54; transform: translate(1px, 0.9px); }
+  43%, 68% { opacity: 0; transform: translate(0, 0); }
+  72% { opacity: 0.44; transform: translate(-1.1px, -0.7px); }
+  76% { opacity: 0.1; transform: translate(0.9px, 0.6px); }
+  80% { opacity: 0.48; transform: translate(-0.7px, 0.9px); }
+  88%, 100% { opacity: 0; transform: translate(0, 0); }
+}
+
+@keyframes pk-existing-crackle-t {
+  0%, 38% { opacity: 0; transform: translate(0, 0); }
+  42% { opacity: 0.52; transform: translate(0.8px, -1.2px); }
+  46% { opacity: 0.1; transform: translate(-0.8px, 0.6px); }
+  50% { opacity: 0.48; transform: translate(0.9px, -0.8px); }
+  59%, 82% { opacity: 0; transform: translate(0, 0); }
+  86% { opacity: 0.46; transform: translate(-0.8px, -1px); }
+  93%, 100% { opacity: 0; transform: translate(0, 0); }
+}
+
+@keyframes pk-existing-corona {
+  0%, 100% { opacity: 0.08; transform: scale(1); }
+  18% { opacity: 0.34; transform: scale(1.005); }
+  28% { opacity: 0.12; transform: scale(1); }
+  56% { opacity: 0.38; transform: scale(1.006); }
+  70% { opacity: 0.1; transform: scale(1); }
+}
+
+@keyframes pk-body-volt-pulse {
+  0%, 100% { opacity: 0.22; transform: scale(0.96); }
+  14% { opacity: 0.68; transform: scale(1.03); }
+  22% { opacity: 0.26; transform: scale(0.98); }
+  58% { opacity: 0.62; transform: scale(1.02); }
+  66% { opacity: 0.2; transform: scale(0.96); }
+}
+
 @keyframes pk-toy-float {
   from { transform: translateY(0px) rotate(-2deg); }
   to { transform: translateY(-10px) rotate(2deg); }
@@ -1845,6 +2333,14 @@
   .skin-home-deck__seam,
   .skin-home-deck .skin-home-deck__veil,
   .skin-home-deck .skin-home-deck__art,
+  .skin-home-deck .skin-home-deck__scan,
+  .skin-home-deck .skin-home-deck__sparks,
+  .skin-home-deck .skin-home-deck__sparks i,
+  .skin-split-auth__art,
+  .skin-split-auth__sparks,
+  .skin-split-auth__sparks i,
+  .skin-dash-hero__sparks,
+  .skin-dash-hero__sparks i,
   .skin-home-deck__act--primary::after,
   .skin-dash-hero::after,
   .skin-dash-hero__art img,
