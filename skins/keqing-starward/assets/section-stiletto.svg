@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36">
+  <defs>
+    <linearGradient id="secGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3C4"/>
+      <stop offset="50%" stop-color="#F5C451"/>
+      <stop offset="100%" stop-color="#C88A1E"/>
+    </linearGradient>
+    <linearGradient id="secViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#D8B4FE"/>
+      <stop offset="100%" stop-color="#9333EA"/>
+    </linearGradient>
+  </defs>
+  <!-- Liyue Diamond Frame + Mini Lightning Stiletto -->
+  <polygon points="18,2 34,18 18,34 2,18" fill="#1E0E38" stroke="url(#secGold)" stroke-width="2"/>
+  <polygon points="18,6 23,14 21,23 18,31 15,23 13,14" fill="url(#secViolet)"/>
+  <path d="M 9,15 L 18,11 L 27,15 L 18,18 Z" fill="url(#secGold)"/>
+  <path d="M 18,12 Q 18.96,15.8 22,17 Q 18.96,18.2 18,22 Q 17.04,18.2 14,17 Q 17.04,15.8 18,12 Z" fill="#FFFFFF"/>
+</svg>

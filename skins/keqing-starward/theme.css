@@ -1,0 +1,3652 @@
+/* ==========================================================================
+   刻晴 · 霆霓快雨 Keqing (keqing-starward)
+   NovaEmby Web Skin Protocol v3 — Full-Slot Genshin Impact Flagship VFX Theme
+   Dark Default: 霓裳雷夜 Opulent Electro Night | Light Mode: 玉衡晨曦 Yuheng Dawn
+   100% Pure-GPU Composited Keyframes (transform / opacity only)
+   ========================================================================== */
+
+/* ---------- 1. CORE PALETTE & 0.17.90 GLOBAL CONTROL TOKENS (DARK DEFAULT) ---------- */
+:root {
+  --kq-violet: #c084fc;
+  --kq-violet-hi: #e9d5ff;
+  --kq-violet-deep: #7c3aed;
+  --kq-magenta: #f472b6;
+  --kq-magenta-hi: #fbcfe8;
+  --kq-gold: #f5c451;
+  --kq-gold-hi: #fff3c4;
+  --kq-gold-deep: #b97b18;
+  --kq-jade: #2dd4bf;
+  --kq-cyan: #67e8f9;
+  --kq-crimson: #fb7185;
+  --kq-silver: #e2e8f0;
+
+  --kq-edge: rgba(192, 132, 252, 0.30);
+  --kq-edge-strong: rgba(192, 132, 252, 0.62);
+  --kq-gold-edge: rgba(245, 196, 81, 0.44);
+  --kq-jade-edge: rgba(45, 212, 191, 0.34);
+
+  --kq-stripe: repeating-linear-gradient(
+    -45deg,
+    rgba(192, 132, 252, 0.92) 0 7px,
+    rgba(245, 196, 81, 0.90) 7px 12px,
+    rgba(18, 11, 38, 0.96) 12px 20px
+  );
+  --kq-beam: linear-gradient(
+    90deg,
+    transparent 0%,
+    #7c3aed 16%,
+    #c084fc 36%,
+    #fff7d6 50%,
+    #f5c451 64%,
+    #67e8f9 84%,
+    transparent 100%
+  );
+  --kq-slash-sheen: linear-gradient(
+    118deg,
+    transparent 12%,
+    rgba(255, 250, 232, 0.78) 22%,
+    transparent 26%,
+    rgba(216, 180, 254, 0.86) 38%,
+    transparent 43%,
+    rgba(245, 196, 81, 0.72) 55%,
+    transparent 61%
+  );
+
+  /* Global 0.17.90 Button Tokens (Dark: Opulent Electro Night) */
+  --btn-font: var(--font);
+  --btn-font-weight: 680;
+  --btn-letter-spacing: 0.025em;
+  --btn-backdrop: none;
+  --btn-focus-border: #fff3c4;
+
+  --btn-primary-bg: linear-gradient(135deg, #d8b4fe 0%, #a855f7 48%, #7c3aed 82%, #f5c451 142%);
+  --btn-primary-color: #140524;
+  --btn-primary-border: rgba(255, 243, 196, 0.78);
+  --btn-primary-hover-bg: linear-gradient(135deg, #f5d0fe 0%, #c084fc 46%, #9333ea 84%, #ffe58f 140%);
+  --btn-primary-hover-color: #110420;
+  --btn-primary-hover-border: #fffbeb;
+  --btn-primary-hover-opacity: 1;
+
+  --btn-secondary-bg: linear-gradient(180deg, rgba(31, 22, 64, 0.94), rgba(18, 12, 39, 0.96));
+  --btn-secondary-color: #f7f3ff;
+  --btn-secondary-border: rgba(192, 132, 252, 0.36);
+  --btn-secondary-hover-bg: linear-gradient(180deg, rgba(46, 33, 92, 0.96), rgba(26, 18, 56, 0.98));
+  --btn-secondary-hover-color: #fff3c4;
+  --btn-secondary-hover-border: rgba(245, 196, 81, 0.72);
+
+  --btn-ghost-bg: transparent;
+  --btn-ghost-color: #d8ccf0;
+  --btn-ghost-border: transparent;
+  --btn-ghost-hover-bg: rgba(192, 132, 252, 0.16);
+  --btn-ghost-hover-color: #fff3c4;
+  --btn-ghost-hover-border: rgba(192, 132, 252, 0.36);
+
+  --btn-danger-bg: rgba(225, 29, 72, 0.2);
+  --btn-danger-color: #fda4af;
+  --btn-danger-border: rgba(244, 63, 94, 0.52);
+  --btn-danger-hover-bg: linear-gradient(135deg, #f43f5e, #be123c);
+  --btn-danger-hover-color: #ffffff;
+  --btn-danger-hover-border: rgba(255, 205, 215, 0.84);
+
+  /* Segmented & Select Tokens */
+  --seg-bg: rgba(14, 9, 30, 0.92);
+  --seg-border: rgba(192, 132, 252, 0.30);
+  --seg-item-color: #b7a6d6;
+  --seg-item-hover-color: #f7f3ff;
+  --seg-active-bg: linear-gradient(135deg, rgba(168, 85, 247, 0.32), rgba(245, 196, 81, 0.22));
+  --seg-active-color: #fff7d6;
+  --seg-active-border: rgba(245, 196, 81, 0.72);
+
+  --select-bg: rgba(21, 14, 44, 0.94);
+  --select-border: rgba(192, 132, 252, 0.36);
+  --select-hover-border: rgba(245, 196, 81, 0.64);
+  --select-focus-border: #c084fc;
+
+  /* Continuing Badge Tokens (Glowing Primogem Star) */
+  --continuing-bg: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(245, 196, 81, 0.22));
+  --continuing-color: #fff3c4;
+  --continuing-border: rgba(245, 196, 81, 0.68);
+  --continuing-font: var(--font-mono);
+  --continuing-font-size: 10.5px;
+  --continuing-font-weight: 740;
+  --continuing-letter-spacing: 0.06em;
+  --continuing-padding: 3px 8px 3px 7px;
+  --continuing-gap: 5px;
+
+  /* Genshin Impact Seven-Element Colored Media Spec & Rating Badges (Dark Default) */
+  --media-badge-radius: 7px;
+  --media-badge-padding: 3px 8px;
+  --media-badge-font: var(--font-mono);
+  --media-badge-font-size: 11px;
+  --media-badge-font-weight: 740;
+  --media-badge-letter-spacing: 0.045em;
+  --media-badge-backdrop: none;
+
+  /* 4K / Res -> GEO 岩 · Liyue Imperial Gold */
+  --media-badge-res-bg: rgba(245, 196, 81, 0.20);
+  --media-badge-res-color: #fff0a8;
+  --media-badge-res-border: rgba(245, 196, 81, 0.64);
+
+  /* HDR -> PYRO 火 · Xiao Lantern Flame Amber-Coral */
+  --media-badge-hdr-bg: rgba(251, 113, 133, 0.20);
+  --media-badge-hdr-color: #fecdd3;
+  --media-badge-hdr-border: rgba(251, 113, 133, 0.60);
+
+  /* Dolby Vision -> ELECTRO 雷 · Keqing Starward Amethyst-Magenta */
+  --media-badge-dv-bg: linear-gradient(135deg, rgba(168, 85, 247, 0.34), rgba(244, 114, 182, 0.24));
+  --media-badge-dv-color: #f5d0fe;
+  --media-badge-dv-border: rgba(216, 180, 254, 0.68);
+
+  /* HEVC / AV1 -> HYDRO 水 · Liyue Harbor Clear Azure */
+  --media-badge-codec-bg: rgba(56, 189, 248, 0.18);
+  --media-badge-codec-color: #bae6fd;
+  --media-badge-codec-border: rgba(56, 189, 248, 0.56);
+
+  /* Atmos / Audio -> ANEMO 风 · Jade Chamber Emerald-Teal */
+  --media-badge-audio-bg: rgba(45, 212, 191, 0.18);
+  --media-badge-audio-color: #99f6e4;
+  --media-badge-audio-border: rgba(45, 212, 191, 0.56);
+
+  /* MKV / Container -> CRYO 冰 · Frost Moon Silver-Ice */
+  --media-badge-container-bg: rgba(186, 230, 253, 0.16);
+  --media-badge-container-color: #e0f2fe;
+  --media-badge-container-border: rgba(186, 230, 253, 0.46);
+
+  /* Multi-Version -> DENDRO 草 · Glaze Lily Jade-Mint */
+  --media-badge-versions-bg: rgba(74, 222, 128, 0.18);
+  --media-badge-versions-color: #bbf7d0;
+  --media-badge-versions-border: rgba(74, 222, 128, 0.54);
+
+  /* Poster Overlay Media Badges (High-Contrast Night Indigo Glass, Zero Backdrop Cost) */
+  --media-badge-poster-padding: 2px 6px;
+  --media-badge-poster-radius: 6px;
+  --media-badge-poster-font-size: 9.5px;
+  --media-badge-poster-font-weight: 760;
+  --media-badge-poster-backdrop: none;
+  --media-badge-poster-bg: rgba(11, 7, 24, 0.90);
+  --media-badge-poster-color: #f7f3ff;
+  --media-badge-poster-border: rgba(192, 132, 252, 0.52);
+  --media-badge-poster-res-bg: rgba(34, 22, 6, 0.90);
+  --media-badge-poster-res-color: #fff0a8;
+  --media-badge-poster-res-border: rgba(245, 196, 81, 0.80);
+  --media-badge-poster-hdr-bg: rgba(42, 10, 20, 0.90);
+  --media-badge-poster-hdr-color: #fecdd3;
+  --media-badge-poster-hdr-border: rgba(251, 113, 133, 0.78);
+  --media-badge-poster-dv-bg: rgba(32, 10, 54, 0.90);
+  --media-badge-poster-dv-color: #f5d0fe;
+  --media-badge-poster-dv-border: rgba(216, 180, 254, 0.80);
+  --media-badge-poster-codec-bg: rgba(7, 24, 42, 0.90);
+  --media-badge-poster-codec-color: #bae6fd;
+  --media-badge-poster-codec-border: rgba(56, 189, 248, 0.74);
+
+  --media-badge-rating-bg: rgba(20, 12, 38, 0.90);
+  --media-badge-rating-color: #fff3c4;
+  --media-badge-rating-border: rgba(245, 196, 81, 0.82);
+  --media-badge-rating-star: #f5c451;
+  --detail-rating-color: #f5c451;
+}
+
+/* ---------- LIGHT MODE: YUHENG DAWN (玉衡晨曦 · 群玉璃月) ---------- */
+:root[data-theme='light'] {
+  --kq-violet: #7c3aed;
+  --kq-violet-hi: #a855f7;
+  --kq-magenta: #db2777;
+  --kq-gold: #d97706;
+  --kq-gold-hi: #f59e0b;
+  --kq-jade: #0d9488;
+  --kq-cyan: #0284c7;
+  --kq-edge: rgba(124, 58, 237, 0.24);
+  --kq-edge-strong: rgba(124, 58, 237, 0.52);
+  --kq-gold-edge: rgba(217, 119, 6, 0.34);
+  --kq-jade-edge: rgba(13, 148, 136, 0.30);
+
+  --kq-stripe: repeating-linear-gradient(
+    -45deg,
+    rgba(124, 58, 237, 0.86) 0 7px,
+    rgba(217, 119, 6, 0.84) 7px 12px,
+    rgba(36, 20, 68, 0.86) 12px 20px
+  );
+  --kq-beam: linear-gradient(
+    90deg,
+    transparent 0%,
+    #7c3aed 20%,
+    #c084fc 44%,
+    #f59e0b 64%,
+    #0d9488 84%,
+    transparent 100%
+  );
+
+  --btn-focus-border: #7c3aed;
+  --btn-primary-bg: linear-gradient(135deg, #9333ea 0%, #7c3aed 56%, #5b21b6 115%);
+  --btn-primary-color: #ffffff;
+  --btn-primary-border: rgba(233, 213, 255, 0.82);
+  --btn-primary-hover-bg: linear-gradient(135deg, #a855f7 0%, #7c3aed 52%, #db2777 135%);
+  --btn-primary-hover-color: #ffffff;
+  --btn-primary-hover-border: #ffffff;
+  --btn-primary-hover-opacity: 1;
+
+  --btn-secondary-bg: linear-gradient(180deg, #ffffff 0%, #f5effe 100%);
+  --btn-secondary-color: #241442;
+  --btn-secondary-border: rgba(124, 58, 237, 0.28);
+  --btn-secondary-hover-bg: #faf5ff;
+  --btn-secondary-hover-color: #6d28d9;
+  --btn-secondary-hover-border: rgba(124, 58, 237, 0.62);
+
+  --btn-ghost-color: #4e3c72;
+  --btn-ghost-hover-bg: rgba(124, 58, 237, 0.09);
+  --btn-ghost-hover-color: #6d28d9;
+  --btn-ghost-hover-border: rgba(124, 58, 237, 0.24);
+
+  --btn-danger-bg: rgba(225, 29, 72, 0.10);
+  --btn-danger-color: #be123c;
+  --btn-danger-border: rgba(225, 29, 72, 0.36);
+  --btn-danger-hover-bg: linear-gradient(135deg, #e11d48, #be123c);
+  --btn-danger-hover-color: #ffffff;
+
+  --seg-bg: #ede5fb;
+  --seg-border: rgba(124, 58, 237, 0.24);
+  --seg-item-color: #5b4880;
+  --seg-item-hover-color: #1b1130;
+  --seg-active-bg: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%);
+  --seg-active-color: #6d28d9;
+  --seg-active-border: rgba(124, 58, 237, 0.50);
+
+  --select-bg: #ffffff;
+  --select-border: rgba(124, 58, 237, 0.28);
+  --select-hover-border: rgba(124, 58, 237, 0.58);
+  --select-focus-border: #7c3aed;
+
+  --continuing-bg: linear-gradient(135deg, rgba(243, 232, 255, 0.96), rgba(254, 243, 199, 0.96));
+  --continuing-color: #6d28d9;
+  --continuing-border: rgba(124, 58, 237, 0.48);
+
+  --media-badge-res-bg: rgba(254, 243, 199, 0.96);
+  --media-badge-res-color: #92400e;
+  --media-badge-res-border: rgba(217, 119, 6, 0.52);
+
+  --media-badge-hdr-bg: rgba(255, 228, 230, 0.96);
+  --media-badge-hdr-color: #9f1239;
+  --media-badge-hdr-border: rgba(225, 29, 72, 0.46);
+
+  --media-badge-dv-bg: rgba(243, 232, 255, 0.96);
+  --media-badge-dv-color: #6b21a8;
+  --media-badge-dv-border: rgba(124, 58, 237, 0.50);
+
+  --media-badge-codec-bg: rgba(224, 242, 254, 0.96);
+  --media-badge-codec-color: #0369a1;
+  --media-badge-codec-border: rgba(2, 132, 199, 0.46);
+
+  --media-badge-audio-bg: rgba(204, 251, 241, 0.96);
+  --media-badge-audio-color: #115e59;
+  --media-badge-audio-border: rgba(13, 148, 136, 0.46);
+
+  --media-badge-container-bg: rgba(241, 245, 249, 0.96);
+  --media-badge-container-color: #334155;
+  --media-badge-container-border: rgba(100, 116, 139, 0.42);
+
+  --media-badge-versions-bg: rgba(220, 252, 231, 0.96);
+  --media-badge-versions-color: #166534;
+  --media-badge-versions-border: rgba(22, 163, 74, 0.44);
+
+  --detail-rating-color: #b45309;
+}
+
+/* ---------- 2. GLOBAL CANVAS, SELECTION & LIYUE SILK SCROLLBARS ---------- */
+::selection {
+  background: rgba(192, 132, 252, 0.36);
+  color: #ffffff;
+}
+
+:root[data-theme='light'] ::selection {
+  background: rgba(124, 58, 237, 0.22);
+  color: #1b1130;
+}
+
+html::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.side__nav::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+html::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track,
+.side__nav::-webkit-scrollbar-track {
+  background: rgba(15, 10, 32, 0.52);
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb,
+.side__nav::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(192, 132, 252, 0.86) 0%, rgba(245, 196, 81, 0.78) 100%);
+  border: 1px solid rgba(10, 6, 22, 0.55);
+}
+
+html::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover,
+.side__nav::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #e9d5ff 0%, #f5c451 100%);
+}
+
+html::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner,
+.side__nav::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html[data-theme='light']::-webkit-scrollbar-track,
+:root[data-theme='light'] *::-webkit-scrollbar-track,
+:root[data-theme='light'] .side__nav::-webkit-scrollbar-track {
+  background: rgba(124, 58, 237, 0.08);
+}
+
+html[data-theme='light']::-webkit-scrollbar-thumb,
+:root[data-theme='light'] *::-webkit-scrollbar-thumb,
+:root[data-theme='light'] .side__nav::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(147, 51, 234, 0.58) 0%, rgba(217, 119, 6, 0.52) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+html[data-theme='light']::-webkit-scrollbar-thumb:hover,
+:root[data-theme='light'] *::-webkit-scrollbar-thumb:hover,
+:root[data-theme='light'] .side__nav::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #7c3aed 0%, #d97706 100%);
+}
+
+.n-shelf__track::-webkit-scrollbar,
+.n-seg::-webkit-scrollbar,
+.logs-tabs::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.side__nav {
+  padding-right: 4px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  body,
+  .side__nav,
+  .n-dialog__body {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(192, 132, 252, 0.72) rgba(15, 10, 32, 0.52);
+  }
+
+  html[data-theme='light'],
+  :root[data-theme='light'] body,
+  :root[data-theme='light'] .side__nav,
+  :root[data-theme='light'] .n-dialog__body {
+    scrollbar-color: rgba(124, 58, 237, 0.52) rgba(124, 58, 237, 0.08);
+  }
+}
+
+.shell {
+  position: relative;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 72% 46% at 86% -6%, rgba(168, 85, 247, 0.24), transparent 62%),
+    radial-gradient(ellipse 52% 38% at 14% 12%, rgba(245, 196, 81, 0.12), transparent 58%),
+    radial-gradient(ellipse 46% 36% at 92% 94%, rgba(45, 212, 191, 0.11), transparent 58%),
+    skin-asset("liyue-cloud-grid.svg");
+  background-size: auto, auto, auto, 120px 104px;
+}
+
+.shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 80% 18%, rgba(192, 132, 252, 0.18), transparent 44%),
+    radial-gradient(circle at 18% 76%, rgba(244, 114, 182, 0.12), transparent 44%),
+    radial-gradient(circle at 88% 78%, rgba(245, 196, 81, 0.11), transparent 42%);
+}
+
+:root[data-theme='light'] .shell {
+  background-image:
+    radial-gradient(ellipse 72% 44% at 88% -6%, rgba(168, 85, 247, 0.14), transparent 60%),
+    radial-gradient(ellipse 52% 38% at 10% 10%, rgba(245, 158, 11, 0.11), transparent 56%),
+    radial-gradient(ellipse 46% 36% at 90% 94%, rgba(13, 148, 136, 0.08), transparent 56%),
+    skin-asset("liyue-cloud-grid.svg");
+  background-size: auto, auto, auto, 132px 114px;
+}
+
+:root[data-theme='light'] .shell::before {
+  background:
+    radial-gradient(circle at 80% 18%, rgba(168, 85, 247, 0.09), transparent 44%),
+    radial-gradient(circle at 20% 76%, rgba(245, 158, 11, 0.07), transparent 42%),
+    radial-gradient(circle at 88% 78%, rgba(13, 148, 136, 0.06), transparent 40%);
+}
+
+.shell--admin > .main {
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.09) 0%, transparent 280px);
+}
+
+:root[data-theme='light'] .shell--admin > .main {
+  background: linear-gradient(180deg, rgba(124, 58, 237, 0.06) 0%, transparent 280px);
+}
+
+.page__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page__title::before {
+  content: '';
+  width: 22px;
+  height: 22px;
+  flex: none;
+  background: skin-asset("section-stiletto.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.56));
+}
+
+/* ---------- 3. VFX 1: STARWARD SWORD & LIYUE PALACE GATE BOOT SPLASH ---------- */
+.skin-boot {
+  background: radial-gradient(circle at 50% 48%, #2c1054 0%, #14082b 46%, #070412 84%, #04020a 100%);
+}
+
+:root[data-theme='light'] .skin-boot {
+  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #f3e8ff 44%, #fde68a 82%, #ede9fe 100%);
+}
+
+.skin-boot__curtain {
+  overflow: hidden;
+  transition: transform 560ms cubic-bezier(0.16, 1, 0.3, 1), opacity 460ms ease;
+}
+
+.skin-boot__curtain::before {
+  content: '';
+  position: absolute;
+  inset: -40% -20%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 18px,
+    rgba(192, 132, 252, 0.13) 18px 20px,
+    transparent 20px 46px,
+    rgba(245, 196, 81, 0.10) 46px 48px
+  );
+  will-change: transform;
+  animation: kq-electro-stream 2.2s linear infinite;
+}
+
+.skin-boot__curtain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 100% 50%, rgba(233, 213, 255, 0.44), rgba(168, 85, 247, 0.24) 36%, transparent 68%);
+  animation: kq-core-flare 1.4s ease-in-out infinite alternate;
+}
+
+.skin-boot__curtain--right::after {
+  background: radial-gradient(circle at 0% 50%, rgba(233, 213, 255, 0.44), rgba(168, 85, 247, 0.24) 36%, transparent 68%);
+}
+
+.skin-boot__curtain--left {
+  background-color: #0b0618;
+  background-image:
+    skin-asset("boot-gate-left.svg"),
+    linear-gradient(90deg, #060410 0%, #150b2e 58%, #2e1359 100%);
+  background-size: 100% 100%, 100% 100%;
+  background-position: right center, center;
+  background-repeat: no-repeat;
+  border-right: 2px solid rgba(245, 196, 81, 0.78);
+}
+
+.skin-boot__curtain--right {
+  background-color: #0b0618;
+  background-image:
+    skin-asset("boot-gate-right.svg"),
+    linear-gradient(270deg, #060410 0%, #150b2e 58%, #2e1359 100%);
+  background-size: 100% 100%, 100% 100%;
+  background-position: left center, center;
+  background-repeat: no-repeat;
+  border-left: 2px solid rgba(245, 196, 81, 0.78);
+}
+
+:root[data-theme='light'] .skin-boot__curtain--left {
+  background-color: #faf5ff;
+  background-image:
+    skin-asset("boot-gate-left.svg"),
+    linear-gradient(90deg, #ede9fe 0%, #faf5ff 56%, #fef3c7 100%);
+  border-right-color: rgba(124, 58, 237, 0.65);
+}
+
+:root[data-theme='light'] .skin-boot__curtain--right {
+  background-color: #faf5ff;
+  background-image:
+    skin-asset("boot-gate-right.svg"),
+    linear-gradient(270deg, #ede9fe 0%, #faf5ff 56%, #fef3c7 100%);
+  border-left-color: rgba(124, 58, 237, 0.65);
+}
+
+/* Starward Sword Vertical Electro-Gold Cleaving Beam */
+.skin-boot__beam-line {
+  width: 10px;
+  background: linear-gradient(180deg, transparent 0%, #67e8f9 12%, #a855f7 30%, #f5c451 44%, #ffffff 50%, #f5c451 56%, #a855f7 70%, #67e8f9 88%, transparent 100%);
+  box-shadow:
+    0 0 28px #ffffff,
+    0 0 68px #c084fc,
+    0 0 136px rgba(245, 196, 81, 0.85);
+}
+
+.skin-boot--parting .skin-boot__beam-line {
+  transform: translateX(-50%) scaleY(1) scaleX(6);
+}
+
+.skin-boot__core {
+  gap: 15px;
+  perspective: 980px;
+}
+
+.skin-boot__reticle {
+  width: 244px;
+  height: 244px;
+  transform-style: preserve-3d;
+  animation: kq-warp-surge 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+}
+
+/* 3D Tilted Spinning Trulla Cementarii Constellation Astrolabe */
+.skin-boot__reticle::before {
+  content: '';
+  position: absolute;
+  inset: -44px;
+  background: skin-asset("keqing-electro-sigil.svg") center / contain no-repeat;
+  opacity: 0.94;
+  animation: kq-warp-orbit-a 4.4s linear infinite;
+}
+
+.skin-boot__reticle::after {
+  content: '';
+  position: absolute;
+  inset: -22px;
+  border-radius: 50%;
+  border: 2px dashed rgba(245, 196, 81, 0.86);
+  box-shadow:
+    0 0 28px rgba(192, 132, 252, 0.54),
+    inset 0 0 24px rgba(245, 196, 81, 0.36);
+  animation: kq-warp-orbit-b 2.8s linear infinite reverse;
+}
+
+.skin-boot__ring--outer {
+  inset: -8px;
+  border: 2px dashed rgba(192, 132, 252, 0.88);
+  box-shadow: 0 0 36px rgba(168, 85, 247, 0.48), inset 0 0 26px rgba(245, 196, 81, 0.28);
+  animation: kq-spin-cw 3.2s linear infinite;
+}
+
+.skin-boot__ring--inner {
+  inset: 10px;
+  border-width: 2.5px;
+  border-color: #fff3c4 transparent #e879f9 transparent;
+  box-shadow: 0 0 24px rgba(192, 132, 252, 0.62);
+  animation: kq-spin-ccw 1.9s linear infinite;
+}
+
+.skin-boot__emblem {
+  position: relative;
+  z-index: 3;
+  width: 204px;
+  height: 204px;
+  filter: drop-shadow(0 0 26px rgba(192, 132, 252, 0.86));
+  animation: kq-warp-flash 1.5s ease-in-out infinite alternate;
+}
+
+.skin-boot__code {
+  padding: 7px 22px;
+  border-radius: 16px;
+  corner-shape: superellipse(1.6);
+  border: 1.5px solid rgba(245, 196, 81, 0.78);
+  background: rgba(16, 8, 34, 0.90);
+  box-shadow:
+    0 0 30px rgba(168, 85, 247, 0.48),
+    0 0 18px rgba(245, 196, 81, 0.34);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #fff3c4;
+}
+
+:root[data-theme='light'] .skin-boot__code {
+  border-color: rgba(124, 58, 237, 0.64);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.18);
+  color: #5b21b6;
+}
+
+.skin-boot__bar {
+  width: min(356px, 78vw);
+  height: 6px;
+  border-radius: 999px;
+  corner-shape: superellipse(1.5);
+  background: rgba(192, 132, 252, 0.22);
+  border: 1px solid rgba(245, 196, 81, 0.46);
+}
+
+.skin-boot__bar > i {
+  border-radius: 999px;
+  corner-shape: superellipse(1.5);
+  background: linear-gradient(90deg, #7c3aed 0%, #c084fc 36%, #f472b6 64%, #f5c451 86%, #ffffff 100%);
+  box-shadow: 0 0 18px rgba(192, 132, 252, 0.9), 0 0 14px rgba(245, 196, 81, 0.78);
+}
+
+.skin-boot__lines {
+  gap: 5px;
+  padding: 10px 20px;
+  border-radius: 16px;
+  corner-shape: superellipse(1.6);
+  border: 1px solid rgba(192, 132, 252, 0.30);
+  background: rgba(11, 6, 24, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: #c4b5fd;
+}
+
+:root[data-theme='light'] .skin-boot__lines {
+  background: rgba(255, 252, 255, 0.88);
+  border-color: rgba(124, 58, 237, 0.24);
+  box-shadow: 0 10px 24px rgba(91, 33, 182, 0.10);
+  color: #5b4880;
+}
+
+.skin-boot__lines span {
+  position: relative;
+  padding-left: 14px;
+}
+
+.skin-boot__lines span::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translateY(-50%) rotate(45deg);
+  background: rgba(192, 132, 252, 0.50);
+}
+
+.skin-boot__lines span.is-done {
+  color: #fff7d6;
+  font-weight: 700;
+  text-shadow: 0 0 12px rgba(192, 132, 252, 0.62);
+}
+
+.skin-boot__lines span.is-done::before {
+  background: #f5c451;
+  box-shadow: 0 0 9px #f5c451;
+}
+
+:root[data-theme='light'] .skin-boot__lines span.is-done {
+  color: #5b21b6;
+  text-shadow: none;
+}
+
+:root[data-theme='light'] .skin-boot__lines span.is-done::before {
+  background: #7c3aed;
+  box-shadow: none;
+}
+
+/* ---------- 4. VFX 2: CINEMATIC FULL-BLEED SPLIT LOGIN (FLOATING GLASS CARD + LIYUE HARBOR DUAL KEY ART + LIVE PIXEL-LOCKED ELECTRO ARC MASKS + FLOWING RIBBONS) ---------- */
+.skin-split-auth {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #060410;
+  background-image:
+    radial-gradient(ellipse 56% 78% at 76% 50%, rgba(168, 85, 247, 0.24) 0%, rgba(124, 58, 237, 0.10) 42%, transparent 72%),
+    radial-gradient(ellipse 46% 42% at 18% 82%, rgba(245, 196, 81, 0.08) 0%, transparent 66%),
+    radial-gradient(ellipse 38% 36% at 12% 18%, rgba(45, 212, 191, 0.06) 0%, transparent 64%);
+}
+
+.skin-split-auth[data-auth-mode='light'] {
+  background-color: #faf7ff;
+  background-image:
+    radial-gradient(ellipse 56% 78% at 76% 50%, rgba(168, 85, 247, 0.16) 0%, rgba(245, 158, 11, 0.10) 46%, transparent 74%),
+    radial-gradient(ellipse 46% 42% at 18% 82%, rgba(217, 119, 6, 0.08) 0%, transparent 66%),
+    radial-gradient(ellipse 40% 36% at 14% 16%, rgba(13, 148, 136, 0.06) 0%, transparent 64%);
+}
+
+.skin-split-auth__ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.skin-split-auth__orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: none;
+}
+
+.skin-split-auth__orb--a {
+  width: 960px;
+  height: 960px;
+  top: 50%;
+  left: 74%;
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(192, 132, 252, 0.34) 0%,
+    rgba(147, 51, 234, 0.16) 28%,
+    rgba(245, 196, 81, 0.08) 52%,
+    transparent 72%
+  );
+  opacity: 0.88;
+  will-change: transform, opacity;
+  animation: kq-eclipse-aura 7s ease-in-out infinite alternate;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__orb--a {
+  background: radial-gradient(
+    circle,
+    rgba(168, 85, 247, 0.22) 0%,
+    rgba(245, 158, 11, 0.12) 32%,
+    rgba(192, 132, 252, 0.05) 56%,
+    transparent 72%
+  );
+  opacity: 0.78;
+}
+
+.skin-split-auth__orb--b {
+  width: 720px;
+  height: 540px;
+  left: 6%;
+  bottom: -210px;
+  right: auto;
+  top: auto;
+  background: radial-gradient(
+    circle,
+    rgba(245, 196, 81, 0.16) 0%,
+    rgba(192, 132, 252, 0.10) 38%,
+    transparent 70%
+  );
+  opacity: 0.65;
+}
+
+.skin-split-auth__ring--outer,
+.skin-split-auth__ring--inner {
+  display: none;
+}
+
+.skin-split-auth__stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.skin-split-auth__visual {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  background: transparent;
+  pointer-events: none;
+  overflow: hidden;
+  display: block;
+}
+
+/* Clean Full-Bleed Panoramic Visuals without Circular Ring Overlays */
+.skin-split-auth__visual::before,
+.skin-split-auth__visual::after,
+.skin-split-auth__gyro {
+  display: none;
+}
+
+/* Left-only whisper cushion behind login card — 0% veil over Keqing & Liyue Harbor for razor-sharp HD clarity */
+.skin-split-auth__art-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 4, 16, 0.46) 0%,
+    rgba(6, 4, 16, 0.20) 28%,
+    transparent 42%
+  );
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__art-veil {
+  background: linear-gradient(
+    90deg,
+    rgba(250, 247, 255, 0.26) 0%,
+    rgba(250, 247, 255, 0.09) 28%,
+    transparent 40%
+  );
+}
+
+/* Seamlessly Scrolling Full-Width Electro-Silk & Starward Ribbons (3840px / exact 1280px period) */
+.skin-split-auth__hud {
+  position: absolute;
+  inset: auto auto 3.5vh 0;
+  width: 3840px;
+  max-width: none;
+  height: 260px;
+  object-fit: fill;
+  opacity: 0.96;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform;
+  animation: kq-wave-scroll 11.5s linear infinite;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__hud {
+  opacity: 0.88;
+}
+
+/* Pixel-Locked Full-Bleed Dual-Mode Keqing Liyue Harbor Key Visuals */
+.skin-split-auth__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 62% center;
+  z-index: 0;
+  pointer-events: none;
+  filter: none;
+  transform: none;
+  image-rendering: auto;
+  animation: none;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__art {
+  object-position: 62% center;
+  filter: none;
+}
+
+.skin-split-auth__scan {
+  display: none;
+}
+
+/* PIXEL-LOCKED PURE-GPU LIVE ELECTRO LIGHTNING ARC LAYER (100% locked onto Keqing's painted Electro sword & lightning arcs!) */
+.skin-split-auth__sparks {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: skin-asset("arc-mask-login-dark.png");
+  mask-image: skin-asset("arc-mask-login-dark.png");
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-position: 62% center;
+  mask-position: 62% center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__sparks {
+  -webkit-mask-image: skin-asset("arc-mask-login-light.png");
+  mask-image: skin-asset("arc-mask-login-light.png");
+}
+
+.skin-split-auth__sparks i {
+  position: absolute;
+  inset: -25%;
+  width: 150%;
+  height: 150%;
+  border-radius: 0;
+  box-shadow: none;
+  mix-blend-mode: color-dodge;
+  will-change: transform, opacity;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__sparks i {
+  mix-blend-mode: screen;
+}
+
+/* 1. Sweeping High-Voltage Violet-White Electro Surge Current along Keqing's Blade */
+.skin-split-auth__sparks i:nth-child(1) {
+  background: linear-gradient(
+    118deg,
+    transparent 38%,
+    rgba(192, 132, 252, 0.72) 45%,
+    rgba(255, 255, 255, 0.96) 50%,
+    rgba(103, 232, 249, 0.68) 55%,
+    transparent 62%
+  );
+  animation: kq-arc-sweep-a 1.75s linear infinite;
+}
+
+/* 2. Counter-Flowing Magenta-Gold Starward Plasma Wave */
+.skin-split-auth__sparks i:nth-child(2) {
+  background: linear-gradient(
+    -52deg,
+    transparent 39%,
+    rgba(244, 114, 182, 0.66) 46%,
+    rgba(255, 243, 196, 0.88) 50%,
+    rgba(168, 85, 247, 0.70) 54%,
+    transparent 61%
+  );
+  animation: kq-arc-sweep-b 2.25s linear infinite;
+  animation-delay: -0.6s;
+}
+
+/* 3-4. Staggered High-Frequency Electro Crackle Flashes */
+.skin-split-auth__sparks i:nth-child(3) {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(216, 180, 254, 0.85), rgba(255, 255, 255, 0.95), rgba(168, 85, 247, 0.78));
+  animation: kq-arc-crackle-a 1.42s linear infinite;
+}
+
+.skin-split-auth__sparks i:nth-child(4) {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, rgba(103, 232, 249, 0.76), rgba(244, 114, 182, 0.82), rgba(255, 243, 196, 0.86));
+  animation: kq-arc-crackle-b 1.96s linear infinite;
+  animation-delay: -0.45s;
+}
+
+.skin-split-auth__sparks i:nth-child(n+5) {
+  display: none;
+}
+
+/* Ultra-clean Top-Right Floating Theme Toggle Pill */
+.skin-split-auth__visual-top {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 30;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+}
+
+.skin-split-auth__pill,
+.skin-split-auth__visual-foot,
+.skin-split-auth__console-bar,
+.skin-split-auth__console-foot,
+.skin-split-auth__crest,
+.skin-split-auth__form-head {
+  display: none;
+}
+
+.skin-split-auth__mode-pill {
+  margin-left: 0;
+  padding: 7px 14px;
+  border-radius: 12px;
+  corner-shape: superellipse(1.6);
+  border: 1px solid rgba(245, 196, 81, 0.48);
+  background: rgba(15, 9, 32, 0.76);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fff3c4;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+}
+
+.skin-split-auth__mode-pill:hover {
+  border-color: #fff3c4;
+  background: rgba(168, 85, 247, 0.28);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(192, 132, 252, 0.42);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__mode-pill {
+  border-color: rgba(124, 58, 237, 0.34);
+  background: rgba(255, 255, 255, 0.88);
+  color: #6d28d9;
+  box-shadow: 0 8px 22px rgba(91, 33, 182, 0.12);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__mode-pill:hover {
+  border-color: #7c3aed;
+  background: #faf5ff;
+  color: #4c1d95;
+}
+
+/* Left-Half Minimalist Floating Frosted Glass Login Console */
+.skin-split-auth__console {
+  position: relative;
+  z-index: 10;
+  width: min(424px, 90vw);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-left: clamp(4vw, 10.5vw, 182px);
+  padding: 28px 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.skin-split-auth__console-body {
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+
+.skin-split-auth__slot {
+  width: 100%;
+  filter: drop-shadow(0 24px 48px rgba(6, 3, 18, 0.72));
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot {
+  filter: drop-shadow(0 20px 42px rgba(91, 33, 182, 0.14));
+}
+
+/* Frosted Indigo / Porcelain Silk Glass Login Card (NSurface --n-border-color squircle!) */
+.skin-split-auth__slot .auth-card {
+  position: relative;
+  background:
+    radial-gradient(ellipse 90% 52% at 50% 0%, rgba(168, 85, 247, 0.18), transparent 64%),
+    linear-gradient(165deg, rgba(22, 14, 46, 0.84) 0%, rgba(10, 6, 24, 0.92) 100%);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  --n-border-color: rgba(192, 132, 252, 0.40);
+  padding: 34px 30px 26px;
+}
+
+.skin-split-auth__slot .auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #a855f7, #f5c451, #67e8f9, transparent);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-card {
+  background:
+    radial-gradient(ellipse 90% 52% at 50% 0%, rgba(168, 85, 247, 0.12), transparent 64%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.88) 0%, rgba(250, 245, 255, 0.94) 100%);
+  --n-border-color: rgba(124, 58, 237, 0.34);
+}
+
+/* Exclusive Keqing Yuheng Crest + Gradient Title inside the Floating Card */
+.skin-split-auth__slot .auth-card__title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-bottom: 24px;
+  padding: 4px 6px 16px;
+}
+
+.skin-split-auth__slot .auth-card__title::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.68), rgba(245, 196, 81, 0.88), rgba(103, 232, 249, 0.58), transparent);
+}
+
+.skin-split-auth__slot .auth-card__title .n-brand {
+  position: relative;
+  flex: none;
+  min-width: 54px;
+  min-height: 54px;
+  background: skin-asset("keqing-auth-crest.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 12px rgba(192, 132, 252, 0.58));
+  animation: kq-crest-breathe 3.2s ease-in-out infinite;
+}
+
+.skin-split-auth__slot .auth-card__title .n-brand::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  background: skin-asset("keqing-electro-sigil.svg") center / contain no-repeat;
+  opacity: 0.48;
+  pointer-events: none;
+  animation: kq-spin-cw 22s linear infinite;
+}
+
+.skin-split-auth__slot .auth-card__title .n-brand > * {
+  display: none;
+}
+
+.skin-split-auth__slot .auth-card__title > span:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  text-align: left;
+}
+
+.skin-split-auth__slot .auth-card__title > span:last-child::before {
+  content: 'KEQING · 霆霓快雨';
+  font-size: 19px;
+  font-weight: 850;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, #ffffff 0%, #e9d5ff 36%, #f5c451 74%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-card__title > span:last-child::before {
+  background: linear-gradient(90deg, #1b1130 0%, #7c3aed 46%, #b45309 80%, #db2777 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skin-split-auth__slot .auth-card__title > span:last-child::after {
+  content: 'LIYUE QIXING // YUHENG STAR';
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  color: #67e8f9;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-card__title > span:last-child::after {
+  color: #0d9488;
+}
+
+.skin-split-auth__slot .auth-label {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(216, 204, 240, 0.86);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-label {
+  color: #4e3c72;
+}
+
+.skin-split-auth__slot .auth-form .n-input {
+  background: rgba(247, 243, 255, 0.05);
+  --n-border-color: rgba(192, 132, 252, 0.32);
+}
+
+.skin-split-auth__slot .auth-form .n-input:focus-within {
+  background: rgba(192, 132, 252, 0.09);
+  --n-border-color: #f5c451;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-input {
+  background: rgba(255, 255, 255, 0.92);
+  --n-border-color: rgba(124, 58, 237, 0.32);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-input:focus-within {
+  --n-border-color: #7c3aed;
+}
+
+.skin-split-auth__slot .auth-form .n-btn--primary {
+  margin-top: 20px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary) {
+  margin-top: 8px;
+  background: transparent;
+  --n-border-color: transparent;
+  color: rgba(216, 204, 240, 0.78);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary):hover {
+  background: rgba(192, 132, 252, 0.12);
+  color: #fff3c4;
+  --n-border-color: rgba(192, 132, 252, 0.28);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary) {
+  color: #6d28d9;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary):hover {
+  background: rgba(124, 58, 237, 0.08);
+  color: #4c1d95;
+  --n-border-color: rgba(124, 58, 237, 0.24);
+}
+
+/* Mobile Responsive Full-Bleed Split Login: Keqing Centered Above Floating Glass Card */
+@media (max-width: 960px) {
+  .skin-split-auth__art {
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 52vh;
+    object-fit: cover;
+    object-position: 82% 16%;
+    transform: none;
+    animation: none;
+  }
+
+  .skin-split-auth[data-auth-mode='light'] .skin-split-auth__art {
+    object-position: 84% 14%;
+  }
+
+  .skin-split-auth__sparks {
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 52vh;
+    -webkit-mask-position: 82% 16%;
+    mask-position: 82% 16%;
+  }
+
+  .skin-split-auth[data-auth-mode='light'] .skin-split-auth__sparks {
+    -webkit-mask-position: 84% 14%;
+    mask-position: 84% 14%;
+  }
+
+  .skin-split-auth__art-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 4, 16, 0.10) 0%,
+      transparent 28%,
+      rgba(6, 4, 16, 0.68) 45%,
+      #060410 54%,
+      #060410 100%
+    );
+  }
+
+  .skin-split-auth[data-auth-mode='light'] .skin-split-auth__art-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(250, 247, 255, 0.06) 0%,
+      transparent 28%,
+      rgba(250, 247, 255, 0.68) 45%,
+      #faf7ff 54%,
+      #faf7ff 100%
+    );
+  }
+
+  .skin-split-auth__hud {
+    bottom: -24px;
+    width: 3840px;
+    height: 260px;
+    opacity: 0.72;
+  }
+
+  .skin-split-auth__visual-top {
+    top: 14px;
+    right: 14px;
+  }
+
+  .skin-split-auth__console {
+    width: min(400px, 92vw);
+    margin: 0 auto;
+    padding: 332px 0 28px;
+    justify-content: flex-end;
+  }
+
+  .skin-split-auth__slot .auth-card {
+    padding: 24px 20px 20px;
+  }
+
+  .skin-split-auth__slot .auth-card__title {
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 2px 2px 14px;
+  }
+
+  .skin-split-auth__slot .auth-card__title .n-brand {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .skin-split-auth__slot .auth-card__title > span:last-child::before {
+    font-size: 16.5px;
+    white-space: nowrap;
+  }
+
+  .skin-split-auth__slot .auth-card__title > span:last-child::after {
+    font-size: 8.8px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- 5. VFX 3: PERSISTENT YUHENG HUD TOP BAR & LIYUE SILK COMMAND SIDEBAR ---------- */
+.skin-hud-bar {
+  position: relative;
+  border-bottom: 1px solid rgba(192, 132, 252, 0.30);
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.18), rgba(14, 9, 30, 0.92) 28%, rgba(14, 9, 30, 0.92) 72%, rgba(245, 196, 81, 0.14));
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  overflow: hidden;
+  contain: layout style;
+}
+
+.skin-hud-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 2.5px;
+  background: linear-gradient(
+    90deg,
+    rgba(124, 58, 237, 0.20) 0%,
+    #a855f7 10%,
+    #f5c451 22%,
+    #fff7d6 27%,
+    #67e8f9 39%,
+    rgba(124, 58, 237, 0.20) 50%,
+    #a855f7 60%,
+    #f5c451 72%,
+    #fff7d6 77%,
+    #67e8f9 89%,
+    rgba(124, 58, 237, 0.20) 100%
+  );
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.62);
+  opacity: 0.98;
+  will-change: transform;
+  animation: kq-beam-slide 3.2s linear infinite;
+}
+
+:root[data-theme='light'] .skin-hud-bar {
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.10), rgba(255, 255, 255, 0.94) 28%, rgba(255, 255, 255, 0.94) 72%, rgba(245, 158, 11, 0.10));
+  border-bottom-color: rgba(124, 58, 237, 0.22);
+}
+
+:root[data-theme='light'] .skin-hud-bar::after {
+  background: linear-gradient(
+    90deg,
+    rgba(124, 58, 237, 0.14) 0%,
+    #7c3aed 12%,
+    #d97706 25%,
+    #f59e0b 30%,
+    #0d9488 42%,
+    rgba(124, 58, 237, 0.14) 50%,
+    #7c3aed 62%,
+    #d97706 75%,
+    #f59e0b 80%,
+    #0d9488 92%,
+    rgba(124, 58, 237, 0.14) 100%
+  );
+  box-shadow: none;
+}
+
+.skin-hud-bar__left {
+  font-weight: 720;
+  color: var(--text);
+}
+
+.skin-hud-bar__pulse {
+  width: 7px;
+  height: 7px;
+  background: #c084fc;
+  box-shadow: 0 0 10px #c084fc;
+  animation: kq-pulse-dot 1.9s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .skin-hud-bar__pulse {
+  background: #7c3aed;
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.56);
+}
+
+.skin-hud-bar__wave i:nth-child(1) { background: #a855f7; }
+.skin-hud-bar__wave i:nth-child(2) { background: #f5c451; }
+.skin-hud-bar__wave i:nth-child(3) { background: #2dd4bf; }
+.skin-hud-bar__wave i:nth-child(4) { background: #f472b6; }
+
+.skin-hud-bar__clock {
+  font-weight: 740;
+  padding: 2px 8px;
+  border-radius: 8px;
+  corner-shape: superellipse(1.5);
+  background: rgba(192, 132, 252, 0.16);
+  border: 1px solid rgba(245, 196, 81, 0.42);
+  color: #fff3c4;
+}
+
+:root[data-theme='light'] .skin-hud-bar__clock {
+  background: rgba(124, 58, 237, 0.09);
+  border-color: rgba(124, 58, 237, 0.30);
+  color: #5b21b6;
+}
+
+.skin-hud-bar__toggle {
+  border-radius: 9px;
+  corner-shape: superellipse(1.5);
+  border-color: rgba(245, 196, 81, 0.42);
+  background: rgba(168, 85, 247, 0.16);
+  color: #fff3c4;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.skin-hud-bar__toggle:hover {
+  transform: rotate(18deg) scale(1.06);
+  border-color: #fff3c4;
+  box-shadow: 0 0 14px rgba(192, 132, 252, 0.48);
+}
+
+:root[data-theme='light'] .skin-hud-bar__toggle {
+  border-color: rgba(124, 58, 237, 0.34);
+  background: rgba(168, 85, 247, 0.10);
+  color: #6d28d9;
+}
+
+/* Liyue Brocade Command Sidebar */
+.side {
+  background-color: rgba(12, 8, 26, 0.96);
+  background-image:
+    linear-gradient(180deg, rgba(168, 85, 247, 0.18) 0%, transparent 28%, transparent 74%, rgba(245, 196, 81, 0.10) 100%),
+    skin-asset("liyue-cloud-grid.svg");
+  background-size: auto, 96px 83px;
+  border-right: 1px solid rgba(192, 132, 252, 0.28);
+}
+
+:root[data-theme='light'] .side {
+  background-color: rgba(252, 249, 255, 0.97);
+  background-image:
+    linear-gradient(180deg, rgba(168, 85, 247, 0.09) 0%, transparent 28%, transparent 74%, rgba(245, 158, 11, 0.07) 100%),
+    skin-asset("liyue-cloud-grid.svg");
+  border-right: 1px solid rgba(124, 58, 237, 0.20);
+}
+
+.side__brand {
+  padding-bottom: var(--sp-3);
+}
+
+.side__name {
+  font-weight: 820;
+  letter-spacing: -0.01em;
+}
+
+.side__version {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 7px;
+  corner-shape: superellipse(1.5);
+  background: rgba(192, 132, 252, 0.16);
+  border: 1px solid rgba(245, 196, 81, 0.42);
+  color: #fff3c4;
+}
+
+:root[data-theme='light'] .side__version {
+  background: rgba(124, 58, 237, 0.10);
+  border-color: rgba(124, 58, 237, 0.28);
+  color: #6d28d9;
+}
+
+/* Sidebar Header: Keqing Electro Vision Identity Card */
+.skin-side-head {
+  position: relative;
+  gap: 8px;
+  border-radius: 18px;
+  corner-shape: superellipse(1.6);
+  padding: 8px 9px;
+  border: 1px solid rgba(245, 196, 81, 0.42);
+  background:
+    radial-gradient(circle at 12% 50%, rgba(168, 85, 247, 0.30), transparent 62%),
+    linear-gradient(135deg, rgba(31, 20, 62, 0.96), rgba(16, 10, 34, 0.98));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.40);
+  overflow: hidden;
+  contain: layout paint;
+}
+
+.skin-side-head::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, #a855f7, #f5c451, #67e8f9, #f472b6);
+}
+
+.skin-side-head::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--kq-slash-sheen);
+  opacity: 0.65;
+  transform: translateX(-140%);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skin-side-head:hover::after {
+  transform: translateX(140%);
+}
+
+:root[data-theme='light'] .skin-side-head {
+  background:
+    radial-gradient(circle at 12% 50%, rgba(168, 85, 247, 0.14), transparent 62%),
+    linear-gradient(135deg, #ffffff, #f6f0ff);
+  border-color: rgba(124, 58, 237, 0.30);
+  box-shadow: 0 8px 20px rgba(91, 33, 182, 0.08);
+}
+
+.skin-side-head__art {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  padding: 2px;
+  border: 1.5px solid rgba(245, 196, 81, 0.78);
+  background: radial-gradient(circle at 50% 50%, rgba(192, 132, 252, 0.28), #140826 75%);
+  box-shadow: 0 0 14px rgba(192, 132, 252, 0.44);
+}
+
+.skin-side-head__art img {
+  object-fit: contain;
+}
+
+.skin-side-head__row {
+  gap: 5px;
+}
+
+.skin-side-head__title {
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+
+.skin-side-head__sub {
+  font-size: 10px;
+}
+
+.skin-side-head__badge {
+  flex: none;
+  border-radius: 8px;
+  corner-shape: superellipse(1.5);
+  font-size: 8.5px;
+  padding: 1px 6px;
+  background: rgba(245, 196, 81, 0.18);
+  border-color: rgba(245, 196, 81, 0.66);
+  color: #fff3c4;
+}
+
+:root[data-theme='light'] .skin-side-head__badge {
+  background: rgba(124, 58, 237, 0.12);
+  border-color: rgba(124, 58, 237, 0.44);
+  color: #6d28d9;
+}
+
+.skin-side-head__mode {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  corner-shape: superellipse(1.5);
+  border-color: rgba(192, 132, 252, 0.42);
+  background: rgba(168, 85, 247, 0.16);
+  color: var(--text);
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.skin-side-head__mode:hover {
+  transform: rotate(18deg) scale(1.06);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Sidebar Navigation Items (Native NSurface Continuous-Curvature SVG Squircle Border!) */
+.side__group-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #e9c46a;
+}
+
+.side__group-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(192, 132, 252, 0.50), transparent);
+}
+
+:root[data-theme='light'] .side__group-label {
+  color: #6d28d9;
+}
+
+.side__item {
+  position: relative;
+  --n-border-color: transparent;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.side__item:hover {
+  background: linear-gradient(90deg, rgba(192, 132, 252, 0.18), rgba(245, 196, 81, 0.08));
+  --n-border-color: rgba(192, 132, 252, 0.46);
+  transform: translateX(2px);
+}
+
+:root[data-theme='light'] .side__item:hover {
+  background: linear-gradient(90deg, rgba(124, 58, 237, 0.12), rgba(245, 158, 11, 0.06));
+  --n-border-color: rgba(124, 58, 237, 0.32);
+}
+
+.side__item.is-active {
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.28), rgba(244, 114, 182, 0.16) 68%, rgba(245, 196, 81, 0.12));
+  color: #ffffff;
+  font-weight: 720;
+  --n-border-color: rgba(245, 196, 81, 0.78);
+}
+
+:root[data-theme='light'] .side__item.is-active {
+  background: linear-gradient(90deg, rgba(124, 58, 237, 0.16), rgba(245, 158, 11, 0.10));
+  color: #4c1d95;
+  --n-border-color: rgba(124, 58, 237, 0.64);
+}
+
+.side__item.is-active::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  bottom: 8px;
+  width: 3.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff7d6, #f5c451 38%, #c084fc 72%, #67e8f9);
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.90);
+}
+
+:root[data-theme='light'] .side__item.is-active::before {
+  background: linear-gradient(180deg, #a855f7, #7c3aed 65%, #d97706);
+  box-shadow: none;
+}
+
+.side__item.is-active svg {
+  color: #fff3c4;
+}
+
+:root[data-theme='light'] .side__item.is-active svg {
+  color: #7c3aed;
+}
+
+/* Sidebar Footer: Starward Sword Elemental Burst Energy Gauge */
+.skin-side-foot {
+  position: relative;
+  border-radius: 16px;
+  corner-shape: superellipse(1.6);
+  padding: 10px 11px;
+  border: 1px solid rgba(192, 132, 252, 0.46);
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.18), rgba(16, 10, 34, 0.95) 55%);
+  overflow: hidden;
+  contain: layout paint;
+}
+
+:root[data-theme='light'] .skin-side-foot {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.10), rgba(255, 255, 255, 0.96) 55%);
+  border-color: rgba(124, 58, 237, 0.34);
+}
+
+.skin-side-foot__val {
+  color: #fff3c4;
+  font-size: 11px;
+  text-shadow: 0 0 10px rgba(192, 132, 252, 0.56);
+}
+
+:root[data-theme='light'] .skin-side-foot__val {
+  color: #6d28d9;
+  text-shadow: none;
+}
+
+.skin-side-foot__bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(192, 132, 252, 0.22);
+}
+
+.skin-side-foot__bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7c3aed 0%, #c084fc 42%, #f472b6 72%, #f5c451 100%);
+  box-shadow: 0 0 14px rgba(192, 132, 252, 0.85);
+}
+
+.skin-side-foot__code {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+}
+
+.side__user {
+  border-top-color: rgba(192, 132, 252, 0.26);
+}
+
+.side__me .n-avatar {
+  box-shadow: 0 0 0 2px rgba(245, 196, 81, 0.78), 0 0 14px rgba(192, 132, 252, 0.48);
+}
+
+:root[data-theme='light'] .side__me .n-avatar {
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.56);
+}
+
+.side__logout {
+  border-radius: 10px;
+  corner-shape: superellipse(1.5);
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.side__logout:hover {
+  background: rgba(225, 29, 72, 0.18);
+  color: #fb7185;
+}
+
+/* Viewport Flanks: Ultrawide C1-C6 Trulla Cementarii Constellation Rails (>=1760px) */
+@media (min-width: 1400px) and (max-width: 1759px) {
+  .skin-flanks {
+    display: none;
+  }
+}
+
+.skin-flanks__rail {
+  width: 72px;
+}
+
+.skin-flanks__wing {
+  filter: drop-shadow(0 0 12px rgba(192, 132, 252, 0.36));
+}
+
+:root[data-theme='light'] .skin-flanks__wing {
+  filter: drop-shadow(0 0 8px rgba(124, 58, 237, 0.18));
+}
+
+.skin-flanks__rail--left .skin-flanks__pulse {
+  background: #c084fc;
+  box-shadow: 0 0 14px #c084fc, 0 0 28px rgba(192, 132, 252, 0.60);
+}
+
+.skin-flanks__rail--right .skin-flanks__pulse {
+  background: #f5c451;
+  box-shadow: 0 0 14px #f5c451, 0 0 28px rgba(245, 196, 81, 0.58);
+}
+
+/* ---------- 6. VFX 4: HOME STARWARD SWORD COMMAND DECK ---------- */
+.skin-home-deck {
+  border-radius: 28px;
+  corner-shape: superellipse(1.6);
+  border: 1px solid rgba(192, 132, 252, 0.44);
+  background:
+    radial-gradient(ellipse 68% 72% at 6% 4%, rgba(168, 85, 247, 0.28), transparent 58%),
+    radial-gradient(ellipse 52% 60% at 46% 100%, rgba(245, 196, 81, 0.14), transparent 60%),
+    linear-gradient(135deg, rgba(22, 14, 46, 0.96), rgba(11, 7, 26, 0.98)),
+    skin-asset("liyue-cloud-grid.svg");
+  background-size: auto, auto, auto, 116px 100px;
+  box-shadow:
+    0 24px 64px rgba(4, 2, 14, 0.58),
+    0 0 38px rgba(168, 85, 247, 0.18),
+    inset 0 1px 0 rgba(233, 213, 255, 0.16);
+  contain: layout style;
+}
+
+.skin-home-deck::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 4;
+  background: var(--kq-stripe);
+  opacity: 0.96;
+}
+
+.skin-home-deck[data-mode='light'] {
+  border-color: rgba(124, 58, 237, 0.30);
+  background:
+    radial-gradient(ellipse 66% 72% at 6% 6%, rgba(168, 85, 247, 0.12), transparent 58%),
+    radial-gradient(ellipse 48% 58% at 48% 100%, rgba(245, 158, 11, 0.09), transparent 60%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.97), rgba(245, 239, 255, 0.98)),
+    skin-asset("liyue-cloud-grid.svg");
+  box-shadow:
+    0 20px 52px rgba(91, 33, 182, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.skin-home-deck__inner {
+  padding: 24px 22px 22px;
+}
+
+.skin-home-deck__crest {
+  position: relative;
+  overflow: visible;
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  border-color: rgba(245, 196, 81, 0.78);
+  background: radial-gradient(circle at 50% 45%, rgba(192, 132, 252, 0.36), rgba(18, 9, 38, 0.96));
+  box-shadow: 0 0 28px rgba(192, 132, 252, 0.58), 0 0 46px rgba(245, 196, 81, 0.24);
+  animation: kq-crest-breathe 2.6s ease-in-out infinite;
+}
+
+.skin-home-deck__crest::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 243, 196, 0.74);
+  pointer-events: none;
+  animation: kq-spin-cw 11s linear infinite;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__crest {
+  border-color: rgba(124, 58, 237, 0.52);
+  background: radial-gradient(circle at 50% 45%, rgba(192, 132, 252, 0.20), #ffffff);
+  box-shadow: 0 0 18px rgba(124, 58, 237, 0.22);
+}
+
+.skin-home-deck__crest img {
+  width: 40px;
+  height: 40px;
+}
+
+.skin-home-deck__kicker {
+  color: #f5c451;
+  letter-spacing: 0.18em;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__kicker {
+  color: #7c3aed;
+}
+
+.skin-home-deck__title {
+  font-weight: 840;
+  background: linear-gradient(90deg, #ffffff 0%, #e9d5ff 36%, #f5c451 70%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__title {
+  background: linear-gradient(90deg, #1b1130 0%, #7c3aed 44%, #b45309 78%, #db2777 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skin-home-deck__unit {
+  border-radius: 10px;
+  corner-shape: superellipse(1.5);
+  border-color: rgba(192, 132, 252, 0.56);
+  background: rgba(168, 85, 247, 0.18);
+  color: #f5d0fe;
+  font-weight: 720;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__unit {
+  border-color: rgba(124, 58, 237, 0.42);
+  background: rgba(124, 58, 237, 0.10);
+  color: #6d28d9;
+}
+
+.skin-home-deck__live-pill {
+  border-radius: 11px;
+  corner-shape: superellipse(1.5);
+  border-color: rgba(245, 196, 81, 0.64);
+  background: rgba(245, 196, 81, 0.16);
+  color: #fff3c4;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__live-pill {
+  border-color: rgba(217, 119, 6, 0.48);
+  background: rgba(254, 243, 199, 0.92);
+  color: #92400e;
+}
+
+.skin-home-deck__eq {
+  border-radius: 10px;
+  corner-shape: superellipse(1.5);
+}
+
+.skin-home-deck__eq i:nth-child(odd) { background: #c084fc; }
+.skin-home-deck__eq i:nth-child(2n) { background: #f5c451; }
+.skin-home-deck__eq i:nth-child(4) { background: #2dd4bf; }
+
+/* 4-Channel Genshin Elemental Telemetry Pods with Hover 3D Lift & Starward Sword Slash Sheen */
+.skin-pod {
+  border-radius: 20px;
+  corner-shape: superellipse(1.6);
+  border: 1px solid color-mix(in srgb, var(--pod-accent) 44%, rgba(192, 132, 252, 0.26));
+  background:
+    radial-gradient(ellipse 84% 92% at 96% 8%, color-mix(in srgb, var(--pod-accent) 26%, transparent), transparent 64%),
+    rgba(16, 10, 34, 0.92);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 240ms ease;
+}
+
+.skin-pod:hover {
+  transform: translateY(-4px) scale(1.016);
+  border-color: var(--pod-accent);
+  box-shadow:
+    0 14px 34px rgba(6, 3, 18, 0.50),
+    0 0 24px color-mix(in srgb, var(--pod-accent) 36%, transparent);
+}
+
+.skin-pod::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: var(--pod-accent);
+  box-shadow: 0 0 14px var(--pod-accent), 0 0 22px var(--pod-accent);
+  opacity: 0.94;
+  animation: kq-diamond-pulse 1.8s ease-in-out infinite;
+}
+
+.skin-pod::after {
+  background: var(--kq-slash-sheen);
+  opacity: 0.62;
+  transform: translateX(-140%);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skin-pod:hover::after {
+  transform: translateX(140%);
+}
+
+.skin-pod--mem::before { animation-delay: 0.4s; }
+.skin-pod--stream::before { animation-delay: 0.8s; }
+.skin-pod--disk::before { animation-delay: 1.2s; }
+
+.skin-home-deck[data-mode='light'] .skin-pod {
+  background:
+    radial-gradient(ellipse 84% 92% at 96% 8%, color-mix(in srgb, var(--pod-accent) 13%, transparent), transparent 64%),
+    rgba(255, 255, 255, 0.96);
+  border-color: color-mix(in srgb, var(--pod-accent) 32%, rgba(124, 58, 237, 0.18));
+}
+
+.skin-pod--cpu { --pod-accent: #c084fc; }
+.skin-pod--mem { --pod-accent: #f5c451; }
+.skin-pod--stream { --pod-accent: #2dd4bf; }
+.skin-pod--disk { --pod-accent: #f472b6; }
+
+.skin-home-deck[data-mode='light'] .skin-pod--cpu { --pod-accent: #7c3aed; }
+.skin-home-deck[data-mode='light'] .skin-pod--mem { --pod-accent: #d97706; }
+.skin-home-deck[data-mode='light'] .skin-pod--stream { --pod-accent: #0d9488; }
+.skin-home-deck[data-mode='light'] .skin-pod--disk { --pod-accent: #db2777; }
+
+.skin-pod__bar > i {
+  background: linear-gradient(90deg, var(--pod-accent), #fff7d6 72%, var(--pod-accent));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--pod-accent) 72%, transparent);
+}
+
+.skin-home-deck__act {
+  border-radius: 13px;
+  corner-shape: superellipse(1.6);
+  border-color: rgba(192, 132, 252, 0.36);
+  background: rgba(24, 16, 52, 0.92);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__act {
+  border-color: rgba(124, 58, 237, 0.28);
+  background: #ffffff;
+}
+
+.skin-home-deck__act--primary {
+  background: linear-gradient(135deg, #d8b4fe 0%, #a855f7 52%, #f5c451 135%);
+  color: #140524;
+  box-shadow: 0 8px 22px rgba(168, 85, 247, 0.38);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__act--primary {
+  background: linear-gradient(135deg, #9333ea 0%, #7c3aed 58%, #db2777 135%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.26);
+}
+
+.skin-home-deck__badge {
+  border-radius: 10px;
+  corner-shape: superellipse(1.5);
+  border-color: rgba(192, 132, 252, 0.46);
+  background: rgba(168, 85, 247, 0.14);
+  color: #e9d5ff;
+}
+
+.skin-home-deck__badge:nth-child(2n) {
+  border-color: rgba(245, 196, 81, 0.48);
+  background: rgba(245, 196, 81, 0.14);
+  color: #fff3c4;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__badge {
+  border-color: rgba(124, 58, 237, 0.34);
+  background: rgba(243, 232, 255, 0.80);
+  color: #6d28d9;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__badge:nth-child(2n) {
+  border-color: rgba(217, 119, 6, 0.36);
+  background: rgba(254, 243, 199, 0.84);
+  color: #92400e;
+}
+
+/* HomeDeck Right Keqing Stage — 7-Layer Starward Sword Electro Reactor (Zero-Green-Fringe Uncropped Dual Cutouts!) */
+.skin-home-deck .skin-home-deck__visual {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 364px;
+  margin: -10px 6px -22px 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+/* Layer 0: Dual-Frequency Electro Violet & Lantern Gold Aura */
+.skin-home-deck .skin-home-deck__visual::before {
+  content: '';
+  position: absolute;
+  inset: -48px -32px -12px -68px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 66% 70% at 52% 48%, rgba(233, 213, 255, 0.44) 0%, rgba(168, 85, 247, 0.50) 34%, rgba(244, 114, 182, 0.24) 56%, transparent 74%),
+    radial-gradient(circle at 44% 34%, rgba(245, 196, 81, 0.34) 0%, transparent 48%),
+    radial-gradient(circle at 66% 64%, rgba(45, 212, 191, 0.24) 0%, transparent 52%);
+  animation: kq-aura-pulse 3.2s ease-in-out infinite alternate;
+}
+
+/* Layer 3: Expanding Concentric Stellar Restoration Shockwave Ring */
+.skin-home-deck .skin-home-deck__visual::after {
+  content: '';
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 2px solid rgba(216, 180, 254, 0.86);
+  box-shadow:
+    0 0 22px rgba(192, 132, 252, 0.78),
+    inset 0 0 22px rgba(245, 196, 81, 0.44);
+  transform: translate(-50%, -50%) scale(0.55);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  animation: kq-shockwave-ring 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__visual::before {
+  background:
+    radial-gradient(ellipse 66% 70% at 52% 48%, rgba(233, 213, 255, 0.48) 0%, rgba(168, 85, 247, 0.24) 38%, rgba(245, 158, 11, 0.16) 58%, transparent 74%),
+    radial-gradient(circle at 44% 34%, rgba(245, 158, 11, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 66% 64%, rgba(13, 148, 136, 0.15) 0%, transparent 52%);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__visual::after {
+  border-color: rgba(124, 58, 237, 0.56);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.38);
+}
+
+/* Layer 1: Continuous 360° Rotating Starward Sword 8-Way Electro Slash Burst + Conic Rays */
+.skin-home-deck .skin-home-deck__veil {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  inset: auto;
+  width: 460px;
+  height: 460px;
+  margin-top: -230px;
+  margin-left: -230px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    skin-asset("starward-slash-burst.svg") center / 440px 440px no-repeat,
+    conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(192, 132, 252, 0.44) 0deg,
+      transparent 34deg,
+      rgba(245, 196, 81, 0.36) 90deg,
+      transparent 128deg,
+      rgba(103, 232, 249, 0.30) 182deg,
+      transparent 224deg,
+      rgba(244, 114, 182, 0.36) 276deg,
+      transparent 318deg,
+      rgba(192, 132, 252, 0.44) 360deg
+    );
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 30%, rgba(0, 0, 0, 0.52) 56%, transparent 74%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 30%, rgba(0, 0, 0, 0.52) 56%, transparent 74%);
+  opacity: 0.98;
+  will-change: transform;
+  animation: kq-starward-spin 16s linear infinite;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__veil {
+  background:
+    skin-asset("starward-slash-burst.svg") center / 430px 430px no-repeat,
+    conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(168, 85, 247, 0.24) 0deg,
+      transparent 38deg,
+      rgba(217, 119, 6, 0.20) 96deg,
+      transparent 138deg,
+      rgba(13, 148, 136, 0.16) 196deg,
+      transparent 240deg,
+      rgba(168, 85, 247, 0.24) 360deg
+    );
+  opacity: 0.80;
+}
+
+.skin-home-deck .skin-home-deck__hud {
+  display: none;
+}
+
+/* Layer 2: Counter-Rotating Trulla Cementarii Constellation Astrolabe Behind Keqing */
+.skin-home-deck .skin-home-deck__radar {
+  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  width: 360px;
+  height: 360px;
+  z-index: 1;
+  opacity: 0.92;
+  will-change: transform;
+  animation: skin-deck-spin 14s linear infinite;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__radar {
+  opacity: 0.68;
+}
+
+.skin-home-deck .skin-home-deck__scan {
+  display: none;
+}
+
+/* Layer 5: Rising Primogem Diamond & Electro Sparks */
+.skin-home-deck .skin-home-deck__sparks {
+  z-index: 3;
+}
+
+.skin-home-deck .skin-home-deck__sparks i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: #f5d0fe;
+  box-shadow: 0 0 14px rgba(192, 132, 252, 0.94);
+  animation: kq-spark-rise 2.8s linear infinite;
+}
+
+.skin-home-deck .skin-home-deck__sparks i:nth-child(2n) {
+  width: 7.5px;
+  height: 7.5px;
+  background: #ffe8a3;
+  box-shadow: 0 0 14px rgba(245, 196, 81, 0.92);
+  animation-duration: 3.4s;
+}
+
+.skin-home-deck .skin-home-deck__sparks i:nth-child(3n) {
+  width: 6.5px;
+  height: 6.5px;
+  background: #67e8f9;
+  box-shadow: 0 0 14px rgba(45, 212, 191, 0.88);
+  animation-duration: 2.5s;
+}
+
+/* Layer 6: Uncropped Dual-Stance Transparent Cutout Keqing + Pure-GPU Float */
+.skin-home-deck .skin-home-deck__art {
+  position: relative;
+  inset: auto;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  max-height: 416px;
+  padding: 0 4px;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 16px 26px rgba(8, 4, 22, 0.80));
+  transform-origin: center bottom;
+  will-change: transform;
+  animation: kq-cutout-float 3.4s ease-in-out infinite alternate;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__art {
+  max-height: 418px;
+  object-position: center bottom;
+  filter: drop-shadow(0 12px 22px rgba(91, 33, 182, 0.24));
+  animation: kq-cutout-float 3.6s ease-in-out infinite alternate;
+}
+
+.skin-home-deck .skin-home-deck__visual-foot {
+  left: 6px;
+  right: 6px;
+  bottom: 14px;
+  z-index: 4;
+}
+
+.skin-home-deck .skin-home-deck__lock,
+.skin-home-deck .skin-home-deck__ver {
+  border-radius: 11px;
+  corner-shape: superellipse(1.5);
+  border-color: rgba(245, 196, 81, 0.44);
+  background: rgba(14, 8, 30, 0.82);
+  color: #fff3c4;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.40);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__lock,
+.skin-home-deck[data-mode='light'] .skin-home-deck__ver {
+  border-color: rgba(124, 58, 237, 0.30);
+  background: rgba(255, 255, 255, 0.92);
+  color: #5b21b6;
+  box-shadow: 0 8px 18px rgba(91, 33, 182, 0.10);
+}
+
+.skin-home-deck .skin-home-deck__lock i {
+  background: #c084fc;
+  box-shadow: 0 0 10px #c084fc;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__lock i {
+  background: #7c3aed;
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.56);
+}
+
+.skin-home-deck__seam {
+  background: var(--kq-beam);
+  box-shadow: 0 0 16px rgba(192, 132, 252, 0.70);
+}
+
+/* ---------- 7. VFX 5: XIAO LANTERN GARLAND & LIGHTNING STILETTO SPOTLIGHT CAROUSEL ---------- */
+.home-spotlight {
+  position: relative;
+  border: 0;
+  contain: layout paint;
+}
+
+.home-spotlight__art {
+  background: #0d071e;
+}
+
+.home-spotlight__shade {
+  background:
+    linear-gradient(90deg, rgba(8, 5, 20, 0.92) 0%, rgba(18, 10, 42, 0.56) 54%, transparent 100%),
+    linear-gradient(0deg, rgba(8, 5, 20, 0.88) 0%, transparent 72%);
+}
+
+.home-spotlight__title {
+  color: #ffffff;
+  text-shadow: 0 4px 22px rgba(6, 3, 18, 0.62);
+}
+
+.home-spotlight h1 {
+  font-size: clamp(26px, 3.5vw, 48px);
+}
+
+.home-spotlight__meta {
+  color: #e9d5ff;
+}
+
+.home-spotlight__synopsis {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: rgba(247, 243, 255, 0.88);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 58ch;
+}
+
+.home-spotlight__logo {
+  filter: drop-shadow(0 0 10px rgba(192, 132, 252, 0.28)) drop-shadow(0 4px 14px rgba(0, 0, 0, 0.65));
+}
+
+.home-spotlight__ornament {
+  right: 22px;
+  bottom: 66px;
+  width: min(25%, 236px);
+  opacity: 0.96;
+  filter: drop-shadow(0 0 12px rgba(192, 132, 252, 0.60));
+  animation: kq-reticle-pulse 3.8s ease-in-out infinite alternate;
+}
+
+.home-spotlight__lights {
+  height: 52px;
+  opacity: 0.94;
+  filter: drop-shadow(0 4px 10px rgba(245, 196, 81, 0.42));
+}
+
+/* Drifting Glowing Primogem Stars & Electro Petals (zero-filter glow baked into SVG) */
+.home-spotlight__snow span {
+  opacity: 0.98;
+  animation: kq-mote-drift 6.8s linear var(--flake-delay) infinite;
+}
+
+.home-spotlight__snow img {
+  width: 34px;
+  height: 34px;
+}
+
+.home-spotlight__open {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #e9d5ff 0%, #c084fc 34%, #9333ea 68%, #f5c451 118%);
+  color: #140524;
+  border: 0;
+  box-shadow: none;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+}
+
+.home-spotlight__open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--kq-slash-sheen);
+  transform: translateX(-140%);
+  animation: kq-auto-sheen 3.6s ease-in-out infinite;
+  transition: transform 420ms ease;
+}
+
+.home-spotlight__open:hover,
+.home-spotlight__open:active {
+  border: 0;
+  box-shadow: none;
+}
+
+.home-spotlight__open:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.home-spotlight__open:hover::after {
+  animation: none;
+  transform: translateX(140%);
+}
+
+.home-spotlight__switch {
+  background: rgba(14, 9, 30, 0.74);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  --n-border-color: rgba(245, 196, 81, 0.50);
+}
+
+.home-spotlight__dot::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(233, 213, 255, 0.52);
+  transition: width 220ms ease, background 220ms ease, box-shadow 220ms ease;
+}
+
+.home-spotlight__dot[aria-current]::before {
+  width: 20px;
+  background: #f5c451;
+  box-shadow: 0 0 10px #f5c451;
+}
+
+/* ---------- 8. SHELVES, STARWARD SWORD SLASH CARDS & SEVEN-ELEMENT BADGES ---------- */
+.n-shelf__head {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.n-shelf__title {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 780;
+  letter-spacing: -0.01em;
+}
+
+.n-shelf__title img {
+  width: 1.25em;
+  height: 1.25em;
+  margin-inline-end: 0.45em;
+  vertical-align: -0.18em;
+  filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.62));
+}
+
+.n-shelf__title::after {
+  content: '';
+  flex: 1;
+  min-width: 24px;
+  height: 2px;
+  margin-left: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(245, 196, 81, 0.80), rgba(192, 132, 252, 0.62) 44%, rgba(45, 212, 191, 0.36) 72%, transparent 100%);
+}
+
+:root[data-theme='light'] .n-shelf__title::after {
+  background: linear-gradient(90deg, rgba(124, 58, 237, 0.46), rgba(217, 119, 6, 0.32) 48%, transparent 100%);
+}
+
+.n-shelf__all {
+  padding: 4px 11px;
+  border-radius: 11px;
+  corner-shape: superellipse(1.5);
+  border: 1px solid rgba(192, 132, 252, 0.38);
+  background: rgba(168, 85, 247, 0.12);
+  color: #fff3c4;
+  font-size: 12px;
+  font-weight: 660;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.n-shelf__all:hover {
+  border-color: #f5c451;
+  background: rgba(168, 85, 247, 0.24);
+  color: #ffffff;
+}
+
+:root[data-theme='light'] .n-shelf__all {
+  background: rgba(124, 58, 237, 0.09);
+  border-color: rgba(124, 58, 237, 0.30);
+  color: #6d28d9;
+}
+
+:root[data-theme='light'] .n-shelf__all:hover {
+  background: rgba(124, 58, 237, 0.16);
+  color: #4c1d95;
+}
+
+.n-shelf__nav {
+  background: rgba(18, 11, 38, 0.90);
+  color: #fff3c4;
+  --n-border-color: rgba(192, 132, 252, 0.52);
+}
+
+:root[data-theme='light'] .n-shelf__nav {
+  background: rgba(255, 255, 255, 0.94);
+  color: #6d28d9;
+}
+
+/* Media Cards: Zero-Filter Virtual-Grid Safe Hover Lift + Starward Sword Diagonal Slash */
+.n-card-item {
+  contain: layout style;
+}
+
+.n-card-item__img {
+  position: relative;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+}
+
+.n-card-item__img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--kq-slash-sheen);
+  transform: translateX(-140%);
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .n-card-item:hover .n-card-item__img {
+    transform: translateY(-7px) scale(1.032);
+    box-shadow: 0 16px 30px rgba(168, 85, 247, 0.38), 0 0 16px rgba(245, 196, 81, 0.28);
+  }
+
+  :root[data-theme='light'] .n-card-item:hover .n-card-item__img {
+    box-shadow: 0 14px 26px rgba(124, 58, 237, 0.24);
+  }
+
+  .n-card-item:hover .n-card-item__img::after {
+    transform: translateX(140%);
+  }
+
+  .n-card-item:hover .n-card-item__title {
+    color: var(--accent);
+  }
+}
+
+.n-card-item__img > .n-card-item__cover-badge {
+  inset: 6px 6px auto auto;
+  width: 34px;
+  height: 34px;
+  opacity: 0.96;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.n-card-item:hover .n-card-item__img > .n-card-item__cover-badge {
+  transform: scale(1.18) rotate(24deg);
+}
+
+.n-card-item__badge,
+.n-card-item__count {
+  background: linear-gradient(135deg, #d8b4fe, #a855f7 62%, #f5c451 132%);
+  color: #140524;
+  font-weight: 760;
+}
+
+.n-card-item__badge {
+  box-shadow: 0 2px 10px rgba(192, 132, 252, 0.54);
+}
+
+:root[data-theme='light'] .n-card-item__badge,
+:root[data-theme='light'] .n-card-item__count {
+  background: linear-gradient(135deg, #9333ea, #7c3aed);
+  color: #ffffff;
+}
+
+.n-card-item__progress {
+  height: 4.5px;
+  border-radius: 999px;
+  background: rgba(12, 7, 26, 0.76);
+}
+
+.n-card-item__progress > span {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7c3aed, #c084fc, #f472b6, #f5c451);
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.86);
+}
+
+/* Continuing Badge: Glowing 4-Point Primogem Star */
+.n-continuing-badge::before {
+  content: '✦';
+  font-size: 9.5px;
+  line-height: 1;
+  color: #f5c451;
+  text-shadow: 0 0 8px #f5c451;
+}
+
+:root[data-theme='light'] .n-continuing-badge::before {
+  color: #7c3aed;
+  text-shadow: none;
+}
+
+.n-media-badge,
+.n-card-item__rating,
+.n-card-item__resume-type {
+  corner-shape: superellipse(1.5);
+}
+
+.item--media-badges .item__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  corner-shape: superellipse(1.5);
+  background: rgba(245, 196, 81, 0.18);
+  border: 1px solid rgba(245, 196, 81, 0.58);
+  color: #fff3c4;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+:root[data-theme='light'] .item--media-badges .item__rating {
+  background: rgba(254, 243, 199, 0.94);
+  border-color: rgba(217, 119, 6, 0.46);
+  color: #92400e;
+}
+
+/* ---------- 9. HOME STATS VAULT & SYMMETRICAL JADE CHAMBER FOOTER ---------- */
+.hstats-wrap {
+  padding-top: var(--sp-2);
+}
+
+.hstats-deck__head {
+  padding: 5px 14px;
+  border-radius: 14px;
+  corner-shape: superellipse(1.5);
+  border: 1px solid rgba(192, 132, 252, 0.38);
+  background: rgba(18, 11, 38, 0.84);
+}
+
+:root[data-theme='light'] .hstats-deck__head {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(124, 58, 237, 0.28);
+}
+
+.hstats-deck__code {
+  color: #fff3c4;
+}
+
+:root[data-theme='light'] .hstats-deck__code {
+  color: #6d28d9;
+}
+
+.hstats-deck__tags i {
+  border-radius: 8px;
+  corner-shape: superellipse(1.5);
+  padding: 2px 8px;
+  border-color: rgba(245, 196, 81, 0.44);
+  background: rgba(168, 85, 247, 0.16);
+  color: #e9d5ff;
+}
+
+:root[data-theme='light'] .hstats-deck__tags i {
+  border-color: rgba(124, 58, 237, 0.30);
+  background: rgba(243, 232, 255, 0.88);
+  color: #5b21b6;
+}
+
+.hstats {
+  gap: 14px;
+}
+
+.hstats__tile {
+  width: 126px;
+  height: 82px;
+  gap: 2px;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(192, 132, 252, 0.18), transparent 64%),
+    rgba(20, 12, 42, 0.92);
+  --n-border-color: rgba(192, 132, 252, 0.44);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease;
+}
+
+.hstats__btn:nth-child(2) .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(245, 196, 81, 0.18), transparent 64%),
+    rgba(20, 12, 42, 0.92);
+  --n-border-color: rgba(245, 196, 81, 0.48);
+}
+
+.hstats__btn:nth-child(3) .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(45, 212, 191, 0.16), transparent 64%),
+    rgba(20, 12, 42, 0.92);
+  --n-border-color: rgba(45, 212, 191, 0.46);
+}
+
+:root[data-theme='light'] .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(168, 85, 247, 0.10), transparent 64%),
+    #ffffff;
+  --n-border-color: rgba(124, 58, 237, 0.30);
+}
+
+.hstats__btn:hover .hstats__tile {
+  transform: translateY(-6px) scale(1.04);
+  --n-border-color: rgba(245, 196, 81, 0.85);
+}
+
+.hstats__tile img {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 2px;
+  filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.56));
+}
+
+.hstats__btn:nth-child(1) .hstats__tile strong { color: #e9d5ff; }
+.hstats__btn:nth-child(2) .hstats__tile strong { color: #ffe8a3; }
+.hstats__btn:nth-child(3) .hstats__tile strong { color: #99f6e4; }
+
+:root[data-theme='light'] .hstats__btn:nth-child(1) .hstats__tile strong { color: #7c3aed; }
+:root[data-theme='light'] .hstats__btn:nth-child(2) .hstats__tile strong { color: #d97706; }
+:root[data-theme='light'] .hstats__btn:nth-child(3) .hstats__tile strong { color: #0d9488; }
+
+.skin-footer {
+  margin-top: var(--sp-6);
+  padding: 6px 0 var(--sp-3);
+}
+
+.skin-footer img {
+  height: 66px;
+  filter: drop-shadow(0 0 16px rgba(192, 132, 252, 0.50));
+}
+
+:root[data-theme='light'] .skin-footer img {
+  filter: drop-shadow(0 4px 12px rgba(91, 33, 182, 0.22));
+}
+
+/* ---------- 10. VFX 6: GLOBAL BUTTONS, 360° LIYUE ELECTRO VISION SWITCH & INPUTS ---------- */
+.n-btn--primary {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.n-btn--primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.n-btn--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--kq-slash-sheen);
+  transform: translateX(-140%);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.n-btn--primary:hover:not(:disabled)::after {
+  transform: translateX(140%);
+}
+
+/* Signature 360° Spinning Liyue Electro Vision Toggle Switch */
+.n-switch {
+  background: linear-gradient(135deg, #211542, #322164);
+  --n-border-color: rgba(192, 132, 252, 0.46);
+}
+
+:root[data-theme='light'] .n-switch {
+  background: #e2d4f9;
+}
+
+.n-switch.is-on {
+  background: linear-gradient(90deg, #7c3aed 0%, #c084fc 48%, #f5c451 100%);
+}
+
+:root[data-theme='light'] .n-switch.is-on {
+  background: linear-gradient(90deg, #6d28d9 0%, #9333ea 52%, #d97706 100%);
+}
+
+.n-switch__knob {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 38% 34%, #ffffff, #e9d5ff);
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), background 240ms ease, box-shadow 240ms ease;
+}
+
+.n-switch__knob::after {
+  content: '';
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+  background: skin-asset("crest-electro-vision.svg") center / contain no-repeat;
+  opacity: 0.42;
+  transition: opacity 260ms ease;
+}
+
+.n-switch.is-on .n-switch__knob {
+  background: #140826;
+  transform: translateX(calc(var(--sw-w) - var(--sw-h))) rotate(360deg);
+  box-shadow: 0 0 14px rgba(192, 132, 252, 0.92), 0 0 8px rgba(245, 196, 81, 0.80);
+}
+
+.n-switch.is-on .n-switch__knob::after {
+  opacity: 1;
+  animation: kq-spin-cw 8s linear infinite;
+}
+
+:root[data-theme='light'] .n-switch.is-on .n-switch__knob {
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(124, 58, 237, 0.42);
+}
+
+/* Inputs & Search Box */
+.n-input,
+.search__box {
+  background: rgba(18, 12, 38, 0.92);
+  --n-border-color: rgba(192, 132, 252, 0.34);
+}
+
+:root[data-theme='light'] .n-input,
+:root[data-theme='light'] .search__box {
+  background: #ffffff;
+  --n-border-color: rgba(124, 58, 237, 0.28);
+}
+
+.n-input:focus-within,
+.search__box:focus-within {
+  --n-border-color: #f5c451;
+  background: rgba(26, 17, 54, 0.96);
+}
+
+:root[data-theme='light'] .n-input:focus-within,
+:root[data-theme='light'] .search__box:focus-within {
+  --n-border-color: #7c3aed;
+  background: #ffffff;
+}
+
+.n-input__el,
+.search__input {
+  caret-color: var(--accent);
+}
+
+.search__chip {
+  background: rgba(192, 132, 252, 0.14);
+  --n-border-color: rgba(192, 132, 252, 0.36);
+  color: var(--text);
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.search__chip:hover {
+  background: rgba(245, 196, 81, 0.20);
+  transform: translateY(-1px);
+}
+
+.search__function {
+  border-color: rgba(192, 132, 252, 0.32);
+  background: rgba(18, 12, 38, 0.80);
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.search__function:hover {
+  border-color: var(--accent);
+  background: rgba(28, 18, 58, 0.95);
+  transform: translateY(-1px);
+}
+
+:root[data-theme='light'] .search__function {
+  background: #ffffff;
+  border-color: rgba(124, 58, 237, 0.24);
+}
+
+/* ---------- 11. ITEM DETAIL CINEMA & FRAMELESS LIBRARY TOOLBAR ---------- */
+.item-back,
+.lib__back {
+  background: rgba(14, 9, 30, 0.86);
+  color: #f7f3ff;
+  --n-border-color: rgba(245, 196, 81, 0.56);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+}
+
+.item-back:hover:not(:disabled),
+.lib__back:hover:not(:disabled) {
+  background: rgba(30, 18, 62, 0.94);
+  color: #fff3c4;
+  --n-border-color: #c084fc;
+}
+
+:root[data-theme='light'] .item-back,
+:root[data-theme='light'] .lib__back {
+  background: rgba(255, 255, 255, 0.92);
+  color: #4c1d95;
+  --n-border-color: rgba(124, 58, 237, 0.38);
+}
+
+:root[data-theme='light'] .item-back:hover:not(:disabled),
+:root[data-theme='light'] .lib__back:hover:not(:disabled) {
+  background: #faf5ff;
+  color: #6d28d9;
+  --n-border-color: #7c3aed;
+}
+
+.item__backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 3px, rgba(192, 132, 252, 0.035) 3px 4px),
+    radial-gradient(ellipse 80% 50% at 80% 10%, rgba(168, 85, 247, 0.18), transparent 62%);
+}
+
+.item__poster {
+  box-shadow: none;
+}
+
+.mi__ver {
+  border-color: rgba(192, 132, 252, 0.32);
+  background: rgba(20, 12, 42, 0.88);
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+:root[data-theme='light'] .mi__ver {
+  background: #ffffff;
+  border-color: rgba(124, 58, 237, 0.24);
+}
+
+.mi__ver:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 196, 81, 0.64);
+}
+
+.mi__ver.is-active {
+  border-color: #c084fc;
+  box-shadow: 0 0 0 1px #c084fc inset, 0 0 18px rgba(192, 132, 252, 0.26);
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.18), rgba(245, 196, 81, 0.14));
+}
+
+:root[data-theme='light'] .mi__ver.is-active {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 1px #7c3aed inset, 0 8px 20px rgba(124, 58, 237, 0.12);
+  background: linear-gradient(135deg, rgba(243, 232, 255, 0.65), rgba(254, 243, 199, 0.55));
+}
+
+.n-person__img {
+  box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.38);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.n-person:hover .n-person__img {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 2.5px #f5c451, 0 0 16px rgba(192, 132, 252, 0.52);
+}
+
+:root[data-theme='light'] .n-person:hover .n-person__img {
+  box-shadow: 0 0 0 2.5px #7c3aed, 0 6px 16px rgba(124, 58, 237, 0.24);
+}
+
+/* Clean Frameless Sticky Library Toolbar */
+.lib__bar {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.lib__select-bar {
+  background: rgba(20, 12, 42, 0.94);
+  --n-border-color: rgba(245, 196, 81, 0.58);
+}
+
+:root[data-theme='light'] .lib__select-bar {
+  background: rgba(255, 255, 255, 0.96);
+  --n-border-color: rgba(124, 58, 237, 0.48);
+}
+
+.lib__check.is-checked {
+  background: linear-gradient(135deg, #d8b4fe, #7c3aed);
+  border-color: #fff3c4;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(192, 132, 252, 0.60);
+}
+
+/* ---------- 12. DASHBOARD HERO, ELECTRO MEMORY OSCILLOSCOPE, GOLDEN SHRIMP BALLS EMPTY STATE & DIALOGS ---------- */
+.skin-dash-hero {
+  border-radius: 26px;
+  corner-shape: superellipse(1.6);
+  min-height: 230px;
+  border: 1px solid rgba(192, 132, 252, 0.48);
+  background: #100924;
+  box-shadow: 0 22px 56px rgba(4, 2, 14, 0.54);
+  contain: layout paint;
+}
+
+.skin-dash-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 3;
+  background: var(--kq-stripe);
+}
+
+.skin-dash-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  z-index: 3;
+  background: var(--kq-beam);
+  box-shadow: 0 0 14px rgba(192, 132, 252, 0.66);
+}
+
+.skin-dash-hero[data-hero-mode='light'] {
+  background: #f6f0ff;
+  border-color: rgba(124, 58, 237, 0.30);
+  box-shadow: 0 18px 42px rgba(91, 33, 182, 0.10);
+}
+
+.skin-dash-hero__art img {
+  object-position: 80% 24%;
+}
+
+.skin-dash-hero__scrim {
+  background: linear-gradient(90deg, rgba(12, 7, 26, 0.96) 0%, rgba(18, 11, 38, 0.88) 38%, rgba(18, 11, 38, 0.28) 64%, transparent 100%);
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__scrim {
+  background: linear-gradient(90deg, rgba(250, 247, 255, 0.96) 0%, rgba(250, 247, 255, 0.84) 40%, rgba(250, 247, 255, 0.20) 66%, transparent 100%);
+}
+
+.skin-dash-hero__kicker {
+  color: #f5c451;
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__kicker {
+  color: #7c3aed;
+}
+
+.skin-dash-hero__badge {
+  border-radius: 10px;
+  corner-shape: superellipse(1.5);
+  border-color: rgba(245, 196, 81, 0.54);
+  background: rgba(168, 85, 247, 0.18);
+  color: #fff3c4;
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__badge {
+  border-color: rgba(124, 58, 237, 0.36);
+  background: rgba(243, 232, 255, 0.86);
+  color: #5b21b6;
+}
+
+.skin-dash-hero__orbit span:first-child {
+  border-color: rgba(245, 196, 81, 0.48);
+}
+
+.skin-dash-hero__orbit span:last-child {
+  border-color: transparent rgba(192, 132, 252, 0.54) transparent rgba(45, 212, 191, 0.46);
+}
+
+.skin-dash-hero__sparks i {
+  width: 5px;
+  height: 5px;
+  border-radius: 1.5px;
+  background: #f5d0fe;
+  box-shadow: 0 0 10px #c084fc;
+}
+
+/* Admin Cards & Stat Pods */
+.n-card {
+  position: relative;
+  background:
+    radial-gradient(ellipse 70% 45% at 100% 0%, rgba(168, 85, 247, 0.12), transparent 60%),
+    rgba(20, 13, 42, 0.94);
+  --n-border-color: rgba(192, 132, 252, 0.28);
+}
+
+:root[data-theme='light'] .n-card {
+  background:
+    radial-gradient(ellipse 70% 45% at 100% 0%, rgba(168, 85, 247, 0.06), transparent 60%),
+    rgba(255, 255, 255, 0.96);
+  --n-border-color: rgba(124, 58, 237, 0.22);
+}
+
+.adm-stat {
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 70% at 100% 0%, rgba(192, 132, 252, 0.14), transparent 62%),
+    rgba(22, 14, 46, 0.94);
+  --n-border-color: rgba(192, 132, 252, 0.34);
+  transition: transform 200ms ease, background 200ms ease;
+}
+
+.adm-stat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3.5px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #fff7d6, #f5c451 48%, #c084fc);
+  box-shadow: 0 0 10px rgba(192, 132, 252, 0.62);
+}
+
+.adm-stat:nth-child(2n)::before {
+  background: linear-gradient(180deg, #99f6e4, #2dd4bf 50%, #c084fc);
+  box-shadow: 0 0 10px rgba(45, 212, 191, 0.54);
+}
+
+:root[data-theme='light'] .adm-stat {
+  background: rgba(255, 255, 255, 0.96);
+  --n-border-color: rgba(124, 58, 237, 0.24);
+}
+
+.adm-stat-link:hover .adm-stat,
+.adm-stat:hover {
+  --n-border-color: rgba(245, 196, 81, 0.72);
+  transform: translateY(-2px);
+}
+
+:root[data-theme='light'] .adm-stat-link:hover .adm-stat,
+:root[data-theme='light'] .adm-stat:hover {
+  --n-border-color: rgba(124, 58, 237, 0.58);
+}
+
+.adm-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(192, 132, 252, 0.22);
+}
+
+.adm-bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7c3aed, #c084fc, #f5c451);
+  box-shadow: 0 0 10px rgba(192, 132, 252, 0.60);
+}
+
+/* Electro-Violet & Gold Memory Oscilloscope */
+.memchart__grid {
+  border-top-style: dashed;
+  border-top-color: rgba(192, 132, 252, 0.26);
+}
+
+.memchart__area {
+  fill: rgba(192, 132, 252, 0.18);
+}
+
+.memchart__rss {
+  stroke: #c084fc;
+  stroke-width: 2.8;
+  filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.88));
+}
+
+:root[data-theme='light'] .memchart__area {
+  fill: rgba(124, 58, 237, 0.12);
+}
+
+:root[data-theme='light'] .memchart__rss {
+  stroke: #7c3aed;
+  filter: none;
+}
+
+.memchart__limit {
+  stroke: #f472b6;
+}
+
+.memchart__tip {
+  background: rgba(16, 10, 34, 0.96);
+  --n-border-color: rgba(245, 196, 81, 0.58);
+}
+
+:root[data-theme='light'] .memchart__tip {
+  background: rgba(255, 255, 255, 0.96);
+  --n-border-color: rgba(124, 58, 237, 0.44);
+}
+
+/* Empty State: Liyue Pavilion Table with Golden Shrimp Balls & Electro Vision */
+.skin-empty {
+  position: relative;
+  border-radius: 24px;
+  corner-shape: superellipse(1.6);
+  border: 1.5px dashed rgba(192, 132, 252, 0.48);
+  background:
+    radial-gradient(ellipse 65% 60% at 50% 42%, rgba(168, 85, 247, 0.16), transparent 68%),
+    rgba(18, 11, 38, 0.80);
+  overflow: hidden;
+  gap: 12px;
+}
+
+:root[data-theme='light'] .skin-empty {
+  background:
+    radial-gradient(ellipse 65% 60% at 50% 42%, rgba(168, 85, 247, 0.10), transparent 68%),
+    rgba(255, 255, 255, 0.92);
+  border-color: rgba(124, 58, 237, 0.36);
+}
+
+.skin-empty__art {
+  width: min(380px, 80vw);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 18px;
+  corner-shape: superellipse(1.6);
+  border: 1.5px solid rgba(245, 196, 81, 0.56);
+  opacity: 0.98;
+  box-shadow: 0 14px 36px rgba(4, 2, 14, 0.48), 0 0 24px rgba(192, 132, 252, 0.24);
+  animation: kq-empty-float 5.2s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .skin-empty__art {
+  box-shadow: 0 14px 32px rgba(91, 33, 182, 0.16);
+}
+
+.skin-empty__title {
+  color: #fff3c4;
+  letter-spacing: 0.14em;
+  font-size: 14px;
+}
+
+:root[data-theme='light'] .skin-empty__title {
+  color: #6d28d9;
+}
+
+/* Dialogs, Spinners, Badges & Store Rows */
+.n-dialog {
+  background: rgba(8, 5, 20, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.n-dialog__panel {
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(168, 85, 247, 0.18), transparent 64%),
+    rgba(18, 11, 38, 0.96);
+  --n-border-color: rgba(192, 132, 252, 0.48);
+}
+
+.n-dialog__panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #a855f7, #f5c451, #2dd4bf);
+}
+
+:root[data-theme='light'] .n-dialog__panel {
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(168, 85, 247, 0.08), transparent 64%),
+    #ffffff;
+}
+
+.n-spinner {
+  color: var(--accent);
+  filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.62));
+}
+
+:root[data-theme='light'] .n-spinner {
+  filter: none;
+}
+
+.n-badge--accent {
+  background: rgba(192, 132, 252, 0.18);
+  color: #fff3c4;
+}
+
+:root[data-theme='light'] .n-badge--accent {
+  background: rgba(124, 58, 237, 0.12);
+  color: #6d28d9;
+}
+
+.skin-feature,
+.skin-list__row,
+.skin-list__empty {
+  --n-border-color: rgba(192, 132, 252, 0.36);
+}
+
+:root[data-theme='light'] .skin-feature,
+:root[data-theme='light'] .skin-list__row,
+:root[data-theme='light'] .skin-list__empty {
+  --n-border-color: rgba(124, 58, 237, 0.26);
+}
+
+/* Global Continuous-Curvature Superellipse Sweep for All Remaining Non-NSurface Controls & Dialogs */
+.mi__ver,
+.libs-list__row,
+.lib__selectable,
+.plugin-page__frame,
+.search__function,
+.ed-textarea,
+.pav__photo,
+.hstats__btn:focus-visible,
+.skin-split-auth__chip,
+.skin-split-auth__wave,
+.skin-split-auth__crest {
+  corner-shape: superellipse(1.6);
+}
+
+.side__me-tooltip,
+.subtitle-dialog__lang,
+.ed-icon,
+.ed-thumb img,
+.ed-thumb__del,
+.ed-remote__item img,
+.mk-tidb__box,
+.lo-jump__input,
+.dp-staged,
+.dp-chip,
+.mcp-endpoint-val,
+.notify-template__input,
+.notify-template__preview,
+.rl-proxy-input {
+  corner-shape: superellipse(1.5);
+}
+
+/* ---------- 13. MOBILE TABBAR & RESPONSIVE POLISH ---------- */
+@media (max-width: 900px) {
+  .tabbar {
+    border-radius: 22px 22px 0 0;
+    corner-shape: superellipse(1.6);
+    background: rgba(14, 9, 30, 0.94);
+    border-top: 1px solid rgba(192, 132, 252, 0.40);
+    box-shadow: 0 -10px 28px rgba(4, 2, 14, 0.48);
+  }
+
+  :root[data-theme='light'] .tabbar {
+    background: rgba(255, 255, 255, 0.95);
+    border-top-color: rgba(124, 58, 237, 0.26);
+    box-shadow: 0 -8px 24px rgba(91, 33, 182, 0.08);
+  }
+
+  .tabbar__item {
+    position: relative;
+  }
+
+  .tabbar__item.is-active {
+    color: #fff3c4;
+  }
+
+  :root[data-theme='light'] .tabbar__item.is-active {
+    color: #7c3aed;
+  }
+
+  .tabbar__item.is-active::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 22%;
+    right: 22%;
+    height: 2.5px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, #c084fc, #f5c451);
+    box-shadow: 0 0 10px rgba(192, 132, 252, 0.85);
+  }
+
+  :root[data-theme='light'] .tabbar__item.is-active::before {
+    background: linear-gradient(90deg, #7c3aed, #d97706);
+    box-shadow: none;
+  }
+
+  .lib__bar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .lib__sort {
+    min-width: 118px;
+    flex: 1 1 124px;
+    max-width: none;
+  }
+
+  .home-spotlight__ornament {
+    width: 140px;
+    right: 10px;
+    bottom: 58px;
+    opacity: 0.58;
+  }
+}
+
+@media (max-width: 1080px) {
+  .skin-home-deck .skin-home-deck__visual {
+    margin: 0;
+    min-height: 262px;
+  }
+
+  .skin-home-deck .skin-home-deck__visual::before {
+    inset: -24px -16px -8px -16px;
+  }
+
+  .skin-home-deck .skin-home-deck__veil {
+    top: 50%;
+    left: 50%;
+    inset: auto;
+    width: 310px;
+    height: 310px;
+    margin-top: -155px;
+    margin-left: -155px;
+    background-size: 296px 296px, auto;
+    background-position: center, center;
+  }
+
+  .skin-home-deck .skin-home-deck__visual::after {
+    width: 210px;
+    height: 210px;
+  }
+
+  .skin-home-deck .skin-home-deck__art {
+    max-height: 282px;
+  }
+
+  .skin-home-deck .skin-home-deck__radar {
+    width: 228px;
+    height: 228px;
+  }
+}
+
+@media (max-width: 640px) {
+  .skin-home-deck__inner {
+    gap: 14px;
+    padding: 16px 14px 16px;
+  }
+
+  .skin-home-deck .skin-home-deck__visual {
+    order: -1;
+    margin: -4px 0 0;
+    min-height: 238px;
+  }
+
+  .skin-home-deck .skin-home-deck__art {
+    max-height: 262px;
+  }
+
+  .skin-home-deck .skin-home-deck__radar {
+    width: 212px;
+    height: 212px;
+  }
+
+  .skin-home-deck .skin-home-deck__visual-foot {
+    bottom: 4px;
+  }
+
+  .skin-pod {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  .skin-boot__reticle {
+    width: 184px;
+    height: 184px;
+  }
+
+  .skin-boot__emblem {
+    width: 152px;
+    height: 152px;
+  }
+
+  .skin-boot__code {
+    font-size: 11px;
+    padding: 6px 14px;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* ---------- 14. PURE-GPU KEYFRAMES (100% COMPOSITED TRANSFORM & OPACITY ONLY) & REDUCED MOTION ---------- */
+@keyframes kq-spin-cw {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes kq-spin-ccw {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes kq-spin-centered {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes kq-beam-slide {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes kq-electro-stream {
+  0% { transform: translate3d(0, -48px, 0); }
+  100% { transform: translate3d(0, 48px, 0); }
+}
+
+@keyframes kq-core-flare {
+  0% { opacity: 0.62; }
+  100% { opacity: 1; }
+}
+
+@keyframes kq-warp-surge {
+  0% { transform: scale(0.95); }
+  100% { transform: scale(1.04); }
+}
+
+@keyframes kq-warp-orbit-a {
+  0% { transform: rotateX(62deg) rotateY(-18deg) rotateZ(0deg); }
+  100% { transform: rotateX(62deg) rotateY(-18deg) rotateZ(360deg); }
+}
+
+@keyframes kq-warp-orbit-b {
+  0% { transform: rotateX(56deg) rotateY(24deg) rotateZ(0deg); }
+  100% { transform: rotateX(56deg) rotateY(24deg) rotateZ(360deg); }
+}
+
+@keyframes kq-warp-flash {
+  0% { transform: scale(0.97); opacity: 0.90; }
+  100% { transform: scale(1.04); opacity: 1; }
+}
+
+@keyframes kq-crest-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes kq-pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.30); }
+}
+
+@keyframes kq-aura-pulse {
+  0% { transform: scale(0.95); opacity: 0.78; }
+  100% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes kq-cutout-float {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(0, -6px, 0) scale(1.022); }
+}
+
+@keyframes kq-spark-rise {
+  0% { transform: translate3d(0, 0, 0) rotate(45deg) scale(0.6); opacity: 0; }
+  20% { opacity: 0.96; }
+  80% { opacity: 0.74; }
+  100% { transform: translate3d(0, -320px, 0) rotate(225deg) scale(1.15); opacity: 0; }
+}
+
+@keyframes kq-mote-drift {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(0.82); opacity: 0; }
+  14% { opacity: 0.94; }
+  85% { opacity: 0.74; }
+  100% { transform: translate3d(44px, 500px, 0) rotate(180deg) scale(1.15); opacity: 0; }
+}
+
+@keyframes kq-diamond-pulse {
+  0%, 100% { transform: rotate(45deg) scale(1); opacity: 0.68; }
+  50% { transform: rotate(45deg) scale(1.42); opacity: 1; }
+}
+
+@keyframes kq-reticle-pulse {
+  0% { transform: scale(0.96) rotate(-4deg); opacity: 0.74; }
+  100% { transform: scale(1.05) rotate(6deg); opacity: 0.98; }
+}
+
+@keyframes kq-auto-sheen {
+  0%, 74% { transform: translate3d(-140%, 0, 0); }
+  100% { transform: translate3d(140%, 0, 0); }
+}
+
+@keyframes kq-empty-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+
+@keyframes kq-eclipse-aura {
+  0% { transform: translate(-50%, -50%) scale(0.94); opacity: 0.72; }
+  100% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.96; }
+}
+
+@keyframes kq-wave-scroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-1280px, 0, 0); }
+}
+
+@keyframes kq-starward-spin {
+  0% { transform: rotate(0deg) scale(0.98); opacity: 0.88; }
+  50% { transform: rotate(180deg) scale(1.05); opacity: 1; }
+  100% { transform: rotate(360deg) scale(0.98); opacity: 0.88; }
+}
+
+@keyframes kq-shockwave-ring {
+  0% { transform: translate(-50%, -50%) scale(0.48); opacity: 0.88; }
+  70% { opacity: 0.34; }
+  100% { transform: translate(-50%, -50%) scale(1.42); opacity: 0; }
+}
+
+@keyframes kq-arc-sweep-a {
+  0% { transform: translate3d(-34%, -24%, 0); opacity: 0.76; }
+  50% { opacity: 0.98; }
+  100% { transform: translate3d(34%, 24%, 0); opacity: 0.76; }
+}
+
+@keyframes kq-arc-sweep-b {
+  0% { transform: translate3d(32%, -20%, 0); opacity: 0.68; }
+  50% { opacity: 0.94; }
+  100% { transform: translate3d(-32%, 20%, 0); opacity: 0.68; }
+}
+
+@keyframes kq-arc-crackle-a {
+  0%, 100% { opacity: 0.14; transform: translate3d(0, 0, 0); }
+  12% { opacity: 0.76; transform: translate3d(1px, -1px, 0); }
+  16% { opacity: 0.20; transform: translate3d(0, 0, 0); }
+  48% { opacity: 0.18; }
+  52% { opacity: 0.86; transform: translate3d(-1px, 1px, 0); }
+  56% { opacity: 0.24; transform: translate3d(0, 0, 0); }
+  82% { opacity: 0.62; transform: translate3d(1px, 0, 0); }
+}
+
+@keyframes kq-arc-crackle-b {
+  0%, 100% { opacity: 0.10; transform: translate3d(0, 0, 0); }
+  26% { opacity: 0.72; transform: translate3d(-1px, 0, 0); }
+  30% { opacity: 0.15; transform: translate3d(0, 0, 0); }
+  68% { opacity: 0.82; transform: translate3d(1px, -1px, 0); }
+  73% { opacity: 0.18; transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skin-boot__curtain::before,
+  .skin-boot__curtain::after,
+  .skin-boot__reticle,
+  .skin-boot__reticle::before,
+  .skin-boot__reticle::after,
+  .skin-boot__ring--outer,
+  .skin-boot__ring--inner,
+  .skin-boot__emblem,
+  .skin-split-auth__orb--a,
+  .skin-split-auth__hud,
+  .skin-split-auth__sparks i,
+  .skin-split-auth__slot .auth-card__title .n-brand,
+  .skin-split-auth__slot .auth-card__title .n-brand::before,
+  .skin-hud-bar::after,
+  .skin-hud-bar__pulse,
+  .skin-home-deck__crest,
+  .skin-home-deck__crest::before,
+  .skin-pod::before,
+  .skin-home-deck .skin-home-deck__visual::before,
+  .skin-home-deck .skin-home-deck__visual::after,
+  .skin-home-deck .skin-home-deck__veil,
+  .skin-home-deck .skin-home-deck__radar,
+  .skin-home-deck .skin-home-deck__sparks i,
+  .skin-home-deck .skin-home-deck__art,
+  .home-spotlight__ornament,
+  .home-spotlight__snow span,
+  .home-spotlight__open::after,
+  .n-switch.is-on .n-switch__knob::after,
+  .skin-empty__art {
+    animation: none !important;
+  }
+}

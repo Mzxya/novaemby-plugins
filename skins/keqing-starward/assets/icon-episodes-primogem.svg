@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="iePrism" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="32%" stop-color="#A5F3FC"/>
+      <stop offset="68%" stop-color="#E9D5FF"/>
+      <stop offset="100%" stop-color="#FFE8A3"/>
+    </linearGradient>
+    <radialGradient id="ieAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.55"/>
+      <stop offset="65%" stop-color="#C084FC" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="24" cy="24" r="22" fill="url(#ieAura)"/>
+  <!-- Iconic Genshin 4-Point Faceted Primogem -->
+  <path d="M 24,4 Q 28.32,19.2 42,24 Q 28.32,28.8 24,44 Q 19.68,28.8 6,24 Q 19.68,19.2 24,4 Z" fill="url(#iePrism)" stroke="#FFF7D6" stroke-width="1.3"/>
+  <path d="M 24,6 L 24,42 M 8,24 L 40,24" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.72"/>
+  <path d="M 24,16 Q 25.68,22.08 31,24 Q 25.68,25.92 24,32 Q 22.32,25.92 17,24 Q 22.32,22.08 24,16 Z" fill="#FFFFFF"/>
+</svg>

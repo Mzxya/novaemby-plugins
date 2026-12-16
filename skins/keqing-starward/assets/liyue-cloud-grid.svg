@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 104" width="120" height="104">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Diamond Lattice -->
+    <path d="M 60,2 L 118,52 L 60,102 L 2,52 Z" stroke="#C084FC" stroke-opacity="0.09" stroke-width="1"/>
+    <path d="M 60,18 L 100,52 L 60,86 L 20,52 Z" stroke="#F5C451" stroke-opacity="0.075" stroke-width="0.9"/>
+    <!-- Liyue Auspicious Cloud Corner Motifs -->
+    <path d="M 46,52 C 46,44 54,42 60,46 C 66,42 74,44 74,52 C 74,58 66,60 60,56 C 54,60 46,58 46,52 Z"
+          stroke="#D8B4FE" stroke-opacity="0.09" stroke-width="0.9"/>
+    <!-- Tiny Primogem Vertex Dots -->
+    <path d="M 60,48 L 62,52 L 60,56 L 58,52 Z" fill="#F5C451" fill-opacity="0.14"/>
+    <path d="M 0,0 L 3,0 L 0,3 Z M 120,0 L 117,0 L 120,3 Z M 0,104 L 3,104 L 0,101 Z M 120,104 L 117,104 L 120,101 Z"
+          fill="#C084FC" fill-opacity="0.14"/>
+  </g>
+</svg>

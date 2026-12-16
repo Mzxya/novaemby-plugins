@@ -1,0 +1,213 @@
+{
+  "id": "keqing-starward",
+  "name": "刻晴 · 霆霓快雨 Keqing",
+  "version": "1.0.0",
+  "protocol": 3,
+  "minServerVersion": "0.17.90",
+  "author": "NovaEmby",
+  "description": "《原神》璃月七星·玉衡星刻晴（Keqing）协议 3 全槽位旗舰动效主题：还原「天街巡游」璃月云纹双扉与雷楔剑光揭幕、全屏电影级左置毛玻璃登录舱 × 右侧海灯节「霓裳翩跹」与晨曦「霆霓快雨」双态璃月港全景 + 像素级实时雷电激活遮罩 + 通栏无缝雷丝星辉流光波、无框零绿边双态精抠半身刻晴 × 七层天街巡游雷阵反应炉主控台、宵灯垂链与雷楔锁靶焦点轮播、360° 璃月雷之神之眼旋转开关、金丝虾球与神之眼璃月茶席空态及全站原神七元素彩色媒体规格徽章。支持「霓裳雷夜（暗色）」与「玉衡晨曦（亮色）」一键双模切换与个人主题色。",
+  "colorScheme": "dark",
+  "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
+  "dark": {
+    "background": "#070511",
+    "elevated": "#0F0A20",
+    "surface": "#160F2E",
+    "mutedSurface": "#1F1640",
+    "raisedSurface": "#2A1F54",
+    "text": "#F7F3FF",
+    "secondary": "#D8CCF0",
+    "muted": "#9A8BB8",
+    "line": "#362763",
+    "accent": "#C084FC",
+    "onAccent": "#140624",
+    "glow": "#F5C451"
+  },
+  "light": {
+    "background": "#FAF7FF",
+    "elevated": "#F2EBFE",
+    "surface": "#FFFFFF",
+    "mutedSurface": "#ECE2FC",
+    "raisedSurface": "#E0D1FA",
+    "text": "#1B1130",
+    "secondary": "#4E3C72",
+    "muted": "#7D6A9E",
+    "line": "#D8C6F2",
+    "accent": "#7C3AED",
+    "onAccent": "#FFFFFF",
+    "glow": "#D97706"
+  },
+  "layout": {
+    "navigation": "sidebar",
+    "home": "spotlight",
+    "libraries": "shelves",
+    "detail": "cinema",
+    "typography": "system",
+    "width": 1560,
+    "rhythm": 4,
+    "radius": 20
+  },
+  "design": {
+    "homeOrder": ["libraries", "resume", "nextUp", "latest", "stats"],
+    "carousel": 5,
+    "focusSource": "mixed",
+    "heroLayout": "overlay",
+    "heroAlign": "left",
+    "heroPosition": "center",
+    "heroHeight": 380,
+    "heroStyle": "tactical",
+    "heroLogoPriority": true,
+    "heroOverview": true,
+    "heroAdaptiveTone": false,
+    "heroMobilePoster": true,
+    "detailStyle": "tactical",
+    "adminSectionLabel": "璃月七星 · 玉衡中枢",
+    "motion": "snow",
+    "search": true,
+    "resumeMeta": true,
+    "libraryTitle": false,
+    "cardsPerRow": {
+      "libraries": 5,
+      "resume": 4,
+      "latest": 7
+    },
+    "cardRatios": {
+      "libraries": "wide",
+      "resume": "wide",
+      "latest": "poster"
+    },
+    "assets": {
+      "preview": "preview.webp",
+      "heroFallback": "keqing-login-dark.jpg",
+      "decoration": "spotlight-liyue-garland.svg",
+      "heroDecoration": "stiletto-reticle.svg",
+      "snowflake": "electro-stiletto-mote.svg",
+      "sectionIcon": "section-stiletto.svg",
+      "libraryBadge": "library-qixing-seal.svg",
+      "moviesIcon": "icon-movies-stiletto.svg",
+      "seriesIcon": "icon-series-vision.svg",
+      "episodesIcon": "icon-episodes-primogem.svg",
+      "footerDecoration": "footer-yuheng-crest.svg",
+      "crestVision": "crest-electro-vision.svg",
+      "authCrest": "keqing-auth-crest.svg",
+      "bootSeal": "boot-stiletto-seal.svg",
+      "bootGateLeft": "boot-gate-left.svg",
+      "bootGateRight": "boot-gate-right.svg",
+      "electroSigil": "keqing-electro-sigil.svg",
+      "starwardBurst": "starward-slash-burst.svg",
+      "liyueGrid": "liyue-cloud-grid.svg",
+      "authWaves": "auth-electro-waves.svg",
+      "cutoutDark": "keqing-cutout-dark.png",
+      "cutoutLight": "keqing-cutout-light.png",
+      "loginDark": "keqing-login-dark.jpg",
+      "loginLight": "keqing-login-light.jpg",
+      "dawnBanner": "keqing-dawn-banner.jpg",
+      "emptyShrimp": "keqing-empty-shrimp.jpg",
+      "arcMaskDark": "arc-mask-login-dark.png",
+      "arcMaskLight": "arc-mask-login-light.png",
+      "flankLeft": "flank-yuheng-left.svg",
+      "flankRight": "flank-yuheng-right.svg"
+    },
+    "slots": {
+      "bootSplash": {
+        "enabled": true,
+        "durationMs": 1850,
+        "brandCode": "KEQING ✦ STARWARD SWORD ✦ 玉衡霆霓",
+        "bootLines": [
+          "LIYUE QIXING // YUHENG STAR RESONANCE INITIALIZED",
+          "ELEMENTAL SKILL: STELLAR RESTORATION [星斗归位 · 雷楔锁定]",
+          "ELEMENTAL BURST: STARWARD SWORD [剑光如我 · 斩尽芜杂]",
+          "JADE CHAMBER ARCHIVE // ELECTRO VISION SYNC 100%"
+        ],
+        "beamReveal": true,
+        "emblemAsset": "bootSeal"
+      },
+      "authLayout": {
+        "style": "split",
+        "topHeading": "LIYUE QIXING // YUHENG KEQING",
+        "topCoords": "LIYUE HARBOR · JADE CHAMBER · C6",
+        "portraitAsset": "loginDark",
+        "portraitLightAsset": "loginLight",
+        "overlayAsset": "authWaves",
+        "emblemAsset": "crestVision",
+        "portraitTitle": "DRIVING THUNDER",
+        "portraitUnit": "KEQING · 刻晴",
+        "portraitBadge": "ELECTRO C6",
+        "portraitCode": "YUHENG OF LIYUE QIXING // TRULLA CEMENTARII",
+        "formTitle": "YUHENG STAR ARCHIVE TERMINAL",
+        "formSubtitle": "感应璃月玉衡星雷之神之眼 · 步入群玉阁霆霓影音中枢",
+        "radarTitle": "TRULLA CEMENTARII ASTROLABE",
+        "telemetryItems": [
+          "神之眼:雷元素 ELECTRO",
+          "命之座:金紫定垂座 C6",
+          "战技:星斗归位 · 雷楔瞬闪",
+          "爆发:天街巡游 · 斩尽芜杂"
+        ],
+        "footerDockText": "NOVAEMBY × GENSHIN IMPACT // KEQING · YUHENG OF LIYUE QIXING",
+        "showThemeToggle": true
+      },
+      "hudTop": {
+        "enabled": true,
+        "leftLabel": "KEQING // YUHENG C6",
+        "centerText": "LIYUE QIXING · 剑光如我，斩尽芜杂 · STELLAR RESTORATION & STARWARD SWORD",
+        "rightLabel": "ELECTRO 100%"
+      },
+      "sidebarHeader": {
+        "enabled": true,
+        "emblemAsset": "crestVision",
+        "title": "刻晴",
+        "subtitle": "霆霓快雨 · 璃月玉衡",
+        "statusBadge": "玉衡",
+        "showThemeToggle": true
+      },
+      "sidebarFooter": {
+        "enabled": true,
+        "label": "天街巡游 能量",
+        "value": "100% READY",
+        "progress": 100,
+        "code": "星斗归位 ✦ 雷楔共鸣"
+      },
+      "homeDeck": {
+        "enabled": true,
+        "replaceSpotlight": false,
+        "darkAsset": "cutoutDark",
+        "lightAsset": "cutoutLight",
+        "emblemAsset": "crestVision",
+        "radarAsset": "electroSigil",
+        "kicker": "GENSHIN IMPACT // YUHENG OF LIYUE QIXING",
+        "title": "刻晴 · 霆霓快雨",
+        "subtitle": "以璃月七星·玉衡星之名统筹全局，实时洞察核心算力、内存星盘、直链串流与群玉阁影音典藏，一键切换「霓裳雷夜」海灯盛景与「玉衡晨曦」白昼璃月。",
+        "unitCode": "ELECTRO · C6",
+        "statusBadge": "STARWARD",
+        "badges": ["玉衡星 YUHENG", "星斗归位", "天街巡游", "金紫定垂座"],
+        "showTelemetry": true
+      },
+      "dashboardHero": {
+        "enabled": true,
+        "darkAsset": "loginDark",
+        "lightAsset": "dawnBanner",
+        "kicker": "JADE CHAMBER // YUHENG COMMAND",
+        "title": "群玉阁 · 玉衡星雷电控制台",
+        "subtitle": "于霄灯璀璨与云海群玉之间全景掌控媒体核心算力、雷元素内存示波器、直链并发串流与在线设备矩阵。",
+        "badges": ["YUHENG C6", "STARWARD SWORD", "DUAL REALM", "LIYUE"],
+        "compactOnMobile": true
+      },
+      "statsDeck": {
+        "style": "tactical",
+        "headerCode": "YUHENG VAULT // LIYUE QIXING ARCHIVE",
+        "tags": ["VISION:ELECTRO", "CONST:C6", "LIYUE"]
+      },
+      "emptyState": {
+        "asset": "emptyShrimp",
+        "title": "玉衡星暂未巡查到此处的藏品",
+        "caption": "霄灯轻拂璃月港的飞檐与茶席，桌上金丝虾球尚温，当前区域暂未收录可展示的媒体条目。"
+      },
+      "viewportFlanks": {
+        "enabled": true,
+        "leftAsset": "flankLeft",
+        "rightAsset": "flankRight",
+        "opacity": 0.80
+      }
+    }
+  }
+}

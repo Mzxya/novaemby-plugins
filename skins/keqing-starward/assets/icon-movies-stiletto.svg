@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="imBlade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#E9D5FF"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="imGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3C4"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(24,24) rotate(35)">
+    <polygon points="0,-21 5,-11 0,-7 -5,-11" fill="url(#imBlade)" stroke="#FFF3C4" stroke-width="1"/>
+    <path d="M -11,-6 L 0,-11 L 11,-6 L 0,-2 Z" fill="url(#imGold)"/>
+    <polygon points="0,-5 6,1 4,13 0,22 -4,13 -6,1" fill="url(#imBlade)" stroke="#FFFFFF" stroke-width="0.9"/>
+  </g>
+  <path d="M 10,7 Q 10.96,10.8 14,12 Q 10.96,13.2 10,17 Q 9.04,13.2 6,12 Q 9.04,10.8 10,7 Z" fill="#FFE8A3"/>
+  <path d="M 38,31 Q 38.96,34.8 42,36 Q 38.96,37.2 38,41 Q 37.04,37.2 34,36 Q 37.04,34.8 38,31 Z" fill="#E879F9"/>
+</svg>

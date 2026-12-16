@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260">
+  <defs>
+    <radialGradient id="srGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D8B4FE" stop-opacity="0.46"/>
+      <stop offset="52%" stop-color="#9333EA" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#4C1D95" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="srBlade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="36%" stop-color="#E9D5FF"/>
+      <stop offset="72%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#6B21A8"/>
+    </linearGradient>
+    <linearGradient id="srGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3C4"/>
+      <stop offset="50%" stop-color="#F5C451"/>
+      <stop offset="100%" stop-color="#B97B18"/>
+    </linearGradient>
+  </defs>
+  <circle cx="130" cy="130" r="122" fill="url(#srGlow)"/>
+  <!-- Outer Segmented Liyue Astrolabe Target Brackets -->
+  <circle cx="130" cy="130" r="102" fill="none" stroke="url(#srGold)" stroke-width="1.6" stroke-dasharray="32 14 8 14" stroke-opacity="0.82"/>
+  <circle cx="130" cy="130" r="82" fill="none" stroke="#D8B4FE" stroke-width="1.3" stroke-dasharray="6 6" stroke-opacity="0.72"/>
+  <path d="M 38,68 L 28,68 L 28,192 L 38,192 M 222,68 L 232,68 L 232,192 L 222,192"
+        fill="none" stroke="#F5C451" stroke-width="2" stroke-opacity="0.72"/>
+  <!-- Angled Crystalline Lightning Stiletto (雷楔) -->
+  <g transform="translate(130,126) rotate(32)">
+    <polygon points="0,-78 11,-50 0,-36 -11,-50" fill="url(#srBlade)" stroke="#FFF7D6" stroke-width="1.2"/>
+    <path d="M -28,-28 L -10,-38 L 0,-29 L 10,-38 L 28,-28 L 16,-18 L 0,-23 L -16,-18 Z" fill="url(#srGold)"/>
+    <polygon points="0,-24 12,-10 8,42 0,80 -8,42 -12,-10" fill="url(#srBlade)" stroke="#FFFFFF" stroke-width="1.2"/>
+    <line x1="0" y1="-70" x2="0" y2="72" stroke="#FFFFFF" stroke-width="1.6" opacity="0.9"/>
+    <circle cx="0" cy="-2" r="7" fill="#F5D0FE" stroke="#F5C451" stroke-width="1.8"/>
+  </g>
+  <!-- Crackling Mini Lightning Forks -->
+  <polyline points="62,92 78,100 72,114 92,122" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.82"/>
+  <polyline points="196,154 180,144 186,130 166,122" fill="none" stroke="#E9D5FF" stroke-width="1.6" stroke-linecap="round" opacity="0.82"/>
+  <path d="M 194,56 Q 195.92,63.6 202,66 Q 195.92,68.4 194,76 Q 192.08,68.4 186,66 Q 192.08,63.6 194,56 Z" fill="#FFE8A3"/>
+  <path d="M 66,180 Q 67.44,186.08 72,188 Q 67.44,189.92 66,196 Q 64.56,189.92 60,188 Q 64.56,186.08 66,180 Z" fill="#F5D0FE"/>
+  <text x="130" y="246" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5"
+        font-weight="700" letter-spacing="2.2" fill="#FFE8A3" fill-opacity="0.92">STELLAR RESTORATION // C6</text>
+</svg>
