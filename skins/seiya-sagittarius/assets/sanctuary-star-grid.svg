@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140">
+  <g fill="none" stroke="#F6C336" stroke-width="0.7" stroke-opacity="0.09">
+    <path d="M80 0 L160 70 L80 140 L0 70 Z"/>
+    <path d="M80 16 L142 70 L80 124 L18 70 Z" stroke-opacity="0.055"/>
+    <line x1="0" y1="0" x2="160" y2="140" stroke-opacity="0.04"/>
+    <line x1="160" y1="0" x2="0" y2="140" stroke-opacity="0.04"/>
+  </g>
+  <!-- Tiny Constellation Star Nodes -->
+  <polygon points="80.00,65.80 80.78,69.22 84.20,70.00 80.78,70.78 80.00,74.20 79.22,70.78 75.80,70.00 79.22,69.22" fill="#FFE87C" fill-opacity="0.16"/>
+  <circle cx="80" cy="0" r="1.4" fill="#38BDF8" fill-opacity="0.16"/>
+  <circle cx="80" cy="140" r="1.4" fill="#38BDF8" fill-opacity="0.16"/>
+  <circle cx="0" cy="70" r="1.4" fill="#FFE87C" fill-opacity="0.14"/>
+  <circle cx="160" cy="70" r="1.4" fill="#FFE87C" fill-opacity="0.14"/>
+  <circle cx="42" cy="34" r="1" fill="#FFE87C" fill-opacity="0.12"/>
+  <circle cx="122" cy="104" r="1" fill="#38BDF8" fill-opacity="0.12"/>
+</svg>

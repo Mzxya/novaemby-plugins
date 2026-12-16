@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="knobGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBE0"/>
+      <stop offset="45%" stop-color="#FAD047"/>
+      <stop offset="100%" stop-color="#C47805"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="28" fill="none" stroke="url(#knobGold)" stroke-width="2.6"/>
+  <polygon points="32.00,6.00 36.59,20.91 50.38,13.62 43.09,27.41 58.00,32.00 43.09,36.59 50.38,50.38 36.59,43.09 32.00,58.00 27.41,43.09 13.62,50.38 20.91,36.59 6.00,32.00 20.91,27.41 13.62,13.62 27.41,20.91" fill="url(#knobGold)" fill-opacity="0.32" stroke="#FFF4B8" stroke-width="1"/>
+  <!-- Crisp Sagittarius Arrow inside Knob -->
+  <line x1="17" y1="47" x2="45" y2="19" stroke="url(#knobGold)" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="50,14 34,17 47,30" fill="#FFFBE0"/>
+  <line x1="21" y1="30" x2="34" y2="43" stroke="url(#knobGold)" stroke-width="3.6" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="3" fill="#38BDF8"/>
+</svg>

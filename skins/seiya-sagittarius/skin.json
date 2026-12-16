@@ -1,0 +1,214 @@
+{
+  "id": "seiya-sagittarius",
+  "name": "星矢 · 射手座黄金圣衣 Sagittarius",
+  "version": "1.0.0",
+  "protocol": 3,
+  "minServerVersion": "0.17.90",
+  "author": "NovaEmby",
+  "description": "《圣斗士星矢》星矢·射手座黄金圣衣协议 3 全槽位旗舰动效主题：还原人马座黄金圣衣箱双扉与十二宫火钟星盘黄金之箭揭幕、全屏电影级左置毛玻璃登录舱 × 右侧圣域十二宫夜幕与爱琴海破晓双模全景 + 像素级实时黄金之箭小宇宙流光层 + 无缝天马星辉流光波、无框零绿边双态精抠射手座星矢 × 八层第七感小宇宙星盘反应炉主控台、黄金月桂垂帘与飘舞黄金圣羽焦点轮播、360° 射手座金星旋转开关、黄金圣衣箱空态与全站十二宫七色媒体规格徽章。支持「圣域星夜（暗色）」与「雅典娜破晓（亮色）」一键切换与个人主题色。",
+  "colorScheme": "dark",
+  "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
+  "dark": {
+    "background": "#060814",
+    "elevated": "#0C1124",
+    "surface": "#121832",
+    "mutedSurface": "#1A2244",
+    "raisedSurface": "#242F5C",
+    "text": "#F8F6EE",
+    "secondary": "#D6D2E4",
+    "muted": "#8E95B8",
+    "line": "#2E3A6B",
+    "accent": "#F6C336",
+    "onAccent": "#180E00",
+    "glow": "#38BDF8"
+  },
+  "light": {
+    "background": "#FAF7F0",
+    "elevated": "#F3EDE0",
+    "surface": "#FFFFFF",
+    "mutedSurface": "#EAE2D0",
+    "raisedSurface": "#DFD3BA",
+    "text": "#1A1724",
+    "secondary": "#4A4660",
+    "muted": "#7C7694",
+    "line": "#D9CBAE",
+    "accent": "#B46A04",
+    "onAccent": "#FFFFFF",
+    "glow": "#1D4ED8"
+  },
+  "layout": {
+    "navigation": "sidebar",
+    "home": "spotlight",
+    "libraries": "shelves",
+    "detail": "cinema",
+    "typography": "system",
+    "width": 1560,
+    "rhythm": 4,
+    "radius": 20
+  },
+  "design": {
+    "homeOrder": ["libraries", "resume", "nextUp", "latest", "stats"],
+    "carousel": 5,
+    "focusSource": "mixed",
+    "heroLayout": "overlay",
+    "heroAlign": "left",
+    "heroPosition": "center",
+    "heroHeight": 380,
+    "heroStyle": "tactical",
+    "heroLogoPriority": true,
+    "heroOverview": true,
+    "heroAdaptiveTone": false,
+    "heroMobilePoster": true,
+    "detailStyle": "tactical",
+    "adminSectionLabel": "圣域十二宫 · 雅典娜中枢",
+    "motion": "snow",
+    "search": true,
+    "resumeMeta": true,
+    "libraryTitle": false,
+    "cardsPerRow": {
+      "libraries": 5,
+      "resume": 4,
+      "latest": 7
+    },
+    "cardRatios": {
+      "libraries": "wide",
+      "resume": "wide",
+      "latest": "poster"
+    },
+    "assets": {
+      "preview": "preview.webp",
+      "heroFallback": "seiya-login-dark.jpg",
+      "decoration": "spotlight-sanctuary-frieze.svg",
+      "heroDecoration": "sagittarius-arrow-reticle.svg",
+      "snowflake": "golden-feather-mote.svg",
+      "sectionIcon": "section-sagittarius-arrow.svg",
+      "libraryBadge": "library-cloth-seal.svg",
+      "moviesIcon": "icon-movies-arrow.svg",
+      "seriesIcon": "icon-series-clock.svg",
+      "episodesIcon": "icon-episodes-wings.svg",
+      "footerDecoration": "footer-sagittarius-wings.svg",
+      "crestSagittarius": "crest-sagittarius.svg",
+      "authCrest": "seiya-auth-crest.svg",
+      "bootSeal": "boot-sagittarius-seal.png",
+      "bootBoxLeft": "boot-box-left.svg",
+      "bootBoxRight": "boot-box-right.svg",
+      "zodiacClock": "zodiac-clock-wheel.svg",
+      "sagittariusSunburst": "sagittarius-sunburst.svg",
+      "sanctuaryGrid": "sanctuary-star-grid.svg",
+      "authWaves": "auth-cosmo-waves.svg",
+      "cutoutDark": "seiya-cutout-dark.png",
+      "cutoutLight": "seiya-cutout-light.png",
+      "loginDark": "seiya-login-dark.jpg",
+      "loginLight": "seiya-login-light.jpg",
+      "dawnBanner": "seiya-dawn-banner.jpg",
+      "emptyBox": "seiya-empty-box.jpg",
+      "cosmoMaskDark": "cosmo-mask-dark.png",
+      "cosmoMaskLight": "cosmo-mask-light.png",
+      "flankLeft": "flank-zodiac-left.svg",
+      "flankRight": "flank-zodiac-right.svg",
+      "switchKnob": "switch-sagittarius-knob.svg"
+    },
+    "slots": {
+      "bootSplash": {
+        "enabled": true,
+        "durationMs": 1900,
+        "brandCode": "SEIYA ✦ SAGITTARIUS GOLD CLOTH ✦ 燃烧吧！小宇宙",
+        "bootLines": [
+          "SANCTUARY CLOCK TOWER // TWELVE HOUSES RESONANCE",
+          "AIOLOS WILL INHERITED ... SAGITTARIUS GOLD CLOTH EQUIPPED",
+          "SEVENTH SENSE AWAKENED [燃烧吧！我的小宇宙 · 黄金之箭]",
+          "PEGASUS METEOR & GOLDEN ARROW // COSMO SYNC 100%"
+        ],
+        "beamReveal": true,
+        "emblemAsset": "bootSeal"
+      },
+      "authLayout": {
+        "style": "split",
+        "topHeading": "SAINT SEIYA // IX SAGITTARIUS",
+        "topCoords": "SANCTUARY · TWELVE HOUSES · IX",
+        "portraitAsset": "loginDark",
+        "portraitLightAsset": "loginLight",
+        "overlayAsset": "authWaves",
+        "emblemAsset": "crestSagittarius",
+        "portraitTitle": "SAGITTARIUS GOLD CLOTH",
+        "portraitUnit": "PEGASUS SEIYA",
+        "portraitBadge": "7TH SENSE",
+        "portraitCode": "AIOLOS LEGACY // GOLDEN ARROW OF JUSTICE",
+        "formTitle": "SANCTUARY COSMO TERMINAL",
+        "formSubtitle": "感应射手座黄金圣衣共鸣 · 点燃第七感小宇宙步入圣域影音殿堂",
+        "radarTitle": "SANCTUARY ZODIAC CLOCK",
+        "telemetryItems": [
+          "圣衣:射手座黄金圣衣 IX",
+          "圣斗士:天马座 星矢 SEIYA",
+          "奥义:黄金之箭 · 天马流星拳",
+          "境界:第七感 SEVEN SENSES"
+        ],
+        "footerDockText": "NOVAEMBY × SAINT SEIYA // PEGASUS SEIYA · SAGITTARIUS GOLD CLOTH",
+        "showThemeToggle": true
+      },
+      "hudTop": {
+        "enabled": true,
+        "leftLabel": "SEIYA // IX SAGITTARIUS",
+        "centerText": "SANCTUARY TWELVE HOUSES · 燃烧吧！我的小宇宙 · GOLDEN ARROW OF SAGITTARIUS",
+        "rightLabel": "COSMO 7TH MAX"
+      },
+      "sidebarHeader": {
+        "enabled": true,
+        "emblemAsset": "crestSagittarius",
+        "title": "星矢 · 射手座",
+        "subtitle": "黄金圣衣 · 第七感觉醒",
+        "statusBadge": "GOLD",
+        "showThemeToggle": true
+      },
+      "sidebarFooter": {
+        "enabled": true,
+        "label": "小宇宙 COSMO",
+        "value": "100% MAX",
+        "progress": 100,
+        "code": "射手座黄金圣衣 ✦ 黄金之箭"
+      },
+      "homeDeck": {
+        "enabled": true,
+        "replaceSpotlight": false,
+        "darkAsset": "cutoutDark",
+        "lightAsset": "cutoutLight",
+        "emblemAsset": "crestSagittarius",
+        "radarAsset": "zodiacClock",
+        "kicker": "SAINT SEIYA // SAGITTARIUS GOLD CLOTH",
+        "title": "星矢 · 射手座黄金圣衣",
+        "subtitle": "承袭艾俄洛斯守护雅典娜的意志，燃烧第七感小宇宙实时掌控核心算力、内存星海、直链串流与圣域十二宫典藏，支持「圣域星夜」与「雅典娜破晓」一键双态切换。",
+        "unitCode": "GOLD · IX HOUSE",
+        "statusBadge": "COSMO 7TH",
+        "badges": ["射手座黄金圣衣", "黄金之箭", "天马流星拳", "第七感觉醒"],
+        "showTelemetry": true
+      },
+      "dashboardHero": {
+        "enabled": true,
+        "darkAsset": "loginDark",
+        "lightAsset": "dawnBanner",
+        "kicker": "ATHENA SANCTUARY // IX COMMAND",
+        "title": "圣域十二宫 · 射手座黄金控制台",
+        "subtitle": "以黄金圣衣与十二宫星火钟之力全景守护媒体核心算力、黄金小宇宙内存示波器、直链并发串流与在线设备矩阵。",
+        "badges": ["SAGITTARIUS IX", "GOLDEN ARROW", "7TH SENSE", "DUAL REALM"],
+        "compactOnMobile": true
+      },
+      "statsDeck": {
+        "style": "tactical",
+        "headerCode": "SANCTUARY VAULT // TWELVE HOUSES ARCHIVE",
+        "tags": ["CLOTH:SAGITTARIUS", "SENSE:7TH", "HOUSE:IX"]
+      },
+      "emptyState": {
+        "asset": "emptyBox",
+        "title": "射手座黄金圣衣箱正静候小宇宙共鸣",
+        "caption": "圣域星风拂过人马宫的古希腊石柱，当前区域暂未收录可展示的影库藏品，静待圣斗士点亮下一段传奇。"
+      },
+      "viewportFlanks": {
+        "enabled": true,
+        "leftAsset": "flankLeft",
+        "rightAsset": "flankRight",
+        "opacity": 0.84
+      }
+    }
+  }
+}

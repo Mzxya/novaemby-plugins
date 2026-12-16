@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE87C" stop-opacity="0.5"/>
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#060814" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldBright" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBE0"/>
+      <stop offset="35%" stop-color="#FAD047"/>
+      <stop offset="72%" stop-color="#D98A08"/>
+      <stop offset="100%" stop-color="#8C4800"/>
+    </linearGradient>
+    <linearGradient id="goldRich" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A85C00"/>
+      <stop offset="50%" stop-color="#F6C336"/>
+      <stop offset="100%" stop-color="#FFF4B8"/>
+    </linearGradient>
+    <linearGradient id="crimsonGem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDA4AF"/>
+      <stop offset="45%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </linearGradient>
+  </defs>
+  <circle cx="80" cy="80" r="78" fill="url(#halo)"/>
+  <circle cx="80" cy="80" r="68" fill="#0A1026" fill-opacity="0.92" stroke="url(#goldBright)" stroke-width="2.5"/>
+  <circle cx="80" cy="80" r="61" fill="none" stroke="#FFE87C" stroke-width="1" stroke-dasharray="6 4" stroke-opacity="0.62"/>
+  <!-- Crossed Golden Arrows behind Helmet -->
+  <g stroke="url(#goldRich)" stroke-width="2.6" stroke-linecap="round">
+    <line x1="34" y1="126" x2="124" y2="36"/>
+    <line x1="126" y1="126" x2="36" y2="36"/>
+  </g>
+  <polygon points="128,32 114,35 125,46" fill="#FFF7CC"/>
+  <polygon points="32,32 46,35 35,46" fill="#FFF7CC"/>
+  <!-- Sagittarius Sweeping Golden Winged Tiara / Helmet Crown -->
+  <!-- Left Swept Helmet Wing -->
+  <path d="M80 76 C64 74 44 64 22 36 C32 58 46 74 62 84 C44 82 32 74 22 60 C32 82 48 94 68 96 Z" fill="url(#goldBright)" stroke="#FFF7CC" stroke-width="1.2"/>
+  <!-- Right Swept Helmet Wing -->
+  <path d="M80 76 C96 74 116 64 138 36 C128 58 114 74 98 84 C116 82 128 74 138 60 C128 82 112 94 92 96 Z" fill="url(#goldBright)" stroke="#FFF7CC" stroke-width="1.2"/>
+  <!-- Lower Cheek Flared Fins -->
+  <path d="M62 94 L42 114 L58 106 L70 100 Z" fill="url(#goldRich)" stroke="#FFF4B8" stroke-width="0.9"/>
+  <path d="M98 94 L118 114 L102 106 L90 100 Z" fill="url(#goldRich)" stroke="#FFF4B8" stroke-width="0.9"/>
+  <!-- Central Forehead Crest & Noseguard -->
+  <path d="M80 34 L91 64 L87 96 L80 120 L73 96 L69 64 Z" fill="url(#goldBright)" stroke="#FFFBE0" stroke-width="1.4"/>
+  <path d="M80 42 L85 64 L80 104 L75 64 Z" fill="#FFF4B8" fill-opacity="0.45"/>
+  <!-- Athena Crimson Forehead Jewel -->
+  <polygon points="80,62 87,74 80,86 73,74" fill="url(#crimsonGem)" stroke="#FFF4B8" stroke-width="1.1"/>
+  <!-- Starlight Gleam -->
+  <polygon points="80.00,19.00 82.26,29.74 93.00,32.00 82.26,34.26 80.00,45.00 77.74,34.26 67.00,32.00 77.74,29.74" fill="#FFFFFF"/>
+  <polygon points="80.00,24.00 81.41,30.59 88.00,32.00 81.41,33.41 80.00,40.00 78.59,33.41 72.00,32.00 78.59,30.59" fill="#38BDF8" fill-opacity="0.75"/>
+</svg>
