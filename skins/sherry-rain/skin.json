@@ -1,7 +1,7 @@
 {
   "id": "sherry-rain",
   "name": "灰原哀 · 雨色解药",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "protocol": 3,
   "minServerVersion": "0.17.90",
   "author": "Rain Lab",
@@ -78,7 +78,7 @@
     "adminSectionLabel": "实验室管理",
     "motion": "fade",
     "resumeMeta": true,
-    "libraryTitle": true,
+    "libraryTitle": false,
     "cardsPerRow": {
       "resume": 4,
       "libraries": 4,

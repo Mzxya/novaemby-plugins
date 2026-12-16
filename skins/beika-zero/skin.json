@@ -3,7 +3,7 @@
   "name": "名侦探柯南 · 零点追迹",
   "author": "Beika Zero / Codex",
   "description": "米花町，零点将至。跟随柯南踏上太阳能滑板，从钟楼下的倒影追到破晓。夜巡与晨光双配色，适配减少动态效果。",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "protocol": 3,
   "minServerVersion": "0.17.90",
   "colorScheme": "dark",
@@ -76,7 +76,7 @@
     "focusSource": "mixed",
     "carousel": 4,
     "resumeMeta": true,
-    "libraryTitle": true,
+    "libraryTitle": false,
     "cardsPerRow": {
       "resume": 4,
       "libraries": 4,
