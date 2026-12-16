@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="skGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4" opacity="0.82"/>
+  <polygon points="32.0,7.0 35.1,24.6 44.0,20.0 39.4,28.9 57.0,32.0 39.4,35.1 44.0,44.0 35.1,39.4 32.0,57.0 28.9,39.4 20.0,44.0 24.6,35.1 7.0,32.0 24.6,28.9 20.0,20.0 28.9,24.6" fill="url(#skGrad)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="6" fill="#f43f5e" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="32" cy="32" r="2.2" fill="#ffffff"/>
+</svg>

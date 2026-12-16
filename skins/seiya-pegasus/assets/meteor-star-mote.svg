@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="mCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="34%" stop-color="#7dd3fc" stop-opacity="0.82"/>
+      <stop offset="68%" stop-color="#38bdf8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mTail" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#7dd3fc" stop-opacity="0.64"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <polygon points="8,8 40,34 44,44 34,40" fill="url(#mTail)"/>
+  <circle cx="42" cy="42" r="20" fill="url(#mCore)"/>
+  <polygon points="42.0,27.0 44.5,39.5 57.0,42.0 44.5,44.5 42.0,57.0 39.5,44.5 27.0,42.0 39.5,39.5" fill="#ffffff" opacity="0.98"/>
+  <polygon points="22.0,16.5 23.1,20.9 27.5,22.0 23.1,23.1 22.0,27.5 20.9,23.1 16.5,22.0 20.9,20.9" fill="#fda4af" opacity="0.82"/>
+</svg>

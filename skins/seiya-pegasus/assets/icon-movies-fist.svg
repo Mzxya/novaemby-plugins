@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="mfGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <line x1="6" y1="42" x2="26" y2="22" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
+  <line x1="12" y1="44" x2="30" y2="26" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" opacity="0.78"/>
+  <circle cx="31" cy="17" r="12" fill="none" stroke="url(#mfGrad)" stroke-width="2" stroke-dasharray="6 4"/>
+  <polygon points="31.0,4.0 33.5,14.5 44.0,17.0 33.5,19.5 31.0,30.0 28.5,19.5 18.0,17.0 28.5,14.5" fill="#ffffff" opacity="0.98"/>
+  <circle cx="31" cy="17" r="3.4" fill="#38bdf8"/>
+</svg>

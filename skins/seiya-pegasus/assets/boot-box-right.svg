@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="silverFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#38bdf8" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.48"/>
+    </linearGradient>
+    <linearGradient id="crimsonTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#f43f5e" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.5"/>
+    </linearGradient>
+    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="medallionHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="62%" stop-color="#1d4ed8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#040714" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Pandora Silver Steel Box Molding -->
+  <rect x="26" y="24" width="748" height="852" rx="22" fill="none" stroke="url(#silverFrame)" stroke-width="2.2" opacity="0.82"/>
+  <rect x="40" y="38" width="720" height="824" rx="16" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="8 6" opacity="0.42"/>
+  <rect x="82" y="106" width="636" height="688" rx="18" fill="none" stroke="url(#silverFrame)" stroke-width="1.6" opacity="0.54"/>
+
+  <!-- Greek Key Meander Borders -->
+  <path d="M54,68 V48 H79.0 V62.4 H63.0 V54.4 H71.3 V58.4 M86,68 V48 H111.0 V62.4 H95.0 V54.4 H103.3 V58.4 M118,68 V48 H143.0 V62.4 H127.0 V54.4 H135.3 V58.4 M150,68 V48 H175.0 V62.4 H159.0 V54.4 H167.3 V58.4 M182,68 V48 H207.0 V62.4 H191.0 V54.4 H199.3 V58.4 M214,68 V48 H239.0 V62.4 H223.0 V54.4 H231.3 V58.4 M246,68 V48 H271.0 V62.4 H255.0 V54.4 H263.3 V58.4 M278,68 V48 H303.0 V62.4 H287.0 V54.4 H295.3 V58.4 M310,68 V48 H335.0 V62.4 H319.0 V54.4 H327.3 V58.4 M342,68 V48 H367.0 V62.4 H351.0 V54.4 H359.3 V58.4 M374,68 V48 H399.0 V62.4 H383.0 V54.4 H391.3 V58.4 M406,68 V48 H431.0 V62.4 H415.0 V54.4 H423.3 V58.4 M438,68 V48 H463.0 V62.4 H447.0 V54.4 H455.3 V58.4 M470,68 V48 H495.0 V62.4 H479.0 V54.4 H487.3 V58.4 M502,68 V48 H527.0 V62.4 H511.0 V54.4 H519.3 V58.4 M534,68 V48 H559.0 V62.4 H543.0 V54.4 H551.3 V58.4 M566,68 V48 H591.0 V62.4 H575.0 V54.4 H583.3 V58.4 M598,68 V48 H623.0 V62.4 H607.0 V54.4 H615.3 V58.4 M630,68 V48 H655.0 V62.4 H639.0 V54.4 H647.3 V58.4 M662,68 V48 H687.0 V62.4 H671.0 V54.4 H679.3 V58.4 M694,68 V48 H719.0 V62.4 H703.0 V54.4 H711.3 V58.4" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="square" opacity="0.78"/>
+  <path d="M54,852 V832 H79.0 V846.4 H63.0 V838.4 H71.3 V842.4 M86,852 V832 H111.0 V846.4 H95.0 V838.4 H103.3 V842.4 M118,852 V832 H143.0 V846.4 H127.0 V838.4 H135.3 V842.4 M150,852 V832 H175.0 V846.4 H159.0 V838.4 H167.3 V842.4 M182,852 V832 H207.0 V846.4 H191.0 V838.4 H199.3 V842.4 M214,852 V832 H239.0 V846.4 H223.0 V838.4 H231.3 V842.4 M246,852 V832 H271.0 V846.4 H255.0 V838.4 H263.3 V842.4 M278,852 V832 H303.0 V846.4 H287.0 V838.4 H295.3 V842.4 M310,852 V832 H335.0 V846.4 H319.0 V838.4 H327.3 V842.4 M342,852 V832 H367.0 V846.4 H351.0 V838.4 H359.3 V842.4 M374,852 V832 H399.0 V846.4 H383.0 V838.4 H391.3 V842.4 M406,852 V832 H431.0 V846.4 H415.0 V838.4 H423.3 V842.4 M438,852 V832 H463.0 V846.4 H447.0 V838.4 H455.3 V842.4 M470,852 V832 H495.0 V846.4 H479.0 V838.4 H487.3 V842.4 M502,852 V832 H527.0 V846.4 H511.0 V838.4 H519.3 V842.4 M534,852 V832 H559.0 V846.4 H543.0 V838.4 H551.3 V842.4 M566,852 V832 H591.0 V846.4 H575.0 V838.4 H583.3 V842.4 M598,852 V832 H623.0 V846.4 H607.0 V838.4 H615.3 V842.4 M630,852 V832 H655.0 V846.4 H639.0 V838.4 H647.3 V842.4 M662,852 V832 H687.0 V846.4 H671.0 V838.4 H679.3 V842.4 M694,852 V832 H719.0 V846.4 H703.0 V838.4 H711.3 V842.4" fill="none" stroke="#0ea5e9" stroke-width="2.1" stroke-linecap="square" opacity="0.78"/>
+
+  <!-- Corner Four-Point Pegasus Star Rivets -->
+  <polygon points="64.0,46.0 66.5,55.5 76.0,58.0 66.5,60.5 64.0,70.0 61.5,60.5 52.0,58.0 61.5,55.5" fill="#e0f2fe" opacity="0.85"/>
+  <polygon points="736.0,46.0 738.5,55.5 748.0,58.0 738.5,60.5 736.0,70.0 733.5,60.5 724.0,58.0 733.5,55.5" fill="#e0f2fe" opacity="0.85"/>
+  <polygon points="64.0,830.0 66.5,839.5 76.0,842.0 66.5,844.5 64.0,854.0 61.5,844.5 52.0,842.0 61.5,839.5" fill="#e0f2fe" opacity="0.85"/>
+  <polygon points="736.0,830.0 738.5,839.5 748.0,842.0 738.5,844.5 736.0,854.0 733.5,844.5 724.0,842.0 733.5,839.5" fill="#e0f2fe" opacity="0.85"/>
+
+  <!-- Subtle Meteor Rain Grooves -->
+  <g><line x1="80.0" y1="110.0" x2="15.2" y2="147.8" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round" opacity="0.14"/><line x1="132.0" y1="183.0" x2="39.8" y2="236.8" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.20"/><line x1="184.0" y1="256.0" x2="64.5" y2="325.7" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.26"/><line x1="236.0" y1="329.0" x2="89.1" y2="414.7" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round" opacity="0.14"/><line x1="288.0" y1="402.0" x2="223.2" y2="439.8" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.20"/><line x1="340.0" y1="475.0" x2="247.8" y2="528.8" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.26"/><line x1="392.0" y1="548.0" x2="272.5" y2="617.7" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round" opacity="0.14"/><line x1="444.0" y1="621.0" x2="297.1" y2="706.7" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.20"/><line x1="496.0" y1="694.0" x2="431.2" y2="731.8" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.26"/><line x1="548.0" y1="127.0" x2="455.8" y2="180.8" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round" opacity="0.14"/><line x1="600.0" y1="200.0" x2="480.5" y2="269.7" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.20"/><line x1="652.0" y1="273.0" x2="505.1" y2="358.7" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.26"/><line x1="704.0" y1="346.0" x2="639.2" y2="383.8" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round" opacity="0.14"/><line x1="756.0" y1="419.0" x2="663.8" y2="472.8" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.20"/></g>
+
+  <!-- Constellation Relief Etching -->
+  <g><line x1="610" y1="310" x2="490" y2="270" stroke="#7dd3fc" stroke-width="1.1" stroke-dasharray="5 4" opacity="0.42"/><line x1="490" y1="270" x2="385" y2="345" stroke="#7dd3fc" stroke-width="1.1" stroke-dasharray="5 4" opacity="0.42"/><line x1="385" y1="345" x2="495" y2="430" stroke="#7dd3fc" stroke-width="1.1" stroke-dasharray="5 4" opacity="0.42"/><line x1="495" y1="430" x2="610" y2="310" stroke="#7dd3fc" stroke-width="1.1" stroke-dasharray="5 4" opacity="0.42"/><line x1="495" y1="430" x2="590" y2="480" stroke="#7dd3fc" stroke-width="1.1" stroke-dasharray="5 4" opacity="0.42"/><line x1="490" y1="270" x2="335" y2="250" stroke="#7dd3fc" stroke-width="1.1" stroke-dasharray="5 4" opacity="0.42"/><line x1="335" y1="250" x2="255" y2="305" stroke="#7dd3fc" stroke-width="1.1" stroke-dasharray="5 4" opacity="0.42"/><line x1="385" y1="345" x2="435" y2="535" stroke="#7dd3fc" stroke-width="1.1" stroke-dasharray="5 4" opacity="0.42"/><circle cx="610" cy="310" r="7" fill="url(#starGlow)" opacity="0.65"/><polygon points="610.0,304.5 611.3,308.7 615.5,310.0 611.3,311.3 610.0,315.5 608.7,311.3 604.5,310.0 608.7,308.7" fill="#e0f2fe" opacity="0.85"/><circle cx="490" cy="270" r="7" fill="url(#starGlow)" opacity="0.65"/><polygon points="490.0,264.5 491.3,268.7 495.5,270.0 491.3,271.3 490.0,275.5 488.7,271.3 484.5,270.0 488.7,268.7" fill="#e0f2fe" opacity="0.85"/><circle cx="385" cy="345" r="7" fill="url(#starGlow)" opacity="0.65"/><polygon points="385.0,339.5 386.3,343.7 390.5,345.0 386.3,346.3 385.0,350.5 383.7,346.3 379.5,345.0 383.7,343.7" fill="#e0f2fe" opacity="0.85"/><circle cx="495" cy="430" r="7" fill="url(#starGlow)" opacity="0.65"/><polygon points="495.0,424.5 496.3,428.7 500.5,430.0 496.3,431.3 495.0,435.5 493.7,431.3 489.5,430.0 493.7,428.7" fill="#e0f2fe" opacity="0.85"/><circle cx="590" cy="480" r="7" fill="url(#starGlow)" opacity="0.65"/><polygon points="590.0,474.5 591.3,478.7 595.5,480.0 591.3,481.3 590.0,485.5 588.7,481.3 584.5,480.0 588.7,478.7" fill="#e0f2fe" opacity="0.85"/><circle cx="335" cy="250" r="7" fill="url(#starGlow)" opacity="0.65"/><polygon points="335.0,244.5 336.3,248.7 340.5,250.0 336.3,251.3 335.0,255.5 333.7,251.3 329.5,250.0 333.7,248.7" fill="#e0f2fe" opacity="0.85"/><circle cx="255" cy="305" r="7" fill="url(#starGlow)" opacity="0.65"/><polygon points="255.0,299.5 256.3,303.7 260.5,305.0 256.3,306.3 255.0,310.5 253.7,306.3 249.5,305.0 253.7,303.7" fill="#e0f2fe" opacity="0.85"/><circle cx="435" cy="535" r="7" fill="url(#starGlow)" opacity="0.65"/><polygon points="435.0,529.5 436.3,533.7 440.5,535.0 436.3,536.3 435.0,540.5 433.7,536.3 429.5,535.0 433.7,533.7" fill="#e0f2fe" opacity="0.85"/></g>
+
+  <!-- Recessed Pegasus Winged Star Medallion -->
+  <g>
+    <circle cx="460" cy="450" r="142" fill="url(#medallionHalo)"/>
+    <circle cx="460" cy="450" r="118" fill="none" stroke="url(#silverFrame)" stroke-width="2" opacity="0.58"/>
+    <circle cx="460" cy="450" r="102" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.48"/>
+    <g transform="translate(920,0) scale(-1,1)" opacity="0.56">
+      <path d="M392,474 C406,438 440,406 502,392 C480,424 464,442 446,458 C478,438 510,428 538,430 C504,454 476,468 448,478 C478,474 506,474 524,482 C484,494 434,496 392,474 Z"
+            fill="none" stroke="#bae6fd" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M420,466 L504,416 M436,472 L516,446" stroke="#38bdf8" stroke-width="1.3" opacity="0.72"/>
+    </g>
+    <polygon points="460.0,428.0 464.2,445.8 482.0,450.0 464.2,454.2 460.0,472.0 455.8,454.2 438.0,450.0 455.8,445.8" fill="#e0f2fe" opacity="0.42"/>
+  </g>
+
+  <!-- Engraved Telemetry Inscriptions -->
+  <line x1="120" y1="158" x2="680" y2="158" stroke="url(#crimsonTrim)" stroke-width="1.3" opacity="0.78"/>
+  <text x="405" y="146" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" letter-spacing="4" fill="#0ea5e9" opacity="0.92">PEGASUS RYUSEIKEN // BURN YOUR COSMO</text>
+  <line x1="120" y1="742" x2="680" y2="742" stroke="url(#crimsonTrim)" stroke-width="1.3" opacity="0.78"/>
+  <text x="405" y="766" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="4" fill="#0284c7" opacity="0.88">100 METEOR FISTS/SEC · MACH+</text>
+</svg>

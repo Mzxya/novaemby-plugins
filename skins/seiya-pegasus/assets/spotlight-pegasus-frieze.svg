@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 44" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="frGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="14%" stop-color="#38bdf8" stop-opacity="0.82"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="86%" stop-color="#38bdf8" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="frCrimson" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#f43f5e" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1200" height="3" fill="url(#frGrad)"/>
+  <path d="M24,22 V8 H49.0 V18.1 H33.0 V12.5 H41.3 V15.3 M56,22 V8 H81.0 V18.1 H65.0 V12.5 H73.3 V15.3 M88,22 V8 H113.0 V18.1 H97.0 V12.5 H105.3 V15.3 M120,22 V8 H145.0 V18.1 H129.0 V12.5 H137.3 V15.3 M152,22 V8 H177.0 V18.1 H161.0 V12.5 H169.3 V15.3 M184,22 V8 H209.0 V18.1 H193.0 V12.5 H201.3 V15.3 M216,22 V8 H241.0 V18.1 H225.0 V12.5 H233.3 V15.3 M248,22 V8 H273.0 V18.1 H257.0 V12.5 H265.3 V15.3 M280,22 V8 H305.0 V18.1 H289.0 V12.5 H297.3 V15.3 M312,22 V8 H337.0 V18.1 H321.0 V12.5 H329.3 V15.3 M344,22 V8 H369.0 V18.1 H353.0 V12.5 H361.3 V15.3 M376,22 V8 H401.0 V18.1 H385.0 V12.5 H393.3 V15.3 M408,22 V8 H433.0 V18.1 H417.0 V12.5 H425.3 V15.3 M440,22 V8 H465.0 V18.1 H449.0 V12.5 H457.3 V15.3 M472,22 V8 H497.0 V18.1 H481.0 V12.5 H489.3 V15.3" fill="none" stroke="#7dd3fc" stroke-width="1.6" opacity="0.62"/>
+  <path d="M696,22 V8 H721.0 V18.1 H705.0 V12.5 H713.3 V15.3 M728,22 V8 H753.0 V18.1 H737.0 V12.5 H745.3 V15.3 M760,22 V8 H785.0 V18.1 H769.0 V12.5 H777.3 V15.3 M792,22 V8 H817.0 V18.1 H801.0 V12.5 H809.3 V15.3 M824,22 V8 H849.0 V18.1 H833.0 V12.5 H841.3 V15.3 M856,22 V8 H881.0 V18.1 H865.0 V12.5 H873.3 V15.3 M888,22 V8 H913.0 V18.1 H897.0 V12.5 H905.3 V15.3 M920,22 V8 H945.0 V18.1 H929.0 V12.5 H937.3 V15.3 M952,22 V8 H977.0 V18.1 H961.0 V12.5 H969.3 V15.3 M984,22 V8 H1009.0 V18.1 H993.0 V12.5 H1001.3 V15.3 M1016,22 V8 H1041.0 V18.1 H1025.0 V12.5 H1033.3 V15.3 M1048,22 V8 H1073.0 V18.1 H1057.0 V12.5 H1065.3 V15.3 M1080,22 V8 H1105.0 V18.1 H1089.0 V12.5 H1097.3 V15.3 M1112,22 V8 H1137.0 V18.1 H1121.0 V12.5 H1129.3 V15.3 M1144,22 V8 H1169.0 V18.1 H1153.0 V12.5 H1161.3 V15.3" fill="none" stroke="#7dd3fc" stroke-width="1.6" opacity="0.62"/>
+  <line x1="80" y1="30" x2="530" y2="30" stroke="url(#frGrad)" stroke-width="1.1" opacity="0.65"/>
+  <line x1="670" y1="30" x2="1120" y2="30" stroke="url(#frGrad)" stroke-width="1.1" opacity="0.65"/>
+  <line x1="430" y1="36" x2="770" y2="36" stroke="url(#frCrimson)" stroke-width="1.2" opacity="0.72"/>
+
+  <!-- Center Twin Pegasus Wing Garland -->
+  <g>
+    <path d="M588,26 C572,24 556,16 544,6 C558,12 572,14 586,16 Z" fill="#e0f2fe" opacity="0.9"/>
+    <path d="M612,26 C628,24 644,16 656,6 C642,12 628,14 614,16 Z" fill="#e0f2fe" opacity="0.9"/>
+    <polygon points="600,6 610,20 600,34 590,20" fill="#0b1536" stroke="#38bdf8" stroke-width="1.5"/>
+    <polygon points="600.0,10.0 602.0,18.0 610.0,20.0 602.0,22.0 600.0,30.0 598.0,22.0 590.0,20.0 598.0,18.0" fill="#ffffff" opacity="0.98"/>
+  </g>
+  <g><polygon points="110.0,23.5 111.3,28.7 116.5,30.0 111.3,31.3 110.0,36.5 108.7,31.3 103.5,30.0 108.7,28.7" fill="#e0f2fe" opacity="0.88"/><polygon points="230.0,23.5 231.3,28.7 236.5,30.0 231.3,31.3 230.0,36.5 228.7,31.3 223.5,30.0 228.7,28.7" fill="#e0f2fe" opacity="0.88"/><polygon points="350.0,23.5 351.3,28.7 356.5,30.0 351.3,31.3 350.0,36.5 348.7,31.3 343.5,30.0 348.7,28.7" fill="#e0f2fe" opacity="0.88"/><polygon points="470.0,23.5 471.3,28.7 476.5,30.0 471.3,31.3 470.0,36.5 468.7,31.3 463.5,30.0 468.7,28.7" fill="#e0f2fe" opacity="0.88"/><polygon points="730.0,23.5 731.3,28.7 736.5,30.0 731.3,31.3 730.0,36.5 728.7,31.3 723.5,30.0 728.7,28.7" fill="#e0f2fe" opacity="0.88"/><polygon points="850.0,23.5 851.3,28.7 856.5,30.0 851.3,31.3 850.0,36.5 848.7,31.3 843.5,30.0 848.7,28.7" fill="#e0f2fe" opacity="0.88"/><polygon points="970.0,23.5 971.3,28.7 976.5,30.0 971.3,31.3 970.0,36.5 968.7,31.3 963.5,30.0 968.7,28.7" fill="#e0f2fe" opacity="0.88"/><polygon points="1090.0,23.5 1091.3,28.7 1096.5,30.0 1091.3,31.3 1090.0,36.5 1088.7,31.3 1083.5,30.0 1088.7,28.7" fill="#e0f2fe" opacity="0.88"/></g>
+</svg>

@@ -1,0 +1,216 @@
+{
+  "id": "seiya-pegasus",
+  "name": "星矢 · 天马流星拳 Pegasus",
+  "version": "1.0.0",
+  "protocol": 3,
+  "minServerVersion": "0.17.90",
+  "author": "NovaEmby",
+  "description": "《圣斗士星矢》天马座星矢·天马流星拳（Pegasus Ryuseiken）协议 3 全槽位旗舰动效主题：还原银蓝天马座青铜圣衣箱双扉 × 3D 倾斜天马十三星星盘 × 原版浮雕飞马图腾彗星光束揭幕、零圆环全屏银河擂台星夜与爱琴海圣域晨光双模全景登录 × 像素级实时天马流星拳光弹流光遮罩 × 3840px 无缝流星波带、0px 贴底零绿边双态精抠星矢 × 九层天马流星音速反应炉主控台（含百拳流星轨迹与冲击波环）、圣域波纹与流星雨光弹焦点轮播、电蓝小宇宙内存示波器、360° 天马流星八芒旋转开关、银钢天马圣衣箱空态、天马十三星超宽屏侧翼与圣斗士七色媒体规格徽章。支持「星辰流星夜（暗色）」与「爱琴海晨星（亮色）」一键切换与个人主题色。",
+  "colorScheme": "dark",
+  "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
+  "dark": {
+    "background": "#040714",
+    "elevated": "#091026",
+    "surface": "#0E1736",
+    "mutedSurface": "#15224B",
+    "raisedSurface": "#1E2F66",
+    "text": "#F2F7FF",
+    "secondary": "#C9D8F0",
+    "muted": "#8298BF",
+    "line": "#243A6E",
+    "accent": "#38BDF8",
+    "onAccent": "#031224",
+    "glow": "#F43F5E"
+  },
+  "light": {
+    "background": "#F4F8FD",
+    "elevated": "#EAF2FA",
+    "surface": "#FFFFFF",
+    "mutedSurface": "#DCE8F6",
+    "raisedSurface": "#CCDCF0",
+    "text": "#0F172A",
+    "secondary": "#334155",
+    "muted": "#64748B",
+    "line": "#BBD0EA",
+    "accent": "#0284C7",
+    "onAccent": "#FFFFFF",
+    "glow": "#DC2626"
+  },
+  "layout": {
+    "navigation": "sidebar",
+    "home": "spotlight",
+    "libraries": "shelves",
+    "detail": "cinema",
+    "typography": "system",
+    "width": 1560,
+    "rhythm": 4,
+    "radius": 20
+  },
+  "design": {
+    "homeOrder": ["libraries", "resume", "nextUp", "latest", "stats"],
+    "carousel": 5,
+    "focusSource": "mixed",
+    "heroLayout": "overlay",
+    "heroAlign": "left",
+    "heroPosition": "center",
+    "heroHeight": 380,
+    "heroStyle": "tactical",
+    "heroLogoPriority": true,
+    "heroOverview": true,
+    "heroAdaptiveTone": false,
+    "heroMobilePoster": true,
+    "detailStyle": "tactical",
+    "adminSectionLabel": "圣域中枢 · 天马星辉阵",
+    "motion": "snow",
+    "search": true,
+    "resumeMeta": true,
+    "libraryTitle": false,
+    "cardsPerRow": {
+      "libraries": 5,
+      "resume": 4,
+      "latest": 7
+    },
+    "cardRatios": {
+      "libraries": "wide",
+      "resume": "wide",
+      "latest": "poster"
+    },
+    "assets": {
+      "preview": "preview.webp",
+      "heroFallback": "pegasus-login-dark.jpg",
+      "decoration": "spotlight-pegasus-frieze.svg",
+      "heroDecoration": "pegasus-comet-reticle.svg",
+      "snowflake": "meteor-star-mote.svg",
+      "sectionIcon": "section-pegasus-wing.svg",
+      "libraryBadge": "library-pegasus-seal.svg",
+      "moviesIcon": "icon-movies-fist.svg",
+      "seriesIcon": "icon-series-constellation.svg",
+      "episodesIcon": "icon-episodes-wing.svg",
+      "footerDecoration": "footer-pegasus-wings.svg",
+      "crestPegasus": "crest-pegasus.svg",
+      "authCrest": "pegasus-auth-crest.svg",
+      "bootSeal": "boot-pegasus-seal.png",
+      "bootBoxLeft": "boot-box-left.svg",
+      "bootBoxRight": "boot-box-right.svg",
+      "constellationWheel": "pegasus-constellation-wheel.svg",
+      "meteorBurst": "pegasus-meteor-burst.svg",
+      "punchTrails": "pegasus-punch-trails.svg",
+      "pegasusGrid": "pegasus-star-grid.svg",
+      "authWaves": "auth-meteor-waves.svg",
+      "cutoutDark": "pegasus-cutout-dark.png",
+      "cutoutLight": "pegasus-cutout-light.png",
+      "loginDark": "pegasus-login-dark.jpg",
+      "loginLight": "pegasus-login-light.jpg",
+      "dawnBanner": "pegasus-dawn-banner.jpg",
+      "emptyBox": "pegasus-empty-box.jpg",
+      "meteorMaskDark": "meteor-mask-dark.png",
+      "meteorMaskLight": "meteor-mask-light.png",
+      "flankLeft": "flank-pegasus-left.svg",
+      "flankRight": "flank-pegasus-right.svg",
+      "switchKnob": "switch-pegasus-knob.svg"
+    },
+    "slots": {
+      "bootSplash": {
+        "enabled": true,
+        "durationMs": 1900,
+        "brandCode": "PEGASUS SEIYA ✦ 天马流星拳 ✦ 小宇宙",
+        "bootLines": [
+          "PEGASUS CONSTELLATION // 13 STAR POINTS ALIGNED",
+          "BRONZE CLOTH EQUIPPED ... GALAXIAN WARS ARENA READY",
+          "MACH 1 -> LIGHTSPEED [燃烧吧！我的小宇宙 · 天马流星拳]",
+          "100 METEOR FISTS/SEC // COSMO RESONANCE 100%"
+        ],
+        "beamReveal": true,
+        "emblemAsset": "bootSeal"
+      },
+      "authLayout": {
+        "style": "split",
+        "topHeading": "SAINT SEIYA // PEGASUS RYUSEIKEN",
+        "topCoords": "SANCTUARY · PEGASUS · XIII",
+        "portraitAsset": "loginDark",
+        "portraitLightAsset": "loginLight",
+        "overlayAsset": "authWaves",
+        "emblemAsset": "crestPegasus",
+        "portraitTitle": "PEGASUS METEOR FIST",
+        "portraitUnit": "PEGASUS SEIYA",
+        "portraitBadge": "MACH 100+",
+        "portraitCode": "GALAXIAN WARS // 13 STARS OF PEGASUS",
+        "formTitle": "PEGASUS COSMO TERMINAL",
+        "formSubtitle": "描摹天马座十三星轨 · 燃烧小宇宙释放每秒百拳天马流星拳",
+        "radarTitle": "PEGASUS STAR ASTROLABE",
+        "telemetryItems": [
+          "圣衣:天马座青铜圣衣 XIII",
+          "圣斗士:天马座 星矢 SEIYA",
+          "奥义:天马流星拳 · 彗星拳",
+          "拳速:超越音速 100拳/秒"
+        ],
+        "footerDockText": "NOVAEMBY × SAINT SEIYA // PEGASUS SEIYA · PEGASUS RYUSEIKEN",
+        "showThemeToggle": true
+      },
+      "hudTop": {
+        "enabled": true,
+        "leftLabel": "SEIYA // PEGASUS RYUSEIKEN",
+        "centerText": "PEGASUS CONSTELLATION XIII · 燃烧吧！我的小宇宙 · 100 METEOR FISTS/SEC",
+        "rightLabel": "COSMO MACH+"
+      },
+      "sidebarHeader": {
+        "enabled": true,
+        "emblemAsset": "crestPegasus",
+        "title": "星矢 · 天马座",
+        "subtitle": "天马流星拳 · 星辰共鸣",
+        "statusBadge": "XIII",
+        "showThemeToggle": true
+      },
+      "sidebarFooter": {
+        "enabled": true,
+        "label": "小宇宙 COSMO",
+        "value": "MACH 100%",
+        "progress": 100,
+        "code": "天马座圣衣 ✦ 天马流星拳"
+      },
+      "homeDeck": {
+        "enabled": true,
+        "replaceSpotlight": false,
+        "darkAsset": "cutoutDark",
+        "lightAsset": "cutoutLight",
+        "emblemAsset": "crestPegasus",
+        "radarAsset": "constellationWheel",
+        "overlayAsset": "punchTrails",
+        "kicker": "SAINT SEIYA // PEGASUS RYUSEIKEN",
+        "title": "星矢 · 天马流星拳",
+        "subtitle": "勾勒天马座十三颗星命点，以超越音速的每秒百拳星辰流星雨掌控核心算力、小宇宙内存、直链串流与银河擂台典藏，支持「星辰流星夜」与「爱琴海晨星」一键双态切换。",
+        "unitCode": "BRONZE · XIII STARS",
+        "statusBadge": "RYUSEIKEN",
+        "badges": ["天马流星拳", "天马彗星拳", "天马十三星", "燃烧小宇宙"],
+        "showTelemetry": true
+      },
+      "dashboardHero": {
+        "enabled": true,
+        "darkAsset": "loginDark",
+        "lightAsset": "dawnBanner",
+        "kicker": "GALAXIAN ARENA // PEGASUS CMD",
+        "title": "银河擂台 · 天马流星控制台",
+        "subtitle": "以天马座青铜圣衣与十三星辉之力全景监测媒体核心算力、电蓝小宇宙内存示波器、直链并发串流与全站在线设备矩阵。",
+        "badges": ["PEGASUS XIII", "RYUSEIKEN", "MACH 100+", "DUAL REALM"],
+        "compactOnMobile": true
+      },
+      "statsDeck": {
+        "style": "tactical",
+        "headerCode": "PEGASUS COSMO VAULT // GALAXIAN ARCHIVE",
+        "tags": ["CLOTH:PEGASUS", "FIST:RYUSEIKEN", "STARS:XIII"]
+      },
+      "emptyState": {
+        "asset": "emptyBox",
+        "title": "天马座青铜圣衣箱正静候小宇宙点燃",
+        "caption": "圣域星风拂过古希腊石阶与银钢圣衣箱，当前区域暂未收录可展示的影库藏品，静待圣斗士挥出下一道天马流星。"
+      },
+      "viewportFlanks": {
+        "enabled": true,
+        "leftAsset": "flankLeft",
+        "rightAsset": "flankRight",
+        "opacity": 0.84
+      }
+    }
+  }
+}
