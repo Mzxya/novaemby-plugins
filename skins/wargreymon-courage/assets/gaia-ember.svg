@@ -1,9 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72">
   <defs>
+    <radialGradient id="geHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE88A" stop-opacity="0.88"/>
+      <stop offset="35%" stop-color="#FFB71B" stop-opacity="0.56"/>
+      <stop offset="68%" stop-color="#FF5A1F" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#E11D48" stop-opacity="0"/>
+    </radialGradient>
     <radialGradient id="geGlow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
-      <stop offset="32%" stop-color="#FFE066" stop-opacity="0.85"/>
-      <stop offset="68%" stop-color="#FF5A1F" stop-opacity="0.45"/>
+      <stop offset="36%" stop-color="#FFE066" stop-opacity="0.88"/>
+      <stop offset="72%" stop-color="#FF5A1F" stop-opacity="0.48"/>
       <stop offset="100%" stop-color="#E11D48" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="geBlade" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -12,7 +18,8 @@
       <stop offset="100%" stop-color="#FF4D1A"/>
     </linearGradient>
   </defs>
-  <circle cx="32" cy="32" r="28" fill="url(#geGlow)"/>
-  <path d="M32 6 Q36 24 58 32 Q36 40 32 58 Q28 40 6 32 Q28 24 32 6 Z" fill="url(#geBlade)"/>
-  <polygon points="32,16 37,27 48,32 37,37 32,48 27,37 16,32 27,27" fill="#FFFDF0" opacity="0.92"/>
+  <circle cx="36" cy="36" r="35" fill="url(#geHalo)"/>
+  <circle cx="36" cy="36" r="24" fill="url(#geGlow)"/>
+  <path d="M36 10 Q40 28 62 36 Q40 44 36 62 Q32 44 10 36 Q32 28 36 10 Z" fill="url(#geBlade)"/>
+  <polygon points="36,20 41,31 52,36 41,41 36,52 31,41 20,36 31,31" fill="#FFFDF0" opacity="0.94"/>
 </svg>

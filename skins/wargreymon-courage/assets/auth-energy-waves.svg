@@ -29,22 +29,25 @@
     </linearGradient>
   </defs>
 
-  <!-- Primary Molten Courage Gold Wave (exact 1280px periodic repeat x3 = 3840px) -->
-  <path d="M 0 138 C 160 44, 480 232, 640 138 C 800 44, 1120 232, 1280 138 C 1440 44, 1760 232, 1920 138 C 2080 44, 2400 232, 2560 138 C 2720 44, 3040 232, 3200 138 C 3360 44, 3680 232, 3840 138" stroke="#FFB71B" stroke-width="10" stroke-opacity="0.14" stroke-linecap="round"/>
-  <path d="M 0 138 C 160 44, 480 232, 640 138 C 800 44, 1120 232, 1280 138 C 1440 44, 1760 232, 1920 138 C 2080 44, 2400 232, 2560 138 C 2720 44, 3040 232, 3200 138 C 3360 44, 3680 232, 3840 138" stroke="#FFB71B" stroke-width="5" stroke-opacity="0.28" stroke-linecap="round"/>
-  <path d="M 0 138 C 160 44, 480 232, 640 138 C 800 44, 1120 232, 1280 138 C 1440 44, 1760 232, 1920 138 C 2080 44, 2400 232, 2560 138 C 2720 44, 3040 232, 3200 138 C 3360 44, 3680 232, 3840 138" stroke="url(#wgWaveGold)" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Primary Molten Courage Gold Wave (exact 1280px periodic repeat x3 = 3840px, baked multi-tier vector glow) -->
+  <path d="M 0 138 C 160 44, 480 232, 640 138 C 800 44, 1120 232, 1280 138 C 1440 44, 1760 232, 1920 138 C 2080 44, 2400 232, 2560 138 C 2720 44, 3040 232, 3200 138 C 3360 44, 3680 232, 3840 138" stroke="#FF7A1A" stroke-width="20" stroke-opacity="0.09" stroke-linecap="round"/>
+  <path d="M 0 138 C 160 44, 480 232, 640 138 C 800 44, 1120 232, 1280 138 C 1440 44, 1760 232, 1920 138 C 2080 44, 2400 232, 2560 138 C 2720 44, 3040 232, 3200 138 C 3360 44, 3680 232, 3840 138" stroke="#FFB71B" stroke-width="11" stroke-opacity="0.22" stroke-linecap="round"/>
+  <path d="M 0 138 C 160 44, 480 232, 640 138 C 800 44, 1120 232, 1280 138 C 1440 44, 1760 232, 1920 138 C 2080 44, 2400 232, 2560 138 C 2720 44, 3040 232, 3200 138 C 3360 44, 3680 232, 3840 138" stroke="#FFE066" stroke-width="5.2" stroke-opacity="0.38" stroke-linecap="round"/>
+  <path d="M 0 138 C 160 44, 480 232, 640 138 C 800 44, 1120 232, 1280 138 C 1440 44, 1760 232, 1920 138 C 2080 44, 2400 232, 2560 138 C 2720 44, 3040 232, 3200 138 C 3360 44, 3680 232, 3840 138" stroke="url(#wgWaveGold)" stroke-width="2.4" stroke-linecap="round"/>
 
-  <!-- Counter-Phase Gaia Ember Wave (exact 1280px periodic repeat x3) -->
-  <path d="M 0 152 C 160 238, 480 66, 640 152 C 800 238, 1120 66, 1280 152 C 1440 238, 1760 66, 1920 152 C 2080 238, 2400 66, 2560 152 C 2720 238, 3040 66, 3200 152 C 3360 238, 3680 66, 3840 152" stroke="#FF5A1F" stroke-width="9" stroke-opacity="0.14" stroke-linecap="round"/>
-  <path d="M 0 152 C 160 238, 480 66, 640 152 C 800 238, 1120 66, 1280 152 C 1440 238, 1760 66, 1920 152 C 2080 238, 2400 66, 2560 152 C 2720 238, 3040 66, 3200 152 C 3360 238, 3680 66, 3840 152" stroke="#FF5A1F" stroke-width="4.4" stroke-opacity="0.28" stroke-linecap="round"/>
-  <path d="M 0 152 C 160 238, 480 66, 640 152 C 800 238, 1120 66, 1280 152 C 1440 238, 1760 66, 1920 152 C 2080 238, 2400 66, 2560 152 C 2720 238, 3040 66, 3200 152 C 3360 238, 3680 66, 3840 152" stroke="url(#wgWaveEmber)" stroke-width="2" stroke-linecap="round"/>
+  <!-- Counter-Phase Gaia Ember Wave (exact 1280px periodic repeat x3, baked multi-tier vector glow) -->
+  <path d="M 0 152 C 160 238, 480 66, 640 152 C 800 238, 1120 66, 1280 152 C 1440 238, 1760 66, 1920 152 C 2080 238, 2400 66, 2560 152 C 2720 238, 3040 66, 3200 152 C 3360 238, 3680 66, 3840 152" stroke="#E11D48" stroke-width="18" stroke-opacity="0.08" stroke-linecap="round"/>
+  <path d="M 0 152 C 160 238, 480 66, 640 152 C 800 238, 1120 66, 1280 152 C 1440 238, 1760 66, 1920 152 C 2080 238, 2400 66, 2560 152 C 2720 238, 3040 66, 3200 152 C 3360 238, 3680 66, 3840 152" stroke="#FF5A1F" stroke-width="10" stroke-opacity="0.22" stroke-linecap="round"/>
+  <path d="M 0 152 C 160 238, 480 66, 640 152 C 800 238, 1120 66, 1280 152 C 1440 238, 1760 66, 1920 152 C 2080 238, 2400 66, 2560 152 C 2720 238, 3040 66, 3200 152 C 3360 238, 3680 66, 3840 152" stroke="#FF8533" stroke-width="4.6" stroke-opacity="0.36" stroke-linecap="round"/>
+  <path d="M 0 152 C 160 238, 480 66, 640 152 C 800 238, 1120 66, 1280 152 C 1440 238, 1760 66, 1920 152 C 2080 238, 2400 66, 2560 152 C 2720 238, 3040 66, 3200 152 C 3360 238, 3680 66, 3840 152" stroke="url(#wgWaveEmber)" stroke-width="2.2" stroke-linecap="round"/>
 
   <!-- Higher-Frequency Harmonic Gold Ripple (exact 320px cycle -> 4 cycles per 1280px) -->
   <path d="M 0 144 C 80 96, 240 192, 320 144 C 400 96, 560 192, 640 144 C 720 96, 880 192, 960 144 C 1040 96, 1200 192, 1280 144 C 1360 96, 1520 192, 1600 144 C 1680 96, 1840 192, 1920 144 C 2000 96, 2160 192, 2240 144 C 2320 96, 2480 192, 2560 144 C 2640 96, 2800 192, 2880 144 C 2960 96, 3120 192, 3200 144 C 3280 96, 3440 192, 3520 144 C 3600 96, 3760 192, 3840 144" stroke="#FFE57F" stroke-width="1.3" stroke-opacity="0.46" stroke-linecap="round"/>
 
-  <!-- Digivice Cyan Resonance Wave (exact 640px cycle -> 2 cycles per 1280px) -->
-  <path d="M 0 124 C 160 194, 480 54, 640 124 C 800 194, 1120 54, 1280 124 C 1440 194, 1760 54, 1920 124 C 2080 194, 2400 54, 2560 124 C 2720 194, 3040 54, 3200 124 C 3360 194, 3680 54, 3840 124" stroke="#22D3EE" stroke-width="5.5" stroke-opacity="0.12" stroke-linecap="round"/>
-  <path d="M 0 124 C 160 194, 480 54, 640 124 C 800 194, 1120 54, 1280 124 C 1440 194, 1760 54, 1920 124 C 2080 194, 2400 54, 2560 124 C 2720 194, 3040 54, 3200 124 C 3360 194, 3680 54, 3840 124" stroke="url(#wgWaveCyan)" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Digivice Cyan Resonance Wave (exact 640px cycle -> 2 cycles per 1280px, baked glow) -->
+  <path d="M 0 124 C 160 194, 480 54, 640 124 C 800 194, 1120 54, 1280 124 C 1440 194, 1760 54, 1920 124 C 2080 194, 2400 54, 2560 124 C 2720 194, 3040 54, 3200 124 C 3360 194, 3680 54, 3840 124" stroke="#22D3EE" stroke-width="11" stroke-opacity="0.09" stroke-linecap="round"/>
+  <path d="M 0 124 C 160 194, 480 54, 640 124 C 800 194, 1120 54, 1280 124 C 1440 194, 1760 54, 1920 124 C 2080 194, 2400 54, 2560 124 C 2720 194, 3040 54, 3200 124 C 3360 194, 3680 54, 3840 124" stroke="#22D3EE" stroke-width="5.2" stroke-opacity="0.2" stroke-linecap="round"/>
+  <path d="M 0 124 C 160 194, 480 54, 640 124 C 800 194, 1120 54, 1280 124 C 1440 194, 1760 54, 1920 124 C 2080 194, 2400 54, 2560 124 C 2720 194, 3040 54, 3200 124 C 3360 194, 3680 54, 3840 124" stroke="url(#wgWaveCyan)" stroke-width="1.8" stroke-linecap="round"/>
 
   <!-- Delicate Dashed Telemetry Baseline Wave -->
   <path d="M 0 164 C 213 128, 427 200, 640 164 C 853 128, 1067 200, 1280 164 C 1493 128, 1707 200, 1920 164 C 2133 128, 2347 200, 2560 164 C 2773 128, 2987 200, 3200 164 C 3413 128, 3627 200, 3840 164" stroke="#FFB71B" stroke-width="1.1" stroke-opacity="0.34" stroke-dasharray="6 10" stroke-linecap="round"/>
