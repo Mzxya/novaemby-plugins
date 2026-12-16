@@ -1,0 +1,234 @@
+{
+  "id": "beika-zero",
+  "name": "名侦探柯南 · 零点追迹",
+  "author": "Beika Zero / Codex",
+  "description": "米花町，零点将至。跟随柯南踏上太阳能滑板，从钟楼下的倒影追到破晓。夜巡与晨光双配色，适配减少动态效果。",
+  "version": "1.0.2",
+  "protocol": 3,
+  "minServerVersion": "0.17.90",
+  "colorScheme": "dark",
+  "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
+  "layout": {
+    "navigation": "sidebar",
+    "home": "spotlight",
+    "libraries": "grid",
+    "detail": "cinema",
+    "typography": "system",
+    "width": 1660,
+    "rhythm": 4,
+    "radius": 14
+  },
+  "dark": {
+    "background": "#080F1E",
+    "elevated": "#0D1729",
+    "surface": "#111F35",
+    "mutedSurface": "#132641",
+    "raisedSurface": "#1C3350",
+    "text": "#F3F7FF",
+    "secondary": "#C1D1E6",
+    "muted": "#92AAC6",
+    "line": "#283C57",
+    "accent": "#70DFFF",
+    "onAccent": "#071322",
+    "glow": "#1277B5"
+  },
+  "light": {
+    "background": "#F1F5FC",
+    "elevated": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "mutedSurface": "#E8EFF9",
+    "raisedSurface": "#DAE9FA",
+    "text": "#101F38",
+    "secondary": "#364D6D",
+    "muted": "#526987",
+    "line": "#C9D8EC",
+    "accent": "#005BAB",
+    "onAccent": "#FFFFFF",
+    "glow": "#80BFFF"
+  },
+  "design": {
+    "homeOrder": [
+      "resume",
+      "libraries",
+      "nextUp",
+      "latest",
+      "stats"
+    ],
+    "navigation": [
+      "home",
+      "libraries",
+      "favorites",
+      "search"
+    ],
+    "search": true,
+    "heroStyle": "editorial",
+    "heroLogoPriority": true,
+    "heroOverview": true,
+    "heroAdaptiveTone": true,
+    "heroMobilePoster": true,
+    "heroEmbedded": false,
+    "heroLayout": "overlay",
+    "heroAlign": "left",
+    "heroPosition": "center",
+    "heroHeight": 480,
+    "motion": "fade",
+    "focusSource": "mixed",
+    "carousel": 4,
+    "resumeMeta": true,
+    "libraryTitle": true,
+    "cardsPerRow": {
+      "resume": 4,
+      "libraries": 4,
+      "latest": 6
+    },
+    "cardRatios": {
+      "resume": "wide",
+      "libraries": "wide",
+      "latest": "poster"
+    },
+    "detailStyle": "editorial",
+    "adminSectionLabel": "博士研究所",
+    "assets": {
+      "background": "metro.svg",
+      "brandMark": "identity.svg",
+      "avatarDecoration": "dial.svg",
+      "sectionIcon": "tie.svg",
+      "moviesIcon": "film.svg",
+      "seriesIcon": "tv.svg",
+      "episodesIcon": "reel.svg",
+      "libraryBadge": "search.svg",
+      "footerDecoration": "trail.svg",
+      "heroFallback": "night.webp",
+      "heroDecoration": "frame.svg",
+      "topbarLeft": "tie.svg",
+      "topbarRight": "dial.svg",
+      "decoration": "trail.svg",
+      "preview": "cover.webp",
+      "alibi": "alibi.webp",
+      "clue": "clue.svg",
+      "dawn": "dawn.webp",
+      "dial": "dial.svg",
+      "east": "east.svg",
+      "frame": "frame.svg",
+      "night": "night.webp",
+      "prism": "prism.svg",
+      "pursuit": "pursuit.webp",
+      "rays": "rays.svg",
+      "seal": "seal.svg",
+      "tie": "tie.svg",
+      "west": "west.svg",
+      "zero": "zero.svg"
+    },
+    "slots": {
+      "bootSplash": {
+        "enabled": true,
+        "durationMs": 1650,
+        "brandCode": "BEIKA  /  FILE 4869",
+        "bootLines": [
+          "读取案件档案",
+          "接入追踪眼镜",
+          "发现目标"
+        ],
+        "beamReveal": true,
+        "emblemAsset": "seal"
+      },
+      "authLayout": {
+        "style": "split",
+        "topHeading": "BEIKA  /  CASE FILES",
+        "topCoords": "35°41′ N   139°45′ E",
+        "portraitAsset": "alibi",
+        "portraitLightAsset": "alibi",
+        "emblemAsset": "brandMark",
+        "overlayAsset": "frame",
+        "radarAsset": "dial",
+        "portraitTitle": "零点前一分钟",
+        "portraitUnit": "米花町 · 钟楼",
+        "portraitBadge": "23:59",
+        "portraitCode": "FILE 4869",
+        "formTitle": "侦探事务所",
+        "formSubtitle": "登录以查阅你的影像档案",
+        "radarTitle": "追踪眼镜",
+        "telemetryItems": [
+          "米花町",
+          "少年侦探团",
+          "阿笠博士"
+        ],
+        "footerDockText": "DETECTIVE CONAN  /  4869",
+        "showThemeToggle": true
+      },
+      "hudTop": {
+        "enabled": true,
+        "leftLabel": "BEIKA  /  TOKYO",
+        "centerText": "少年侦探团",
+        "rightLabel": "追踪眼镜"
+      },
+      "sidebarHeader": {
+        "enabled": true,
+        "emblemAsset": "brandMark",
+        "title": "米花侦探社",
+        "subtitle": "BEIKA FILES",
+        "statusBadge": "4869",
+        "showThemeToggle": true
+      },
+      "sidebarFooter": {
+        "enabled": true,
+        "label": "滑板电量",
+        "value": "96%",
+        "progress": 96,
+        "code": "SOLAR BOARD"
+      },
+      "homeDeck": {
+        "enabled": true,
+        "replaceSpotlight": true,
+        "darkAsset": "pursuit",
+        "lightAsset": "pursuit",
+        "emblemAsset": "tie",
+        "radarAsset": "dial",
+        "overlayAsset": "frame",
+        "kicker": "名侦探柯南",
+        "title": "零点追迹",
+        "subtitle": "真相永远只有一个。",
+        "unitCode": "FILE 4869",
+        "statusBadge": "追踪中",
+        "badges": [
+          "米花町",
+          "23:59"
+        ],
+        "showTelemetry": true
+      },
+      "dashboardHero": {
+        "enabled": true,
+        "darkAsset": "night",
+        "lightAsset": "dawn",
+        "kicker": "AGASA  /  LAB",
+        "title": "阿笠博士的监测室",
+        "subtitle": "米花町 · 媒体服务器",
+        "badges": [
+          "设备监测",
+          "运行概览"
+        ],
+        "compactOnMobile": true
+      },
+      "statsDeck": {
+        "style": "tactical",
+        "headerCode": "ARCHIVE  /  影像档案",
+        "tags": [
+          "米花町",
+          "馆藏统计"
+        ]
+      },
+      "emptyState": {
+        "asset": "clue",
+        "title": "暂无线索",
+        "caption": "换个关键词，或去媒体库看看。"
+      },
+      "viewportFlanks": {
+        "enabled": true,
+        "leftAsset": "west",
+        "rightAsset": "east",
+        "opacity": 0.32
+      }
+    }
+  }
+}
