@@ -145,9 +145,9 @@
         "formTitle": "实验室入口",
         "formSubtitle": "AGASA   /   PRIVATE ARCHIVE",
         "telemetryItems": [
-          "代号  SHERRY",
-          "样本  APTX 4869",
-          "地点  米花町"
+          "代号:SHERRY",
+          "样本:APTX 4869",
+          "地点:米花町"
         ],
         "footerDockText": "米花町二丁目   /   阿笠博士宅",
         "showThemeToggle": true
@@ -191,7 +191,7 @@
           "少年侦探团",
           "米花町"
         ],
-        "showTelemetry": true
+        "showTelemetry": false
       },
       "dashboardHero": {
         "enabled": true,
