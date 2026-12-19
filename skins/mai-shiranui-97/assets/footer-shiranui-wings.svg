@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 110" width="640" height="110">
+  <defs>
+    <linearGradient id="fwL" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#ffd56b"/>
+      <stop offset="35%" stop-color="#ff2442"/>
+      <stop offset="72%" stop-color="#ff6ba9"/>
+      <stop offset="100%" stop-color="#2ee8d6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fwR" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#ffd56b"/>
+      <stop offset="35%" stop-color="#ff2442"/>
+      <stop offset="72%" stop-color="#ff6ba9"/>
+      <stop offset="100%" stop-color="#2ee8d6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fcrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff3856"/>
+      <stop offset="100%" stop-color="#ff8a1f"/>
+    </linearGradient>
+  </defs>
+  <!-- Sweeping Left & Right Ryuuenbu Flame Ribbon Wings -->
+  <path d="M272 52 C226 30, 148 22, 42 40 C128 46, 198 52, 266 58 Z" fill="url(#fwL)" fill-opacity="0.88"/>
+  <path d="M368 52 C414 30, 492 22, 598 40 C512 46, 442 52, 374 58 Z" fill="url(#fwR)" fill-opacity="0.88"/>
+  <path d="M276 62 C222 68, 152 78, 86 74 C156 64, 214 58, 274 58 Z" fill="url(#fwL)" fill-opacity="0.62"/>
+  <path d="M364 62 C418 68, 488 78, 554 74 C484 64, 426 58, 366 58 Z" fill="url(#fwR)" fill-opacity="0.62"/>
+  <!-- Fine Golden Thread Lines -->
+  <path d="M268 55 L34 55" stroke="url(#fwL)" stroke-width="1.4" stroke-dasharray="14 6"/>
+  <path d="M372 55 L606 55" stroke="url(#fwR)" stroke-width="1.4" stroke-dasharray="14 6"/>
+  <!-- Accent Diamonds -->
+  <polygon points="154,55 160,49 166,55 160,61" fill="#ffd56b"/>
+  <polygon points="486,55 480,49 474,55 480,61" fill="#ffd56b"/>
+  <polygon points="214,55 218,51 222,55 218,59" fill="#2ee8d6"/>
+  <polygon points="426,55 422,51 418,55 422,59" fill="#2ee8d6"/>
+  <!-- Central Shiranui Lacquer Medallion -->
+  <circle cx="320" cy="52" r="38" fill="#17070f" stroke="#ffd56b" stroke-width="2.4"/>
+  <circle cx="320" cy="52" r="32" fill="none" stroke="#ff2442" stroke-opacity="0.65" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M 294.56 52.10 A 30.00 30.00 0 0 1 345.44 52.10 L 328.48 62.70 A 10.00 10.00 0 0 0 311.52 62.70 Z" fill="#fff8ef" stroke="#ffd56b" stroke-width="1.6"/>
+  <path d="M 294.56 52.10 A 30.00 30.00 0 0 1 345.44 52.10 L 338.66 56.34 A 22.00 22.00 0 0 0 301.34 56.34 Z" fill="url(#fcrim)"/>
+  <path d="M 297.62 52.90 A 27.00 27.00 0 0 1 342.38 52.90" fill="none" stroke="#fff4c4" stroke-width="1.4"/>
+  <circle cx="320" cy="68" r="3.8" fill="#ffd56b"/>
+  <polygon points="320,26 323,33 330,36 323,39 320,46 317,39 310,36 317,33" fill="#fff4c4"/>
+  <!-- Subtitle Engraving -->
+  <text x="320" y="103" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="3.2" fill="#ffd56b" fill-opacity="0.82">SHIRANUI MAI // THE KING OF FIGHTERS '97</text>
+</svg>

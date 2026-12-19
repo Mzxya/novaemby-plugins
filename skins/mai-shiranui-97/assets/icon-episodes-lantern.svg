@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <radialGradient id="el" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#fff8dc"/>
+      <stop offset="45%" stop-color="#ff5436"/>
+      <stop offset="100%" stop-color="#b80d28"/>
+    </radialGradient>
+  </defs>
+  <line x1="24" y1="3" x2="24" y2="9" stroke="#ffd56b" stroke-width="2" stroke-linecap="round"/>
+  <rect x="16" y="8" width="16" height="4" rx="2" fill="#ffd56b"/>
+  <ellipse cx="24" cy="24" rx="14" ry="13.5" fill="url(#el)" stroke="#ffd56b" stroke-width="1.5"/>
+  <path d="M11 20 Q24 23 37 20" fill="none" stroke="#5e0717" stroke-opacity="0.55" stroke-width="1.1"/>
+  <path d="M10.5 25 Q24 28 37.5 25" fill="none" stroke="#5e0717" stroke-opacity="0.55" stroke-width="1.1"/>
+  <path d="M12 30 Q24 32.5 36 30" fill="none" stroke="#5e0717" stroke-opacity="0.55" stroke-width="1.1"/>
+  <polygon points="24,18 27,24 24,30 21,24" fill="#2ee8d6" fill-opacity="0.92"/>
+  <rect x="17" y="36" width="14" height="4" rx="2" fill="#ffd56b"/>
+  <line x1="21" y1="40" x2="20" y2="46" stroke="#ff2442" stroke-width="2" stroke-linecap="round"/>
+  <line x1="24" y1="40" x2="24" y2="47" stroke="#ffd56b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="27" y1="40" x2="28" y2="46" stroke="#ff2442" stroke-width="2" stroke-linecap="round"/>
+</svg>

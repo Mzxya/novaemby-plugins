@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#3c0c1b"/>
+      <stop offset="65%" stop-color="#190811"/>
+      <stop offset="100%" stop-color="#0b0509"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0b8"/>
+      <stop offset="35%" stop-color="#ffb82e"/>
+      <stop offset="72%" stop-color="#ff2442"/>
+      <stop offset="100%" stop-color="#2ee8d6"/>
+    </linearGradient>
+    <linearGradient id="crimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff3856"/>
+      <stop offset="55%" stop-color="#d9122e"/>
+      <stop offset="100%" stop-color="#ff7a1f"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffbf4"/>
+      <stop offset="100%" stop-color="#fce0c8"/>
+    </linearGradient>
+    <linearGradient id="bwing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4c4"/>
+      <stop offset="45%" stop-color="#ff8a1f"/>
+      <stop offset="100%" stop-color="#ff1f42"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="url(#bg)" stroke="url(#ring)" stroke-width="3.6"/>
+  <circle cx="64" cy="64" r="53" fill="none" stroke="#ffb82e" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <!-- Stylized flame arcs rising inside crest -->
+  <path d="M22 72 C18 46, 34 22, 64 16 C94 22, 110 46, 106 72 C98 54, 86 38, 64 34 C42 38, 30 54, 22 72 Z" fill="url(#crimson)" fill-opacity="0.28"/>
+  <!-- Opened Kachousen War Fan -->
+  <path d="M 26.69 64.68 A 44.00 44.00 0 0 1 101.31 64.68 L 76.72 80.05 A 15.00 15.00 0 0 0 51.28 80.05 Z" fill="url(#ivory)" stroke="#ffb82e" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M 26.69 64.68 A 44.00 44.00 0 0 1 101.31 64.68 L 91.48 70.83 A 32.40 32.40 0 0 0 36.52 70.83 Z" fill="url(#crimson)"/>
+  <path d="M 31.17 65.86 A 39.60 39.60 0 0 1 96.83 65.86" fill="none" stroke="#fff0b8" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="64.0" y1="88.0" x2="27.2" y2="65.0" stroke="#fff1d6" stroke-opacity="0.52" stroke-width="1.35"/>
+  <line x1="64.0" y1="88.0" x2="34.2" y2="56.6" stroke="#fff1d6" stroke-opacity="0.52" stroke-width="1.35"/>
+  <line x1="64.0" y1="88.0" x2="43.0" y2="50.1" stroke="#fff1d6" stroke-opacity="0.52" stroke-width="1.35"/>
+  <line x1="64.0" y1="88.0" x2="53.1" y2="46.0" stroke="#fff1d6" stroke-opacity="0.52" stroke-width="1.35"/>
+  <line x1="64.0" y1="88.0" x2="64.0" y2="44.7" stroke="#fff1d6" stroke-opacity="0.52" stroke-width="1.35"/>
+  <line x1="64.0" y1="88.0" x2="74.9" y2="46.0" stroke="#fff1d6" stroke-opacity="0.52" stroke-width="1.35"/>
+  <line x1="64.0" y1="88.0" x2="85.0" y2="50.1" stroke="#fff1d6" stroke-opacity="0.52" stroke-width="1.35"/>
+  <line x1="64.0" y1="88.0" x2="93.8" y2="56.6" stroke="#fff1d6" stroke-opacity="0.52" stroke-width="1.35"/>
+  <line x1="64.0" y1="88.0" x2="100.8" y2="65.0" stroke="#fff1d6" stroke-opacity="0.52" stroke-width="1.35"/>
+  <line x1="64" y1="88" x2="26.7" y2="64.7" stroke="#ffd56b" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="64" y1="88" x2="101.3" y2="64.7" stroke="#ffd56b" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Central Blazing Fire Butterfly over the fan -->
+  <path d="M63 59 C52 44, 38 43, 39 54 C40 62, 51 64, 62 61.5 Z" fill="url(#bwing)" stroke="#fff4c4" stroke-width="1.1"/>
+  <path d="M65 59 C76 44, 90 43, 89 54 C88 62, 77 64, 66 61.5 Z" fill="url(#bwing)" stroke="#fff4c4" stroke-width="1.1"/>
+  <path d="M62.5 62.5 C52 64.5, 46 72.5, 50.5 77.5 C54.5 81.5, 60.5 74.5, 63 65 Z" fill="#ff2442" stroke="#ffd56b" stroke-width="0.9"/>
+  <path d="M65.5 62.5 C76 64.5, 82 72.5, 77.5 77.5 C73.5 81.5, 67.5 74.5, 65 65 Z" fill="#ff2442" stroke="#ffd56b" stroke-width="0.9"/>
+  <rect x="62.4" y="51" width="3.2" height="19" rx="1.6" fill="#fff7d6"/>
+  <path d="M63 51 C60 45, 56 42, 53.5 42" fill="none" stroke="#ffd56b" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M65 51 C68 45, 72 42, 74.5 42" fill="none" stroke="#ffd56b" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Pivot jewel & bottom flame ribbons -->
+  <circle cx="64" cy="88" r="6.2" fill="#1a0811" stroke="#ffd56b" stroke-width="2.4"/>
+  <circle cx="64" cy="88" r="2.4" fill="#ff2442"/>
+  <path d="M58 94 C50 102, 42 106, 34 104 C44 109, 55 107, 62 97 Z" fill="#ff2442"/>
+  <path d="M70 94 C78 102, 86 106, 94 104 C84 109, 73 107, 66 97 Z" fill="#ff2442"/>
+  <!-- Top diamond star -->
+  <polygon points="64,14 67.5,22 75.5,25.5 67.5,29 64,37 60.5,29 52.5,25.5 60.5,22" fill="#fff4c4"/>
+</svg>

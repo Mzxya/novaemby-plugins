@@ -1,0 +1,3457 @@
+/* ==========================================================================
+   不知火舞 · 炎蝶忍舞 KOF '97 (mai-shiranui-97)
+   NovaEmby Web Skin Protocol v3 — Full-Slot KOF '97 Mai Shiranui Flagship VFX Theme
+   Dark Default: 夜樱炎舞 · 97 街机决战夜 (KOF '97 Festival Shrine Flame Night)
+   Light Mode:   绯扇晴樱 · 不知火流道场 (Sunlit Sakura Shiranui Dojo & Washi Silk)
+   100% Pure-GPU Composited Keyframes (transform / opacity only)
+   ========================================================================== */
+
+/* ---------- 1. CORE PALETTE, 0.17.96 SCROLLBAR & 0.17.90 GLOBAL CONTROL TOKENS (DARK DEFAULT) ---------- */
+:root {
+  --mai-crimson: #ff2442;
+  --mai-crimson-hi: #ff6b7e;
+  --mai-crimson-deep: #b80f28;
+  --mai-flame: #ff6b1a;
+  --mai-gold: #ffb82e;
+  --mai-gold-hi: #fff3c4;
+  --mai-gold-deep: #b86c08;
+  --mai-sakura: #ff6ba9;
+  --mai-cyan: #2ee8d6;
+  --mai-cyan-deep: #0e9488;
+  --mai-orochi: #b388ff;
+  --mai-silver: #e2e8f0;
+
+  --mai-edge: rgba(255, 184, 46, 0.30);
+  --mai-edge-red: rgba(255, 36, 66, 0.38);
+  --mai-edge-strong: rgba(255, 36, 66, 0.72);
+  --mai-cyan-edge: rgba(46, 232, 214, 0.34);
+
+  /* 0.17.96 Hover-Reveal Scrollbar Tokens */
+  --sb-size: 6px;
+  --sb-thumb: rgba(255, 36, 66, 0.74);
+  --sb-thumb-hover: rgba(255, 184, 46, 0.90);
+  --sb-thumb-active: #2ee8d6;
+
+  --mai-stripe: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 36, 66, 0.95) 0 8px,
+    rgba(255, 184, 46, 0.92) 8px 13px,
+    rgba(19, 9, 14, 0.96) 13px 20px,
+    rgba(46, 232, 214, 0.86) 20px 24px
+  );
+  --mai-beam: linear-gradient(
+    90deg,
+    transparent 0%,
+    #ff2442 14%,
+    #ff6b1a 32%,
+    #fff3c4 50%,
+    #ffb82e 64%,
+    #ff6ba9 78%,
+    #2ee8d6 90%,
+    transparent 100%
+  );
+  --mai-flame-sheen: linear-gradient(
+    118deg,
+    transparent 12%,
+    rgba(255, 248, 220, 0.80) 22%,
+    transparent 26%,
+    rgba(255, 36, 66, 0.82) 39%,
+    transparent 44%,
+    rgba(255, 184, 46, 0.76) 56%,
+    transparent 62%
+  );
+
+  /* Global 0.17.90 Button Tokens (Dark: Kuro-Urushi Lacquer × Shiranui Crimson Flame) */
+  --btn-font: var(--font);
+  --btn-font-weight: 700;
+  --btn-letter-spacing: 0.025em;
+  --btn-backdrop: none;
+  --btn-focus-border: #fff3c4;
+
+  --btn-primary-bg: linear-gradient(135deg, #ff3856 0%, #e01332 48%, #ff6b1a 88%, #ffb82e 138%);
+  --btn-primary-color: #ffffff;
+  --btn-primary-border: rgba(255, 224, 150, 0.82);
+  --btn-primary-hover-bg: linear-gradient(135deg, #ff546d 0%, #ff2442 46%, #ff7a1f 84%, #ffd56b 136%);
+  --btn-primary-hover-color: #ffffff;
+  --btn-primary-hover-border: #ffffff;
+  --btn-primary-hover-opacity: 1;
+
+  --btn-secondary-bg: linear-gradient(180deg, rgba(44, 21, 32, 0.94), rgba(22, 10, 16, 0.96));
+  --btn-secondary-color: #fff8f2;
+  --btn-secondary-border: rgba(255, 184, 46, 0.36);
+  --btn-secondary-hover-bg: linear-gradient(180deg, rgba(64, 26, 40, 0.96), rgba(32, 13, 22, 0.98));
+  --btn-secondary-hover-color: #fff3c4;
+  --btn-secondary-hover-border: rgba(255, 184, 46, 0.78);
+
+  --btn-ghost-bg: transparent;
+  --btn-ghost-color: #ead6ce;
+  --btn-ghost-border: transparent;
+  --btn-ghost-hover-bg: rgba(255, 36, 66, 0.18);
+  --btn-ghost-hover-color: #fff3c4;
+  --btn-ghost-hover-border: rgba(255, 36, 66, 0.44);
+
+  --btn-danger-bg: rgba(224, 19, 50, 0.24);
+  --btn-danger-color: #ffd4da;
+  --btn-danger-border: rgba(255, 92, 114, 0.58);
+  --btn-danger-hover-bg: linear-gradient(135deg, #ff2442, #a80d24);
+  --btn-danger-hover-color: #ffffff;
+  --btn-danger-hover-border: rgba(255, 228, 232, 0.88);
+
+  /* Segmented & Select Tokens */
+  --seg-bg: rgba(20, 9, 15, 0.92);
+  --seg-border: rgba(255, 184, 46, 0.32);
+  --seg-item-color: #c8adb3;
+  --seg-item-hover-color: #fff8f2;
+  --seg-active-bg: linear-gradient(135deg, rgba(255, 36, 66, 0.36), rgba(255, 184, 46, 0.22));
+  --seg-active-color: #fff7d6;
+  --seg-active-border: rgba(255, 184, 46, 0.78);
+
+  --select-bg: rgba(27, 13, 20, 0.94);
+  --select-border: rgba(255, 184, 46, 0.34);
+  --select-hover-border: rgba(255, 107, 169, 0.68);
+  --select-focus-border: #ff2442;
+
+  /* Continuing Badge Tokens (Glowing Fire Butterfly Emblem) */
+  --continuing-bg: linear-gradient(135deg, rgba(255, 36, 66, 0.32), rgba(255, 184, 46, 0.22));
+  --continuing-color: #fff3c4;
+  --continuing-border: rgba(255, 184, 46, 0.74);
+  --continuing-font: var(--font-mono);
+  --continuing-font-size: 10.5px;
+  --continuing-font-weight: 740;
+  --continuing-letter-spacing: 0.06em;
+  --continuing-padding: 3px 8px 3px 7px;
+  --continuing-gap: 5px;
+
+  /* KOF '97 7-Color Fighting Game Media Spec & Rating Badges (Dark Default) */
+  --media-badge-radius: 6px;
+  --media-badge-padding: 3px 8px;
+  --media-badge-font: var(--font-mono);
+  --media-badge-font-size: 11px;
+  --media-badge-font-weight: 740;
+  --media-badge-letter-spacing: 0.045em;
+  --media-badge-backdrop: none;
+
+  /* 4K / Res -> Phoenix Championship Gold */
+  --media-badge-res-bg: rgba(255, 184, 46, 0.22);
+  --media-badge-res-color: #fff0a8;
+  --media-badge-res-border: rgba(255, 184, 46, 0.70);
+
+  /* HDR -> Kachousen Flame Orange */
+  --media-badge-hdr-bg: rgba(255, 107, 26, 0.24);
+  --media-badge-hdr-color: #fed7aa;
+  --media-badge-hdr-border: rgba(255, 107, 26, 0.68);
+
+  /* Dolby Vision -> Shiranui Vermilion Crimson */
+  --media-badge-dv-bg: linear-gradient(135deg, rgba(255, 36, 66, 0.38), rgba(255, 107, 26, 0.24));
+  --media-badge-dv-color: #ffe4e8;
+  --media-badge-dv-border: rgba(255, 76, 100, 0.76);
+
+  /* HEVC / AV1 -> KOF '97 MAX Gauge Cyan */
+  --media-badge-codec-bg: rgba(46, 232, 214, 0.20);
+  --media-badge-codec-color: #b5fff6;
+  --media-badge-codec-border: rgba(46, 232, 214, 0.64);
+
+  /* Atmos / Audio -> Blossom Sakura Rose */
+  --media-badge-audio-bg: rgba(255, 107, 169, 0.20);
+  --media-badge-audio-color: #ffd6e8;
+  --media-badge-audio-border: rgba(255, 107, 169, 0.60);
+
+  /* MKV / Container -> Iron Fan-Rib Steel Silver */
+  --media-badge-container-bg: rgba(226, 232, 240, 0.16);
+  --media-badge-container-color: #f1f5f9;
+  --media-badge-container-border: rgba(203, 213, 225, 0.48);
+
+  /* Multi-Version -> KOF '97 Orochi Mystic Violet */
+  --media-badge-versions-bg: rgba(179, 136, 255, 0.22);
+  --media-badge-versions-color: #ede0ff;
+  --media-badge-versions-border: rgba(179, 136, 255, 0.60);
+
+  /* Poster Overlay Media Badges (High-Contrast Kuro-Urushi Obsidian, Zero Backdrop Cost) */
+  --media-badge-poster-padding: 2px 6px;
+  --media-badge-poster-radius: 5px;
+  --media-badge-poster-font-size: 9.5px;
+  --media-badge-poster-font-weight: 760;
+  --media-badge-poster-backdrop: none;
+  --media-badge-poster-bg: rgba(14, 7, 11, 0.90);
+  --media-badge-poster-color: #fff8f2;
+  --media-badge-poster-border: rgba(255, 184, 46, 0.56);
+  --media-badge-poster-res-bg: rgba(42, 24, 6, 0.92);
+  --media-badge-poster-res-color: #fff0a8;
+  --media-badge-poster-res-border: rgba(255, 184, 46, 0.84);
+  --media-badge-poster-hdr-bg: rgba(48, 18, 6, 0.92);
+  --media-badge-poster-hdr-color: #fed7aa;
+  --media-badge-poster-hdr-border: rgba(255, 107, 26, 0.84);
+  --media-badge-poster-dv-bg: rgba(50, 8, 16, 0.92);
+  --media-badge-poster-dv-color: #ffe4e8;
+  --media-badge-poster-dv-border: rgba(255, 36, 66, 0.86);
+  --media-badge-poster-codec-bg: rgba(6, 36, 36, 0.92);
+  --media-badge-poster-codec-color: #b5fff6;
+  --media-badge-poster-codec-border: rgba(46, 232, 214, 0.82);
+
+  --media-badge-rating-bg: rgba(19, 9, 14, 0.92);
+  --media-badge-rating-color: #fff3c4;
+  --media-badge-rating-border: rgba(255, 184, 46, 0.86);
+  --media-badge-rating-star: #ffb82e;
+  --detail-rating-color: #ffb82e;
+}
+
+/* ---------- LIGHT MODE: SUNLIT SAKURA SHIRANUI DOJO (绯扇晴樱 · 不知火流道场) ---------- */
+:root[data-theme='light'] {
+  --mai-crimson: #d81e38;
+  --mai-crimson-hi: #ef3b56;
+  --mai-flame: #ea580c;
+  --mai-gold: #c98212;
+  --mai-gold-hi: #f59e0b;
+  --mai-sakura: #db2777;
+  --mai-cyan: #0e9488;
+  --mai-cyan-deep: #0f766e;
+  --mai-edge: rgba(216, 30, 56, 0.24);
+  --mai-edge-red: rgba(216, 30, 56, 0.28);
+  --mai-edge-strong: rgba(216, 30, 56, 0.58);
+  --mai-cyan-edge: rgba(14, 148, 136, 0.26);
+
+  --sb-thumb: rgba(216, 30, 56, 0.52);
+  --sb-thumb-hover: rgba(201, 130, 18, 0.80);
+  --sb-thumb-active: #0e9488;
+
+  --mai-stripe: repeating-linear-gradient(
+    -45deg,
+    rgba(216, 30, 56, 0.90) 0 8px,
+    rgba(245, 158, 11, 0.88) 8px 13px,
+    rgba(36, 17, 23, 0.84) 13px 20px,
+    rgba(14, 148, 136, 0.82) 20px 24px
+  );
+  --mai-beam: linear-gradient(
+    90deg,
+    transparent 0%,
+    #d81e38 18%,
+    #ea580c 42%,
+    #f59e0b 62%,
+    #0e9488 86%,
+    transparent 100%
+  );
+
+  --btn-focus-border: #d81e38;
+  --btn-primary-bg: linear-gradient(135deg, #ef3b56 0%, #d81e38 56%, #ea580c 124%);
+  --btn-primary-color: #ffffff;
+  --btn-primary-border: rgba(254, 202, 202, 0.86);
+  --btn-primary-hover-bg: linear-gradient(135deg, #ff526a 0%, #d81e38 52%, #f59e0b 136%);
+  --btn-primary-hover-color: #ffffff;
+  --btn-primary-hover-border: #ffffff;
+  --btn-primary-hover-opacity: 1;
+
+  --btn-secondary-bg: linear-gradient(180deg, #ffffff 0%, #f9efe7 100%);
+  --btn-secondary-color: #241117;
+  --btn-secondary-border: rgba(216, 30, 56, 0.24);
+  --btn-secondary-hover-bg: #fff4f6;
+  --btn-secondary-hover-color: #b8142c;
+  --btn-secondary-hover-border: rgba(216, 30, 56, 0.62);
+
+  --btn-ghost-color: #5d3b42;
+  --btn-ghost-hover-bg: rgba(216, 30, 56, 0.09);
+  --btn-ghost-hover-color: #b8142c;
+  --btn-ghost-hover-border: rgba(216, 30, 56, 0.26);
+
+  --btn-danger-bg: rgba(216, 30, 56, 0.10);
+  --btn-danger-color: #b8142c;
+  --btn-danger-border: rgba(216, 30, 56, 0.36);
+  --btn-danger-hover-bg: linear-gradient(135deg, #d81e38, #991226);
+  --btn-danger-hover-color: #ffffff;
+
+  --seg-bg: #f3e4d8;
+  --seg-border: rgba(216, 30, 56, 0.22);
+  --seg-item-color: #6b464f;
+  --seg-item-hover-color: #241117;
+  --seg-active-bg: linear-gradient(135deg, #ffffff 0%, #fff4f5 100%);
+  --seg-active-color: #b8142c;
+  --seg-active-border: rgba(216, 30, 56, 0.54);
+
+  --select-bg: #ffffff;
+  --select-border: rgba(216, 30, 56, 0.26);
+  --select-hover-border: rgba(201, 130, 18, 0.58);
+  --select-focus-border: #d81e38;
+
+  --continuing-bg: linear-gradient(135deg, rgba(254, 226, 232, 0.96), rgba(254, 243, 199, 0.96));
+  --continuing-color: #b8142c;
+  --continuing-border: rgba(216, 30, 56, 0.48);
+
+  --media-badge-res-bg: rgba(254, 243, 199, 0.96);
+  --media-badge-res-color: #92400e;
+  --media-badge-res-border: rgba(201, 130, 18, 0.52);
+
+  --media-badge-hdr-bg: rgba(255, 237, 213, 0.96);
+  --media-badge-hdr-color: #9a3412;
+  --media-badge-hdr-border: rgba(234, 88, 12, 0.50);
+
+  --media-badge-dv-bg: rgba(254, 226, 232, 0.96);
+  --media-badge-dv-color: #9f1239;
+  --media-badge-dv-border: rgba(216, 30, 56, 0.52);
+
+  --media-badge-codec-bg: rgba(204, 251, 241, 0.96);
+  --media-badge-codec-color: #0f766e;
+  --media-badge-codec-border: rgba(14, 148, 136, 0.50);
+
+  --media-badge-audio-bg: rgba(252, 231, 243, 0.96);
+  --media-badge-audio-color: #9d174d;
+  --media-badge-audio-border: rgba(219, 39, 119, 0.46);
+
+  --media-badge-container-bg: rgba(241, 245, 249, 0.96);
+  --media-badge-container-color: #334155;
+  --media-badge-container-border: rgba(100, 116, 139, 0.42);
+
+  --media-badge-versions-bg: rgba(237, 233, 254, 0.96);
+  --media-badge-versions-color: #5b21b6;
+  --media-badge-versions-border: rgba(124, 58, 237, 0.46);
+
+  --detail-rating-color: #b45309;
+}
+
+/* ---------- 2. GLOBAL ASANOHA LACQUER CANVAS, SELECTION & 0.17.96 COMPATIBLE SCROLLBARS ---------- */
+::selection {
+  background: rgba(255, 36, 66, 0.36);
+  color: #ffffff;
+}
+
+:root[data-theme='light'] ::selection {
+  background: rgba(216, 30, 56, 0.22);
+  color: #241117;
+}
+
+html::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.side__nav::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+html::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track,
+.side__nav::-webkit-scrollbar-track {
+  background: rgba(19, 9, 14, 0.62);
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb,
+.side__nav::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 36, 66, 0.88) 0%, rgba(255, 184, 46, 0.84) 52%, rgba(46, 232, 214, 0.84) 100%);
+  border: 1px solid rgba(11, 6, 9, 0.62);
+}
+
+html::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover,
+.side__nav::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff5e74 0%, #ffd56b 50%, #6ff7ea 100%);
+}
+
+html::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner,
+.side__nav::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html[data-theme='light']::-webkit-scrollbar-track,
+:root[data-theme='light'] *::-webkit-scrollbar-track,
+:root[data-theme='light'] .side__nav::-webkit-scrollbar-track {
+  background: rgba(216, 30, 56, 0.08);
+}
+
+html[data-theme='light']::-webkit-scrollbar-thumb,
+:root[data-theme='light'] *::-webkit-scrollbar-thumb,
+:root[data-theme='light'] .side__nav::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(216, 30, 56, 0.64) 0%, rgba(201, 130, 18, 0.62) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+}
+
+html[data-theme='light']::-webkit-scrollbar-thumb:hover,
+:root[data-theme='light'] *::-webkit-scrollbar-thumb:hover,
+:root[data-theme='light'] .side__nav::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #d81e38 0%, #0e9488 100%);
+}
+
+.n-shelf__track::-webkit-scrollbar,
+.n-seg::-webkit-scrollbar,
+.logs-tabs::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.side__nav {
+  padding-right: 4px;
+}
+
+.shell {
+  position: relative;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 74% 48% at 86% -8%, rgba(255, 184, 46, 0.16), transparent 60%),
+    radial-gradient(ellipse 56% 44% at 14% 8%, rgba(255, 36, 66, 0.20), transparent 58%),
+    radial-gradient(ellipse 46% 36% at 90% 94%, rgba(46, 232, 214, 0.10), transparent 58%),
+    skin-asset("shiranui-asanoha-grid.svg");
+  background-size: auto, auto, auto, 120px 120px;
+}
+
+.shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 80% 18%, rgba(255, 107, 26, 0.12), transparent 44%),
+    radial-gradient(circle at 18% 76%, rgba(255, 36, 66, 0.12), transparent 44%),
+    radial-gradient(circle at 88% 78%, rgba(255, 107, 169, 0.09), transparent 42%);
+}
+
+:root[data-theme='light'] .shell {
+  background-image:
+    radial-gradient(ellipse 72% 44% at 88% -6%, rgba(255, 107, 169, 0.14), transparent 60%),
+    radial-gradient(ellipse 52% 38% at 10% 10%, rgba(216, 30, 56, 0.09), transparent 56%),
+    radial-gradient(ellipse 46% 36% at 90% 94%, rgba(245, 158, 11, 0.11), transparent 56%),
+    skin-asset("shiranui-asanoha-grid.svg");
+  background-size: auto, auto, auto, 132px 132px;
+}
+
+:root[data-theme='light'] .shell::before {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(255, 107, 169, 0.09), transparent 44%),
+    radial-gradient(circle at 20% 76%, rgba(216, 30, 56, 0.06), transparent 42%),
+    radial-gradient(circle at 88% 78%, rgba(245, 158, 11, 0.08), transparent 40%);
+}
+
+.shell--admin > .main {
+  background: linear-gradient(180deg, rgba(255, 36, 66, 0.08) 0%, transparent 280px);
+}
+
+:root[data-theme='light'] .shell--admin > .main {
+  background: linear-gradient(180deg, rgba(216, 30, 56, 0.055) 0%, transparent 280px);
+}
+
+.page__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page__title::before {
+  content: '';
+  width: 26px;
+  height: 26px;
+  flex: none;
+  background: skin-asset("section-kachousen-fan.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 8px rgba(255, 36, 66, 0.60));
+}
+
+/* ---------- 3. VFX 1: FULLSCREEN NEOGEO KOF '97 ARCADE TITLE INTRO BOOT SPLASH (DARK & LIGHT IDENTICAL) ---------- */
+.skin-boot,
+:root[data-theme='light'] .skin-boot {
+  background: #000000;
+}
+
+/* Keep the host's timed fade, without its central flash or curtain borders. */
+.skin-boot__curtain,
+.skin-boot__beam-line {
+  display: none;
+}
+
+.skin-boot__core {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  padding: 0;
+  gap: 0;
+  z-index: 4;
+}
+
+.skin-boot__reticle {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  aspect-ratio: auto;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  overflow: hidden;
+  background: #000000;
+  animation: none;
+}
+
+.skin-boot__reticle::before,
+.skin-boot__reticle::after,
+.skin-boot__ring--outer,
+.skin-boot__ring--inner {
+  display: none;
+}
+
+.skin-boot__emblem {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #000000;
+  filter: none;
+  animation: none;
+}
+
+.skin-boot__code,
+.skin-boot__lines {
+  display: none;
+}
+
+.skin-boot__bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  width: 100vw;
+  height: 3.5px;
+  border-radius: 0;
+  border: 0;
+  background: rgba(255, 36, 66, 0.20);
+}
+
+.skin-boot__bar > i {
+  border-radius: 0;
+  background: linear-gradient(90deg, #ff2442 0%, #ff6b1a 35%, #ffb82e 70%, #ffffff 100%);
+  box-shadow: 0 0 14px rgba(255, 36, 66, 0.90);
+}
+
+/* ---------- 4. VFX 2: CINEMATIC FULL-BLEED SPLIT LOGIN (KOF '97 SHRINE NIGHT × SAKURA DOJO DAY) ---------- */
+.skin-split-auth {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #0b0609;
+  background-image:
+    radial-gradient(ellipse 56% 78% at 72% 48%, rgba(255, 107, 26, 0.22) 0%, rgba(255, 36, 66, 0.16) 42%, transparent 72%),
+    radial-gradient(ellipse 46% 42% at 18% 82%, rgba(255, 184, 46, 0.10) 0%, transparent 66%),
+    radial-gradient(ellipse 38% 36% at 12% 18%, rgba(255, 36, 66, 0.12) 0%, transparent 64%);
+}
+
+.skin-split-auth[data-auth-mode='light'] {
+  background-color: #fdf8f3;
+  background-image:
+    radial-gradient(ellipse 56% 78% at 72% 48%, rgba(255, 107, 169, 0.14) 0%, rgba(245, 158, 11, 0.10) 46%, transparent 74%),
+    radial-gradient(ellipse 46% 42% at 18% 82%, rgba(216, 30, 56, 0.08) 0%, transparent 66%),
+    radial-gradient(ellipse 40% 36% at 14% 16%, rgba(14, 148, 136, 0.06) 0%, transparent 64%);
+}
+
+.skin-split-auth__ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.skin-split-auth__orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: none;
+}
+
+.skin-split-auth__orb--a {
+  width: 960px;
+  height: 960px;
+  top: 48%;
+  left: 72%;
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 184, 46, 0.28) 0%,
+    rgba(255, 107, 26, 0.20) 28%,
+    rgba(255, 36, 66, 0.14) 52%,
+    transparent 72%
+  );
+  opacity: 0.86;
+  will-change: transform, opacity;
+  animation: mai-eclipse-aura 7s ease-in-out infinite alternate;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__orb--a {
+  background: radial-gradient(
+    circle,
+    rgba(255, 107, 169, 0.18) 0%,
+    rgba(245, 158, 11, 0.12) 32%,
+    rgba(216, 30, 56, 0.07) 56%,
+    transparent 72%
+  );
+  opacity: 0.76;
+}
+
+.skin-split-auth__orb--b {
+  width: 720px;
+  height: 540px;
+  left: 6%;
+  bottom: -210px;
+  right: auto;
+  top: auto;
+  background: radial-gradient(
+    circle,
+    rgba(255, 36, 66, 0.16) 0%,
+    rgba(46, 232, 214, 0.10) 38%,
+    transparent 70%
+  );
+  opacity: 0.68;
+}
+
+.skin-split-auth__ring--outer,
+.skin-split-auth__ring--inner {
+  display: none;
+}
+
+.skin-split-auth__stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.skin-split-auth__visual {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  background: transparent;
+  pointer-events: none;
+  overflow: hidden;
+  display: block;
+}
+
+.skin-split-auth__visual::before,
+.skin-split-auth__visual::after,
+.skin-split-auth__gyro {
+  display: none;
+}
+
+.skin-split-auth__art-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11, 6, 9, 0.62) 0%,
+      rgba(11, 6, 9, 0.28) 28%,
+      rgba(11, 6, 9, 0.04) 40%,
+      transparent 48%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(11, 6, 9, 0.14) 0%,
+      transparent 18%,
+      transparent 84%,
+      rgba(11, 6, 9, 0.42) 100%
+    );
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__art-veil {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(253, 248, 243, 0.36) 0%,
+      rgba(253, 248, 243, 0.12) 28%,
+      transparent 42%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(253, 248, 243, 0.06) 0%,
+      transparent 20%,
+      transparent 84%,
+      rgba(253, 248, 243, 0.22) 100%
+    );
+}
+
+/* Seamlessly Scrolling Full-Width Ryuuenbu Crimson-Gold-Sakura-Cyan Flame Waves (3840px / 1280px period) */
+.skin-split-auth__hud {
+  position: absolute;
+  inset: auto auto 2.4vh 0;
+  width: 3840px;
+  max-width: none;
+  height: 260px;
+  object-fit: fill;
+  opacity: 0.94;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform;
+  animation: mai-wave-scroll 10.5s linear infinite;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__hud {
+  opacity: 0.84;
+}
+
+/* Pixel-Locked Full-Bleed Mai Shiranui Dual-Mode Art */
+.skin-split-auth__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 82% center;
+  z-index: 0;
+  pointer-events: none;
+  filter: none;
+  transform: none;
+  image-rendering: auto;
+  animation: none;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__art {
+  object-position: 82% center;
+  filter: none;
+}
+
+.skin-split-auth__scan {
+  display: none;
+}
+
+/* PIXEL-LOCKED NATIVE 24-FRAME LIVING-FIRE APNG OVERLAY (A3 NIGHT BRIDGE & B5 SUNLIT SAKURA DOJO) */
+.skin-split-auth__sparks {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  background-image: skin-asset("mai-login-dark-fire.png");
+  background-size: cover;
+  background-position: 82% center;
+  background-repeat: no-repeat;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__sparks {
+  background-image: skin-asset("mai-login-light-fire.png");
+}
+
+.skin-split-auth__sparks i {
+  display: none;
+}
+
+/* Top-Right Floating Theme Toggle Pill */
+.skin-split-auth__visual-top {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 30;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+}
+
+.skin-split-auth__pill,
+.skin-split-auth__visual-foot,
+.skin-split-auth__console-bar,
+.skin-split-auth__console-foot,
+.skin-split-auth__crest,
+.skin-split-auth__form-head {
+  display: none;
+}
+
+.skin-split-auth__mode-pill {
+  margin-left: 0;
+  padding: 7px 14px;
+  border-radius: 12px;
+  corner-shape: superellipse(1.6);
+  border: 1px solid rgba(255, 184, 46, 0.58);
+  background: rgba(19, 9, 14, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fff3c4;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.44);
+}
+
+.skin-split-auth__mode-pill:hover {
+  transform: none;
+  border-color: #2ee8d6;
+  background: rgba(255, 36, 66, 0.34);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 184, 46, 0.50);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__mode-pill {
+  border-color: rgba(216, 30, 56, 0.40);
+  background: rgba(255, 255, 255, 0.90);
+  color: #b8142c;
+  box-shadow: 0 8px 22px rgba(216, 30, 56, 0.12);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__mode-pill:hover {
+  border-color: #0e9488;
+  background: #fff4f6;
+  color: #991226;
+}
+
+/* Left-Half Minimalist Floating Kuro-Urushi / Washi Glass Login Console */
+.skin-split-auth__console {
+  position: relative;
+  z-index: 10;
+  width: min(408px, 88vw);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-left: clamp(3.5vw, 6.8vw, 118px);
+  padding: 28px 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.skin-split-auth__console-body {
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+
+.skin-split-auth__slot {
+  width: 100%;
+  filter: drop-shadow(0 24px 48px rgba(8, 3, 6, 0.78));
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot {
+  filter: drop-shadow(0 20px 42px rgba(72, 22, 32, 0.14));
+}
+
+.skin-split-auth__slot .auth-card {
+  position: relative;
+  background:
+    radial-gradient(ellipse 90% 52% at 50% 0%, rgba(255, 184, 46, 0.16), transparent 62%),
+    radial-gradient(ellipse 72% 46% at 88% 100%, rgba(255, 36, 66, 0.18), transparent 64%),
+    linear-gradient(165deg, rgba(28, 13, 21, 0.86) 0%, rgba(13, 6, 10, 0.93) 100%);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  --n-border-color: rgba(255, 184, 46, 0.46);
+  padding: 34px 30px 26px;
+}
+
+.skin-split-auth__slot .auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #ff2442, #ffb82e, #2ee8d6, transparent);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-card {
+  background:
+    radial-gradient(ellipse 90% 52% at 50% 0%, rgba(255, 107, 169, 0.12), transparent 64%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(253, 248, 243, 0.95) 100%);
+  --n-border-color: rgba(216, 30, 56, 0.36);
+}
+
+/* Exclusive Shiranui Kachousen Crest + Metallic Fire Gradient Title inside Floating Card */
+.skin-split-auth__slot .auth-card__title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-bottom: 24px;
+  padding: 4px 6px 16px;
+}
+
+.skin-split-auth__slot .auth-card__title::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 36, 66, 0.78), rgba(255, 184, 46, 0.92), rgba(46, 232, 214, 0.74), transparent);
+}
+
+.skin-split-auth__slot .auth-card__title .n-brand {
+  position: relative;
+  flex: none;
+  min-width: 56px;
+  min-height: 56px;
+  background: skin-asset("mai-auth-crest.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 12px rgba(255, 36, 66, 0.60));
+  animation: mai-crest-breathe 3.2s ease-in-out infinite;
+}
+
+.skin-split-auth__slot .auth-card__title .n-brand::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  background: skin-asset("ryuuenbu-flame-ring.svg") center / contain no-repeat;
+  opacity: 0.50;
+  pointer-events: none;
+  animation: mai-spin-cw 22s linear infinite;
+}
+
+.skin-split-auth__slot .auth-card__title .n-brand > * {
+  display: none;
+}
+
+.skin-split-auth__slot .auth-card__title > span:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  text-align: left;
+}
+
+.skin-split-auth__slot .auth-card__title > span:last-child::before {
+  content: 'MAI SHIRANUI · 不知火舞';
+  font-size: 17.5px;
+  font-weight: 850;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, #ffffff 0%, #ffe0e6 30%, #ffb82e 68%, #2ee8d6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-card__title > span:last-child::before {
+  background: linear-gradient(90deg, #241117 0%, #d81e38 46%, #c98212 78%, #0e9488 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skin-split-auth__slot .auth-card__title > span:last-child::after {
+  content: "KOF '97 // SHIRANUI-RYU";
+  font-family: var(--font-mono);
+  font-size: 9.6px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.13em;
+  color: #ffb82e;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-card__title > span:last-child::after {
+  color: #b8142c;
+}
+
+.skin-split-auth__slot .auth-label {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(234, 214, 206, 0.92);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-label {
+  color: #5d3b42;
+}
+
+.skin-split-auth__slot .auth-form .n-input {
+  background: rgba(255, 248, 242, 0.05);
+  --n-border-color: rgba(255, 184, 46, 0.34);
+}
+
+.skin-split-auth__slot .auth-form .n-input:focus-within {
+  background: rgba(255, 36, 66, 0.10);
+  --n-border-color: #ffb82e;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-input {
+  background: rgba(255, 255, 255, 0.94);
+  --n-border-color: rgba(216, 30, 56, 0.32);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-input:focus-within {
+  --n-border-color: #d81e38;
+}
+
+.skin-split-auth__slot .auth-form .n-btn--primary {
+  margin-top: 20px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary) {
+  margin-top: 8px;
+  background: transparent;
+  --n-border-color: transparent;
+  color: rgba(234, 214, 206, 0.84);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary):hover {
+  background: rgba(255, 184, 46, 0.14);
+  color: #fff3c4;
+  --n-border-color: rgba(255, 184, 46, 0.34);
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary) {
+  color: #b8142c;
+}
+
+.skin-split-auth[data-auth-mode='light'] .skin-split-auth__slot .auth-form .n-btn:not(.n-btn--primary):hover {
+  background: rgba(216, 30, 56, 0.08);
+  color: #991226;
+  --n-border-color: rgba(216, 30, 56, 0.24);
+}
+
+/* Mobile Responsive Split Login: Mai Framed Cleanly Above Floating Card */
+@media (max-width: 960px) {
+  .skin-split-auth__visual::before,
+  .skin-split-auth__visual::after,
+  .skin-split-auth__gyro {
+    display: none;
+  }
+
+  .skin-split-auth__art {
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 54vh;
+    object-fit: cover;
+    object-position: 78% 18%;
+    transform: none;
+    animation: none;
+  }
+
+  .skin-split-auth[data-auth-mode='light'] .skin-split-auth__art {
+    object-position: 78% 16%;
+  }
+
+  .skin-split-auth__sparks {
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 54vh;
+    background-size: cover;
+    background-position: 78% 18%;
+  }
+
+  .skin-split-auth[data-auth-mode='light'] .skin-split-auth__sparks {
+    background-position: 78% 16%;
+  }
+
+  .skin-split-auth__art-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 6, 9, 0.10) 0%,
+      transparent 28%,
+      rgba(11, 6, 9, 0.72) 44%,
+      #0b0609 53%,
+      #0b0609 100%
+    );
+  }
+
+  .skin-split-auth[data-auth-mode='light'] .skin-split-auth__art-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(253, 248, 243, 0.06) 0%,
+      transparent 28%,
+      rgba(253, 248, 243, 0.72) 44%,
+      #fdf8f3 53%,
+      #fdf8f3 100%
+    );
+  }
+
+  .skin-split-auth__hud {
+    bottom: -24px;
+    width: 3840px;
+    height: 260px;
+    opacity: 0.72;
+  }
+
+  .skin-split-auth__visual-top {
+    top: 14px;
+    right: 14px;
+  }
+
+  .skin-split-auth__console {
+    width: min(400px, 92vw);
+    margin: 0 auto;
+    padding: 330px 0 28px;
+    justify-content: flex-end;
+  }
+
+  .skin-split-auth__slot .auth-card {
+    padding: 24px 20px 20px;
+  }
+
+  .skin-split-auth__slot .auth-card__title {
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 2px 2px 14px;
+  }
+
+  .skin-split-auth__slot .auth-card__title .n-brand {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .skin-split-auth__slot .auth-card__title > span:last-child::before {
+    font-size: 15.5px;
+    white-space: nowrap;
+  }
+
+  .skin-split-auth__slot .auth-card__title > span:last-child::after {
+    font-size: 8.6px;
+    letter-spacing: 0.09em;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- 5. VFX 3: PERSISTENT KOF '97 ARCADE HUD BAR & ASANOHA LACQUER SIDEBAR ---------- */
+.skin-hud-bar {
+  position: relative;
+  border-bottom: 1px solid rgba(255, 184, 46, 0.28);
+  background: linear-gradient(90deg, rgba(255, 36, 66, 0.20), rgba(19, 9, 14, 0.94) 28%, rgba(19, 9, 14, 0.94) 72%, rgba(46, 232, 214, 0.14));
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  overflow: hidden;
+  contain: layout style;
+}
+
+.skin-hud-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 2.5px;
+  background: linear-gradient(
+    90deg,
+    rgba(184, 15, 40, 0.22) 0%,
+    #ff2442 10%,
+    #ff6b1a 22%,
+    #fff3c4 28%,
+    #ffb82e 36%,
+    #2ee8d6 45%,
+    rgba(184, 15, 40, 0.22) 50%,
+    #ff2442 60%,
+    #ff6b1a 72%,
+    #fff3c4 78%,
+    #ffb82e 86%,
+    #2ee8d6 95%,
+    rgba(184, 15, 40, 0.22) 100%
+  );
+  box-shadow: 0 0 12px rgba(255, 36, 66, 0.68);
+  opacity: 0.98;
+  will-change: transform;
+  animation: mai-beam-slide 3.2s linear infinite;
+}
+
+:root[data-theme='light'] .skin-hud-bar {
+  background: linear-gradient(90deg, rgba(216, 30, 56, 0.10), rgba(255, 255, 255, 0.94) 28%, rgba(255, 255, 255, 0.94) 72%, rgba(245, 158, 11, 0.10));
+  border-bottom-color: rgba(216, 30, 56, 0.20);
+}
+
+:root[data-theme='light'] .skin-hud-bar::after {
+  background: linear-gradient(
+    90deg,
+    rgba(216, 30, 56, 0.14) 0%,
+    #d81e38 12%,
+    #ea580c 25%,
+    #f59e0b 34%,
+    #0e9488 45%,
+    rgba(216, 30, 56, 0.14) 50%,
+    #d81e38 62%,
+    #ea580c 75%,
+    #f59e0b 84%,
+    #0e9488 95%,
+    rgba(216, 30, 56, 0.14) 100%
+  );
+  box-shadow: none;
+}
+
+.skin-hud-bar__left {
+  font-weight: 740;
+  color: var(--text);
+}
+
+.skin-hud-bar__pulse {
+  width: 7px;
+  height: 7px;
+  background: #ff2442;
+  box-shadow: 0 0 10px #ff2442;
+  animation: mai-pulse-dot 1.9s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .skin-hud-bar__pulse {
+  background: #d81e38;
+  box-shadow: 0 0 8px rgba(216, 30, 56, 0.56);
+}
+
+.skin-hud-bar__wave i:nth-child(1) { background: #ff2442; }
+.skin-hud-bar__wave i:nth-child(2) { background: #ffb82e; }
+.skin-hud-bar__wave i:nth-child(3) { background: #ff6ba9; }
+.skin-hud-bar__wave i:nth-child(4) { background: #2ee8d6; }
+
+.skin-hud-bar__clock {
+  font-weight: 760;
+  padding: 2px 8px;
+  border-radius: 8px;
+  corner-shape: superellipse(1.5);
+  background: rgba(255, 36, 66, 0.16);
+  border: 1px solid rgba(255, 184, 46, 0.48);
+  color: #fff3c4;
+}
+
+:root[data-theme='light'] .skin-hud-bar__clock {
+  background: rgba(216, 30, 56, 0.09);
+  border-color: rgba(216, 30, 56, 0.30);
+  color: #b8142c;
+}
+
+.skin-hud-bar__toggle,
+.skin-side-head__mode {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+  flex: none;
+  transform-origin: center;
+}
+
+.skin-hud-bar__toggle svg,
+.skin-side-head__mode svg,
+.skin-split-auth__mode-pill svg {
+  display: block;
+  flex: none;
+}
+
+.skin-hud-bar__toggle {
+  border-radius: 9px;
+  corner-shape: superellipse(1.5);
+  border-color: rgba(255, 184, 46, 0.48);
+  background: rgba(255, 36, 66, 0.18);
+  color: #fff3c4;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.skin-hud-bar__toggle:hover {
+  transform: scale(1.06);
+  border-color: #2ee8d6;
+  box-shadow: 0 0 14px rgba(46, 232, 214, 0.50);
+}
+
+:root[data-theme='light'] .skin-hud-bar__toggle {
+  border-color: rgba(216, 30, 56, 0.34);
+  background: rgba(216, 30, 56, 0.10);
+  color: #b8142c;
+}
+
+/* Kuro-Urushi & Asanoha Lacquer Command Sidebar */
+.side {
+  background-color: rgba(17, 8, 13, 0.96);
+  background-image:
+    linear-gradient(180deg, rgba(255, 36, 66, 0.14) 0%, transparent 28%, transparent 74%, rgba(255, 184, 46, 0.10) 100%),
+    skin-asset("shiranui-asanoha-grid.svg");
+  background-size: auto, 96px 96px;
+  border-right: 1px solid rgba(255, 184, 46, 0.24);
+}
+
+:root[data-theme='light'] .side {
+  background-color: rgba(253, 248, 243, 0.97);
+  background-image:
+    linear-gradient(180deg, rgba(216, 30, 56, 0.08) 0%, transparent 28%, transparent 74%, rgba(245, 158, 11, 0.08) 100%),
+    skin-asset("shiranui-asanoha-grid.svg");
+  border-right: 1px solid rgba(216, 30, 56, 0.18);
+}
+
+.side__brand {
+  padding-bottom: var(--sp-3);
+}
+
+.side__name {
+  font-weight: 820;
+  letter-spacing: -0.01em;
+}
+
+.side__version {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 7px;
+  corner-shape: superellipse(1.5);
+  background: rgba(255, 36, 66, 0.18);
+  border: 1px solid rgba(255, 184, 46, 0.48);
+  color: #fff3c4;
+}
+
+:root[data-theme='light'] .side__version {
+  background: rgba(216, 30, 56, 0.10);
+  border-color: rgba(216, 30, 56, 0.28);
+  color: #b8142c;
+}
+
+/* Sidebar Header: Shiranui Mai KOF '97 Fighter Card */
+.skin-side-head {
+  position: relative;
+  gap: 8px;
+  border-radius: 18px;
+  corner-shape: superellipse(1.6);
+  padding: 8px 9px;
+  border: 1px solid rgba(255, 184, 46, 0.48);
+  background:
+    radial-gradient(circle at 12% 50%, rgba(255, 36, 66, 0.34), transparent 62%),
+    radial-gradient(circle at 88% 20%, rgba(255, 184, 46, 0.22), transparent 58%),
+    linear-gradient(135deg, rgba(38, 15, 24, 0.96), rgba(17, 8, 13, 0.98));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.44);
+  overflow: hidden;
+  contain: layout paint;
+}
+
+.skin-side-head::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, #ff2442, #ffb82e, #2ee8d6);
+}
+
+.skin-side-head::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--mai-flame-sheen);
+  opacity: 0.65;
+  transform: translateX(-140%);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skin-side-head:hover::after {
+  transform: translateX(140%);
+}
+
+:root[data-theme='light'] .skin-side-head {
+  background:
+    radial-gradient(circle at 12% 50%, rgba(216, 30, 56, 0.12), transparent 62%),
+    linear-gradient(135deg, #ffffff, #faf0e8);
+  border-color: rgba(216, 30, 56, 0.30);
+  box-shadow: 0 8px 20px rgba(216, 30, 56, 0.08);
+}
+
+.skin-side-head__art {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  padding: 2px;
+  border: 1.5px solid rgba(255, 184, 46, 0.82);
+  background: radial-gradient(circle at 50% 50%, rgba(255, 36, 66, 0.32), #15070e 75%);
+  box-shadow: 0 0 14px rgba(255, 36, 66, 0.50);
+}
+
+.skin-side-head__art img {
+  object-fit: contain;
+}
+
+.skin-side-head__row {
+  gap: 5px;
+}
+
+.skin-side-head__title {
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+
+.skin-side-head__sub {
+  font-size: 10px;
+}
+
+.skin-side-head__badge {
+  flex: none;
+  border-radius: 8px;
+  corner-shape: superellipse(1.5);
+  font-size: 8.5px;
+  padding: 1px 6px;
+  background: rgba(255, 184, 46, 0.22);
+  border-color: rgba(255, 184, 46, 0.70);
+  color: #fff3c4;
+}
+
+:root[data-theme='light'] .skin-side-head__badge {
+  background: rgba(216, 30, 56, 0.12);
+  border-color: rgba(216, 30, 56, 0.46);
+  color: #b8142c;
+}
+
+.skin-side-head__mode {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  corner-shape: superellipse(1.5);
+  border-color: rgba(255, 184, 46, 0.44);
+  background: rgba(255, 36, 66, 0.16);
+  color: var(--text);
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.skin-side-head__mode:hover {
+  transform: scale(1.06);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Sidebar Navigation Items (Native NSurface Continuous-Curvature SVG Squircle Border!) */
+.side__group-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  color: #ffb82e;
+}
+
+.side__group-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 36, 66, 0.56), rgba(255, 184, 46, 0.44), transparent);
+}
+
+:root[data-theme='light'] .side__group-label {
+  color: #b8142c;
+}
+
+.side__item {
+  position: relative;
+  --n-border-color: transparent;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.side__item:hover {
+  background: linear-gradient(90deg, rgba(255, 36, 66, 0.20), rgba(255, 184, 46, 0.10));
+  --n-border-color: rgba(255, 184, 46, 0.48);
+  transform: translateX(2px);
+}
+
+:root[data-theme='light'] .side__item:hover {
+  background: linear-gradient(90deg, rgba(216, 30, 56, 0.10), rgba(245, 158, 11, 0.08));
+  --n-border-color: rgba(216, 30, 56, 0.34);
+}
+
+.side__item.is-active {
+  background: linear-gradient(90deg, rgba(255, 36, 66, 0.30), rgba(255, 184, 46, 0.15) 58%, rgba(46, 232, 214, 0.14));
+  color: #ffffff;
+  font-weight: 720;
+  --n-border-color: rgba(255, 184, 46, 0.82);
+}
+
+:root[data-theme='light'] .side__item.is-active {
+  background: linear-gradient(90deg, rgba(216, 30, 56, 0.14), rgba(245, 158, 11, 0.10));
+  color: #991226;
+  --n-border-color: rgba(216, 30, 56, 0.64);
+}
+
+.side__item.is-active::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  bottom: 8px;
+  width: 3.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2ee8d6, #ffb82e 46%, #ff2442 100%);
+  box-shadow: 0 0 12px rgba(255, 36, 66, 0.90);
+}
+
+:root[data-theme='light'] .side__item.is-active::before {
+  background: linear-gradient(180deg, #0e9488, #d81e38 65%, #f59e0b);
+  box-shadow: none;
+}
+
+.side__item.is-active svg {
+  color: #fff3c4;
+}
+
+:root[data-theme='light'] .side__item.is-active svg {
+  color: #d81e38;
+}
+
+/* Sidebar Footer: KOF '97 MAX Power Gauge */
+.skin-side-foot {
+  position: relative;
+  border-radius: 16px;
+  corner-shape: superellipse(1.6);
+  padding: 10px 11px;
+  border: 1px solid rgba(255, 184, 46, 0.44);
+  background: linear-gradient(135deg, rgba(255, 36, 66, 0.22), rgba(24, 11, 17, 0.95) 58%);
+  overflow: hidden;
+  contain: layout paint;
+}
+
+:root[data-theme='light'] .skin-side-foot {
+  background: linear-gradient(135deg, rgba(216, 30, 56, 0.08), rgba(255, 255, 255, 0.96) 55%);
+  border-color: rgba(216, 30, 56, 0.30);
+}
+
+.skin-side-foot__val {
+  color: #fff3c4;
+  font-size: 11px;
+  text-shadow: 0 0 10px rgba(255, 36, 66, 0.58);
+}
+
+:root[data-theme='light'] .skin-side-foot__val {
+  color: #b8142c;
+  text-shadow: none;
+}
+
+.skin-side-foot__bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 184, 46, 0.22);
+}
+
+.skin-side-foot__bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff2442 0%, #ffb82e 54%, #2ee8d6 100%);
+  box-shadow: 0 0 14px rgba(255, 36, 66, 0.88);
+}
+
+.skin-side-foot__code {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+}
+
+.side__user {
+  border-top-color: rgba(255, 184, 46, 0.24);
+}
+
+.side__me .n-avatar {
+  box-shadow: 0 0 0 2px rgba(255, 184, 46, 0.86), 0 0 14px rgba(255, 36, 66, 0.54);
+}
+
+:root[data-theme='light'] .side__me .n-avatar {
+  box-shadow: 0 0 0 2px rgba(216, 30, 56, 0.58);
+}
+
+.side__logout {
+  border-radius: 10px;
+  corner-shape: superellipse(1.5);
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.side__logout:hover {
+  background: rgba(255, 36, 66, 0.22);
+  color: #ff6b7e;
+}
+
+/* Viewport Flanks: Ultrawide KOF '97 Move List & Super DM MAX Gauge Rails (>=1760px) */
+@media (min-width: 1400px) and (max-width: 1759px) {
+  .skin-flanks {
+    display: none;
+  }
+}
+
+.skin-flanks__rail {
+  width: 58px;
+}
+
+.skin-flanks__rail--left {
+  left: calc(var(--sidebar-w, 0px) + 2px);
+}
+
+.skin-flanks__rail--right {
+  right: 2px;
+}
+
+.skin-flanks__wing {
+  filter: drop-shadow(0 0 12px rgba(255, 184, 46, 0.36));
+}
+
+:root[data-theme='light'] .skin-flanks__wing {
+  filter: drop-shadow(0 0 8px rgba(216, 30, 56, 0.20));
+}
+
+.skin-flanks__rail--left .skin-flanks__pulse {
+  background: #ff2442;
+  box-shadow: 0 0 14px #ff2442, 0 0 28px rgba(255, 36, 66, 0.64);
+}
+
+.skin-flanks__rail--right .skin-flanks__pulse {
+  background: #2ee8d6;
+  box-shadow: 0 0 14px #2ee8d6, 0 0 28px rgba(46, 232, 214, 0.62);
+}
+
+/* ---------- 6. VFX 4: 3D BREAKOUT (破屏而出) HOME SHIRANUI COMMAND DECK ---------- */
+.page.home {
+  overflow: visible;
+}
+
+.skin-home-deck {
+  position: relative;
+  overflow: visible;
+  z-index: 4;
+  margin-top: 100px;
+  margin-bottom: 82px;
+  border-radius: 26px;
+  corner-shape: superellipse(1.6);
+  border: 1px solid rgba(255, 184, 46, 0.36);
+  background: transparent;
+  box-shadow:
+    0 28px 72px rgba(6, 2, 5, 0.74),
+    0 0 42px rgba(255, 36, 66, 0.16),
+    inset 0 1px 0 rgba(255, 243, 196, 0.18);
+}
+
+.skin-home-deck::before {
+  display: none;
+}
+
+.skin-home-deck[data-mode='light'] {
+  border-color: rgba(216, 30, 56, 0.26);
+  background: transparent;
+  box-shadow:
+    0 22px 54px rgba(130, 32, 48, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+/* Clipped Natural Scenic Backdrop Inside Rounded Card Frame (While Mai Breaks Out Above/Right/Below!) */
+.skin-home-deck__ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    linear-gradient(96deg, rgba(11, 5, 9, 0.90) 0%, rgba(16, 7, 12, 0.76) 40%, rgba(18, 8, 13, 0.30) 64%, rgba(11, 5, 9, 0.10) 100%),
+    radial-gradient(ellipse 56% 74% at 72% 48%, rgba(255, 107, 26, 0.18) 0%, rgba(255, 36, 66, 0.12) 44%, transparent 72%),
+    skin-asset("homedeck-bg-dark.jpg") right center / cover no-repeat,
+    #0f060b;
+}
+
+.skin-home-deck__ambient::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  z-index: 2;
+  background: var(--mai-stripe);
+  opacity: 0.94;
+}
+
+/* Only the empty garden is clipped. The moving foreground shares the dark stage. */
+.skin-home-deck[data-mode='light'] .skin-home-deck__ambient {
+  background:
+    linear-gradient(90deg, #fdf8f2 0%, rgba(253, 248, 242, 0.95) 34%, rgba(253, 248, 242, 0.74) 46%, transparent 60%),
+    skin-asset("homedeck-bg-light.jpg") right center / cover no-repeat,
+    #fdf8f2;
+}
+
+.skin-home-deck__orb {
+  opacity: 0.35;
+}
+
+.skin-home-deck__inner {
+  position: relative;
+  z-index: 6;
+  overflow: visible;
+  grid-template-columns: minmax(0, 0.96fr) minmax(460px, 1.04fr);
+  gap: 16px;
+  padding: 24px 26px 24px;
+}
+
+.skin-home-deck__main {
+  position: relative;
+  z-index: 8;
+  gap: 16px;
+}
+
+.skin-home-deck__crest {
+  position: relative;
+  overflow: visible;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border-color: rgba(255, 184, 46, 0.82);
+  background: radial-gradient(circle at 50% 45%, rgba(255, 36, 66, 0.38), rgba(19, 9, 14, 0.96));
+  box-shadow: 0 0 24px rgba(255, 36, 66, 0.56), 0 0 42px rgba(255, 184, 46, 0.24);
+  animation: mai-crest-breathe 2.6s ease-in-out infinite;
+}
+
+.skin-home-deck__crest::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(46, 232, 214, 0.82);
+  pointer-events: none;
+  animation: mai-spin-cw 11s linear infinite;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__crest {
+  border-color: rgba(216, 30, 56, 0.54);
+  background: radial-gradient(circle at 50% 45%, rgba(216, 30, 56, 0.14), #ffffff);
+  box-shadow: 0 0 18px rgba(216, 30, 56, 0.20);
+}
+
+.skin-home-deck__crest img {
+  width: 36px;
+  height: 36px;
+}
+
+.skin-home-deck__kicker {
+  color: #ffb82e;
+  letter-spacing: 0.18em;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__kicker {
+  color: #d81e38;
+}
+
+.skin-home-deck__title {
+  position: relative;
+  padding-bottom: 10px;
+  font-size: clamp(22px, 2.35vw, 33px);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  line-height: 1.08;
+  background: linear-gradient(92deg, #ffffff 0%, #ffe6ea 34%, #ffb82e 72%, #2ee8d6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skin-home-deck__title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 84%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff2442 0%, #ff6b1a 48%, #ffb82e 82%, transparent 100%);
+  transform: skewX(-24deg);
+  box-shadow: 0 0 16px rgba(255, 36, 66, 0.72);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__title {
+  background: linear-gradient(92deg, #241117 0%, #d81e38 48%, #c98212 80%, #0e9488 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__title::after {
+  background: linear-gradient(90deg, #d81e38 0%, #ea580c 52%, #f59e0b 84%, transparent 100%);
+  box-shadow: 0 4px 12px rgba(216, 30, 56, 0.24);
+}
+
+.skin-home-deck__sub {
+  margin: -4px 0 2px;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: rgba(255, 244, 236, 0.88);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__sub {
+  color: #5d3b42;
+}
+
+.skin-home-deck__unit {
+  border-radius: 10px;
+  corner-shape: superellipse(1.5);
+  border-color: rgba(255, 36, 66, 0.60);
+  background: rgba(255, 36, 66, 0.22);
+  color: #ffe4e8;
+  font-weight: 740;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__unit {
+  border-color: rgba(216, 30, 56, 0.44);
+  background: rgba(216, 30, 56, 0.10);
+  color: #b8142c;
+}
+
+.skin-home-deck__live-pill {
+  border-radius: 11px;
+  corner-shape: superellipse(1.5);
+  border-color: rgba(255, 184, 46, 0.70);
+  background: rgba(20, 8, 14, 0.82);
+  color: #fff3c4;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__live-pill {
+  border-color: rgba(201, 130, 18, 0.48);
+  background: rgba(254, 243, 199, 0.94);
+  color: #92400e;
+}
+
+.skin-home-deck__eq {
+  display: none;
+}
+
+.skin-home-deck__clock {
+  padding: 4px 10px;
+  border-radius: 10px;
+  corner-shape: superellipse(1.5);
+  border: 1px solid rgba(255, 184, 46, 0.44);
+  background: rgba(19, 9, 14, 0.82);
+  color: #fff3c4;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__clock {
+  border-color: rgba(216, 30, 56, 0.32);
+  background: rgba(255, 255, 255, 0.92);
+  color: #b8142c;
+}
+
+/* 4-Channel KOF '97 Frosted Glass Telemetry Pods (Cleanly Letting Shrine/Dojo Scenery Breathe Through) */
+.skin-pod {
+  border-radius: 18px;
+  corner-shape: superellipse(1.6);
+  border: 1px solid color-mix(in srgb, var(--pod-accent) 40%, rgba(255, 184, 46, 0.22));
+  background:
+    radial-gradient(ellipse 84% 92% at 96% 8%, color-mix(in srgb, var(--pod-accent) 20%, transparent), transparent 64%),
+    rgba(16, 7, 12, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 240ms ease;
+}
+
+.skin-pod:hover {
+  transform: translateY(-4px) scale(1.016);
+  border-color: var(--pod-accent);
+  box-shadow:
+    0 14px 34px rgba(6, 2, 5, 0.58),
+    0 0 24px color-mix(in srgb, var(--pod-accent) 38%, transparent);
+}
+
+.skin-pod::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: var(--pod-accent);
+  box-shadow: 0 0 14px var(--pod-accent), 0 0 22px var(--pod-accent);
+  opacity: 0.94;
+  animation: mai-diamond-pulse 1.8s ease-in-out infinite;
+}
+
+.skin-pod::after {
+  background: var(--mai-flame-sheen);
+  opacity: 0.62;
+  transform: translateX(-140%);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skin-pod:hover::after {
+  transform: translateX(140%);
+}
+
+.skin-pod--mem::before { animation-delay: 0.4s; }
+.skin-pod--stream::before { animation-delay: 0.8s; }
+.skin-pod--disk::before { animation-delay: 1.2s; }
+
+.skin-home-deck[data-mode='light'] .skin-pod {
+  background:
+    radial-gradient(ellipse 84% 92% at 96% 8%, color-mix(in srgb, var(--pod-accent) 12%, transparent), transparent 64%),
+    rgba(255, 255, 255, 0.86);
+  border-color: color-mix(in srgb, var(--pod-accent) 30%, rgba(216, 30, 56, 0.16));
+}
+
+.skin-pod--cpu { --pod-accent: #ff2442; }
+.skin-pod--mem { --pod-accent: #ffb82e; }
+.skin-pod--stream { --pod-accent: #2ee8d6; }
+.skin-pod--disk { --pod-accent: #ff6ba9; }
+
+.skin-home-deck[data-mode='light'] .skin-pod--cpu { --pod-accent: #d81e38; }
+.skin-home-deck[data-mode='light'] .skin-pod--mem { --pod-accent: #c98212; }
+.skin-home-deck[data-mode='light'] .skin-pod--stream { --pod-accent: #0e9488; }
+.skin-home-deck[data-mode='light'] .skin-pod--disk { --pod-accent: #db2777; }
+
+.skin-pod__bar > i {
+  background: linear-gradient(90deg, var(--pod-accent), #fff7d6 72%, var(--pod-accent));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--pod-accent) 72%, transparent);
+}
+
+.skin-home-deck__act {
+  border-radius: 13px;
+  corner-shape: superellipse(1.6);
+  border-color: rgba(255, 184, 46, 0.36);
+  background: rgba(24, 11, 18, 0.86);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__act {
+  border-color: rgba(216, 30, 56, 0.28);
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.skin-home-deck__act--primary {
+  background: linear-gradient(135deg, #ff3856 0%, #e01332 52%, #ffb82e 138%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(255, 36, 66, 0.44);
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__act--primary {
+  background: linear-gradient(135deg, #ef3b56 0%, #d81e38 58%, #ea580c 135%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(216, 30, 56, 0.28);
+}
+
+.skin-home-deck__badge {
+  border-radius: 10px;
+  corner-shape: superellipse(1.5);
+  border-color: rgba(255, 36, 66, 0.50);
+  background: rgba(255, 36, 66, 0.18);
+  color: #ffe4e8;
+}
+
+.skin-home-deck__badge:nth-child(2n) {
+  border-color: rgba(255, 184, 46, 0.52);
+  background: rgba(255, 184, 46, 0.15);
+  color: #fff3c4;
+}
+
+.skin-home-deck__badge:nth-child(3n) {
+  border-color: rgba(46, 232, 214, 0.50);
+  background: rgba(46, 232, 214, 0.14);
+  color: #b5fff6;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__badge {
+  border-color: rgba(216, 30, 56, 0.34);
+  background: rgba(254, 226, 232, 0.86);
+  color: #b8142c;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__badge:nth-child(2n) {
+  border-color: rgba(201, 130, 18, 0.36);
+  background: rgba(254, 243, 199, 0.90);
+  color: #92400e;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__badge:nth-child(3n) {
+  border-color: rgba(14, 148, 136, 0.36);
+  background: rgba(204, 251, 241, 0.90);
+  color: #0f766e;
+}
+
+/* HomeDeck Right Stage — Pure 3D Pop-Out (破屏而出) Transparent Living-Fire Cutout (C5 Dark & B5 Light) */
+.skin-home-deck .skin-home-deck__visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  min-height: 368px;
+  margin: -24px -26px -24px 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.skin-home-deck .skin-home-deck__visual::before,
+.skin-home-deck .skin-home-deck__visual::after,
+.skin-home-deck .skin-home-deck__veil,
+.skin-home-deck .skin-home-deck__hud,
+.skin-home-deck .skin-home-deck__radar,
+.skin-home-deck .skin-home-deck__scan,
+.skin-home-deck .skin-home-deck__sparks,
+.skin-home-deck .skin-home-deck__visual-foot {
+  display: none;
+}
+
+/* Cap the portrait by the actual column width so narrow desktops keep all controls clear. */
+.skin-home-deck .skin-home-deck__art {
+  position: absolute;
+  inset: auto;
+  z-index: 14;
+  width: auto;
+  height: min(690px, calc(100% + 188px));
+  max-width: 102%;
+  max-height: none;
+  object-position: center;
+  margin-left: 18px;
+  margin-top: -2px;
+  padding: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px rgba(255, 118, 36, 0.28));
+  transform-origin: center center;
+  will-change: transform;
+  animation: mai-cutout-float 3.8s ease-in-out infinite alternate;
+}
+
+.skin-home-deck[data-mode='light'] .skin-home-deck__art {
+  /* The square double-fan pose fills more of its canvas than the tall night pose. */
+  height: min(576px, calc(100% + 84px));
+  max-width: 103%;
+  margin-left: 12px;
+  object-position: center;
+  filter: drop-shadow(0 0 10px rgba(255, 159, 43, 0.24));
+}
+
+.skin-home-deck__seam {
+  z-index: 1;
+  background: var(--mai-beam);
+  box-shadow: 0 0 16px rgba(255, 184, 46, 0.72);
+}
+
+/* ---------- 7. VFX 5: MATSURI LANTERN GARLAND, FIRE BUTTERFLIES & KOF '97 KO RETICLE SPOTLIGHT ---------- */
+.home-spotlight {
+  position: relative;
+  border: 0;
+  contain: layout paint;
+}
+
+.home-spotlight__art {
+  background: #13070d;
+}
+
+.home-spotlight__shade {
+  background:
+    linear-gradient(90deg, rgba(11, 6, 9, 0.92) 0%, rgba(22, 10, 16, 0.56) 54%, transparent 100%),
+    linear-gradient(0deg, rgba(11, 6, 9, 0.88) 0%, transparent 72%);
+}
+
+.home-spotlight__title {
+  color: #ffffff;
+  text-shadow: 0 4px 22px rgba(8, 3, 6, 0.70);
+}
+
+.home-spotlight h1 {
+  font-size: clamp(26px, 3.5vw, 48px);
+}
+
+.home-spotlight__meta {
+  color: #ffe8c8;
+}
+
+.home-spotlight__synopsis {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: rgba(255, 248, 242, 0.88);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 58ch;
+}
+
+.home-spotlight__logo {
+  filter: drop-shadow(0 0 10px rgba(255, 184, 46, 0.36)) drop-shadow(0 4px 14px rgba(0, 0, 0, 0.65));
+}
+
+.home-spotlight__ornament {
+  right: 22px;
+  bottom: 66px;
+  width: min(25%, 236px);
+  opacity: 0.96;
+  filter: drop-shadow(0 0 12px rgba(255, 36, 66, 0.56));
+  animation: mai-reticle-pulse 3.8s ease-in-out infinite alternate;
+}
+
+.home-spotlight__lights {
+  height: 54px;
+  opacity: 0.96;
+  filter: drop-shadow(0 4px 10px rgba(255, 184, 46, 0.46));
+}
+
+/* Drifting Glowing Fire Butterflies (zero-filter glow baked into SVG) */
+.home-spotlight__snow span {
+  opacity: 0.98;
+  animation: mai-butterfly-drift 7.2s linear var(--flake-delay) infinite;
+}
+
+.home-spotlight__snow img {
+  width: 36px;
+  height: 36px;
+}
+
+.home-spotlight__open {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #ff3856 0%, #e01332 42%, #ff6b1a 78%, #ffb82e 118%);
+  color: #ffffff;
+  border: 0;
+  box-shadow: none;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+}
+
+.home-spotlight__open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--mai-flame-sheen);
+  transform: translateX(-140%);
+  animation: mai-auto-sheen 3.6s ease-in-out infinite;
+  transition: transform 420ms ease;
+}
+
+.home-spotlight__open:hover,
+.home-spotlight__open:active {
+  border: 0;
+  box-shadow: none;
+}
+
+.home-spotlight__open:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.home-spotlight__open:hover::after {
+  animation: none;
+  transform: translateX(140%);
+}
+
+.home-spotlight__switch {
+  background: rgba(19, 9, 14, 0.80);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  --n-border-color: rgba(255, 184, 46, 0.54);
+}
+
+.home-spotlight__dot::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(234, 214, 206, 0.54);
+  transition: width 220ms ease, background 220ms ease, box-shadow 220ms ease;
+}
+
+.home-spotlight__dot[aria-current]::before {
+  width: 20px;
+  background: #ffb82e;
+  box-shadow: 0 0 10px #ffb82e;
+}
+
+/* ---------- 8. SHELVES, FLAME-SLASH CARDS & KOF '97 7-COLOR BADGES ---------- */
+.n-shelf__head {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.n-shelf__title {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 780;
+  letter-spacing: -0.01em;
+}
+
+.n-shelf__title img {
+  width: 1.35em;
+  height: 1.35em;
+  margin-inline-end: 0.45em;
+  vertical-align: -0.22em;
+  filter: drop-shadow(0 0 8px rgba(255, 36, 66, 0.62));
+}
+
+.n-shelf__title::after {
+  content: '';
+  flex: 1;
+  min-width: 24px;
+  height: 2px;
+  margin-left: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 36, 66, 0.78), rgba(255, 184, 46, 0.76) 44%, rgba(46, 232, 214, 0.58) 76%, transparent 100%);
+}
+
+:root[data-theme='light'] .n-shelf__title::after {
+  background: linear-gradient(90deg, rgba(216, 30, 56, 0.48), rgba(201, 130, 18, 0.38) 52%, transparent 100%);
+}
+
+.n-shelf__all {
+  padding: 4px 11px;
+  border-radius: 11px;
+  corner-shape: superellipse(1.5);
+  border: 1px solid rgba(255, 184, 46, 0.42);
+  background: rgba(255, 36, 66, 0.16);
+  color: #fff3c4;
+  font-size: 12px;
+  font-weight: 660;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.n-shelf__all:hover {
+  border-color: #2ee8d6;
+  background: rgba(255, 36, 66, 0.30);
+  color: #ffffff;
+}
+
+:root[data-theme='light'] .n-shelf__all {
+  background: rgba(216, 30, 56, 0.09);
+  border-color: rgba(216, 30, 56, 0.30);
+  color: #b8142c;
+}
+
+:root[data-theme='light'] .n-shelf__all:hover {
+  background: rgba(216, 30, 56, 0.16);
+  color: #991226;
+}
+
+.n-shelf__nav {
+  background: rgba(20, 9, 15, 0.90);
+  color: #fff3c4;
+  --n-border-color: rgba(255, 184, 46, 0.54);
+}
+
+:root[data-theme='light'] .n-shelf__nav {
+  background: rgba(255, 255, 255, 0.94);
+  color: #b8142c;
+}
+
+/* Media Cards: Zero-Filter Virtual-Grid Safe Hover Lift + Flame Slash */
+.n-card-item {
+  contain: layout style;
+}
+
+.n-card-item__img {
+  position: relative;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+}
+
+.n-card-item__img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--mai-flame-sheen);
+  transform: translateX(-140%);
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .n-card-item:hover .n-card-item__img {
+    transform: translateY(-7px) scale(1.032);
+    box-shadow: 0 16px 30px rgba(255, 36, 66, 0.38), 0 0 18px rgba(255, 184, 46, 0.30);
+  }
+
+  :root[data-theme='light'] .n-card-item:hover .n-card-item__img {
+    box-shadow: 0 14px 26px rgba(216, 30, 56, 0.22);
+  }
+
+  .n-card-item:hover .n-card-item__img::after {
+    transform: translateX(140%);
+  }
+
+  .n-card-item:hover .n-card-item__title {
+    color: var(--accent);
+  }
+}
+
+.n-card-item__img > .n-card-item__cover-badge {
+  inset: 6px 6px auto auto;
+  width: 34px;
+  height: 34px;
+  opacity: 0.96;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.n-card-item:hover .n-card-item__img > .n-card-item__cover-badge {
+  transform: scale(1.18) rotate(-14deg);
+}
+
+.n-card-item__badge,
+.n-card-item__count {
+  background: linear-gradient(135deg, #ff3856, #e01332 60%, #ffb82e 135%);
+  color: #ffffff;
+  font-weight: 760;
+}
+
+.n-card-item__badge {
+  box-shadow: 0 2px 10px rgba(255, 36, 66, 0.58);
+}
+
+:root[data-theme='light'] .n-card-item__badge,
+:root[data-theme='light'] .n-card-item__count {
+  background: linear-gradient(135deg, #ef3b56, #d81e38);
+  color: #ffffff;
+}
+
+.n-card-item__progress {
+  height: 4.5px;
+  border-radius: 999px;
+  background: rgba(19, 9, 14, 0.80);
+}
+
+.n-card-item__progress > span {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff2442, #ffb82e 56%, #2ee8d6);
+  box-shadow: 0 0 12px rgba(255, 36, 66, 0.88);
+}
+
+/* Continuing Badge: Glowing Flame Spark Star */
+.n-continuing-badge::before {
+  content: '✦';
+  font-size: 9.5px;
+  line-height: 1;
+  color: #ffb82e;
+  text-shadow: 0 0 8px #ffb82e;
+}
+
+:root[data-theme='light'] .n-continuing-badge::before {
+  color: #d81e38;
+  text-shadow: none;
+}
+
+.n-media-badge,
+.n-card-item__rating,
+.n-card-item__resume-type {
+  corner-shape: superellipse(1.5);
+}
+
+.item--media-badges .item__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  corner-shape: superellipse(1.5);
+  background: rgba(255, 184, 46, 0.18);
+  border: 1px solid rgba(255, 184, 46, 0.64);
+  color: #fff3c4;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+:root[data-theme='light'] .item--media-badges .item__rating {
+  background: rgba(254, 243, 199, 0.94);
+  border-color: rgba(201, 130, 18, 0.48);
+  color: #92400e;
+}
+
+/* ---------- 9. HOME STATS SCOREBOARD & SYMMETRICAL SHIRANUI WINGS FOOTER ---------- */
+.hstats-wrap {
+  padding-top: var(--sp-2);
+}
+
+.hstats-deck__head {
+  padding: 5px 14px;
+  border-radius: 14px;
+  corner-shape: superellipse(1.5);
+  border: 1px solid rgba(255, 184, 46, 0.42);
+  background: rgba(22, 10, 16, 0.90);
+}
+
+:root[data-theme='light'] .hstats-deck__head {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(216, 30, 56, 0.28);
+}
+
+.hstats-deck__code {
+  color: #fff3c4;
+}
+
+:root[data-theme='light'] .hstats-deck__code {
+  color: #b8142c;
+}
+
+.hstats-deck__tags i {
+  border-radius: 8px;
+  corner-shape: superellipse(1.5);
+  padding: 2px 8px;
+  border-color: rgba(255, 184, 46, 0.48);
+  background: rgba(255, 36, 66, 0.18);
+  color: #ffe4e8;
+}
+
+:root[data-theme='light'] .hstats-deck__tags i {
+  border-color: rgba(216, 30, 56, 0.30);
+  background: rgba(254, 226, 232, 0.88);
+  color: #991226;
+}
+
+.hstats {
+  gap: 14px;
+}
+
+.hstats__tile {
+  width: 128px;
+  height: 84px;
+  gap: 2px;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(255, 184, 46, 0.22), transparent 64%),
+    rgba(24, 11, 17, 0.92);
+  --n-border-color: rgba(255, 184, 46, 0.48);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease;
+}
+
+.hstats__btn:nth-child(2) .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(255, 36, 66, 0.24), transparent 64%),
+    rgba(24, 11, 17, 0.92);
+  --n-border-color: rgba(255, 36, 66, 0.52);
+}
+
+.hstats__btn:nth-child(3) .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(46, 232, 214, 0.22), transparent 64%),
+    rgba(24, 11, 17, 0.92);
+  --n-border-color: rgba(46, 232, 214, 0.50);
+}
+
+:root[data-theme='light'] .hstats__tile {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(216, 30, 56, 0.08), transparent 64%),
+    #ffffff;
+  --n-border-color: rgba(216, 30, 56, 0.30);
+}
+
+.hstats__btn:hover .hstats__tile {
+  transform: translateY(-6px) scale(1.04);
+  --n-border-color: rgba(255, 184, 46, 0.88);
+}
+
+.hstats__tile img {
+  width: 25px;
+  height: 25px;
+  margin-bottom: 2px;
+  filter: drop-shadow(0 0 8px rgba(255, 184, 46, 0.48));
+}
+
+.hstats__btn:nth-child(1) .hstats__tile strong { color: #ffe9a8; }
+.hstats__btn:nth-child(2) .hstats__tile strong { color: #ffe4e8; }
+.hstats__btn:nth-child(3) .hstats__tile strong { color: #b5fff6; }
+
+:root[data-theme='light'] .hstats__btn:nth-child(1) .hstats__tile strong { color: #c98212; }
+:root[data-theme='light'] .hstats__btn:nth-child(2) .hstats__tile strong { color: #d81e38; }
+:root[data-theme='light'] .hstats__btn:nth-child(3) .hstats__tile strong { color: #0e9488; }
+
+.skin-footer {
+  margin-top: var(--sp-6);
+  padding: 6px 0 var(--sp-3);
+}
+
+.skin-footer img {
+  height: 70px;
+  filter: drop-shadow(0 0 16px rgba(255, 36, 66, 0.48));
+}
+
+:root[data-theme='light'] .skin-footer img {
+  filter: drop-shadow(0 4px 12px rgba(216, 30, 56, 0.22));
+}
+
+/* ---------- 10. VFX 6: GLOBAL BUTTONS, 360° SPINNING KACHOUSEN FAN SWITCH & INPUTS ---------- */
+.n-btn--primary {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.n-btn--primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.n-btn--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--mai-flame-sheen);
+  transform: translateX(-140%);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.n-btn--primary:hover:not(:disabled)::after {
+  transform: translateX(140%);
+}
+
+/* Signature 360° Spinning Kachousen Folding Fan Toggle Switch */
+.n-switch {
+  background: linear-gradient(135deg, #241019, #3b1926);
+  --n-border-color: rgba(255, 184, 46, 0.48);
+}
+
+:root[data-theme='light'] .n-switch {
+  background: #ead7c8;
+}
+
+.n-switch.is-on {
+  background: linear-gradient(90deg, #c8102c 0%, #ff2442 40%, #ffb82e 76%, #2ee8d6 115%);
+}
+
+:root[data-theme='light'] .n-switch.is-on {
+  background: linear-gradient(90deg, #b8142c 0%, #ef3b56 50%, #f59e0b 100%);
+}
+
+.n-switch__knob {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 38% 34%, #ffffff, #f2dfd6);
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), background 240ms ease, box-shadow 240ms ease;
+}
+
+.n-switch__knob::after {
+  content: '';
+  width: 90%;
+  height: 90%;
+  border-radius: 50%;
+  background: skin-asset("switch-kachousen-knob.svg") center / contain no-repeat;
+  opacity: 0.50;
+  transition: opacity 260ms ease;
+}
+
+.n-switch.is-on .n-switch__knob {
+  background: #14060d;
+  transform: translateX(calc(var(--sw-w) - var(--sw-h))) rotate(360deg);
+  box-shadow: 0 0 14px rgba(255, 36, 66, 0.94), 0 0 8px rgba(255, 184, 46, 0.86);
+}
+
+.n-switch.is-on .n-switch__knob::after {
+  opacity: 1;
+  animation: mai-spin-cw 8s linear infinite;
+}
+
+:root[data-theme='light'] .n-switch.is-on .n-switch__knob {
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(216, 30, 56, 0.44);
+}
+
+/* Inputs & Search Box */
+.n-input,
+.search__box {
+  background: rgba(24, 11, 17, 0.92);
+  --n-border-color: rgba(255, 184, 46, 0.34);
+}
+
+:root[data-theme='light'] .n-input,
+:root[data-theme='light'] .search__box {
+  background: #ffffff;
+  --n-border-color: rgba(216, 30, 56, 0.28);
+}
+
+.n-input:focus-within,
+.search__box:focus-within {
+  --n-border-color: #ffb82e;
+  background: rgba(34, 15, 24, 0.96);
+}
+
+:root[data-theme='light'] .n-input:focus-within,
+:root[data-theme='light'] .search__box:focus-within {
+  --n-border-color: #d81e38;
+  background: #ffffff;
+}
+
+.n-input__el,
+.search__input {
+  caret-color: var(--accent);
+}
+
+.search__chip {
+  background: rgba(255, 36, 66, 0.16);
+  --n-border-color: rgba(255, 184, 46, 0.38);
+  color: var(--text);
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.search__chip:hover {
+  background: rgba(255, 184, 46, 0.22);
+  transform: translateY(-1px);
+}
+
+.search__function {
+  border-color: rgba(255, 184, 46, 0.32);
+  background: rgba(24, 11, 17, 0.84);
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.search__function:hover {
+  border-color: var(--accent);
+  background: rgba(40, 17, 27, 0.96);
+  transform: translateY(-1px);
+}
+
+:root[data-theme='light'] .search__function {
+  background: #ffffff;
+  border-color: rgba(216, 30, 56, 0.24);
+}
+
+/* ---------- 11. ITEM DETAIL CINEMA & FRAMELESS LIBRARY TOOLBAR ---------- */
+.item-back,
+.lib__back {
+  background: rgba(20, 9, 15, 0.88);
+  color: #fff8f2;
+  --n-border-color: rgba(255, 184, 46, 0.56);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+}
+
+.item-back:hover:not(:disabled),
+.lib__back:hover:not(:disabled) {
+  background: rgba(40, 16, 26, 0.94);
+  color: #fff3c4;
+  --n-border-color: #ff2442;
+}
+
+:root[data-theme='light'] .item-back,
+:root[data-theme='light'] .lib__back {
+  background: rgba(255, 255, 255, 0.92);
+  color: #991226;
+  --n-border-color: rgba(216, 30, 56, 0.38);
+}
+
+:root[data-theme='light'] .item-back:hover:not(:disabled),
+:root[data-theme='light'] .lib__back:hover:not(:disabled) {
+  background: #fff4f6;
+  color: #b8142c;
+  --n-border-color: #d81e38;
+}
+
+.item__backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 3px, rgba(255, 184, 46, 0.028) 3px 4px),
+    radial-gradient(ellipse 80% 50% at 80% 10%, rgba(255, 36, 66, 0.16), transparent 62%);
+}
+
+.item__poster {
+  box-shadow: none;
+}
+
+.mi__ver {
+  border-color: rgba(255, 184, 46, 0.32);
+  background: rgba(26, 12, 19, 0.88);
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+:root[data-theme='light'] .mi__ver {
+  background: #ffffff;
+  border-color: rgba(216, 30, 56, 0.24);
+}
+
+.mi__ver:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 184, 46, 0.70);
+}
+
+.mi__ver.is-active {
+  border-color: #ff2442;
+  box-shadow: 0 0 0 1px #ff2442 inset, 0 0 18px rgba(255, 36, 66, 0.30);
+  background: linear-gradient(135deg, rgba(255, 36, 66, 0.22), rgba(255, 184, 46, 0.14));
+}
+
+:root[data-theme='light'] .mi__ver.is-active {
+  border-color: #d81e38;
+  box-shadow: 0 0 0 1px #d81e38 inset, 0 8px 20px rgba(216, 30, 56, 0.12);
+  background: linear-gradient(135deg, rgba(254, 226, 232, 0.65), rgba(254, 243, 199, 0.55));
+}
+
+.n-person__img {
+  box-shadow: 0 0 0 2px rgba(255, 184, 46, 0.44);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.n-person:hover .n-person__img {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 2.5px #ffb82e, 0 0 16px rgba(255, 36, 66, 0.56);
+}
+
+:root[data-theme='light'] .n-person:hover .n-person__img {
+  box-shadow: 0 0 0 2.5px #d81e38, 0 6px 16px rgba(216, 30, 56, 0.24);
+}
+
+/* Clean Frameless Sticky Library Toolbar */
+.lib__bar {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.lib__select-bar {
+  background: rgba(26, 12, 19, 0.94);
+  --n-border-color: rgba(255, 184, 46, 0.62);
+}
+
+:root[data-theme='light'] .lib__select-bar {
+  background: rgba(255, 255, 255, 0.96);
+  --n-border-color: rgba(216, 30, 56, 0.48);
+}
+
+.lib__check.is-checked {
+  background: linear-gradient(135deg, #ff3856, #b80f28);
+  border-color: #fff3c4;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 36, 66, 0.64);
+}
+
+/* ---------- 12. DASHBOARD HERO, FLAME OSCILLOSCOPE, TWILIGHT ENGAWA EMPTY STATE & DIALOGS ---------- */
+.skin-dash-hero {
+  border-radius: 26px;
+  corner-shape: superellipse(1.6);
+  min-height: 230px;
+  border: 1px solid rgba(255, 184, 46, 0.44);
+  background: #14070e;
+  box-shadow: 0 22px 56px rgba(6, 2, 5, 0.60);
+  contain: layout paint;
+}
+
+.skin-dash-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 3;
+  background: var(--mai-stripe);
+}
+
+.skin-dash-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  z-index: 3;
+  background: var(--mai-beam);
+  box-shadow: 0 0 14px rgba(255, 184, 46, 0.66);
+}
+
+.skin-dash-hero[data-hero-mode='light'] {
+  background: #faf0e8;
+  border-color: rgba(216, 30, 56, 0.30);
+  box-shadow: 0 18px 42px rgba(216, 30, 56, 0.10);
+}
+
+.skin-dash-hero__art img {
+  object-position: 86% 24%;
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__art img {
+  object-position: 82% 28%;
+}
+
+.skin-dash-hero__scrim {
+  background: linear-gradient(90deg, rgba(16, 7, 12, 0.96) 0%, rgba(24, 10, 16, 0.88) 38%, rgba(24, 10, 16, 0.24) 64%, transparent 100%);
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__scrim {
+  background: linear-gradient(90deg, rgba(253, 248, 243, 0.96) 0%, rgba(253, 248, 243, 0.82) 38%, rgba(253, 248, 243, 0.14) 64%, transparent 100%);
+}
+
+.skin-dash-hero__kicker {
+  color: #ffb82e;
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__kicker {
+  color: #d81e38;
+}
+
+.skin-dash-hero__badge {
+  border-radius: 10px;
+  corner-shape: superellipse(1.5);
+  border-color: rgba(255, 184, 46, 0.58);
+  background: rgba(255, 36, 66, 0.22);
+  color: #fff3c4;
+}
+
+.skin-dash-hero[data-hero-mode='light'] .skin-dash-hero__badge {
+  border-color: rgba(216, 30, 56, 0.36);
+  background: rgba(254, 226, 232, 0.88);
+  color: #9f1239;
+}
+
+.skin-dash-hero__orbit span:first-child {
+  border-color: rgba(255, 184, 46, 0.52);
+}
+
+.skin-dash-hero__orbit span:last-child {
+  border-color: transparent rgba(255, 36, 66, 0.60) transparent rgba(46, 232, 214, 0.54);
+}
+
+.skin-dash-hero__sparks i {
+  width: 5px;
+  height: 5px;
+  border-radius: 1.5px;
+  background: #ffe8a3;
+  box-shadow: 0 0 10px #ff2442;
+}
+
+/* Admin Cards & Stat Pods */
+.n-card {
+  position: relative;
+  background:
+    radial-gradient(ellipse 70% 45% at 100% 0%, rgba(255, 184, 46, 0.11), transparent 60%),
+    rgba(24, 11, 17, 0.94);
+  --n-border-color: rgba(255, 184, 46, 0.26);
+}
+
+:root[data-theme='light'] .n-card {
+  background:
+    radial-gradient(ellipse 70% 45% at 100% 0%, rgba(255, 107, 169, 0.06), transparent 60%),
+    rgba(255, 255, 255, 0.96);
+  --n-border-color: rgba(216, 30, 56, 0.20);
+}
+
+.adm-stat {
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 70% at 100% 0%, rgba(255, 36, 66, 0.14), transparent 62%),
+    rgba(27, 12, 19, 0.94);
+  --n-border-color: rgba(255, 184, 46, 0.32);
+  transition: transform 200ms ease, background 200ms ease;
+}
+
+.adm-stat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3.5px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #fff3c4, #ffb82e 48%, #ff2442);
+  box-shadow: 0 0 10px rgba(255, 36, 66, 0.66);
+}
+
+.adm-stat:nth-child(2n)::before {
+  background: linear-gradient(180deg, #b5fff6, #2ee8d6 50%, #0e9488);
+  box-shadow: 0 0 10px rgba(46, 232, 214, 0.58);
+}
+
+:root[data-theme='light'] .adm-stat {
+  background: rgba(255, 255, 255, 0.96);
+  --n-border-color: rgba(216, 30, 56, 0.24);
+}
+
+.adm-stat-link:hover .adm-stat,
+.adm-stat:hover {
+  --n-border-color: rgba(255, 184, 46, 0.78);
+  transform: translateY(-2px);
+}
+
+:root[data-theme='light'] .adm-stat-link:hover .adm-stat,
+:root[data-theme='light'] .adm-stat:hover {
+  --n-border-color: rgba(216, 30, 56, 0.58);
+}
+
+.adm-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 184, 46, 0.22);
+}
+
+.adm-bar > i {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff2442, #ffb82e, #2ee8d6);
+  box-shadow: 0 0 10px rgba(255, 36, 66, 0.64);
+}
+
+/* Shiranui Crimson & Phoenix Gold Memory Oscilloscope */
+.memchart__grid {
+  border-top-style: dashed;
+  border-top-color: rgba(255, 184, 46, 0.28);
+}
+
+.memchart__area {
+  fill: rgba(255, 36, 66, 0.20);
+}
+
+.memchart__rss {
+  stroke: #ff2442;
+  stroke-width: 2.8;
+  filter: drop-shadow(0 0 8px rgba(255, 36, 66, 0.92));
+}
+
+:root[data-theme='light'] .memchart__area {
+  fill: rgba(216, 30, 56, 0.12);
+}
+
+:root[data-theme='light'] .memchart__rss {
+  stroke: #d81e38;
+  filter: none;
+}
+
+.memchart__limit {
+  stroke: #ffb82e;
+}
+
+.memchart__tip {
+  background: rgba(20, 9, 15, 0.96);
+  --n-border-color: rgba(255, 184, 46, 0.62);
+}
+
+:root[data-theme='light'] .memchart__tip {
+  background: rgba(255, 255, 255, 0.96);
+  --n-border-color: rgba(216, 30, 56, 0.44);
+}
+
+/* Empty State: Twilight Shiranui Dojo Veranda with Kachousen Fan, Obi Sash & Andon Lantern */
+.skin-empty {
+  position: relative;
+  border-radius: 24px;
+  corner-shape: superellipse(1.6);
+  border: 1.5px dashed rgba(255, 184, 46, 0.48);
+  background:
+    radial-gradient(ellipse 65% 60% at 50% 42%, rgba(255, 36, 66, 0.16), transparent 68%),
+    rgba(22, 10, 16, 0.86);
+  overflow: hidden;
+  gap: 12px;
+}
+
+:root[data-theme='light'] .skin-empty {
+  background:
+    radial-gradient(ellipse 65% 60% at 50% 42%, rgba(245, 158, 11, 0.10), transparent 68%),
+    rgba(255, 255, 255, 0.94);
+  border-color: rgba(216, 30, 56, 0.34);
+}
+
+.skin-empty__art {
+  width: min(390px, 82vw);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 18px;
+  corner-shape: superellipse(1.6);
+  border: 1.5px solid rgba(255, 184, 46, 0.62);
+  opacity: 0.98;
+  box-shadow: 0 14px 36px rgba(6, 2, 5, 0.54), 0 0 24px rgba(255, 36, 66, 0.24);
+  animation: mai-empty-float 5.2s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .skin-empty__art {
+  box-shadow: 0 14px 32px rgba(216, 30, 56, 0.14);
+}
+
+.skin-empty__title {
+  color: #fff3c4;
+  letter-spacing: 0.14em;
+  font-size: 14px;
+}
+
+:root[data-theme='light'] .skin-empty__title {
+  color: #b8142c;
+}
+
+/* Dialogs, Spinners, Badges & Store Rows */
+.n-dialog {
+  background: rgba(11, 5, 9, 0.80);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.n-dialog__panel {
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(255, 184, 46, 0.16), transparent 64%),
+    rgba(24, 11, 17, 0.96);
+  --n-border-color: rgba(255, 184, 46, 0.48);
+}
+
+.n-dialog__panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ff2442, #ffb82e, #2ee8d6);
+}
+
+:root[data-theme='light'] .n-dialog__panel {
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(216, 30, 56, 0.08), transparent 64%),
+    #ffffff;
+}
+
+.n-spinner {
+  color: var(--accent);
+  filter: drop-shadow(0 0 8px rgba(255, 36, 66, 0.64));
+}
+
+:root[data-theme='light'] .n-spinner {
+  filter: none;
+}
+
+.n-badge--accent {
+  background: rgba(255, 36, 66, 0.20);
+  color: #fff3c4;
+}
+
+:root[data-theme='light'] .n-badge--accent {
+  background: rgba(216, 30, 56, 0.12);
+  color: #b8142c;
+}
+
+.skin-feature,
+.skin-list__row,
+.skin-list__empty {
+  --n-border-color: rgba(255, 184, 46, 0.36);
+}
+
+:root[data-theme='light'] .skin-feature,
+:root[data-theme='light'] .skin-list__row,
+:root[data-theme='light'] .skin-list__empty {
+  --n-border-color: rgba(216, 30, 56, 0.26);
+}
+
+/* Global Continuous-Curvature Superellipse Sweep for All Remaining Non-NSurface Controls */
+.mi__ver,
+.libs-list__row,
+.lib__selectable,
+.plugin-page__frame,
+.search__function,
+.ed-textarea,
+.pav__photo,
+.hstats__btn:focus-visible,
+.skin-split-auth__chip,
+.skin-split-auth__wave,
+.skin-split-auth__crest {
+  corner-shape: superellipse(1.6);
+}
+
+.side__me-tooltip,
+.subtitle-dialog__lang,
+.ed-icon,
+.ed-thumb img,
+.ed-thumb__del,
+.ed-remote__item img,
+.mk-tidb__box,
+.lo-jump__input,
+.dp-staged,
+.dp-chip,
+.mcp-endpoint-val,
+.notify-template__input,
+.notify-template__preview,
+.rl-proxy-input {
+  corner-shape: superellipse(1.5);
+}
+
+/* ---------- 13. MOBILE TABBAR & RESPONSIVE POLISH ---------- */
+@media (max-width: 900px) {
+  .tabbar {
+    border-radius: 22px 22px 0 0;
+    corner-shape: superellipse(1.6);
+    background: rgba(19, 9, 14, 0.94);
+    border-top: 1px solid rgba(255, 184, 46, 0.42);
+    box-shadow: 0 -10px 28px rgba(6, 2, 5, 0.56);
+  }
+
+  :root[data-theme='light'] .tabbar {
+    background: rgba(255, 255, 255, 0.95);
+    border-top-color: rgba(216, 30, 56, 0.24);
+    box-shadow: 0 -8px 24px rgba(216, 30, 56, 0.08);
+  }
+
+  .tabbar__item {
+    position: relative;
+  }
+
+  .tabbar__item.is-active {
+    color: #fff3c4;
+  }
+
+  :root[data-theme='light'] .tabbar__item.is-active {
+    color: #d81e38;
+  }
+
+  .tabbar__item.is-active::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 22%;
+    right: 22%;
+    height: 2.5px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, #ff2442, #ffb82e, #2ee8d6);
+    box-shadow: 0 0 10px rgba(255, 36, 66, 0.88);
+  }
+
+  :root[data-theme='light'] .tabbar__item.is-active::before {
+    background: linear-gradient(90deg, #d81e38, #f59e0b);
+    box-shadow: none;
+  }
+
+  .lib__bar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .lib__sort {
+    min-width: 118px;
+    flex: 1 1 124px;
+    max-width: none;
+  }
+
+  .home-spotlight__ornament {
+    width: 140px;
+    right: 10px;
+    bottom: 58px;
+    opacity: 0.58;
+  }
+}
+
+@media (min-width: 1281px) and (max-width: 1480px) {
+  .skin-home-deck__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    padding-block: 16px;
+  }
+
+  .skin-home-deck__main {
+    gap: 10px;
+  }
+
+  .skin-home-deck__foot,
+  .skin-home-deck__actions,
+  .skin-home-deck__badges {
+    gap: 5px;
+  }
+
+  .skin-home-deck__act,
+  .skin-home-deck__badge {
+    padding-inline: 8px;
+  }
+
+  .skin-home-deck .skin-home-deck__visual {
+    margin-block: -16px;
+  }
+
+  .skin-pod {
+    padding: 9px 10px;
+    gap: 8px;
+  }
+
+  .skin-pod__gauge,
+  .skin-pod__ring {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 1280px) {
+  .skin-home-deck {
+    margin-top: 40px;
+    margin-bottom: 24px;
+  }
+
+  .skin-home-deck__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .skin-home-deck .skin-home-deck__visual {
+    order: -1;
+    margin: -36px 0 -16px;
+    min-height: 290px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .skin-home-deck[data-mode='light'] .skin-home-deck__art,
+  .skin-home-deck .skin-home-deck__art {
+    position: relative;
+    top: -18px;
+    right: auto;
+    margin-left: 0;
+    margin-top: 0;
+    width: auto;
+    height: 368px;
+    max-width: 96%;
+  }
+
+  .skin-home-deck[data-mode='light'] .skin-home-deck__ambient {
+    background:
+      linear-gradient(180deg, transparent 210px, #fdf8f2 312px),
+      skin-asset("homedeck-bg-light.jpg") 72% top / cover no-repeat,
+      #fdf8f2;
+  }
+
+  .skin-home-deck[data-mode='light'] .skin-home-deck__art {
+    height: 322px;
+  }
+}
+
+@media (max-width: 640px) {
+  .skin-home-deck {
+    margin-top: 24px;
+    margin-bottom: 22px;
+  }
+
+  /* Fit the tall night portrait to the card, with room for rising sparks above it. */
+  .skin-home-deck[data-mode='dark'] {
+    margin-top: 44px;
+    --mai-night-stage: clamp(344px, calc(125vw - 54px), 480px);
+  }
+
+  .skin-home-deck[data-mode='dark'] .skin-home-deck__ambient {
+    background:
+      linear-gradient(180deg, rgba(13, 6, 10, 0.15), rgba(13, 6, 10, 0.32) calc(var(--mai-night-stage) - 158px), #11070c calc(var(--mai-night-stage) - 25px)),
+      skin-asset("homedeck-bg-dark.jpg") right top / auto var(--mai-night-stage) no-repeat,
+      #11070c;
+  }
+
+  .skin-home-deck[data-mode='light'] .skin-home-deck__ambient {
+    background:
+      linear-gradient(180deg, transparent 208px, #fdf8f2 325px),
+      skin-asset("homedeck-bg-light.jpg") 73% top / auto 364px no-repeat,
+      #fdf8f2;
+  }
+
+  .skin-home-deck__inner {
+    gap: 12px;
+    padding: 16px 14px 16px;
+  }
+
+  .skin-home-deck .skin-home-deck__visual {
+    order: -1;
+    margin: -26px -6px -14px;
+    min-height: 274px;
+  }
+
+  .skin-home-deck[data-mode='dark'] .skin-home-deck__visual {
+    margin: -26px -14px -48px;
+  }
+
+  .skin-home-deck[data-mode='dark'] .skin-home-deck__art {
+    width: min(95%, 360px);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    top: -38px;
+  }
+
+  .skin-home-deck[data-mode='light'] .skin-home-deck__art {
+    width: min(92%, 312px);
+    max-width: 100%;
+    height: auto;
+    top: -20px;
+  }
+
+  .skin-pod {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  .skin-boot__reticle {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+
+  .skin-boot__emblem {
+    object-fit: contain;
+    background: #000000;
+  }
+}
+
+/* ---------- 14. PURE-GPU KEYFRAMES (100% COMPOSITED TRANSFORM & OPACITY ONLY) & REDUCED MOTION ---------- */
+@keyframes mai-spin-cw {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mai-spin-ccw {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes mai-beam-slide {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes mai-flame-stream {
+  0% { transform: translate3d(0, -48px, 0); }
+  100% { transform: translate3d(0, 48px, 0); }
+}
+
+@keyframes mai-core-flare {
+  0% { opacity: 0.62; }
+  100% { opacity: 1; }
+}
+
+@keyframes mai-warp-surge {
+  0% { transform: scale(0.95); }
+  100% { transform: scale(1.04); }
+}
+
+@keyframes mai-orbit-tilt-a {
+  0% { transform: rotateX(62deg) rotateY(-18deg) rotateZ(0deg); }
+  100% { transform: rotateX(62deg) rotateY(-18deg) rotateZ(360deg); }
+}
+
+@keyframes mai-orbit-tilt-b {
+  0% { transform: rotateX(56deg) rotateY(24deg) rotateZ(0deg); }
+  100% { transform: rotateX(56deg) rotateY(24deg) rotateZ(360deg); }
+}
+
+@keyframes mai-warp-flash {
+  0% { transform: scale(0.97); opacity: 0.90; }
+  100% { transform: scale(1.04); opacity: 1; }
+}
+
+@keyframes mai-crest-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes mai-pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.30); }
+}
+
+@keyframes mai-aura-pulse {
+  0% { transform: scale(0.95); opacity: 0.78; }
+  100% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes mai-flame-burst-spin {
+  0% { transform: rotate(0deg) scale(0.96); opacity: 0.66; }
+  50% { transform: rotate(180deg) scale(1.04); opacity: 0.84; }
+  100% { transform: rotate(360deg) scale(0.96); opacity: 0.66; }
+}
+
+@keyframes mai-cutout-float {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(0, -6px, 0) scale(1.022); }
+}
+
+@keyframes mai-spark-rise {
+  0% { transform: translate3d(0, 0, 0) rotate(45deg) scale(0.6); opacity: 0; }
+  20% { opacity: 0.96; }
+  80% { opacity: 0.74; }
+  100% { transform: translate3d(0, -320px, 0) rotate(225deg) scale(1.15); opacity: 0; }
+}
+
+@keyframes mai-butterfly-drift {
+  0% { transform: translate3d(0, 0, 0) rotate(-14deg) scale(0.84); opacity: 0; }
+  14% { opacity: 0.96; }
+  50% { transform: translate3d(28px, 240px, 0) rotate(12deg) scale(1.04); opacity: 0.92; }
+  85% { opacity: 0.76; }
+  100% { transform: translate3d(52px, 500px, 0) rotate(-18deg) scale(1.14); opacity: 0; }
+}
+
+@keyframes mai-diamond-pulse {
+  0%, 100% { transform: rotate(45deg) scale(1); opacity: 0.68; }
+  50% { transform: rotate(45deg) scale(1.42); opacity: 1; }
+}
+
+@keyframes mai-reticle-pulse {
+  0% { transform: scale(0.96); opacity: 0.76; }
+  100% { transform: scale(1.05); opacity: 0.98; }
+}
+
+@keyframes mai-auto-sheen {
+  0%, 74% { transform: translate3d(-140%, 0, 0); }
+  100% { transform: translate3d(140%, 0, 0); }
+}
+
+@keyframes mai-empty-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+
+@keyframes mai-eclipse-aura {
+  0% { transform: translate(-50%, -50%) scale(0.94); opacity: 0.72; }
+  100% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.96; }
+}
+
+@keyframes mai-wave-scroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-1280px, 0, 0); }
+}
+
+@keyframes mai-flame-sweep-a {
+  0% { transform: translate3d(-34%, -24%, 0); opacity: 0.76; }
+  50% { opacity: 0.98; }
+  100% { transform: translate3d(34%, 24%, 0); opacity: 0.76; }
+}
+
+@keyframes mai-flame-sweep-b {
+  0% { transform: translate3d(32%, -20%, 0); opacity: 0.68; }
+  50% { opacity: 0.94; }
+  100% { transform: translate3d(-32%, 20%, 0); opacity: 0.68; }
+}
+
+@keyframes mai-ember-flicker-a {
+  0%, 100% { opacity: 0.14; transform: translate3d(0, 0, 0); }
+  12% { opacity: 0.76; transform: translate3d(1px, -1px, 0); }
+  16% { opacity: 0.20; transform: translate3d(0, 0, 0); }
+  48% { opacity: 0.18; }
+  52% { opacity: 0.86; transform: translate3d(-1px, 1px, 0); }
+  56% { opacity: 0.24; transform: translate3d(0, 0, 0); }
+  82% { opacity: 0.64; transform: translate3d(1px, 0, 0); }
+}
+
+@keyframes mai-ember-flicker-b {
+  0%, 100% { opacity: 0.10; transform: translate3d(0, 0, 0); }
+  26% { opacity: 0.72; transform: translate3d(-1px, 0, 0); }
+  30% { opacity: 0.15; transform: translate3d(0, 0, 0); }
+  68% { opacity: 0.82; transform: translate3d(1px, -1px, 0); }
+  73% { opacity: 0.18; transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skin-boot__reticle,
+  .skin-boot__reticle::before,
+  .skin-boot__reticle::after,
+  .skin-boot__ring--outer,
+  .skin-boot__ring--inner,
+  .skin-boot__emblem,
+  .skin-split-auth__orb--a,
+  .skin-split-auth__hud,
+  .skin-split-auth__sparks i,
+  .skin-split-auth__slot .auth-card__title .n-brand,
+  .skin-split-auth__slot .auth-card__title .n-brand::before,
+  .skin-hud-bar::after,
+  .skin-hud-bar__pulse,
+  .skin-home-deck__crest,
+  .skin-home-deck__crest::before,
+  .skin-pod::before,
+  .skin-home-deck .skin-home-deck__visual::before,
+  .skin-home-deck .skin-home-deck__visual::after,
+  .skin-home-deck .skin-home-deck__veil,
+  .skin-home-deck .skin-home-deck__radar,
+  .skin-home-deck .skin-home-deck__sparks i,
+  .skin-home-deck .skin-home-deck__art,
+  .home-spotlight__ornament,
+  .home-spotlight__snow span,
+  .home-spotlight__open::after,
+  .n-switch.is-on .n-switch__knob::after,
+  .skin-empty__art {
+    animation: none !important;
+  }
+}

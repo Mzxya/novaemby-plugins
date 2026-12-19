@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4c4" stop-opacity="0.92"/>
+      <stop offset="30%" stop-color="#ff6b1a" stop-opacity="0.62"/>
+      <stop offset="65%" stop-color="#ff2442" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ff2442" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wingL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff6cc"/>
+      <stop offset="38%" stop-color="#ff8c24"/>
+      <stop offset="78%" stop-color="#ff2442"/>
+      <stop offset="100%" stop-color="#a80d28"/>
+    </linearGradient>
+    <linearGradient id="wingR" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff6cc"/>
+      <stop offset="38%" stop-color="#ff8c24"/>
+      <stop offset="78%" stop-color="#ff2442"/>
+      <stop offset="100%" stop-color="#a80d28"/>
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="24" r="23" fill="url(#aura)"/>
+  <g transform="rotate(-18 24 24)">
+    <path d="M23.5 23 C18 12, 8 10, 7 18.5 C6.3 24, 13.5 26.5, 22.5 25 Z" fill="url(#wingL)" stroke="#fff4c4" stroke-opacity="0.72" stroke-width="0.7"/>
+    <path d="M24.5 23 C30 12, 40 10, 41 18.5 C41.7 24, 34.5 26.5, 25.5 25 Z" fill="url(#wingR)" stroke="#fff4c4" stroke-opacity="0.72" stroke-width="0.7"/>
+    <path d="M23 25.5 C16.5 26.5, 11 31.5, 14 36.2 C16.8 40, 21.8 34.5, 23.5 27.5 Z" fill="url(#wingL)" fill-opacity="0.92"/>
+    <path d="M25 25.5 C31.5 26.5, 37 31.5, 34 36.2 C31.2 40, 26.2 34.5, 24.5 27.5 Z" fill="url(#wingR)" fill-opacity="0.92"/>
+    <ellipse cx="15" cy="18.5" rx="3.2" ry="1.8" transform="rotate(-22 15 18.5)" fill="#fff8dc" fill-opacity="0.72"/>
+    <ellipse cx="33" cy="18.5" rx="3.2" ry="1.8" transform="rotate(22 33 18.5)" fill="#fff8dc" fill-opacity="0.72"/>
+    <rect x="23" y="17" width="2" height="13.5" rx="1" fill="#fff7d6"/>
+    <path d="M23.3 17.2 C21.8 13.5, 19.5 11.5, 18 11.2" fill="none" stroke="#ffd56b" stroke-width="0.85" stroke-linecap="round"/>
+    <path d="M24.7 17.2 C26.2 13.5, 28.5 11.5, 30 11.2" fill="none" stroke="#ffd56b" stroke-width="0.85" stroke-linecap="round"/>
+  </g>
+  <polygon points="38,9 39.2,11.6 41.8,12.8 39.2,14 38,16.6 36.8,14 34.2,12.8 36.8,11.6" fill="#fff3c4" fill-opacity="0.9"/>
+  <circle cx="10" cy="37" r="1.6" fill="#ff9cc2" fill-opacity="0.85"/>
+</svg>

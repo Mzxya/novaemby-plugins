@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <radialGradient id="fglow" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#ff6b1a" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#ff2442" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ff2442" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fpaper" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffaf2"/>
+      <stop offset="100%" stop-color="#fde4d0"/>
+    </linearGradient>
+    <linearGradient id="fcrimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff3856"/>
+      <stop offset="55%" stop-color="#e11532"/>
+      <stop offset="100%" stop-color="#ff7a1f"/>
+    </linearGradient>
+    <linearGradient id="fgold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffd56b"/>
+      <stop offset="50%" stop-color="#fff4c4"/>
+      <stop offset="100%" stop-color="#ffb020"/>
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="24" r="22" fill="url(#fglow)"/>
+  <path d="M 4.08 25.50 A 23.00 23.00 0 0 1 43.92 25.50 L 31.36 32.75 A 8.50 8.50 0 0 0 16.64 32.75 Z" fill="url(#fpaper)" stroke="url(#fgold)" stroke-width="1.35" stroke-linejoin="round"/>
+  <path d="M 4.08 25.50 A 23.00 23.00 0 0 1 43.92 25.50 L 38.90 28.40 A 17.20 17.20 0 0 0 9.10 28.40 Z" fill="url(#fcrimson)"/>
+  <circle cx="24" cy="21" r="4.6" fill="#fff7d6" fill-opacity="0.92"/>
+  <circle cx="24" cy="21" r="2.5" fill="#ff2442"/>
+  <path d="M 6.45 26.03 A 20.70 20.70 0 0 1 41.55 26.03" fill="none" stroke="url(#fgold)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="24.00" y1="37.00" x2="4.38" y2="25.67" stroke="#fff1d6" stroke-opacity="0.58" stroke-width="0.9"/>
+    <line x1="24.00" y1="37.00" x2="9.44" y2="19.65" stroke="#fff1d6" stroke-opacity="0.58" stroke-width="0.9"/>
+    <line x1="24.00" y1="37.00" x2="16.25" y2="15.71" stroke="#fff1d6" stroke-opacity="0.58" stroke-width="0.9"/>
+    <line x1="24.00" y1="37.00" x2="24.00" y2="14.34" stroke="#fff1d6" stroke-opacity="0.58" stroke-width="0.9"/>
+    <line x1="24.00" y1="37.00" x2="31.75" y2="15.71" stroke="#fff1d6" stroke-opacity="0.58" stroke-width="0.9"/>
+    <line x1="24.00" y1="37.00" x2="38.56" y2="19.65" stroke="#fff1d6" stroke-opacity="0.58" stroke-width="0.9"/>
+    <line x1="24.00" y1="37.00" x2="43.62" y2="25.67" stroke="#fff1d6" stroke-opacity="0.58" stroke-width="0.9"/>
+  <line x1="24" y1="37" x2="4.1" y2="25.5" stroke="url(#fgold)" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="24" y1="37" x2="43.9" y2="25.5" stroke="url(#fgold)" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="24" cy="37.2" r="3.4" fill="#1d0b12" stroke="url(#fgold)" stroke-width="1.5"/>
+  <circle cx="24" cy="37.2" r="1.2" fill="#fff3c4"/>
+  <path d="M24 5.5 L25.6 9.5 L29.5 11 L25.6 12.5 L24 16.5 L22.4 12.5 L18.5 11 L22.4 9.5 Z" fill="#fff3c4" fill-opacity="0.92"/>
+</svg>

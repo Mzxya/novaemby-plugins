@@ -1,0 +1,211 @@
+{
+  "id": "mai-shiranui-97",
+  "name": "不知火舞 · 炎蝶忍舞 KOF '97",
+  "version": "1.0.4",
+  "protocol": 3,
+  "minServerVersion": "0.17.90",
+  "author": "NovaEmby",
+  "description": "《拳皇97》不知火流女忍者「不知火舞（Mai Shiranui）」协议 3 全槽位旗舰活火动效主题：默认暗色「夜樱炎舞 · 97 街机决战夜」与亮色「绯扇晴樱 · 不知火流道场」一键双形态蜕变，囊括原版 Neo Geo 拳皇 97 街机弯月烈焰官字开屏动画、左置黑漆/和纸登录舱 × A3 夜雨绯桥花蝶扇 / B5 白砂樱庭阳炎之舞原生 24 帧透明活火叠加、首页破屏而出 3D 立体主控台 × C5 超必杀忍蜂 MAX 苍雷炽焰 / B5 白砂樱庭双扇动态透明立绘、祭典红灯笼与飘舞火蝶轮播、360° 旋转花蝶扇开关及全站七色格斗媒体规格徽章。",
+  "colorScheme": "dark",
+  "allowThemeSwitch": true,
+  "allowAccentSwitch": true,
+  "dark": {
+    "background": "#0B0609",
+    "elevated": "#13090E",
+    "surface": "#1B0D14",
+    "mutedSurface": "#26131C",
+    "raisedSurface": "#341A25",
+    "text": "#FFF8F2",
+    "secondary": "#EAD6CE",
+    "muted": "#A9898D",
+    "line": "#4B2432",
+    "accent": "#FF2442",
+    "onAccent": "#FFFFFF",
+    "glow": "#FFB82E"
+  },
+  "light": {
+    "background": "#FDF8F3",
+    "elevated": "#F8EDE4",
+    "surface": "#FFFFFF",
+    "mutedSurface": "#F3E2D6",
+    "raisedSurface": "#E9D1C0",
+    "text": "#241117",
+    "secondary": "#5D3B42",
+    "muted": "#8F6A71",
+    "line": "#E5C6B8",
+    "accent": "#D81E38",
+    "onAccent": "#FFFFFF",
+    "glow": "#C98212"
+  },
+  "layout": {
+    "navigation": "sidebar",
+    "home": "spotlight",
+    "libraries": "shelves",
+    "detail": "cinema",
+    "typography": "system",
+    "width": 1560,
+    "rhythm": 4,
+    "radius": 20
+  },
+  "design": {
+    "homeOrder": ["libraries", "resume", "nextUp", "latest", "stats"],
+    "carousel": 5,
+    "focusSource": "mixed",
+    "heroLayout": "overlay",
+    "heroAlign": "left",
+    "heroPosition": "top",
+    "heroHeight": 390,
+    "heroStyle": "tactical",
+    "heroLogoPriority": true,
+    "heroOverview": true,
+    "heroAdaptiveTone": false,
+    "heroMobilePoster": true,
+    "detailStyle": "tactical",
+    "adminSectionLabel": "不知火流 · 97 街机中枢",
+    "motion": "snow",
+    "search": true,
+    "resumeMeta": true,
+    "libraryTitle": false,
+    "cardsPerRow": {
+      "libraries": 5,
+      "resume": 4,
+      "latest": 7
+    },
+    "cardRatios": {
+      "libraries": "wide",
+      "resume": "wide",
+      "latest": "poster"
+    },
+    "assets": {
+      "preview": "preview.webp",
+      "heroFallback": "mai-login-dark.jpg",
+      "decoration": "spotlight-festival-garland.svg",
+      "heroDecoration": "kachousen-ko-reticle.svg",
+      "snowflake": "flame-butterfly-mote.svg",
+      "sectionIcon": "section-kachousen-fan.svg",
+      "libraryBadge": "library-shiranui-stamp.svg",
+      "moviesIcon": "icon-movies-fan.svg",
+      "seriesIcon": "icon-series-butterfly.svg",
+      "episodesIcon": "icon-episodes-lantern.svg",
+      "footerDecoration": "footer-shiranui-wings.svg",
+      "crestShiranui": "crest-shiranui.svg",
+      "authCrest": "mai-auth-crest.svg",
+      "switchFan": "switch-kachousen-knob.svg",
+      "kof97Boot": "kof97-boot-intro.png",
+      "flameRing": "ryuuenbu-flame-ring.svg",
+      "asanohaGrid": "shiranui-asanoha-grid.svg",
+      "authWaves": "auth-flame-waves.svg",
+      "cutoutDark": "mai-cutout-dark.png",
+      "cutoutLight": "mai-cutout-light.png",
+      "homeBgLight": "homedeck-bg-light.jpg",
+      "homeBgDark": "homedeck-bg-dark.jpg",
+      "loginDark": "mai-login-dark.jpg",
+      "loginLight": "mai-login-light.jpg",
+      "loginFireDark": "mai-login-dark-fire.png",
+      "loginFireLight": "mai-login-light-fire.png",
+      "dojoBanner": "mai-dojo-banner.jpg",
+      "emptyDojo": "mai-empty-dojo.jpg",
+      "flankLeft": "flank-shiranui-left.svg",
+      "flankRight": "flank-shiranui-right.svg"
+    },
+    "slots": {
+      "bootSplash": {
+        "enabled": true,
+        "durationMs": 2650,
+        "brandCode": "THE KING OF FIGHTERS '97 // MAI SHIRANUI",
+        "bootLines": [
+          "NEOGEO MVS · SHIRANUI-RYU NINJUTSU [不知火舞 · 炎蝶忍舞]",
+          "POWER GAUGE MAX ×3 // READY... GO! [日本一 · 决战启幕]"
+        ],
+        "beamReveal": true,
+        "emblemAsset": "kof97Boot"
+      },
+      "authLayout": {
+        "style": "split",
+        "topHeading": "THE KING OF FIGHTERS '97 // SHIRANUI-RYU",
+        "topCoords": "KOF '97 · WOMEN TEAM · SHIRANUI DOJO",
+        "portraitAsset": "loginDark",
+        "portraitLightAsset": "loginLight",
+        "overlayAsset": "authWaves",
+        "emblemAsset": "crestShiranui",
+        "radarAsset": "flameRing",
+        "portraitTitle": "KOF '97 WOMEN FIGHTERS",
+        "portraitUnit": "MAI SHIRANUI · 不知火舞",
+        "portraitBadge": "MAX ×3",
+        "portraitCode": "SHIRANUI-RYU // KACHOUSEN & RYUUENBU",
+        "formTitle": "SHIRANUI DOJO ARCADE TERMINAL",
+        "formSubtitle": "燃起花蝶扇与龙炎舞的炽烈火光 · 步入拳皇97不知火舞专属影音舞台",
+        "radarTitle": "RYUUENBU FLAME ORBIT",
+        "telemetryItems": [
+          "流派:不知火流忍术 SHIRANUI-RYU",
+          "战队:KOF '97 女性格斗家队",
+          "必杀:花蝶扇 · 龙炎舞 · 飞翔龙炎阵",
+          "超杀:超必杀忍蜂 · 凤凰之舞 · 日本一！"
+        ],
+        "footerDockText": "NOVAEMBY × THE KING OF FIGHTERS '97 // MAI SHIRANUI · 炎蝶忍舞",
+        "showThemeToggle": true
+      },
+      "hudTop": {
+        "enabled": true,
+        "leftLabel": "KOF '97 // MAI SHIRANUI",
+        "centerText": "WOMEN FIGHTERS TEAM · 花蝶扇 × 龙炎舞 × 超必杀忍蜂 · 日本一！",
+        "rightLabel": "MAX ×3 · 99s"
+      },
+      "sidebarHeader": {
+        "enabled": true,
+        "emblemAsset": "crestShiranui",
+        "title": "不知火舞",
+        "subtitle": "不知火流忍术 · KOF '97",
+        "statusBadge": "MAX",
+        "showThemeToggle": true
+      },
+      "sidebarFooter": {
+        "enabled": true,
+        "label": "超必杀气槽 MAX ×3",
+        "value": "100% MAX",
+        "progress": 100,
+        "code": "花蝶扇 · 龙炎舞 · 忍蜂觉醒"
+      },
+      "homeDeck": {
+        "enabled": true,
+        "replaceSpotlight": false,
+        "darkAsset": "cutoutDark",
+        "lightAsset": "cutoutLight",
+        "emblemAsset": "crestShiranui",
+        "kicker": "THE KING OF FIGHTERS '97 // SHIRANUI-RYU",
+        "title": "不知火舞 · 炎蝶忍舞",
+        "subtitle": "花蝶扇起，龙炎舞动——超必杀忍蜂蓄势待发，日本一！",
+        "unitCode": "KOF '97",
+        "statusBadge": "MAX ×3",
+        "badges": ["花蝶扇", "龙炎舞", "超必杀忍蜂"],
+        "showTelemetry": true
+      },
+      "dashboardHero": {
+        "enabled": true,
+        "darkAsset": "loginDark",
+        "lightAsset": "dojoBanner",
+        "kicker": "SHIRANUI DOJO // KOF '97 COMMAND",
+        "title": "不知火流 · 97 炎蝶决胜控制台",
+        "subtitle": "在夜樱祭典炎舞神社与山巅樱谷绯色木桥之间，全景洞察服务器核心负载、炽红龙炎内存示波器、并发观影串流与在线设备阵列。",
+        "badges": ["KOF '97", "KACHOUSEN", "RYUUENBU", "MAX ×3"],
+        "compactOnMobile": true
+      },
+      "statsDeck": {
+        "style": "tactical",
+        "headerCode": "KOF '97 ARCHIVE // SHIRANUI DOJO SCOREBOARD",
+        "tags": ["TEAM:WOMEN", "STYLE:SHIRANUI", "GAUGE:MAX ×3"]
+      },
+      "emptyState": {
+        "asset": "emptyDojo",
+        "title": "不知火流道场静候炎蝶归来",
+        "caption": "花蝶扇与素白丝带轻栖于暮色樱庭木廊，纸灯暖光摇曳微澜，当前区域暂未收录可展示的影音典藏。"
+      },
+      "viewportFlanks": {
+        "enabled": true,
+        "leftAsset": "flankLeft",
+        "rightAsset": "flankRight",
+        "opacity": 0.84
+      }
+    }
+  }
+}
