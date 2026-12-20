@@ -15,6 +15,7 @@ import (
 
 type application struct {
 	store       *Store
+	posters     posterCache
 	ctx         context.Context
 	cancel      context.CancelFunc
 	wg          sync.WaitGroup
@@ -185,48 +186,59 @@ func (a *application) enqueue(id string) {
 	default:
 	}
 }
+func applyItemToRecord(r *Record, item *sdk.Item, completion int) {
+	if item.ID != "" {
+		r.ItemID = item.ID
+	}
+	if item.Name != "" {
+		r.ItemName = item.Name
+	}
+	if item.Type != "" {
+		r.ItemType = item.Type
+	}
+	if item.SeriesID != "" {
+		r.SeriesID = item.SeriesID
+	}
+	if item.SeriesName != "" {
+		r.SeriesName = item.SeriesName
+	}
+	if item.Year > 0 {
+		r.Year = item.Year
+	}
+	r.SeasonNumber = item.SeasonNumber
+	r.EpisodeNumber = item.EpisodeNumber
+	if item.RuntimeTicks > 0 {
+		r.RuntimeTicks = item.RuntimeTicks
+	}
+	r.Enriched = true
+	if r.EndedAt != nil && r.RuntimeTicks > 0 && float64(r.PositionTicks)/float64(r.RuntimeTicks) >= float64(completion)/100 {
+		r.Completed = true
+	}
+}
+func (a *application) fetchItem(ctx context.Context, h *sdk.Host, itemID string) (*sdk.Item, error) {
+	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
+	defer cancel()
+	item, err := h.Item(ctx, itemID)
+	if err != nil {
+		return nil, err
+	}
+	if item == nil || (item.ID == "" && item.Name == "") {
+		return nil, errors.New("宿主未返回有效条目信息")
+	}
+	return item, nil
+}
 func (a *application) enrich(ctx context.Context, h *sdk.Host, id string, force bool) error {
 	r, ok := a.store.Get(id)
 	if !ok || r.ItemID == "" || r.Enriched && !force {
 		return nil
 	}
-	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
-	defer cancel()
-	item, err := h.Item(ctx, r.ItemID)
+	item, err := a.fetchItem(ctx, h, r.ItemID)
 	if err != nil {
 		return err
 	}
-	if item == nil || (item.ID == "" && item.Name == "") {
-		return errors.New("宿主未返回有效条目信息")
-	}
+	completion := cfgInt(h.Config(), "completionPercent", 90)
 	return a.store.PutMetadata(id, func(r *Record) {
-		if item.ID != "" {
-			r.ItemID = item.ID
-		}
-		if item.Name != "" {
-			r.ItemName = item.Name
-		}
-		if item.Type != "" {
-			r.ItemType = item.Type
-		}
-		if item.SeriesID != "" {
-			r.SeriesID = item.SeriesID
-		}
-		if item.SeriesName != "" {
-			r.SeriesName = item.SeriesName
-		}
-		if item.Year > 0 {
-			r.Year = item.Year
-		}
-		r.SeasonNumber = item.SeasonNumber
-		r.EpisodeNumber = item.EpisodeNumber
-		if item.RuntimeTicks > 0 {
-			r.RuntimeTicks = item.RuntimeTicks
-		}
-		r.Enriched = true
-		if r.EndedAt != nil && r.RuntimeTicks > 0 && float64(r.PositionTicks)/float64(r.RuntimeTicks) >= float64(cfgInt(h.Config(), "completionPercent", 90))/100 {
-			r.Completed = true
-		}
+		applyItemToRecord(r, item, completion)
 	})
 }
 func (a *application) worker(h *sdk.Host) {
@@ -272,19 +284,51 @@ func (a *application) repair(h *sdk.Host, t *sdk.Task) (string, error) {
 	if len(rows) == 0 {
 		return "", sdk.Skip("没有历史记录")
 	}
+	completion := cfgInt(h.Config(), "completionPercent", 90)
+	const batchSize = 50
+	batch := make([]metadataPatch, 0, batchSize)
+	flushBatch := func() (int, int) {
+		if len(batch) == 0 {
+			return 0, 0
+		}
+		n := len(batch)
+		err := a.store.PutMetadataBatch(batch)
+		batch = batch[:0]
+		if err != nil {
+			h.Warn("批量保存修复结果失败", "count", n, "error", err.Error())
+			return 0, n
+		}
+		return n, 0
+	}
 	success, failed := 0, 0
 	for i, r := range rows {
 		if err := t.Context.Err(); err != nil {
+			_, _ = flushBatch()
 			return "", err
 		}
 		if r.ItemID != "" {
-			if err := a.enrich(t.Context, h, r.ID, true); err != nil {
+			item, err := a.fetchItem(t.Context, h, r.ItemID)
+			if err != nil {
 				failed++
 			} else {
-				success++
+				captured := item
+				batch = append(batch, metadataPatch{
+					ID: r.ID,
+					Update: func(rec *Record) {
+						applyItemToRecord(rec, captured, completion)
+					},
+				})
+				if len(batch) >= batchSize {
+					okN, failN := flushBatch()
+					success += okN
+					failed += failN
+				}
 			}
 		}
 		t.Progress(float64(i+1) * 100 / float64(len(rows)))
 	}
+	okN, failN := flushBatch()
+	success += okN
+	failed += failN
 	return fmt.Sprintf("修复最近 %d 条中的 %d 条，%d 条不可用；未改动宿主媒体库", len(rows), success, failed), nil
 }

@@ -88,7 +88,7 @@ func (a *application) ready(next sdk.HandlerFunc) sdk.HandlerFunc {
 	}
 }
 func (a *application) bootstrap(h *sdk.Host, _ *sdk.Request) *sdk.Response {
-	rows, users, now := a.store.Snapshot()
+	count, users, now := a.store.BootstrapSummary()
 	template := ""
 	if h != nil {
 		template = h.Config().String("posterPathTemplate")
@@ -96,7 +96,7 @@ func (a *application) bootstrap(h *sdk.Host, _ *sdk.Request) *sdk.Response {
 			template = ""
 		}
 	}
-	return sdk.JSON(200, map[string]any{"version": a.version, "server": a.server, "timeZone": a.store.zone.String(), "users": users, "records": len(rows), "at": now, "unsupportedEvents": a.unsupported.Load(), "posterTemplate": template, "capabilities": map[string]bool{"metadataPreview": true, "metadataEdit": false, "sidecarArtwork": true, "hostArtworkAPI": false, "historyReplay": false}})
+	return sdk.JSON(200, map[string]any{"version": a.version, "server": a.server, "timeZone": a.store.zone.String(), "users": users, "records": count, "at": now, "unsupportedEvents": a.unsupported.Load(), "posterTemplate": template, "capabilities": map[string]bool{"metadataPreview": true, "metadataEdit": false, "sidecarArtwork": true, "hostArtworkAPI": false, "historyReplay": false}})
 }
 func (a *application) overview(_ *sdk.Host, r *sdk.Request) *sdk.Response {
 	days := 30
@@ -107,16 +107,16 @@ func (a *application) overview(_ *sdk.Host, r *sdk.Request) *sdk.Response {
 		}
 		days = n
 	}
-	rows, _, now := a.store.Snapshot()
-	return sdk.JSON(200, makeOverview(rows, now, a.store.zone, r.Query.Get("user"), days))
+	user := r.Query.Get("user")
+	rows, now := a.store.OverviewRecords(user, days)
+	return sdk.JSON(200, makeOverview(rows, now, a.store.zone, user, days))
 }
 func (a *application) records(_ *sdk.Host, r *sdk.Request) *sdk.Response {
 	filter, err := parseFilter(r.Query, a.store.zone)
 	if err != nil {
 		return fail(400, err.Error())
 	}
-	rows, _, _ := a.store.Snapshot()
-	rows = filterRecords(rows, filter)
+	rows, _ := a.store.FilteredRecords(filter)
 	stats := totals(rows)
 	result := map[string]any{"stats": stats, "mode": filter.Mode, "timeZone": a.store.zone.String()}
 	if filter.Mode == "items" {

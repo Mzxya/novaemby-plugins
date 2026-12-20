@@ -37,6 +37,7 @@ type Store struct {
 	users   map[string]User
 	open    map[string]string
 	pending map[string]time.Time
+	deadOps int
 	zone    *time.Location
 	now     func() time.Time
 }
@@ -92,13 +93,20 @@ func (s *Store) load() error {
 				r.Title = ""
 				r.Status = ""
 				r.DurationSeconds = 0
+				if _, existed := s.records[r.ID]; existed {
+					s.deadOps++
+				}
 				s.records[r.ID] = r
 			case "delete":
 				delete(s.records, op.ID)
+				s.deadOps++
 			case "user":
 				if op.User != nil {
 					u := *op.User
 					u.Key = userKey(u.ID, u.Name)
+					if _, existed := s.users[u.Key]; existed {
+						s.deadOps++
+					}
 					s.users[u.Key] = u
 				}
 			default:
@@ -297,8 +305,13 @@ func (s *Store) Apply(kind string, e EventData, completion int) (string, bool, e
 		if _, ok := s.pending[id]; !ok {
 			s.pending[id] = s.now()
 		}
-	} else if err := s.append(operation{Op: "put", Record: &r}, true); err != nil {
-		return "", false, err
+	} else {
+		if err := s.append(operation{Op: "put", Record: &r}, true); err != nil {
+			return "", false, err
+		}
+		if exists {
+			s.deadOps++
+		}
 	}
 	s.records[id] = r
 	if exists && previousKey != sessionKey(r) {
@@ -346,6 +359,7 @@ func (s *Store) flushLocked(force bool) error {
 			}
 			return err
 		}
+		s.deadOps += len(written)
 	}
 	return nil
 }
@@ -389,6 +403,75 @@ func (s *Store) Snapshot() ([]Record, []User, time.Time) {
 	sort.Slice(out, func(i, j int) bool { return strings.ToLower(out[i].Name) < strings.ToLower(out[j].Name) })
 	return rows, out, now
 }
+func (s *Store) BootstrapSummary() (int, []User, time.Time) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	now := s.now()
+	users := make(map[string]User, len(s.users))
+	for k, u := range s.users {
+		users[k] = u
+	}
+	for _, r := range s.records {
+		if r.UserName != "" || r.UserID != "" {
+			key := r.key()
+			u := users[key]
+			u.Key = key
+			u.ID = first(r.UserID, u.ID)
+			u.Name = first(r.UserName, u.Name)
+			users[key] = u
+		}
+	}
+	out := make([]User, 0, len(users))
+	for _, u := range users {
+		out = append(out, u)
+	}
+	sort.Slice(out, func(i, j int) bool { return strings.ToLower(out[i].Name) < strings.ToLower(out[j].Name) })
+	return len(s.records), out, now
+}
+func (s *Store) FilteredRecords(f Filter) ([]Record, time.Time) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	now := s.now()
+	searchLower := strings.ToLower(f.Search)
+	rows := []Record{}
+	for _, r := range s.records {
+		if !matchesFilter(r, f, searchLower) {
+			continue
+		}
+		rows = append(rows, r.view(now))
+	}
+	return rows, now
+}
+func (s *Store) OverviewRecords(user string, days int) ([]Record, time.Time) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	now := s.now()
+	local := now.In(s.zone)
+	today := time.Date(local.Year(), local.Month(), local.Day(), 0, 0, 0, 0, s.zone)
+	start := today.AddDate(0, 0, 1-days)
+	rows := []Record{}
+	for _, r := range s.records {
+		if !matchesUser(r, user) || r.StartedAt.After(now) {
+			continue
+		}
+		if r.EndedAt != nil && r.StartedAt.Before(start) {
+			continue
+		}
+		rows = append(rows, r.view(now))
+	}
+	return rows, now
+}
+func (s *Store) updateOpenLocked(id, oldKey string, r Record) {
+	newKey := sessionKey(r)
+	if oldKey != newKey && s.open[oldKey] == id {
+		delete(s.open, oldKey)
+	}
+	if r.EndedAt == nil {
+		s.open[newKey] = id
+	} else if s.open[newKey] == id {
+		delete(s.open, newKey)
+	}
+}
 func (s *Store) Get(id string) (Record, bool) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
@@ -402,12 +485,53 @@ func (s *Store) PutMetadata(id string, update func(*Record)) error {
 	if !ok {
 		return nil
 	}
+	oldKey := sessionKey(r)
 	update(&r)
 	if err := s.append(operation{Op: "put", Record: &r}, true); err != nil {
 		return err
 	}
 	s.records[id] = r
-	s.reindex()
+	s.deadOps++
+	s.updateOpenLocked(id, oldKey, r)
+	return nil
+}
+
+type metadataPatch struct {
+	ID     string
+	Update func(*Record)
+}
+
+func (s *Store) PutMetadataBatch(patches []metadataPatch) error {
+	if len(patches) == 0 {
+		return nil
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.file == nil {
+		return os.ErrClosed
+	}
+	written := 0
+	for _, p := range patches {
+		r, ok := s.records[p.ID]
+		if !ok {
+			continue
+		}
+		oldKey := sessionKey(r)
+		p.Update(&r)
+		if err := s.append(operation{Op: "put", Record: &r}, false); err != nil {
+			if written > 0 {
+				_ = s.file.Sync()
+			}
+			return err
+		}
+		s.records[p.ID] = r
+		s.deadOps++
+		s.updateOpenLocked(p.ID, oldKey, r)
+		written++
+	}
+	if written > 0 {
+		return s.file.Sync()
+	}
 	return nil
 }
 func (s *Store) UserEvent(u User) error {
@@ -417,8 +541,12 @@ func (s *Store) UserEvent(u User) error {
 	if u.Key == "id:" {
 		return nil
 	}
+	_, existed := s.users[u.Key]
 	if err := s.append(operation{Op: "user", User: &u}, true); err != nil {
 		return err
+	}
+	if existed {
+		s.deadOps++
 	}
 	s.users[u.Key] = u
 	return nil
@@ -426,14 +554,18 @@ func (s *Store) UserEvent(u User) error {
 func (s *Store) Delete(id string) (bool, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if _, ok := s.records[id]; !ok {
+	r, ok := s.records[id]
+	if !ok {
 		return false, nil
 	}
 	if err := s.append(operation{Op: "delete", ID: id}, true); err != nil {
 		return false, err
 	}
 	delete(s.records, id)
-	s.reindex()
+	s.deadOps++
+	if r.EndedAt == nil {
+		s.reindex()
+	}
 	return true, nil
 }
 
@@ -489,6 +621,7 @@ func (s *Store) rewrite(keep map[string]Record) error {
 	old := s.file
 	s.file = replacement
 	s.records = keep
+	s.deadOps = 0
 	clear(s.pending)
 	s.reindex()
 	return old.Close()
@@ -527,7 +660,7 @@ func (s *Store) Cleanup(days, limit int) (int, error) {
 		keep[r.ID] = r
 	}
 	n := len(s.records) - len(keep)
-	if n == 0 {
+	if n == 0 && s.deadOps <= max(500, len(s.records)) {
 		return 0, nil
 	}
 	return n, s.rewrite(keep)

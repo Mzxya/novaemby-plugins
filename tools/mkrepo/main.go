@@ -556,6 +556,9 @@ func cmdAdd(args []string) error {
 			e.Versions = append(e.Versions, v)
 		}
 		sort.Slice(e.Versions, func(a, b int) bool { return compareVersions(e.Versions[a].Version, e.Versions[b].Version) > 0 })
+		for j := 1; j < len(e.Versions); j++ {
+			e.Versions[j].PreviewWebP = ""
+		}
 	}
 	if !found {
 		*entries = append(*entries, indexEntry{ID: m.ID, Name: m.Name, Description: m.Description, Author: m.Author,

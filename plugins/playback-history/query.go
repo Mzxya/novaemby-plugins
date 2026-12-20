@@ -257,23 +257,30 @@ func parseFilter(q url.Values, zone *time.Location) (Filter, error) {
 	}
 	return f, nil
 }
+func matchesFilter(r Record, f Filter, searchLower string) bool {
+	if !matchesUser(r, f.User) || (!f.From.IsZero() && r.StartedAt.Before(f.From)) || (!f.To.IsZero() && r.StartedAt.After(f.To)) {
+		return false
+	}
+	kind := r.ItemType
+	if kind != "Movie" && kind != "Episode" {
+		kind = "Other"
+	}
+	if f.Kind != "" && f.Kind != kind {
+		return false
+	}
+	if f.Status == "completed" && !r.Completed || f.Status == "incomplete" && (r.EndedAt == nil || r.Completed) || f.Status == "open" && r.EndedAt != nil {
+		return false
+	}
+	if searchLower != "" && !strings.Contains(strings.ToLower(strings.Join([]string{r.title(), r.UserName, r.DeviceName, r.Client}, " ")), searchLower) {
+		return false
+	}
+	return true
+}
 func filterRecords(rows []Record, f Filter) []Record {
 	out := []Record{}
+	searchLower := strings.ToLower(f.Search)
 	for _, r := range rows {
-		if !matchesUser(r, f.User) || (!f.From.IsZero() && r.StartedAt.Before(f.From)) || (!f.To.IsZero() && r.StartedAt.After(f.To)) {
-			continue
-		}
-		kind := r.ItemType
-		if kind != "Movie" && kind != "Episode" {
-			kind = "Other"
-		}
-		if f.Kind != "" && f.Kind != kind {
-			continue
-		}
-		if f.Status == "completed" && !r.Completed || f.Status == "incomplete" && (r.EndedAt == nil || r.Completed) || f.Status == "open" && r.EndedAt != nil {
-			continue
-		}
-		if f.Search != "" && !strings.Contains(strings.ToLower(strings.Join([]string{r.title(), r.UserName, r.DeviceName, r.Client}, " ")), strings.ToLower(f.Search)) {
+		if !matchesFilter(r, f, searchLower) {
 			continue
 		}
 		out = append(out, r)
