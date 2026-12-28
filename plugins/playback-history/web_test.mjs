@@ -48,6 +48,14 @@ test("API uses same-origin Cookie and current CSRF for writes, never extracts a 
   await api("/bootstrap");await api("/clear",{method:"POST",body:{user:"name:alice",confirm:true}});cookie="nova_csrf=renewed";await api("/records/1",{method:"DELETE"});
   assert.equal(requests[0].options.headers.has("X-Nova-CSRF"),false);assert.equal(requests[1].options.headers.get("X-Nova-CSRF"),"first+value");assert.equal(requests[2].options.headers.get("X-Nova-CSRF"),"renewed");assert.ok(requests.every(r=>r.options.credentials==="same-origin"));assert.ok(requests.every(r=>!r.options.headers.has("Authorization")));
 });
+test("API prefers instance-scoped CSRF cookie from X-Nova-CSRF-Cookie header or storage",async()=>{
+  const requests=[];const cookie="nova_csrf_11111111=tokA; nova_csrf_22222222=tokB; nova_csrf=tokB";
+  const api=core.createAPI(async(url,options)=>{requests.push({url,options});return {...ok({}),headers:new Headers({"X-Nova-CSRF-Cookie":"nova_csrf_11111111"})};},"/history",()=>cookie);
+  await api("/bootstrap");await api("/clear",{method:"POST",body:{confirm:true}});
+  assert.equal(requests[1].options.headers.get("X-Nova-CSRF"),"tokA");
+  assert.equal(core.csrf(cookie,"nova_csrf_11111111"),"tokA");
+  assert.equal(core.csrf("nova_csrf=legacyOnly","nova_csrf_11111111"),"legacyOnly");
+});
 test("missing or corrupt CSRF does not crash read or legacy unauthenticated requests",async()=>{
   for(const cookie of ["","nova_csrf=%bad","other_nova_csrf=x"]){let headers;const api=core.createAPI(async(_,options)=>{headers=options.headers;return ok({});},"/history",()=>cookie);await api("/clear",{method:"POST",body:{confirm:true}});assert.equal(headers.has("X-Nova-CSRF"),false);}
 });

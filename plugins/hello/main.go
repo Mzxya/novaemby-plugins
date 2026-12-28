@@ -184,14 +184,28 @@ const helloPage = `<!doctype html>
   <div id="msg"></div>
 </div>
 <script>
-  // 修改类请求需要 X-Nova-CSRF：值在 nova_csrf cookie 里
-  function csrf() {
-    const m = document.cookie.match(/(?:^|; )nova_csrf=([^;]*)/)
+  // 修改类请求需要 X-Nova-CSRF：0.18.13 起优先按本实例 Cookie 名（X-Nova-CSRF-Cookie / localStorage）读取，兼容回退旧名 nova_csrf
+  let csrfCookieName = ''
+  function readCookie(name) {
+    const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'))
     return m ? decodeURIComponent(m[1]) : ''
+  }
+  function csrf() {
+    let name = csrfCookieName
+    if (!name) {
+      try { name = localStorage.getItem('nova.csrf_cookie') || '' } catch {}
+    }
+    if (/^nova_csrf(?:_[0-9a-f]{8})?$/.test(name)) {
+      const v = readCookie(name)
+      if (v) return v
+    }
+    return readCookie('nova_csrf')
   }
   const msg = document.getElementById('msg')
   async function load() {
     const res = await fetch('/api/hello-stats')
+    const hdr = (res.headers.get('X-Nova-CSRF-Cookie') || '').trim()
+    if (/^nova_csrf(?:_[0-9a-f]{8})?$/.test(hdr)) csrfCookieName = hdr
     if (!res.ok) { msg.className = 'err'; msg.textContent = '读取失败：' + res.status; return }
     document.getElementById('n').textContent = (await res.json()).requests
   }
