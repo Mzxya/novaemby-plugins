@@ -2064,7 +2064,9 @@
 }
 
 .hstats-wrap[data-stats-style='tactical'] .hstats__tile {
-  width: 146px;
+  min-width: 146px;
+  width: auto;
+  padding: 0 12px;
   height: 84px;
   gap: 3px;
   background: var(--ssj-wash);
@@ -2493,7 +2495,9 @@
     top: calc(var(--safe-top) + var(--control-h) + 16px);
   }
   .hstats-wrap[data-stats-style='tactical'] .hstats__tile {
-    width: 102px;
+    width: 100%;
+    min-width: 0;
+    padding: 0 8px;
   }
 }
 

@@ -1682,7 +1682,9 @@
 }
 
 .hstats-wrap[data-stats-style='tactical'] .hstats__tile {
-  width: 142px;
+  min-width: 142px;
+  width: auto;
+  padding: 0 12px;
   height: 82px;
   gap: 3px;
   background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
@@ -2155,7 +2157,9 @@
     height: 220px;
   }
   .hstats-wrap[data-stats-style='tactical'] .hstats__tile {
-    width: 104px;
+    width: 100%;
+    min-width: 0;
+    padding: 0 8px;
   }
 }
 

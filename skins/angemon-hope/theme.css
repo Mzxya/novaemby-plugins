@@ -2352,7 +2352,9 @@
 }
 
 .hstats__tile {
-  width: 132px;
+  min-width: 132px;
+  width: auto;
+  padding: 0 12px;
   height: 82px;
   gap: 3px;
   background: var(--surface);
@@ -2687,7 +2689,9 @@
   }
 
   .hstats__tile {
-    width: 102px;
+    width: 100%;
+    min-width: 0;
+    padding: 0 8px;
     height: 74px;
   }
 }

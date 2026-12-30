@@ -2415,13 +2415,23 @@ html[data-theme='light']::-webkit-scrollbar-thumb:hover,
 }
 
 .hstats__tile {
-  width: 122px;
+  min-width: 122px;
+  width: auto;
+  padding: 0 12px;
   height: 78px;
   gap: 3px;
   background:
     radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.22), transparent 68%),
     rgba(19, 14, 36, 0.9);
   --n-border-color: rgba(139, 92, 246, 0.42);
+}
+
+@media (max-width: 520px) {
+  .hstats__tile {
+    width: 100%;
+    min-width: 0;
+    padding: 0 8px;
+  }
 }
 
 .hstats__btn:nth-child(2) .hstats__tile {

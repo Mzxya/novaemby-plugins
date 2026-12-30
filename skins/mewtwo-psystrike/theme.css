@@ -463,7 +463,7 @@
 .hstats__btn:nth-child(2) .hstats__tile strong { color: var(--glow); }
 .hstats__btn:nth-child(3) .hstats__tile strong { color: var(--psy-ice); }
 @media (max-width: 400px) {
-  .hstats__tile { width: 26vw; }
+  .hstats__tile { width: 100%; min-width: 0; padding: 0 8px; }
   .hstats__tile strong { font-size: 16px; }
 }
 
