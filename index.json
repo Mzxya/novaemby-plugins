@@ -52,10 +52,24 @@
     {
       "id": "playback-reporting",
       "name": "播放历史统计",
-      "description": "兼容 Emby 官方 Playback Reporting（2.1.0.7）全部核心功能与 19 个 /user_usage_stats/* 第三方接口的播放历史统计插件：支持当前活跃会话监控、每日播放趋势与下钻、用户汇总、播放流水与聚合、7 维度 14 饼图分析、周/日/小时时段分布、全库已看状态树、自定义 SQL 查询（默认只读保护）、热门动态媒体库同步、TSV 备份恢复与旧版 history.jsonl 导入，以及定时活跃与新入库汇总通知。",
+      "description": "兼容 Emby 官方 Playback Reporting（2.1.0.7）全部核心功能与 19 个 /user_usage_stats/* 第三方接口的播放历史统计插件：支持当前活跃会话监控、每日播放趋势与下钻、用户汇总、播放流水与聚合、7 维度 14 饼图分析、周/日/小时时段分布、全库已看状态树、自定义 SQL 查询（默认只读保护）、热门动态媒体库同步、TSV 备份恢复与旧版 history.jsonl 导入，以及定时活跃汇报、新片入库汇总与电影杂志封面风格播放排行榜图文推送（Telegram 群组直推 / 复用系统通知，每日随机配色不重样）。",
       "author": "NovaEmby",
       "homepage": "https://github.com/Mzxya/novaemby-plugins",
       "versions": [
+        {
+          "version": "1.1.0",
+          "protocol": 1,
+          "minServerVersion": "0.18.20",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "url": "https://github.com/Mzxya/novaemby-plugins/releases/download/playback-reporting-v1.1.0/playback-reporting-1.1.0.zip",
+          "sha256": "abdfe01949ed37865349c2801aebe45f07ec4a1e453166a15bcc414b42fd46fa",
+          "size": 9977581,
+          "changelog": "## 1.1.0\n\n- 新增 **播放排行榜图文推送（电影杂志全幅封面风格 · 1080×1350 4:5）**：\n  - 上半幅双冠电影 #1 + 剧集 #1 无框全出血拼接渐变融入当日深色主题，下半幅完整展示热门电影 Top 5 与热门剧集 Top 5，图下紧跟结构化 HTML 排行榜文案。\n  - 内置 12 套精选电影杂志深色系配色（曜黑暖金、极夜深海蓝、勃艮第酒红、祖母绿森林等），每日随机轮换且保证连续两天绝不重色。\n  - 精准聚合去重观众人数（分集自动归并至归属剧集），支持昨日自然日（默认）、近 24 小时、上周、近 7 天、上月、近 30 天等统计周期，以及默认关闭的「观影达人 Top 3（支持用户名打码）」选项。\n  - 支持 **双模式 Telegram 推送**：\n    - 模式 A（独立群组直推）：插件内独立配置 Bot Token（脱敏保护）、多 Chat ID、超级群 Topic 话题 ID（`message_thread_id`）、静音发送与自定义反代地址，隔离后台系统告警与公开群组，自动复用 `file_id`、429 退避及超 1024 字自动拆条。\n    - 模式 B（复用 NovaEmby 系统通知）：借助 NovaEmby `0.18.20` 扩展的 `host.notify` 传图与 `host.item.image` 纯净原图能力，零额外配置直发图文消息。\n  - 新增第 6 个计划任务 **「推送播放排行榜（`RankNotify`）」**（默认每天 `09:00`，默认关闭防打扰）。\n  - Web「插件设置」新增 **「播放排行榜图文推送」** 卡片，支持实时生成海报与文案预览、随机换一组配色预览以及一键测试发送。",
+          "releasedAt": 1798885329
+        },
         {
           "version": "1.0.0",
           "protocol": 1,
