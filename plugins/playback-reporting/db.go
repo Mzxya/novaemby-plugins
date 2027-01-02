@@ -53,14 +53,83 @@ type DynamicLibRule struct {
 	Enabled    bool   `json:"enabled"`
 }
 
+// RankNotifySettings 播放排行榜图文推送设置（1.1.0 新增）。
+type RankNotifySettings struct {
+	Mode             string `json:"mode"`                       // "telegram"（独立群组直推）或 "host"（复用 NovaEmby 系统通知）
+	Period           string `json:"period"`                     // yesterday / last_24h / last_week / last_7d / last_month / last_30d
+	TopN             int    `json:"topN"`                       // 文案展示名次上限（1..15，默认 5；海报固定展示最多前 5）
+	Masthead         string `json:"masthead"`                   // 可选自定义顶部刊头（留空自动用 "{ServerName} MAGAZINE"）
+	IncludeTopUsers  bool   `json:"includeTopUsers"`            // 文案底部附带观影达人 Top 3（默认 false）
+	MaskUserNames    bool   `json:"maskUserNames"`              // 附带观影达人时用户名打码（默认 true）
+	SkipWhenEmpty    bool   `json:"skipWhenEmpty"`              // 周期内 0 播放时跳过推送（默认 true）
+	TGAPIURL         string `json:"tgApiUrl"`                   // 可选 TG API 反代地址（留空用 https://api.telegram.org）
+	TGBotToken       string `json:"tgBotToken,omitempty"`       // 模式 A 独立 Bot Token（GET 接口不回传明文，仅内部存储）
+	TGBotTokenSet    bool   `json:"tgBotTokenSet,omitempty"`    // 仅供 GET 接口提示前端是否已配置 Token
+	TGBotTokenMasked string `json:"tgBotTokenMasked,omitempty"` // 仅供 GET 接口脱敏展示
+	ClearTGBotToken  bool   `json:"clearTgBotToken,omitempty"`  // 仅供 PUT 接口清空已存 Token
+	TGChatIDs        string `json:"tgChatIds"`                  // 逗号或换行分隔的群组/频道 Chat ID
+	TGTopicID        int    `json:"tgTopicId"`                  // 可选超级群 Topic 话题 ID（message_thread_id）
+	TGSilent         bool   `json:"tgSilent"`                   // 静音发送
+}
+
+func defaultRankNotifySettings() RankNotifySettings {
+	return RankNotifySettings{
+		Mode:            "telegram",
+		Period:          "yesterday",
+		TopN:            5,
+		IncludeTopUsers: false,
+		MaskUserNames:   true,
+		SkipWhenEmpty:   true,
+		TGAPIURL:        "https://api.telegram.org",
+	}
+}
+
+func (c *RankNotifySettings) normalize() {
+	switch strings.ToLower(strings.TrimSpace(c.Mode)) {
+	case "host":
+		c.Mode = "host"
+	default:
+		c.Mode = "telegram"
+	}
+	switch strings.ToLower(strings.TrimSpace(c.Period)) {
+	case "yesterday", "last_24h", "last_week", "last_7d", "last_month", "last_30d":
+		c.Period = strings.ToLower(strings.TrimSpace(c.Period))
+	default:
+		c.Period = "yesterday"
+	}
+	if c.TopN < 1 {
+		c.TopN = 5
+	}
+	if c.TopN > 15 {
+		c.TopN = 15
+	}
+	c.Masthead = strings.TrimSpace(c.Masthead)
+	if len([]rune(c.Masthead)) > 48 {
+		c.Masthead = string([]rune(c.Masthead)[:48])
+	}
+	c.TGAPIURL = strings.TrimRight(strings.TrimSpace(c.TGAPIURL), "/")
+	if c.TGAPIURL == "" {
+		c.TGAPIURL = "https://api.telegram.org"
+	}
+	c.TGBotToken = strings.TrimSpace(c.TGBotToken)
+	c.TGChatIDs = strings.TrimSpace(c.TGChatIDs)
+	if c.TGTopicID < 0 {
+		c.TGTopicID = 0
+	}
+	c.TGBotTokenSet = false
+	c.TGBotTokenMasked = ""
+	c.ClearTGBotToken = false
+}
+
 // PluginUISettings 插件自维护的 UI 与业务设置（保存在 SQLite PluginKV 表中）。
 type PluginUISettings struct {
-	ColourPalette         []string         `json:"colourPalette"`
-	DynamicLibRules       []DynamicLibRule `json:"dynamicLibRules"`
-	MaxDataAgeMonths      int              `json:"maxDataAgeMonths"`
-	IgnoreShorterThanSec  int              `json:"ignoreShorterThanSec"`
-	MaxBackupFiles        int              `json:"maxBackupFiles"`
-	BackupOnRetentionTrim bool             `json:"backupOnRetentionTrim"`
+	ColourPalette         []string           `json:"colourPalette"`
+	DynamicLibRules       []DynamicLibRule   `json:"dynamicLibRules"`
+	MaxDataAgeMonths      int                `json:"maxDataAgeMonths"`
+	IgnoreShorterThanSec  int                `json:"ignoreShorterThanSec"`
+	MaxBackupFiles        int                `json:"maxBackupFiles"`
+	BackupOnRetentionTrim bool               `json:"backupOnRetentionTrim"`
+	RankNotify            RankNotifySettings `json:"rankNotify"`
 }
 
 // NewMediaRecord 暂存自上次新片汇报以来收到的 metadata.item_ready 条目。
@@ -341,9 +410,12 @@ func (r *Repo) LoadUISettings(ctx context.Context) PluginUISettings {
 		IgnoreShorterThanSec:  0,
 		MaxBackupFiles:        10,
 		BackupOnRetentionTrim: true,
+		RankNotify:            defaultRankNotifySettings(),
 	}
 	if raw, ok, err := r.GetKV(ctx, "ui_settings"); err == nil && ok {
 		var saved PluginUISettings
+		// 保留未包含 rankNotify 字段的 1.0.0 老数据默认值
+		saved.RankNotify = defaultRankNotifySettings()
 		if json.Unmarshal([]byte(raw), &saved) == nil {
 			if len(saved.ColourPalette) > 0 {
 				s.ColourPalette = saved.ColourPalette
@@ -357,6 +429,8 @@ func (r *Repo) LoadUISettings(ctx context.Context) PluginUISettings {
 				s.MaxBackupFiles = saved.MaxBackupFiles
 			}
 			s.BackupOnRetentionTrim = saved.BackupOnRetentionTrim
+			saved.RankNotify.normalize()
+			s.RankNotify = saved.RankNotify
 		}
 	}
 	return s
@@ -375,6 +449,7 @@ func (r *Repo) SaveUISettings(ctx context.Context, s PluginUISettings) error {
 	if s.MaxBackupFiles > 100 {
 		s.MaxBackupFiles = 100
 	}
+	s.RankNotify.normalize()
 	b, err := json.Marshal(s)
 	if err != nil {
 		return err
@@ -1431,6 +1506,58 @@ func (r *Repo) QueryPopularForDynamicLib(ctx context.Context, ruleType string, d
 			return nil, err
 		}
 		out = append(out, it)
+	}
+	return out, rows.Err()
+}
+
+type LeaderboardSourceRow struct {
+	ItemID      string
+	SeriesID    string
+	SeriesName  string
+	ItemType    string
+	ItemName    string
+	UserID      string
+	PlayCount   int
+	DurationSec int
+}
+
+// QueryLeaderboardRows 按严格时间区间 [start, end) 聚合每个 (条目, 用户) 的播放次数与净时长，
+// 供排行榜精确计算去重观众人数（含分集归并至剧集后的去重观众数）。
+func (r *Repo) QueryLeaderboardRows(ctx context.Context, start, end time.Time, ignoreShorter int) ([]LeaderboardSourceRow, error) {
+	conds := []string{
+		`p.DateCreated >= ?`,
+		`p.DateCreated < ?`,
+		`lower(replace(COALESCE(p.UserId, ''), '-', '')) NOT IN (SELECT lower(replace(UserId, '-', '')) FROM UserList)`,
+	}
+	args := []any{r.formatDateTime(start), r.formatDateTime(end)}
+	if ignoreShorter > 0 {
+		conds = append(conds, `(p.PlayDuration - p.PauseDuration) > ?`)
+		args = append(args, ignoreShorter)
+	}
+	q := `SELECT COALESCE(p.ItemId, ''),
+	             COALESCE(m.SeriesId, ''),
+	             COALESCE(m.SeriesName, ''),
+	             COALESCE(p.ItemType, ''),
+	             COALESCE(p.ItemName, ''),
+	             COALESCE(p.UserId, ''),
+	             COUNT(1),
+	             SUM(MAX(p.PlayDuration - p.PauseDuration, 0))
+	        FROM PlaybackActivity p
+	        LEFT JOIN ItemSeriesMap m ON m.ItemId = p.ItemId
+	       WHERE ` + strings.Join(conds, " AND ") + `
+	       GROUP BY p.ItemId, m.SeriesId, m.SeriesName, p.ItemType, p.ItemName, p.UserId`
+	rows, err := r.db.QueryContext(ctx, q, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := make([]LeaderboardSourceRow, 0)
+	for rows.Next() {
+		var row LeaderboardSourceRow
+		if err := rows.Scan(&row.ItemID, &row.SeriesID, &row.SeriesName, &row.ItemType, &row.ItemName, &row.UserID, &row.PlayCount, &row.DurationSec); err != nil {
+			return nil, err
+		}
+		out = append(out, row)
 	}
 	return out, rows.Err()
 }

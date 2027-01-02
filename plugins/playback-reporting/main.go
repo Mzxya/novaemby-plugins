@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"embed"
+	"net/http"
 	"path/filepath"
 	"strings"
 	"time"
@@ -22,6 +23,7 @@ type app struct {
 	dataDir    string
 	serverName string
 	version    string
+	httpClient *http.Client
 }
 
 func resolveZone(raw string) *time.Location {
@@ -135,6 +137,8 @@ func (a *app) routes() map[string]sdk.HandlerFunc {
 		"POST /playback-reporting/api/dynamic-libs/sync":           a.handleSyncDynamicLibs,
 		"DELETE /playback-reporting/api/dynamic-libs/{externalId}": a.handleDeleteDynamicLib,
 		"POST /playback-reporting/api/notify/test":                 a.handleNotifyTest,
+		"POST /playback-reporting/api/rank-notify/preview":         a.handleRankNotifyPreview,
+		"POST /playback-reporting/api/rank-notify/test":            a.handleRankNotifyTest,
 		"GET /playback-reporting/api/played/stats":                 a.handlePlayedStats,
 
 		// 19 个 Emby Playback Reporting（2.1.0.7）完全兼容路由
@@ -199,6 +203,7 @@ func main() {
 			"SyncDynamicLibs": a.taskSyncDynamicLibs,
 			"ActivityNotify":  a.taskActivityNotify,
 			"NewMediaNotify":  a.taskNewMediaNotify,
+			"RankNotify":      a.taskRankNotify,
 		},
 		OnShutdown: func(h *sdk.Host) {
 			if a.tracker != nil {

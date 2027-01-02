@@ -1,10 +1,10 @@
 {
   "id": "playback-reporting",
   "name": "播放历史统计",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "protocol": 1,
-  "minServerVersion": "0.18.19",
-  "description": "兼容 Emby 官方 Playback Reporting（2.1.0.7）全部核心功能与 19 个 /user_usage_stats/* 第三方接口的播放历史统计插件：支持当前活跃会话监控、每日播放趋势与下钻、用户汇总、播放流水与聚合、7 维度 14 饼图分析、周/日/小时时段分布、全库已看状态树、自定义 SQL 查询（默认只读保护）、热门动态媒体库同步、TSV 备份恢复与旧版 history.jsonl 导入，以及定时活跃与新入库汇总通知。",
+  "minServerVersion": "0.18.20",
+  "description": "兼容 Emby 官方 Playback Reporting（2.1.0.7）全部核心功能与 19 个 /user_usage_stats/* 第三方接口的播放历史统计插件：支持当前活跃会话监控、每日播放趋势与下钻、用户汇总、播放流水与聚合、7 维度 14 饼图分析、周/日/小时时段分布、全库已看状态树、自定义 SQL 查询（默认只读保护）、热门动态媒体库同步、TSV 备份恢复与旧版 history.jsonl 导入，以及定时活跃汇报、新片入库汇总与电影杂志封面风格播放排行榜图文推送（Telegram 群组直推 / 复用系统通知，每日随机配色不重样）。",
   "author": "NovaEmby",
   "homepage": "https://github.com/Mzxya/novaemby-plugins",
   "memoryLimitMb": 512,
@@ -50,6 +50,8 @@
     {"method": "POST", "path": "/playback-reporting/api/dynamic-libs/sync", "auth": "admin", "timeoutSec": 120},
     {"method": "DELETE", "path": "/playback-reporting/api/dynamic-libs/{externalId}", "auth": "admin"},
     {"method": "POST", "path": "/playback-reporting/api/notify/test", "auth": "admin"},
+    {"method": "POST", "path": "/playback-reporting/api/rank-notify/preview", "auth": "admin", "timeoutSec": 60},
+    {"method": "POST", "path": "/playback-reporting/api/rank-notify/test", "auth": "admin", "timeoutSec": 60},
     {"method": "GET", "path": "/playback-reporting/api/played/stats", "auth": "admin"},
     {"method": "GET", "path": "/user_usage_stats/session_list", "auth": "admin"},
     {"method": "GET", "path": "/user_usage_stats/PlayActivity", "auth": "admin"},
@@ -158,6 +160,15 @@
       "defaultEnabled": false,
       "defaultTriggers": [
         {"type": "daily", "time": "06:00"}
+      ]
+    },
+    {
+      "key": "RankNotify",
+      "name": "推送播放排行榜",
+      "description": "按设定的统计周期自动渲染电影杂志封面风格海报（每日随机深色配色不重样）并附带完整榜单文字，推送至独立 Telegram 群组或 NovaEmby 系统通知渠道。",
+      "defaultEnabled": false,
+      "defaultTriggers": [
+        {"type": "daily", "time": "09:00"}
       ]
     }
   ]

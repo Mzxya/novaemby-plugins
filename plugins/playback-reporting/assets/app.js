@@ -51,7 +51,10 @@
     settingsTab: {
       backups: [],
       selectedColorIdx: 0,
-      editHex: '#6366F1'
+      editHex: '#6366F1',
+      rankPreview: null,
+      rankDraftToken: '',
+      rankClearToken: false
     }
   };
 
@@ -1421,14 +1424,79 @@
     var ui = JSON.parse(JSON.stringify(state.settings.ui));
     if (!Array.isArray(ui.dynamicLibRules)) ui.dynamicLibRules = [];
     if (!Array.isArray(ui.colourPalette) || !ui.colourPalette.length) ui.colourPalette = DEFAULT_COLORS.slice();
+    if (!ui.rankNotify || typeof ui.rankNotify !== 'object') ui.rankNotify = {};
+    ui.rankNotify = Object.assign({
+      mode: 'telegram',
+      period: 'yesterday',
+      topN: 5,
+      masthead: '',
+      includeTopUsers: false,
+      maskUserNames: true,
+      skipWhenEmpty: true,
+      tgApiUrl: 'https://api.telegram.org',
+      tgBotToken: '',
+      tgBotTokenSet: false,
+      tgBotTokenMasked: '',
+      clearTgBotToken: false,
+      tgChatIds: '',
+      tgTopicId: 0,
+      tgSilent: false
+    }, ui.rankNotify);
     var managedLibs = state.settings.managedDynamicLibs || [];
 
     var root = document.getElementById('pr-view');
+
+    function formatPreviewCaptionHTML(title, body) {
+      var lines = String(body || '').split('\n');
+      var out = '<div class="pr-rank-bubble__title">' + esc(title || '') + '</div>';
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i];
+        if (!line) continue;
+        if (/^(🎬|📺|👑)/.test(line)) {
+          out += '<span class="pr-rank-bubble__sec">' + esc(line) + '</span>';
+        } else {
+          out += '<div>' + esc(line) + '</div>';
+        }
+      }
+      return out;
+    }
 
     function renderAll() {
       var selIdx = Math.min(state.settingsTab.selectedColorIdx, Math.max(0, ui.colourPalette.length - 1));
       var curHex = ui.colourPalette[selIdx] || '#6366F1';
       var rgb = hexToRgb(curHex);
+      var rk = ui.rankNotify;
+      var rkPrev = state.settingsTab.rankPreview;
+      var isTGDirect = rk.mode !== 'host';
+
+      var tokenStatusHtml = '';
+      if (state.settingsTab.rankClearToken) {
+        tokenStatusHtml = '<span class="pr-badge pr-badge--warn">保存后将清空已存 Token</span>';
+      } else if (rk.tgBotTokenSet) {
+        tokenStatusHtml = '<span class="pr-badge pr-badge--success">已保存：' + esc(rk.tgBotTokenMasked || '****') + '</span>' +
+          ' <button id="rk-clear-tok" type="button" class="pr-btn pr-btn--sm pr-btn--ghost">清除 Token</button>';
+      } else {
+        tokenStatusHtml = '<span class="pr-badge">未配置</span>';
+      }
+
+      var rankPreviewHtml = '';
+      if (rkPrev && rkPrev.imageDataUrl) {
+        rankPreviewHtml =
+          '<div class="pr-rank-preview">' +
+            '<div class="pr-rank-poster-wrap">' +
+              '<img class="pr-rank-poster" src="' + rkPrev.imageDataUrl + '" alt="播放排行榜海报预览">' +
+              '<div class="pr-pills">' +
+                '<span class="pr-badge pr-badge--accent">随机配色：' + esc(rkPrev.paletteName || '') + '（' + ((rkPrev.paletteIndex || 0) + 1) + '/' + (rkPrev.paletteCount || 12) + '）</span>' +
+                '<span class="pr-badge">' + fmtBytes(rkPrev.imageBytes || 0) + ' · 1080×1350</span>' +
+                (rkPrev.isDemo ? '<span class="pr-badge pr-badge--warn">当前周期暂无播放，已展示示例数据</span>' : '<span class="pr-badge pr-badge--success">真实播放数据</span>') +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="pr-subtitle" style="margin-bottom:8px">图下文案预览 · ' + esc(rkPrev.periodLabel || '') + '</div>' +
+              '<div class="pr-rank-bubble">' + formatPreviewCaptionHTML(rkPrev.plainTitle, rkPrev.plainBody) + '</div>' +
+            '</div>' +
+          '</div>';
+      }
 
       var rulesHtml = ui.dynamicLibRules.length
         ? ui.dynamicLibRules.map(function (r, idx) {
@@ -1500,7 +1568,52 @@
           syncedBadges +
         '</div>' +
 
-        // 卡片 2：数据保留与过滤
+        // 卡片 2：播放排行榜图文推送（Telegram 群组 / 系统通知）
+        '<div class="pr-card" style="margin-top:var(--sp-4)">' +
+          '<div class="pr-card__head">' +
+            '<div><h2 class="pr-card__title">播放排行榜图文推送（电影杂志封面 · 每日随机配色）</h2><p class="pr-card__desc">生成 4:5 电影杂志全幅双冠封面海报（内置 12 套深色主题每日随机切换且连续两天不重色）并附带完整榜单文案。可走独立群组 Bot 直推（隔离管理员告警），或直接复用 NovaEmby 系统通知。定时发送由计划任务「推送播放排行榜（默认每天 09:00，默认关闭）」控制。</p></div>' +
+            '<div class="pr-toolbar">' +
+              '<button id="rk-preview" type="button" class="pr-btn pr-btn--sm">实时生成预览</button>' +
+              '<button id="rk-shuffle" type="button" class="pr-btn pr-btn--sm">换一组随机配色</button>' +
+              '<button id="rk-test" type="button" class="pr-btn pr-btn--sm">立即测试发送</button>' +
+              '<button id="rk-save" type="button" class="pr-btn pr-btn--primary pr-btn--sm">保存推送设置</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pr-form-grid">' +
+            '<div class="pr-field"><label for="rk-mode">推送渠道模式</label><select id="rk-mode" class="pr-select">' +
+              '<option value="telegram"' + (isTGDirect ? ' selected' : '') + '>模式 A · 独立 Telegram 群组直推（推荐公开群）</option>' +
+              '<option value="host"' + (!isTGDirect ? ' selected' : '') + '>模式 B · 复用 NovaEmby 系统通知（host.notify）</option>' +
+            '</select><span class="pr-field__hint">模式 A 独立填写群组 Bot，与后台告警彻底隔离；模式 B 零配置复用 NovaEmby 后台通知渠道。</span></div>' +
+            '<div class="pr-field"><label for="rk-period">排行榜统计周期</label><select id="rk-period" class="pr-select">' +
+              '<option value="yesterday"' + (rk.period === 'yesterday' ? ' selected' : '') + '>昨日自然日（00:00 ~ 23:59，推荐）</option>' +
+              '<option value="last_24h"' + (rk.period === 'last_24h' ? ' selected' : '') + '>近 24 小时滚动窗口</option>' +
+              '<option value="last_week"' + (rk.period === 'last_week' ? ' selected' : '') + '>上周（自然周 周一~周日）</option>' +
+              '<option value="last_7d"' + (rk.period === 'last_7d' ? ' selected' : '') + '>近 7 天</option>' +
+              '<option value="last_month"' + (rk.period === 'last_month' ? ' selected' : '') + '>上月（自然月）</option>' +
+              '<option value="last_30d"' + (rk.period === 'last_30d' ? ' selected' : '') + '>近 30 天</option>' +
+            '</select><span class="pr-field__hint">海报标题会自动按日/周/月切换为「每日 / 每周 / 每月播放榜」。</span></div>' +
+            '<div class="pr-field"><label for="rk-topn">文字榜单 Top 数量（1–15）</label><input id="rk-topn" type="number" class="pr-input" min="1" max="15" value="' + esc(rk.topN) + '"><span class="pr-field__hint">海报画幅固定展示电影/剧集各前 5 名；图下文字可展示至多 15 名（超 1024 字自动分两条发）。</span></div>' +
+            '<div class="pr-field"><label for="rk-masthead">自定义刊头名称（可选）</label><input id="rk-masthead" type="text" class="pr-input" maxlength="48" value="' + esc(rk.masthead) + '" placeholder="留空默认：{服务器名} MAGAZINE"><span class="pr-field__hint">显示在海报最上方居中位置，支持中英文。</span></div>' +
+          '</div>' +
+          (isTGDirect ? (
+            '<div class="pr-form-grid" style="margin-top:var(--sp-3)">' +
+              '<div class="pr-field"><label for="rk-token">群组专用 Bot Token ' + tokenStatusHtml + '</label><input id="rk-token" type="password" autocomplete="new-password" class="pr-input" value="' + esc(state.settingsTab.rankDraftToken) + '" placeholder="' + (rk.tgBotTokenSet ? '留空则保持已保存的 Token 不变' : '例如 123456789:AAH...') + '"></div>' +
+              '<div class="pr-field"><label for="rk-chats">目标群组 / 频道 Chat ID</label><input id="rk-chats" type="text" class="pr-input pr-mono" value="' + esc(rk.tgChatIds) + '" placeholder="例如 -1001234567890（多个用逗号分隔）"><span class="pr-field__hint">最多 10 个目标，多群自动复用 Telegram file_id。</span></div>' +
+              '<div class="pr-field"><label for="rk-topic">超级群 Topic 话题 ID（可选）</label><input id="rk-topic" type="number" class="pr-input" min="0" value="' + esc(rk.tgTopicId || 0) + '"><span class="pr-field__hint">对应 Telegram message_thread_id，0 表示发到主群。</span></div>' +
+              '<div class="pr-field"><label for="rk-apiurl">Telegram API 地址（可选反代）</label><input id="rk-apiurl" type="text" class="pr-input pr-mono" value="' + esc(rk.tgApiUrl) + '" placeholder="https://api.telegram.org"><span class="pr-field__hint">默认官方地址，自动继承容器 HTTP_PROXY/HTTPS_PROXY 环境变量。</span></div>' +
+            '</div>'
+          ) : '') +
+          '<div class="pr-pills" style="margin-top:var(--sp-3)">' +
+            '<label class="pr-pill' + (rk.skipWhenEmpty ? ' is-on' : '') + '"><input id="rk-skip-empty" type="checkbox"' + (rk.skipWhenEmpty ? ' checked' : '') + '>本周期 0 播放时跳过推送</label>' +
+            '<label class="pr-pill' + (rk.includeTopUsers ? ' is-on' : '') + '"><input id="rk-top-users" type="checkbox"' + (rk.includeTopUsers ? ' checked' : '') + '>文案底部附带观影达人 Top 3</label>' +
+            (rk.includeTopUsers ? '<label class="pr-pill' + (rk.maskUserNames ? ' is-on' : '') + '"><input id="rk-mask-users" type="checkbox"' + (rk.maskUserNames ? ' checked' : '') + '>用户名打码保护隐私（如 张*）</label>' : '') +
+            (isTGDirect ? '<label class="pr-pill' + (rk.tgSilent ? ' is-on' : '') + '"><input id="rk-silent" type="checkbox"' + (rk.tgSilent ? ' checked' : '') + '>静音发送（不响铃）</label>' : '') +
+          '</div>' +
+          '<div id="rk-status" style="margin-top:var(--sp-3)"></div>' +
+          rankPreviewHtml +
+        '</div>' +
+
+        // 卡片 3：数据保留与过滤
         '<div class="pr-card" style="margin-top:var(--sp-4)">' +
           '<div class="pr-card__head">' +
             '<div><h2 class="pr-card__title">数据保留与统计过滤</h2><p class="pr-card__desc">控制历史记录保留周期、短播放过滤阈值与备份轮转上限。</p></div>' +
@@ -1559,11 +1672,11 @@
           '</div>' +
         '</div>' +
 
-        // 卡片 6：通知与计划任务联动
+        // 卡片 7：通知与计划任务联动
         '<div class="pr-card" style="margin-top:var(--sp-4)">' +
           '<div class="pr-card__head">' +
-            '<div><h2 class="pr-card__title">通知汇报联动</h2><p class="pr-card__desc">插件注册了「用户活跃定时汇报（默认 00:20）」与「新片入库汇总汇报（默认 06:00）」两项计划任务（默认关闭防打扰）。可在 NovaEmby「计划任务」中启用，并在「通知 → 通知类型」中确认开启“插件通知”。</p></div>' +
-            '<button id="ntf-test" type="button" class="pr-btn pr-btn--sm">发送测试通知</button>' +
+            '<div><h2 class="pr-card__title">常规文字通知与计划任务联动</h2><p class="pr-card__desc">插件共注册了「推送播放排行榜（09:00）」「用户活跃定时汇报（00:20）」与「新片入库汇总汇报（06:00）」三项推送类计划任务（默认关闭防打扰）。可在 NovaEmby「计划任务」中启用并自定义触发时间；复用系统通知时请在「通知 → 通知类型」中确认开启“插件通知”。</p></div>' +
+            '<button id="ntf-test" type="button" class="pr-btn pr-btn--sm">发送文字测试通知</button>' +
           '</div>' +
           '<div id="ntf-test-out"></div>' +
         '</div>';
@@ -1581,6 +1694,32 @@
       ui.ignoreShorterThanSec = Number(document.getElementById('cfg-short').value) || 0;
       ui.maxBackupFiles = Number(document.getElementById('cfg-maxbak').value) || 10;
       ui.backupOnRetentionTrim = document.getElementById('cfg-baktrim').checked;
+      var rkModeEl = document.getElementById('rk-mode');
+      if (rkModeEl) {
+        ui.rankNotify.mode = rkModeEl.value;
+        ui.rankNotify.period = document.getElementById('rk-period').value;
+        ui.rankNotify.topN = Math.max(1, Math.min(15, Number(document.getElementById('rk-topn').value) || 5));
+        ui.rankNotify.masthead = document.getElementById('rk-masthead').value.trim();
+        ui.rankNotify.skipWhenEmpty = document.getElementById('rk-skip-empty').checked;
+        ui.rankNotify.includeTopUsers = document.getElementById('rk-top-users').checked;
+        var maskEl = document.getElementById('rk-mask-users');
+        if (maskEl) ui.rankNotify.maskUserNames = maskEl.checked;
+        var tokEl = document.getElementById('rk-token');
+        if (tokEl) {
+          state.settingsTab.rankDraftToken = tokEl.value.trim();
+          ui.rankNotify.tgBotToken = state.settingsTab.rankDraftToken;
+          if (state.settingsTab.rankDraftToken) state.settingsTab.rankClearToken = false;
+        }
+        ui.rankNotify.clearTgBotToken = !!state.settingsTab.rankClearToken;
+        var chatsEl = document.getElementById('rk-chats');
+        if (chatsEl) ui.rankNotify.tgChatIds = chatsEl.value.trim();
+        var topicEl = document.getElementById('rk-topic');
+        if (topicEl) ui.rankNotify.tgTopicId = Math.max(0, Number(topicEl.value) || 0);
+        var apiEl = document.getElementById('rk-apiurl');
+        if (apiEl) ui.rankNotify.tgApiUrl = apiEl.value.trim();
+        var silentEl = document.getElementById('rk-silent');
+        if (silentEl) ui.rankNotify.tgSilent = silentEl.checked;
+      }
     }
 
     async function saveUISettings(msg) {
@@ -1588,6 +1727,8 @@
       try {
         state.settings = await apiFetch('/playback-reporting/api/settings', { method: 'PUT', body: ui });
         ui = JSON.parse(JSON.stringify(state.settings.ui));
+        state.settingsTab.rankDraftToken = '';
+        state.settingsTab.rankClearToken = false;
         managedLibs = state.settings.managedDynamicLibs || [];
         toast(msg || '设置已保存');
         renderAll();
@@ -1608,8 +1749,64 @@
         renderAll();
       });
       document.getElementById('dyn-save').addEventListener('click', function () { saveUISettings('热门动态媒体库规则已保存'); });
+      document.getElementById('rk-save').addEventListener('click', function () { saveUISettings('播放排行榜推送设置已保存'); });
       document.getElementById('cfg-save').addEventListener('click', function () { saveUISettings('数据保留与过滤设置已保存'); });
       document.getElementById('pal-save').addEventListener('click', function () { saveUISettings('图表配色已保存'); });
+
+      document.getElementById('rk-mode').addEventListener('change', function () {
+        readFormIntoUI();
+        renderAll();
+      });
+      document.getElementById('rk-top-users').addEventListener('change', function () {
+        readFormIntoUI();
+        renderAll();
+      });
+      var clearTokBtn = document.getElementById('rk-clear-tok');
+      if (clearTokBtn) {
+        clearTokBtn.addEventListener('click', function () {
+          readFormIntoUI();
+          state.settingsTab.rankDraftToken = '';
+          state.settingsTab.rankClearToken = true;
+          renderAll();
+        });
+      }
+
+      async function loadRankPreview(shuffle) {
+        readFormIntoUI();
+        var box = document.getElementById('rk-status');
+        if (box) box.innerHTML = '<div class="pr-banner pr-banner--info">正在渲染排行榜海报与文案预览…</div>';
+        try {
+          var payload = { rankNotify: ui.rankNotify, allowDemo: true };
+          if (shuffle && state.settingsTab.rankPreview && typeof state.settingsTab.rankPreview.paletteIndex === 'number') {
+            payload.excludeIndex = state.settingsTab.rankPreview.paletteIndex;
+          }
+          var res = await apiFetch('/playback-reporting/api/rank-notify/preview', { method: 'POST', body: payload });
+          state.settingsTab.rankPreview = res;
+          renderAll();
+        } catch (err) {
+          var box2 = document.getElementById('rk-status');
+          if (box2) box2.innerHTML = '<div class="pr-banner pr-banner--danger">生成预览失败：' + esc(err.message) + '</div>';
+        }
+      }
+
+      document.getElementById('rk-preview').addEventListener('click', function () { loadRankPreview(false); });
+      document.getElementById('rk-shuffle').addEventListener('click', function () { loadRankPreview(true); });
+      document.getElementById('rk-test').addEventListener('click', async function () {
+        readFormIntoUI();
+        var box = document.getElementById('rk-status');
+        if (box) box.innerHTML = '<div class="pr-banner pr-banner--info">正在渲染并发送测试排行榜…</div>';
+        try {
+          var payload = { rankNotify: ui.rankNotify, allowDemo: true };
+          if (state.settingsTab.rankPreview && typeof state.settingsTab.rankPreview.paletteIndex === 'number') {
+            payload.paletteIndex = state.settingsTab.rankPreview.paletteIndex;
+          }
+          var res = await apiFetch('/playback-reporting/api/rank-notify/test', { method: 'POST', body: payload });
+          var cls = res.ok ? 'pr-banner--success' : 'pr-banner--warn';
+          if (box) box.innerHTML = '<div class="pr-banner ' + cls + '">' + esc(res.message || '测试发送完成') + '</div>';
+        } catch (err) {
+          if (box) box.innerHTML = '<div class="pr-banner pr-banner--danger">测试发送失败：' + esc(err.message) + '</div>';
+        }
+      });
 
       document.getElementById('dyn-sync').addEventListener('click', async function () {
         await saveUISettings('规则已保存，正在同步动态媒体库…');
@@ -1831,7 +2028,7 @@
       renderCurrentTab();
     } catch (err) {
       document.getElementById('pr-view').innerHTML =
-        '<div class="pr-card"><div class="pr-banner pr-banner--danger">初始化失败：' + esc(err.message) + '（请确认已使用管理员账号登录 NovaEmby 且版本 ≥ 0.18.19）</div></div>';
+        '<div class="pr-card"><div class="pr-banner pr-banner--danger">初始化失败：' + esc(err.message) + '（请确认已使用管理员账号登录 NovaEmby 且版本 ≥ 0.18.20）</div></div>';
     }
   });
 })();

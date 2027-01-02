@@ -161,6 +161,36 @@ func (h *Host) BrowseItems(ctx context.Context, req BrowseItemsRequest) (*Browse
 	return &out, nil
 }
 
+// ItemImageRequest 只读读取条目纯净图片请求（host.item.image，需要 NovaEmby 0.18.20+）。
+type ItemImageRequest struct {
+	ItemID   string `json:"itemId"`
+	Type     string `json:"type,omitempty"`     // Primary / Backdrop / Thumb / Logo，默认 Primary
+	MaxWidth int    `json:"maxWidth,omitempty"` // 120..900，默认 480
+}
+
+// ItemImageResponse 只读条目图片响应（缩放后的纯净原图，不含角标与磁盘路径）。
+type ItemImageResponse struct {
+	ContentType string `json:"contentType"`
+	Width       int    `json:"width"`
+	Height      int    `json:"height"`
+	DataBase64  string `json:"dataBase64"`
+}
+
+// ItemImage 只读读取条目纯净原图的缩放副本（需在 manifest.permissions 中声明 items.browse）。
+// 条目或图片不存在时返回 ErrNotFound。
+func (h *Host) ItemImage(ctx context.Context, req ItemImageRequest) (*ItemImageResponse, error) {
+	var out ItemImageResponse
+	err := h.conn.call(ctx, "host.item.image", req, &out)
+	var re *RPCError
+	if errors.As(err, &re) && re.Code == 404 {
+		return nil, ErrNotFound
+	}
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ItemUserStatsRequest 按条目分页查询各用户观看状态（host.item.userStats）。
 type ItemUserStatsRequest struct {
 	ItemID string `json:"itemId"`
@@ -209,10 +239,12 @@ func (h *Host) ItemUserStats(ctx context.Context, req ItemUserStatsRequest) (*It
 
 // NotifyRequest 通过宿主通知渠道推送插件通知请求（host.notify）。
 type NotifyRequest struct {
-	Title    string `json:"title"`
-	Body     string `json:"body"`
-	Severity string `json:"severity,omitempty"` // info / warn / error
-	Tag      string `json:"tag,omitempty"`
+	Title         string `json:"title"`
+	Body          string `json:"body"`
+	Severity      string `json:"severity,omitempty"`      // info / warn / error
+	Tag           string `json:"tag,omitempty"`           // 可选分类标签
+	PhotoBase64   string `json:"photoBase64,omitempty"`   // 可选附带图片（JPEG/PNG，上限 6 MiB，需要 NovaEmby 0.18.20+）
+	PhotoFilename string `json:"photoFilename,omitempty"` // 可选图片文件名
 }
 
 // NotifyResponse 推送结果。

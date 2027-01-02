@@ -31,7 +31,7 @@ https://raw.githubusercontent.com/Mzxya/novaemby-plugins/main/index.json
 |--|--|
 |`plugins/<插件ID>/`|一个插件：`manifest.json`、`main.go`，可选 `assets/`、`CHANGELOG/<版本>.md`。目录名必须等于插件 ID|
 |`plugins/hello/`|示例插件，演示全部能力（含自己的网页 `page`），写新插件时复制它|
-|`plugins/playback-reporting/`|官方「播放历史统计」插件（需 NovaEmby `0.18.19+`），演示宿主扩展权限、内嵌 SQLite、托管动态库、定时通知与 19 条 Emby 兼容统计路由|
+|`plugins/playback-reporting/`|官方「播放历史统计」插件（`1.1.0`，需 NovaEmby `0.18.20+`），演示宿主扩展权限（含纯净原图与带图通知）、内嵌 SQLite、托管动态库、电影杂志风格播放排行榜海报推送与 19 条 Emby 兼容统计路由|
 |`sdk/`|Go 开发包（`github.com/Mzxya/novaemby-plugins/sdk`）|
 |`tools/mkrepo/`|打包、维护 index.json、签名的工具|
 |`.github/workflows/release.yml`|检查、测试、发布（推送到 main 时运行；Pull Request 只检查不发布）|

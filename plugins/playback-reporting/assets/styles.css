@@ -758,6 +758,58 @@ body.in-iframe .pr-shell {
   color: var(--text-2);
 }
 
+/* 播放排行榜图文预览 */
+.pr-rank-preview {
+  margin-top: var(--sp-4);
+  padding: var(--sp-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: grid;
+  grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+.pr-rank-poster-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.pr-rank-poster {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+  display: block;
+  background: #0e1016;
+}
+
+.pr-rank-bubble {
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text);
+}
+
+.pr-rank-bubble__title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.pr-rank-bubble__sec {
+  font-weight: 700;
+  display: block;
+  margin-top: 8px;
+}
+
 @media (max-width: 1120px) {
   .pr-breakdown-grid { grid-template-columns: 1fr; }
 }
@@ -765,6 +817,7 @@ body.in-iframe .pr-shell {
 @media (max-width: 900px) {
   .pr-split { grid-template-columns: 1fr; }
   .pr-pie-pair { grid-template-columns: 1fr; }
+  .pr-rank-preview { grid-template-columns: 1fr; }
   .pr-shell { padding: var(--sp-3); }
   .pr-card { padding: var(--sp-4); }
 }

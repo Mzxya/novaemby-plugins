@@ -1,11 +1,13 @@
 package main
 
 import (
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"io/fs"
 	"mime"
 	"net/http"
+	"net/url"
 	"os"
 	"path"
 	"path/filepath"
@@ -62,6 +64,13 @@ func (a *app) handleAsset(_ *sdk.Host, r *sdk.Request) *sdk.Response {
 // GET /playback-reporting/api/settings
 func (a *app) handleGetSettings(h *sdk.Host, r *sdk.Request) *sdk.Response {
 	ui := a.repo.LoadUISettings(r.Context)
+	// GET 响应绝不回传明文 Bot Token，仅返回配置状态与脱敏摘要
+	rawTok := strings.TrimSpace(ui.RankNotify.TGBotToken)
+	ui.RankNotify.TGBotToken = ""
+	ui.RankNotify.TGBotTokenSet = rawTok != ""
+	ui.RankNotify.TGBotTokenMasked = maskBotToken(rawTok)
+	ui.RankNotify.ClearTGBotToken = false
+
 	queries := a.repo.LoadSavedQueries(r.Context)
 	totalRows, _ := a.repo.CountActivities(r.Context)
 
@@ -90,15 +99,32 @@ func (a *app) handleGetSettings(h *sdk.Host, r *sdk.Request) *sdk.Response {
 		"timeZone":           a.zone.String(),
 		"version":            a.version,
 		"serverName":         a.serverName,
+		"rankPaletteCount":   len(rankPalettes),
 	})
 }
 
 // PUT /playback-reporting/api/settings
 func (a *app) handleUpdateSettings(h *sdk.Host, r *sdk.Request) *sdk.Response {
+	existing := a.repo.LoadUISettings(r.Context)
 	var in PluginUISettings
+	in.RankNotify = existing.RankNotify
+	in.RankNotify.TGBotToken = ""
 	if err := json.Unmarshal(r.Body, &in); err != nil {
 		return sdk.JSON(http.StatusBadRequest, map[string]string{"error": "请求体格式不正确"})
 	}
+	// 处理独立 Bot Token：清空标记优先，否则留空沿用已有 Token
+	if in.RankNotify.ClearTGBotToken {
+		in.RankNotify.TGBotToken = ""
+	} else if strings.TrimSpace(in.RankNotify.TGBotToken) == "" {
+		in.RankNotify.TGBotToken = existing.RankNotify.TGBotToken
+	}
+	if apiRaw := strings.TrimSpace(in.RankNotify.TGAPIURL); apiRaw != "" {
+		u, err := url.Parse(apiRaw)
+		if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+			return sdk.JSON(http.StatusBadRequest, map[string]string{"error": "Telegram API 地址必须以 http:// 或 https:// 开头"})
+		}
+	}
+	in.RankNotify.normalize()
 	// 校验配色
 	cleanColors := make([]string, 0, len(in.ColourPalette))
 	for _, c := range in.ColourPalette {
@@ -390,6 +416,123 @@ func (a *app) handleNotifyTest(h *sdk.Host, r *sdk.Request) *sdk.Response {
 		"queued":        res.Queued,
 		"hasSubscriber": true,
 		"message":       "测试通知已成功加入 NovaEmby 通知发送队列。",
+	})
+}
+
+func (a *app) mergeDraftRankNotify(ctx *sdk.Request, draft *RankNotifySettings) RankNotifySettings {
+	saved := a.repo.LoadUISettings(ctx.Context).RankNotify
+	if draft == nil {
+		saved.normalize()
+		return saved
+	}
+	cfg := *draft
+	if cfg.ClearTGBotToken {
+		cfg.TGBotToken = ""
+	} else if strings.TrimSpace(cfg.TGBotToken) == "" {
+		cfg.TGBotToken = saved.TGBotToken
+	}
+	cfg.normalize()
+	return cfg
+}
+
+// POST /playback-reporting/api/rank-notify/preview
+func (a *app) handleRankNotifyPreview(h *sdk.Host, r *sdk.Request) *sdk.Response {
+	var req struct {
+		RankNotify   *RankNotifySettings `json:"rankNotify"`
+		PaletteIndex *int                `json:"paletteIndex"`
+		ExcludeIndex *int                `json:"excludeIndex"`
+		AllowDemo    *bool               `json:"allowDemo"`
+	}
+	if len(r.Body) > 0 {
+		_ = json.Unmarshal(r.Body, &req)
+	}
+	cfg := a.mergeDraftRankNotify(r, req.RankNotify)
+	allowDemo := true
+	if req.AllowDemo != nil {
+		allowDemo = *req.AllowDemo
+	}
+
+	now := a.repo.now()
+	board, err := a.buildLeaderboard(r.Context, h, cfg, now)
+	if err != nil {
+		return sdk.JSON(http.StatusInternalServerError, map[string]string{"error": "查询排行榜失败: " + err.Error()})
+	}
+	if board.TotalPlays == 0 && allowDemo {
+		board = buildDemoLeaderboard(cfg, now)
+	} else if board.TotalPlays > 0 {
+		a.fetchBoardPosters(r.Context, h, board)
+	}
+
+	explicitIdx := -1
+	if req.PaletteIndex != nil && *req.PaletteIndex >= 0 && *req.PaletteIndex < len(rankPalettes) {
+		explicitIdx = *req.PaletteIndex
+	} else if req.ExcludeIndex != nil && len(rankPalettes) > 1 {
+		ex := *req.ExcludeIndex
+		idx := cryptoRandInt(len(rankPalettes))
+		if idx == ex {
+			idx = (idx + 1 + cryptoRandInt(len(rankPalettes)-1)) % len(rankPalettes)
+		}
+		explicitIdx = idx
+	}
+	palIdx, pal := a.pickRankPalette(r.Context, explicitIdx, false)
+
+	jpegBytes, err := a.renderBoardPoster(board, cfg, pal)
+	if err != nil {
+		return sdk.JSON(http.StatusInternalServerError, map[string]string{"error": err.Error()})
+	}
+	htmlCaption, plainTitle, plainBody := buildRankCaptions(board, cfg)
+	return sdk.JSON(http.StatusOK, map[string]any{
+		"imageDataUrl": "data:image/jpeg;base64," + base64.StdEncoding.EncodeToString(jpegBytes),
+		"imageBytes":   len(jpegBytes),
+		"paletteIndex": palIdx,
+		"paletteName":  pal.Name,
+		"paletteCount": len(rankPalettes),
+		"captionHtml":  htmlCaption,
+		"plainTitle":   plainTitle,
+		"plainBody":    plainBody,
+		"totalUsers":   board.TotalUsers,
+		"totalPlays":   board.TotalPlays,
+		"moviesCount":  len(board.Movies),
+		"showsCount":   len(board.Shows),
+		"periodLabel":  board.Period.PeriodLabel,
+		"isDemo":       board.IsDemo,
+	})
+}
+
+// POST /playback-reporting/api/rank-notify/test
+func (a *app) handleRankNotifyTest(h *sdk.Host, r *sdk.Request) *sdk.Response {
+	var req struct {
+		RankNotify   *RankNotifySettings `json:"rankNotify"`
+		PaletteIndex *int                `json:"paletteIndex"`
+		AllowDemo    *bool               `json:"allowDemo"`
+	}
+	if len(r.Body) > 0 {
+		_ = json.Unmarshal(r.Body, &req)
+	}
+	cfg := a.mergeDraftRankNotify(r, req.RankNotify)
+	palIdx := -1
+	if req.PaletteIndex != nil && *req.PaletteIndex >= 0 && *req.PaletteIndex < len(rankPalettes) {
+		palIdx = *req.PaletteIndex
+	}
+	allowDemo := true
+	if req.AllowDemo != nil {
+		allowDemo = *req.AllowDemo
+	}
+
+	msg, skipped, err := a.deliverRankNotify(r.Context, h, cfg, palIdx, false, allowDemo)
+	if err != nil {
+		return sdk.JSON(http.StatusBadRequest, map[string]string{"error": err.Error()})
+	}
+	if skipped {
+		return sdk.JSON(http.StatusOK, map[string]any{
+			"ok":      false,
+			"skipped": true,
+			"message": msg,
+		})
+	}
+	return sdk.JSON(http.StatusOK, map[string]any{
+		"ok":      true,
+		"message": msg,
 	})
 }
 
