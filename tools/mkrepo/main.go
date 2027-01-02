@@ -117,7 +117,9 @@ type manifest struct {
 		Title string `json:"title"`
 		Path  string `json:"path"`
 	} `json:"page"`
-	skinCover string
+	DynamicLibraries bool     `json:"dynamicLibraries,omitempty"`
+	Permissions      []string `json:"permissions,omitempty"`
+	skinCover        string
 }
 
 var (
@@ -224,6 +226,18 @@ func parseManifest(b []byte) (*manifest, error) {
 		if !ok {
 			return nil, fmt.Errorf("page.path %q 必须是 routes 里一个不带参数的 GET 路由", pg.Path)
 		}
+	}
+	seenPerms := map[string]bool{}
+	for _, perm := range m.Permissions {
+		switch perm {
+		case "users.read", "sessions.read", "items.browse", "userdata.read", "notify":
+		default:
+			return nil, fmt.Errorf("permissions 中 %q 不支持（可用：users.read、sessions.read、items.browse、userdata.read、notify）", perm)
+		}
+		if seenPerms[perm] {
+			return nil, fmt.Errorf("permissions 重复声明 %q", perm)
+		}
+		seenPerms[perm] = true
 	}
 	return &m, nil
 }

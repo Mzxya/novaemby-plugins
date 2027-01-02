@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>播放历史统计 · NovaEmby</title>
+  <script src="/playback-reporting/assets/theme.js"></script>
+  <link rel="stylesheet" href="/playback-reporting/assets/styles.css">
+</head>
+<body>
+  <div class="pr-shell">
+    <header class="pr-topbar">
+      <div class="pr-brand">
+        <h1 class="pr-title">播放历史统计</h1>
+        <span id="pr-meta" class="pr-subtitle">Playback Reporting · 正在加载…</span>
+      </div>
+      <div class="pr-top-actions">
+        <button id="pr-theme-btn" type="button" class="pr-btn pr-btn--sm" style="display:none">切换深浅色</button>
+        <button id="pr-refresh-btn" type="button" class="pr-btn pr-btn--sm">刷新</button>
+      </div>
+    </header>
+
+    <nav class="pr-tabs-wrap" aria-label="统计功能分页">
+      <div id="pr-tabs" class="pr-tabs" role="tablist">
+        <button type="button" class="pr-tab is-active" data-tab="active" role="tab">当前活跃</button>
+        <button type="button" class="pr-tab" data-tab="playback" role="tab">每日播放</button>
+        <button type="button" class="pr-tab" data-tab="users" role="tab">用户汇总</button>
+        <button type="button" class="pr-tab" data-tab="summary" role="tab">播放流水</button>
+        <button type="button" class="pr-tab" data-tab="breakdown" role="tab">维度分析</button>
+        <button type="button" class="pr-tab" data-tab="time" role="tab">时段分布</button>
+        <button type="button" class="pr-tab" data-tab="played" role="tab">已看状态</button>
+        <button type="button" class="pr-tab" data-tab="query" role="tab">自定义查询</button>
+        <button type="button" class="pr-tab" data-tab="settings" role="tab">插件设置</button>
+      </div>
+    </nav>
+
+    <main id="pr-view"></main>
+  </div>
+
+  <div id="pr-toast" class="pr-toast" role="status" aria-live="polite"></div>
+
+  <script src="/playback-reporting/assets/chart.min.js"></script>
+  <script src="/playback-reporting/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+{
+  "id": "playback-reporting",
+  "name": "播放历史统计",
+  "version": "1.0.0",
+  "protocol": 1,
+  "minServerVersion": "0.18.19",
+  "description": "兼容 Emby 官方 Playback Reporting（2.1.0.7）全部核心功能与 19 个 /user_usage_stats/* 第三方接口的播放历史统计插件：支持当前活跃会话监控、每日播放趋势与下钻、用户汇总、播放流水与聚合、7 维度 14 饼图分析、周/日/小时时段分布、全库已看状态树、自定义 SQL 查询（默认只读保护）、热门动态媒体库同步、TSV 备份恢复与旧版 history.jsonl 导入，以及定时活跃与新入库汇总通知。",
+  "author": "NovaEmby",
+  "homepage": "https://github.com/Mzxya/novaemby-plugins",
+  "memoryLimitMb": 512,
+  "dynamicLibraries": true,
+  "permissions": [
+    "users.read",
+    "sessions.read",
+    "items.browse",
+    "userdata.read",
+    "notify"
+  ],
+  "entry": {
+    "linux/amd64": "bin/playback-reporting-amd64",
+    "linux/arm64": "bin/playback-reporting-arm64"
+  },
+  "page": {
+    "title": "播放历史统计",
+    "path": "/playback-reporting",
+    "icon": "bar-chart-3"
+  },
+  "events": [
+    "playback.started",
+    "playback.progress",
+    "playback.paused",
+    "playback.stopped",
+    "user.created",
+    "user.updated",
+    "user.deleted",
+    "metadata.item_ready"
+  ],
+  "routes": [
+    {"method": "GET", "path": "/playback-reporting", "auth": "admin"},
+    {"method": "GET", "path": "/playback-reporting/assets/*", "auth": "admin"},
+    {"method": "GET", "path": "/playback-reporting/api/settings", "auth": "admin"},
+    {"method": "PUT", "path": "/playback-reporting/api/settings", "auth": "admin"},
+    {"method": "DELETE", "path": "/playback-reporting/api/activity/{rowid}", "auth": "admin"},
+    {"method": "POST", "path": "/playback-reporting/api/queries", "auth": "admin"},
+    {"method": "DELETE", "path": "/playback-reporting/api/queries/{id}", "auth": "admin"},
+    {"method": "GET", "path": "/playback-reporting/api/backups", "auth": "admin"},
+    {"method": "GET", "path": "/playback-reporting/api/backups/{filename}", "auth": "admin"},
+    {"method": "DELETE", "path": "/playback-reporting/api/backups/{filename}", "auth": "admin"},
+    {"method": "POST", "path": "/playback-reporting/api/import/jsonl", "auth": "admin", "timeoutSec": 120},
+    {"method": "POST", "path": "/playback-reporting/api/dynamic-libs/sync", "auth": "admin", "timeoutSec": 120},
+    {"method": "DELETE", "path": "/playback-reporting/api/dynamic-libs/{externalId}", "auth": "admin"},
+    {"method": "POST", "path": "/playback-reporting/api/notify/test", "auth": "admin"},
+    {"method": "GET", "path": "/playback-reporting/api/played/stats", "auth": "admin"},
+    {"method": "GET", "path": "/user_usage_stats/session_list", "auth": "admin"},
+    {"method": "GET", "path": "/user_usage_stats/PlayActivity", "auth": "admin"},
+    {"method": "GET", "path": "/user_usage_stats/{UserID}/{Date}/GetItems", "auth": "admin"},
+    {"method": "GET", "path": "/user_usage_stats/user_activity", "auth": "admin"},
+    {"method": "GET", "path": "/user_usage_stats/UserPlaylist", "auth": "admin"},
+    {"method": "GET", "path": "/user_usage_stats/HourlyReport", "auth": "admin"},
+    {"method": "GET", "path": "/user_usage_stats/{BreakdownType}/BreakdownReport", "auth": "admin"},
+    {"method": "GET", "path": "/user_usage_stats/TvShowsReport", "auth": "admin"},
+    {"method": "GET", "path": "/user_usage_stats/MoviesReport", "auth": "admin"},
+    {"method": "GET", "path": "/user_usage_stats/type_filter_list", "auth": "admin"},
+    {"method": "GET", "path": "/user_usage_stats/user_list", "auth": "admin"},
+    {"method": "GET", "path": "/user_usage_stats/user_manage/{Action}/{Id}", "auth": "admin"},
+    {"method": "POST", "path": "/user_usage_stats/submit_custom_query", "auth": "admin", "timeoutSec": 60},
+    {"method": "GET", "path": "/user_usage_stats/save_backup", "auth": "admin", "timeoutSec": 120},
+    {"method": "GET", "path": "/user_usage_stats/load_backup", "auth": "admin", "timeoutSec": 120},
+    {"method": "POST", "path": "/user_usage_stats/import_backup", "auth": "admin", "timeoutSec": 120},
+    {"method": "GET", "path": "/user_usage_stats/get_items", "auth": "admin"},
+    {"method": "GET", "path": "/user_usage_stats/get_item_stats", "auth": "admin"},
+    {"method": "GET", "path": "/user_usage_stats/get_item_path", "auth": "admin"}
+  ],
+  "config": [
+    {
+      "key": "allowCustomSqlWrite",
+      "type": "bool",
+      "label": "允许自定义 SQL 执行写/删语句",
+      "description": "默认关闭（只读模式，底层以 SQLite 只读连接执行，无法修改数据）。开启后允许在自定义查询页或 /user_usage_stats/submit_custom_query 中执行 DELETE / UPDATE / INSERT 等写入语句。",
+      "default": false
+    },
+    {
+      "key": "maxDataAgeMonths",
+      "type": "int",
+      "label": "播放历史保留月数",
+      "description": "0 或 -1 表示永久保留；设为 1–120 时，计划任务“清理过期播放历史”会自动删除早于该月数的记录。",
+      "default": 0,
+      "min": -1,
+      "max": 120
+    },
+    {
+      "key": "ignoreShorterThanSec",
+      "type": "int",
+      "label": "忽略短播放阈值（秒）",
+      "description": "净播放时长（总时长减去暂停时长）不超过该秒数的记录将不计入统计图表与汇总报表；0 表示不忽略。",
+      "default": 0,
+      "min": 0,
+      "max": 3600
+    },
+    {
+      "key": "maxBackupFiles",
+      "type": "int",
+      "label": "最大备份保留份数",
+      "description": "计划任务或手动生成 .tsv 备份文件时，在插件数据目录 backups/ 下最多保留的文件个数（超出自动轮转删除最旧文件）。",
+      "default": 10,
+      "min": 1,
+      "max": 100
+    },
+    {
+      "key": "backupOnRetentionTrim",
+      "type": "bool",
+      "label": "清理旧数据前自动备份",
+      "description": "执行过期数据裁剪前自动保存一份 .tsv 备份，防止误删。",
+      "default": true
+    }
+  ],
+  "tasks": [
+    {
+      "key": "TrimDb",
+      "name": "清理过期播放历史",
+      "description": "按“播放历史保留月数”配置删除过期记录（为 0 或 -1 时跳过）。",
+      "defaultEnabled": true,
+      "defaultTriggers": [
+        {"type": "daily", "time": "00:05"}
+      ]
+    },
+    {
+      "key": "RunBackup",
+      "name": "备份播放历史数据",
+      "description": "导出播放历史为 Emby 兼容的 .tsv 备份文件并按最大保留份数自动轮转。",
+      "defaultEnabled": true,
+      "defaultTriggers": [
+        {"type": "weekly", "day": "sunday", "time": "03:00"}
+      ]
+    },
+    {
+      "key": "SyncDynamicLibs",
+      "name": "同步热门动态媒体库",
+      "description": "根据插件设置中的热门规则统计近期高热度影片/剧集，并原子同步至插件托管动态媒体库。",
+      "defaultEnabled": true,
+      "defaultTriggers": [
+        {"type": "daily", "time": "03:00"}
+      ]
+    },
+    {
+      "key": "ActivityNotify",
+      "name": "用户活跃定时汇报",
+      "description": "汇总自上次检查以来的各用户观看明细，通过 NovaEmby 通知渠道（Telegram / Webhook）推送。",
+      "defaultEnabled": false,
+      "defaultTriggers": [
+        {"type": "daily", "time": "00:20"}
+      ]
+    },
+    {
+      "key": "NewMediaNotify",
+      "name": "新片入库汇总汇报",
+      "description": "汇总自上次检查以来新入库刮削完成的媒体条目，通过 NovaEmby 通知渠道推送。",
+      "defaultEnabled": false,
+      "defaultTriggers": [
+        {"type": "daily", "time": "06:00"}
+      ]
+    }
+  ]
+}
